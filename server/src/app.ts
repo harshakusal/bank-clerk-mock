@@ -45,9 +45,10 @@ const newId = () => randomBytes(9).toString('base64url'); // 12 chars
 // ---------- tiny in-memory rate limiter (per IP, sliding minute) ----------
 export function rateLimit(limit: number) {
   const hits = new Map<string, number[]>();
-  setInterval(() => { const cut = Date.now() - 60_000; for (const [k, v] of hits) { const f = v.filter((t) => t > cut); if (f.length) hits.set(k, f); else hits.delete(k); } }, 60_000).unref();
+  const prune = () => { const cut = Date.now() - 60_000; for (const [k, v] of hits) { const f = v.filter((t) => t > cut); if (f.length) hits.set(k, f); else hits.delete(k); } };
   return (req: Request, res: Response, next: NextFunction) => {
     const ip = (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0].trim() || req.socket.remoteAddress || 'x';
+    if (hits.size > 5000) prune();
     const now = Date.now(); const arr = (hits.get(ip) || []).filter((t) => t > now - 60_000);
     if (arr.length >= limit) { res.setHeader('Retry-After', '60'); return res.status(429).json({ error: 'Too many requests. Try again in a minute.' }); }
     arr.push(now); hits.set(ip, arr); next();
