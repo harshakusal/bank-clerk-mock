@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { Clock, Flag, ChevronLeft, ChevronRight, Eraser, Send, LayoutGrid, X, Pause, Play, CheckCircle2, XCircle, Maximize, Minimize } from 'lucide-react';
+import { Clock, Flag, ChevronLeft, ChevronRight, Eraser, Send, LayoutGrid, X, Pause, Play, CheckCircle2, XCircle, Maximize, Minimize, Calculator as CalcIcon } from 'lucide-react';
 import { useApp } from '../ctx';
 import { saveAttempt, type Paper } from '../store';
 import { scoreAttempt, clock } from '../analysis';
 import { subjectName } from '../bank';
 import { Modal } from '../ui/kit';
 import { QBody, Solution } from '../ui/Solution';
+import Instructions, { rollNo } from '../ui/Instructions';
+import Calculator from '../ui/Calculator';
 
 type St = 'nv' | 'na' | 'an' | 'mk' | 'am';
 interface Saved { paper: Paper; answers: (number | null)[]; marked: boolean[]; visited: boolean[]; times: number[]; remaining: number[]; sec: number; cur: number; checked: boolean[]; savedAt: string }
 
 export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => void }) {
-  const { user, nav, refresh } = useApp(); const n = paper.questions.length; const SK = `lp.u.${user.id}.inprogress`;
+  const { user, nav, refresh, isGuest } = useApp(); const n = paper.questions.length; const SK = `lp.u.${user.id}.inprogress`;
   const restored = useMemo<Saved | null>(() => { try { const s = JSON.parse(localStorage.getItem(SK) || 'null'); return s?.paper?.id === paper.id ? s : null; } catch { return null; } }, []); // eslint-disable-line
   const secTimes = paper.sectional ? paper.sections.map((s) => s.time ?? Math.round((paper.minutes * 60 * (s.end - s.start)) / n)) : [paper.minutes * 60];
   const [answers, setAnswers] = useState<(number | null)[]>(restored?.answers ?? Array(n).fill(null));
@@ -23,6 +25,8 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const [sec, setSec] = useState(restored?.sec ?? 0); const [cur, setCur] = useState(restored?.cur ?? 0);
   const [sel, setSel] = useState<number | null>(null); const [confirm, setConfirm] = useState(false); const [side, setSide] = useState(false); const [paused, setPaused] = useState(false); const [full, setFull] = useState(false);
   const [elapsed, setElapsed] = useState(0); const done = useRef(false);
+  const [started, setStarted] = useState(!!restored || paper.practice); const [calc, setCalc] = useState(false); const startedRef = useRef(started); startedRef.current = started;
+  const [cand, setCand] = useState(() => (paper.meta?.challenge && isGuest ? localStorage.getItem('lp.challenge.name') || '' : user.name));
   const q = paper.questions[cur]; const S = paper.sections[sec] ?? paper.sections[0];
   const practice = paper.practice;
   useEffect(() => { setSel(answers[cur]); setVisited((v) => (v[cur] ? v : v.map((x, i) => (i === cur ? true : x)))); }, [cur]); // eslint-disable-line
@@ -38,20 +42,21 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   // timer
   useEffect(() => {
     const t = setInterval(() => {
-      if (paused || done.current) return;
+      if (paused || done.current || !started) return;
       times.current[cur] = (times.current[cur] || 0) + 1; setElapsed((e) => e + 1);
       if (practice) return;
       setRemaining((r) => { const k = paper.sectional ? sec : 0; const nr = r.slice(); nr[k] = Math.max(0, nr[k] - 1); return nr; });
     }, 1000);
     return () => clearInterval(t);
-  }, [cur, sec, paused, practice]); // eslint-disable-line
+  }, [cur, sec, paused, practice, started]); // eslint-disable-line
   useEffect(() => {
     if (practice || done.current) return; const k = paper.sectional ? sec : 0;
     if (remaining[k] <= 0) { if (paper.sectional && sec < paper.sections.length - 1) { setSec(sec + 1); setCur(paper.sections[sec + 1].start); } else submit(true); }
   }, [remaining]); // eslint-disable-line
   // autosave
   const persist = () => { try { localStorage.setItem(SK, JSON.stringify({ paper, answers, marked, visited, times: times.current, remaining, sec, cur, checked, savedAt: new Date().toISOString() })); } catch { /* storage full */ } };
-  useEffect(() => { const t = setInterval(() => { if (!done.current) persist(); }, 4000); return () => clearInterval(t); }); // eslint-disable-line
+  const persistRef = useRef(persist); persistRef.current = persist;
+  useEffect(() => { const t = setInterval(() => { if (!done.current && startedRef.current) persistRef.current(); }, 4000); return () => clearInterval(t); }, []);
   useEffect(() => { const f = (e: BeforeUnloadEvent) => { if (!done.current) { e.preventDefault(); } }; addEventListener('beforeunload', f); return () => removeEventListener('beforeunload', f); }, []);
 
   const status = (i: number): St => { const a = answers[i] != null; return marked[i] ? (a ? 'am' : 'mk') : a ? 'an' : visited[i] ? 'na' : 'nv'; };
@@ -67,7 +72,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (confirm || (e.target as HTMLElement)?.tagName === 'INPUT') return;
+      if (!started || confirm || calc || (e.target as HTMLElement)?.tagName === 'INPUT') return;
       const d = parseInt(e.key, 10); if (d >= 1 && d <= q.opts.length) choose(d - 1);
       else if (e.key === 'ArrowRight') { practice ? next() : saveNext(); } else if (e.key === 'ArrowLeft') go(cur - 1); else if (e.key.toLowerCase() === 'm' && !practice) markNext(); else if (e.key === 'Enter' && practice) { checked[cur] ? next() : check(); }
     };
@@ -81,11 +86,13 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const toggleFull = () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen?.().then(() => setFull(true)).catch(() => {}); } else { document.exitFullscreen?.(); setFull(false); } };
   const isChecked = practice && checked[cur];
 
+  if (!started) return <Instructions paper={paper} user={{ ...user, name: cand || user.name }} askName={!!paper.meta?.challenge && isGuest} onCancel={() => { localStorage.removeItem(SK); done.current = true; onExit(); }} onStart={(nm) => { if (nm) { setCand(nm); localStorage.setItem('lp.challenge.name', nm); } setStarted(true); }} />;
   return (
     <div className="cbt">
       <div className="cbt-top">
-        <div className="flex1" style={{ minWidth: 0 }}><div className="title" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{paper.title}</div><div className="tiny" style={{ opacity: .7 }}>{paper.level} · {n} questions{practice ? ' · Practice mode (instant feedback)' : ` · +${S.pos}/−${S.neg}`}</div></div>
+        <div className="flex1" style={{ minWidth: 0 }}><div className="title" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{paper.title}</div><div className="tiny" style={{ opacity: .8 }}><span className="hide-sm">{cand || user.name} · Roll {rollNo(user)} · </span>{paper.level} · {n} questions{practice ? ' · Practice mode (instant feedback)' : ` · +${S.pos}/−${S.neg}`}</div></div>
         {practice ? <div className="timer"><CheckCircle2 size={16} />{practiceScore}/{checked.filter(Boolean).length} · {clock(elapsed)}</div> : <div className={'timer' + (left < 60 ? ' low' : '')} aria-live="polite"><Clock size={16} />{clock(left)}</div>}
+        {paper.meta?.calc && <button className="btn btn-sm btn-icon" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={() => setCalc((c) => !c)} aria-label="Calculator"><CalcIcon size={16} /></button>}
         <button className="btn btn-sm hide-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={() => setPaused(true)}><Pause size={14} />Pause</button>
         <button className="btn btn-sm btn-icon hide-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={toggleFull} aria-label="Full screen">{full ? <Minimize size={15} /> : <Maximize size={15} />}</button>
         <button className="btn btn-sm pal-btn" onClick={() => setSide(true)} aria-label="Question palette"><LayoutGrid size={16} />{cur + 1}/{n}</button>
@@ -111,17 +118,17 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               <div className="flex1" />
               {!isChecked ? <button className="btn btn-primary" onClick={check} disabled={sel == null}>Check answer</button> : <button className="btn btn-primary" onClick={() => (cur + 1 < n ? go(cur + 1) : setConfirm(true))}>{cur + 1 < n ? <>Next <ChevronRight size={16} /></> : <>Finish <Send size={15} /></>}</button>}
             </> : <>
-              <button className="btn" onClick={markNext}><Flag size={15} />Mark & next</button>
-              <button className="btn" onClick={clear}><Eraser size={15} />Clear</button>
+              <button className="btn" onClick={markNext}><Flag size={15} /><span className="hide-sm">Mark for Review & Next</span><span className="show-sm">Mark & next</span></button>
+              <button className="btn" onClick={clear}><Eraser size={15} /><span className="hide-sm">Clear Response</span><span className="show-sm">Clear</span></button>
               <div className="flex1" />
               <button className="btn hide-sm" onClick={() => go(cur - 1)} disabled={cur === 0 || (paper.sectional && cur === S.start)}><ChevronLeft size={16} />Previous</button>
-              <button className="btn btn-primary" onClick={saveNext}>Save & next <ChevronRight size={16} /></button>
+              <button className="btn btn-primary" onClick={saveNext}>Save & Next <ChevronRight size={16} /></button>
             </>}
           </div>
         </div>
         {side && <div className="sheet-scrim" onClick={() => setSide(false)} />}
         <aside className={'cbt-side' + (side ? ' open' : '')}>
-          <div className="who"><div className="avatar" style={{ background: user.color }}>{user.name[0]}</div><div className="flex1"><div className="bold small">{user.name}</div><div className="tiny muted">{paper.sectional ? S.name : 'All sections'}</div></div><button className="btn btn-ghost btn-icon" style={{ display: side ? 'inline-flex' : 'none' }} onClick={() => setSide(false)} aria-label="Close"><X size={16} /></button></div>
+          <div className="who"><div className="avatar" style={{ background: user.color }}>{(cand || user.name)[0]}</div><div className="flex1"><div className="bold small">{cand || user.name}</div><div className="tiny muted">{paper.sectional ? S.name : 'All sections'}</div></div><button className="btn btn-ghost btn-icon" style={{ display: side ? 'inline-flex' : 'none' }} onClick={() => setSide(false)} aria-label="Close"><X size={16} /></button></div>
           {!practice && <div className="legend">
             <span><i className="pq an" style={{ width: 22, height: 20, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.an}</i>Answered</span>
             <span><i className="pq na" style={{ width: 22, height: 20, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.na}</i>Not answered</span>
@@ -149,6 +156,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
         <p className="small muted mt12">{paper.sectional && sec < paper.sections.length - 1 ? 'You cannot return to this section after submitting it.' : 'You will see a detailed report with solutions right after submitting.'}</p>
         <div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={() => setConfirm(false)}>Keep working</button>{paper.sectional && sec < paper.sections.length - 1 ? <button className="btn btn-primary" onClick={nextSection}>Next section</button> : <button className="btn btn-primary" onClick={() => submit()}><Send size={15} />Submit</button>}</div>
       </Modal>
+      {calc && <Calculator onClose={() => setCalc(false)} />}
       <Modal open={paused} onClose={() => setPaused(false)} title="Test paused"><p className="muted">The timer is stopped. Take a breath.</p><div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn btn-primary" onClick={() => setPaused(false)}><Play size={15} />Resume</button></div></Modal>
       
     </div>

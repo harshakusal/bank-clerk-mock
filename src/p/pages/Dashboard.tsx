@@ -50,10 +50,10 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#1E6FD9" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}
+      {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#6366f1" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}
 
       <div className="grid g4">
-        {[[<Target key="t" />, '#1E6FD9', sums.length, 'Tests taken'], [<TrendingUp key="u" />, '#1E6FD9', sums.length ? acc.toFixed(1) + '%' : '—', 'Avg accuracy'], [<BookOpenCheck key="b" />, '#FF8A00', totalQ, 'Questions solved'], [<Clock key="c" />, '#1E6FD9', fmtTime(sums.reduce((a, s) => a + s.timeSec, 0)), 'Time practised']].map(([ic, c, v, l]) => (
+        {[[<Target key="t" />, '#6366f1', sums.length, 'Tests taken'], [<TrendingUp key="u" />, '#10b981', sums.length ? acc.toFixed(1) + '%' : '—', 'Avg accuracy'], [<BookOpenCheck key="b" />, '#f59e0b', totalQ, 'Questions solved'], [<Clock key="c" />, '#0ea5e9', fmtTime(sums.reduce((a, s) => a + s.timeSec, 0)), 'Time practised']].map(([ic, c, v, l]) => (
           <div key={l as string} className="card kpi"><div className="icon-tile" style={{ background: `color-mix(in srgb, ${c} 14%, transparent)`, color: c as string }}>{ic}</div><div><div className="v">{v}</div><div className="l">{l}</div></div></div>
         ))}
       </div>
@@ -103,7 +103,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid g3">
-        {[['tutor', <Mic key="m" />, '#1E6FD9', 'AI English Tutor', `${(skills.speaking || []).length} speaking sessions`], ['skills/typing', <Keyboard key="k" />, '#1E6FD9', 'Typing test', (skills.typing || []).length ? `Best ${Math.max(...(skills.typing || []).map((x) => x.score))} WPM` : 'Not tried yet'], ['resume', <FileText key="f" />, '#1E6FD9', 'Resume ATS check', 'Match your resume to a JD']].map(([to, ic, c, t, d]) => (
+        {[['tutor', <Mic key="m" />, '#ef4444', 'AI English Tutor', `${(skills.speaking || []).length} speaking sessions`], ['skills/typing', <Keyboard key="k" />, '#14b8a6', 'Typing test', (skills.typing || []).length ? `Best ${Math.max(...(skills.typing || []).map((x) => x.score))} WPM` : 'Not tried yet'], ['resume', <FileText key="f" />, '#3b82f6', 'Resume ATS check', 'Match your resume to a JD']].map(([to, ic, c, t, d]) => (
           <a key={to as string} href={'#/' + to} className="card hover row" style={{ color: 'inherit' }}><div className="icon-tile" style={{ background: `color-mix(in srgb, ${c} 14%, transparent)`, color: c as string }}>{ic}</div><div className="flex1"><div className="bold">{t}</div><div className="small muted">{d}</div></div><ChevronRight size={18} className="muted" /></a>
         ))}
       </div>

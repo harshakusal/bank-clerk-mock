@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, UserRound, MessagesSquare, BookOpen, PenLine } from 'lucide-react';
+import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -26,6 +26,10 @@ const Reading = lazy(() => import('./pages/Reading'));
 const Writing = lazy(() => import('./pages/Writing'));
 const CurrentAffairs = lazy(() => import('./pages/CurrentAffairs'));
 const Communication = lazy(() => import('./pages/Communication'));
+const Challenges = lazy(() => import('./pages/Challenges'));
+const ChallengeOpen = lazy(() => import('./pages/Challenges').then((m) => ({ default: m.ChallengeOpen })));
+const CreateExam = lazy(() => import('./pages/CreateExam'));
+const MyExams = lazy(() => import('./pages/MyExams'));
 
 function parse(): { path: string[]; q: URLSearchParams } { const h = location.hash.replace(/^#\/?/, ''); const [p, qs] = h.split('?'); return { path: p.split('/').filter(Boolean).map(decodeURIComponent), q: new URLSearchParams(qs || '') }; }
 
@@ -33,6 +37,9 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'home', label: 'Dashboard', icon: <LayoutDashboard size={18} />, group: 'Prepare' },
   { to: 'exams', label: 'Exam Catalog', icon: <Library size={18} />, group: 'Prepare' },
   { to: 'build', label: 'Custom Test', icon: <SlidersHorizontal size={18} />, group: 'Prepare' },
+  { to: 'create', label: 'Create your own exam', icon: <FilePlus size={18} />, group: 'Prepare' },
+  { to: 'my-exams', label: 'My Exams', icon: <FolderOpen size={18} />, group: 'Prepare' },
+  { to: 'challenges', label: 'My Challenges', icon: <Swords size={18} />, group: 'Prepare' },
   { to: 'learn', label: 'Learn · Practice · Conquer', icon: <BookOpenCheck size={18} />, group: 'Prepare' },
   { to: 'ai', label: 'AI Studio', icon: <Sparkles size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'analytics', label: 'Analytics', icon: <BarChart2 size={18} />, group: 'Prepare' },
@@ -65,6 +72,7 @@ export default function App() {
   const onAuth = (u: User) => { setUser(u); nav(q.get('next') || 'home'); };
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
   if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
+  if ((!user || !ctx) && (p0 === 'challenge' || p0 === 'create')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; }
   if (!user || !ctx) { if (p0 && p0 !== 'about') { setTimeout(() => nav('login?next=' + encodeURIComponent(path.join('/') + (q.toString() ? '?' + q : ''))), 0); return null; } return <Landing onGuest={() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); nav('home'); }} />; }
   if (p0 === '' ) { setTimeout(() => nav('home'), 0); }
   if (p0 === 'about') return <AppCtx.Provider value={ctx}><Landing onGuest={() => nav('home')} loggedIn /></AppCtx.Provider>;
@@ -84,6 +92,10 @@ export default function App() {
     case 'tutor': page = <Tutor />; break;
     case 'resume': page = <Resume />; break;
     case 'contact': page = <CreatorPage />; break;
+    case 'challenge': page = <ChallengeOpen code={q.get('c') || ''} />; break;
+    case 'challenges': page = <Challenges />; break;
+    case 'create': page = <CreateExam cfg={q.get('cfg') || ''} edit={q.get('edit') || ''} />; break;
+    case 'my-exams': page = <MyExams />; break;
     default: page = <Dashboard />;
   }
   const cur = path.join('/');
@@ -98,31 +110,31 @@ export default function App() {
     <AppCtx.Provider value={ctx}>
       {paper && <CBT paper={paper} onExit={() => setPaper(null)} />}
       <div className="shell" style={paper ? { display: 'none' } : undefined}>
-        <header className="topnav">
-          <div className="tn-inner">
-            <button className="btn btn-ghost btn-icon burger" aria-label="Menu" onClick={() => setOpen(true)}><Menu size={20} /></button>
-            <a className="tn-brand" href="#/home"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
-            <nav className="tn-links">
-              {PRIMARY.map((to) => { const n = NAV.find((x) => x.to === to)!; return <a key={to} href={'#/' + to} className={isActive(to) ? 'active' : ''}>{SHORT[to]}{n.tag && <span className="tag-ai">AI</span>}</a>; })}
-              <details className="tn-more"><summary className={more.some((m) => isActive(m.to)) ? 'active' : ''}>More <ChevronDown size={15} /></summary>
-                <div className="tn-menu" onClick={closeDetails}>{more.map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag-ai" style={{ marginLeft: 'auto' }}>AI</span>}</a>)}<a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a></div>
-              </details>
-            </nav>
-            <form className="tn-search" onSubmit={onSearch}><Search size={16} /><input className="input" name="q" placeholder="Search exams" defaultValue={q.get('q') || ''} key={cur} aria-label="Search exams" /></form>
-            <div className="flex1 hide-desk" />
-            <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
-            <details className="tn-user"><summary aria-label="Account"><div className="avatar" style={{ background: 'var(--primary)' }}>{user.name[0]?.toUpperCase()}</div></summary>
-              <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/settings"><Cog size={17} />Settings</a><a href="#/contact"><UserRound size={17} />About & contact</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
-            </details>
-          </div>
-        </header>
-        <div className={'drawer-scrim' + (open ? ' open' : '')} onClick={() => setOpen(false)} />
-        <aside className={'drawer' + (open ? ' open' : '')} aria-label="Menu">
-          <a className="tn-brand" href="#/home" style={{ padding: '4px 12px 12px' }}><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
-          {groups.map((g) => <div key={g}><div className="lbl">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag-ai" style={{ marginLeft: 'auto' }}>AI</span>}</a>)}</div>)}
-          <div className="lbl">More</div><a href="#/contact" className={p0 === 'contact' ? 'active' : ''}><UserRound size={18} />About & contact</a><a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={18} />Log out</a>
+        <div className={'scrim' + (open ? ' open' : '')} onClick={() => setOpen(false)} />
+        <aside className={'side' + (open ? ' open' : '')} aria-label="Menu" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}>
+          <a className="brand" href="#/home"><span className="brand-mark"><GraduationCap size={20} color="#fff" /></span><span>{APP_NAME}<small>Learn · Practice · Conquer</small></span></a>
+          <nav className="nav">
+            {groups.map((g) => <div key={g}><div className="nav-label">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag">AI</span>}</a>)}</div>)}
+            <div className="nav-label">Account</div>
+            <a href="#/settings" className={p0 === 'settings' ? 'active' : ''}><Cog size={18} />Settings</a>
+            <a href="#/contact" className={p0 === 'contact' ? 'active' : ''}><UserRound size={18} />About & contact</a>
+            <a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a>
+          </nav>
+          <div className="side-foot"><div className="row" style={{ gap: 10 }}><div className="avatar" style={{ background: user.color }}>{user.name[0]?.toUpperCase()}</div><div className="flex1" style={{ minWidth: 0 }}><div className="bold small" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.name}</div><div className="tiny muted">{ctx.isGuest ? 'Guest' : user.email}</div></div><button className="btn btn-ghost btn-icon" aria-label="Log out" onClick={logout}><LogOut size={17} /></button></div></div>
         </aside>
         <div className="main">
+          <header className="topnav">
+            <div className="tn-inner">
+              <button className="btn btn-ghost btn-icon burger" aria-label="Menu" onClick={() => setOpen(true)}><Menu size={20} /></button>
+              <a className="tn-brand" href="#/home"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
+              <form className="tn-search" onSubmit={onSearch}><Search size={16} /><input className="input" name="q" placeholder="Search exams" defaultValue={q.get('q') || ''} key={cur} aria-label="Search exams" /></form>
+              <div className="flex1" />
+              <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
+              <details className="tn-user"><summary aria-label="Account"><div className="avatar" style={{ background: user.color }}>{user.name[0]?.toUpperCase()}</div></summary>
+                <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/settings"><Cog size={17} />Settings</a><a href="#/contact"><UserRound size={17} />About & contact</a><a href="#/challenges"><Swords size={17} />My challenges</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
+              </details>
+            </div>
+          </header>
           <main className="content fade" key={cur + tick}>{p0 !== 'contact' && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<Spinner label="Loading…" />}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
         </div>
         <nav className="bottom-nav">

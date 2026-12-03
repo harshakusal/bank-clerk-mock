@@ -1,5 +1,16 @@
 import sys, time, re
 from playwright.sync_api import sync_playwright
+
+def begin(pg, timeout=60000, shot_inst=None, name=None):
+    pg.wait_for_selector('.inst, .cbt', timeout=timeout)
+    if pg.locator('.inst').count():
+        if shot_inst: pg.screenshot(path=shot_inst)
+        pg.click('.inst-foot button:has-text("Next")')
+        if shot_inst: pg.screenshot(path=shot_inst.replace('.png', '-2.png'))
+        if name and pg.locator('.inst input.input').count(): pg.fill('.inst input.input', name)
+        pg.check('.inst-agree input')
+        pg.click('button:has-text("I am ready to begin")')
+        pg.wait_for_selector('.cbt', timeout=10000)
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173/'
 OUT = sys.argv[2] if len(sys.argv) > 2 else '/workspace/exam-platform-shots-v2/'
 errors = []
@@ -22,7 +33,7 @@ with sync_playwright() as p:
     if page.locator('text=Exam not found').count():
         page.goto(BASE + '#/exams'); page.click('.exam-card >> nth=12')
     page.wait_for_selector('text=Full mock'); shot(page, '06-exam-page')
-    page.click('button:has-text("Mini mock")'); page.wait_for_selector('.cbt', timeout=60000); shot(page, '07-cbt')
+    page.click('button:has-text("Mini mock")'); begin(page, 60000); shot(page, '07-cbt')
     n = page.locator('.pq').count()
     for i in range(8):
         page.locator('.opt').nth(i % 4).click(); 
@@ -35,14 +46,14 @@ with sync_playwright() as p:
         page.click(f'.tabs button:has-text("{tab}")'); shot(page, name, True)
     page.goto(BASE + '#/build'); page.wait_for_selector('text=Custom test builder'); shot(page, '15-builder', True)
     page.goto(BASE + '#/topic/quant/Percentages'); page.wait_for_selector('text=Worked examples'); page.wait_for_timeout(1500); shot(page, '16-topic-learn', True)
-    page.click('.lpc .step >> nth=1'); page.wait_for_timeout(300); page.click('button:has-text("Graded")'); page.wait_for_selector('.cbt', timeout=60000)
+    page.click('.lpc .step >> nth=1'); page.wait_for_timeout(300); page.click('button:has-text("Graded")'); begin(page, 60000)
     for i in range(3):
         page.locator('.opt').nth(1).click(); page.click('button:has-text("Check answer")'); 
         if i < 2: page.click('.cbt-actions button:has-text("Next")')
     shot(page, '17-practice-feedback')
     page.click('.cbt-side button:has-text("Submit")'); page.click('.modal button:has-text("Submit")'); page.wait_for_selector('text=Section-wise', timeout=30000)
     page.goto(BASE + '#/topic/quant/Percentages?tab=conquer'); page.wait_for_selector('text=Mastery test'); shot(page, '18-conquer')
-    page.goto(BASE + '#/exam/ibps-rrb-clerk-pre'); page.wait_for_selector('text=Full mock'); page.click('button:has-text("Full mock")'); page.wait_for_selector('.cbt', timeout=90000); shot(page, '19-rrb-clerk-cbt')
+    page.goto(BASE + '#/exam/ibps-rrb-clerk-pre'); page.wait_for_selector('text=Full mock'); page.click('button:has-text("Full mock")'); begin(page, 90000); shot(page, '19-rrb-clerk-cbt')
     page.click('.cbt-side button:has-text("Submit section")'); page.click('.modal button:has-text("Next section")'); page.wait_for_timeout(500); shot(page, '20-rrb-section2')
     page.click('.cbt-side button:has-text("Submit")'); page.click('.modal button:has-text("Submit")'); page.wait_for_selector('text=Section-wise', timeout=30000)
     page.goto(BASE + '#/analytics'); page.wait_for_selector('text=Score trend'); shot(page, '21-analytics', True)
@@ -67,7 +78,9 @@ with sync_playwright() as p:
     mp = m.new_page(); mp.on('pageerror', lambda e: errors.append('m-pageerror: ' + str(e)))
     mp.goto(BASE); mp.wait_for_selector('text=Start free'); shot(mp, '36-mobile-landing')
     mp.click('text=Try as guest'); mp.wait_for_selector('text=Quick 10-Q test'); shot(mp, '37-mobile-dashboard')
-    mp.click('button:has-text("Quick 10-Q test")'); mp.wait_for_selector('.cbt', timeout=60000); shot(mp, '38-mobile-cbt')
+    mp.click('button:has-text("Quick 10-Q test")'); begin(mp, 60000); shot(mp, '38-mobile-cbt')
     mp.goto(BASE + 'classic.html'); mp.wait_for_timeout(2500); shot(mp, '39-classic-mobile')
     b.close()
 print('ERRORS:', len(errors)); [print(' ', e[:300]) for e in errors]
+
+

@@ -10,7 +10,7 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
   const grouped = useMemo(() => CATEGORIES.map((k) => ({ k, items: list.filter((e) => e.cat === k.id) })).filter((g) => g.items.length), [list]);
   return (
     <div>
-      <div className="page-head"><div><h1>Exam catalog</h1><p>{EXAMS.length} exams · {CATEGORIES.length} categories</p></div></div>
+      <div className="page-head"><div><h1>Exam catalog</h1><p>{EXAMS.length} exams · {CATEGORIES.length} categories</p></div><a className="btn btn-primary" href="#/create">Create your own exam</a></div>
       <div className="card" style={{ padding: 14 }}>
         <div style={{ position: 'relative' }}><Search size={18} style={{ position: 'absolute', left: 14, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ padding: '12px 14px 12px 42px' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search exams: CGL, NEET, TSPSC, CTET, GATE CS, Class 10…" /></div>
         <div className="row wrap mt12 chip-scroll" style={{ gap: 8 }}>

@@ -12,22 +12,22 @@ import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel }
 
 export interface SubjectInfo { id: string; name: string; icon: string; color: string; blurb: string }
 export const SUBJECTS: SubjectInfo[] = [
-  { id: 'quant', name: 'Quantitative Aptitude', icon: 'Calculator', color: '#1E6FD9', blurb: 'Arithmetic, number system, DI, mensuration' },
-  { id: 'bankq', name: 'Numerical Ability (Bank pattern)', icon: 'BarChart3', color: '#1E6FD9', blurb: 'Simplification, approximation, series, quadratic, DI caselets' },
-  { id: 'reasoning', name: 'Logical Reasoning', icon: 'Brain', color: '#1E6FD9', blurb: 'Coding, series, directions, blood relations, syllogism' },
-  { id: 'bankr', name: 'Reasoning Ability (Bank pattern)', icon: 'Puzzle', color: '#1E6FD9', blurb: 'Seating & floor puzzles, inequality, syllogism, alphanumeric series' },
-  { id: 'english', name: 'English Language', icon: 'BookOpen', color: '#1E6FD9', blurb: 'Grammar, vocabulary, comprehension, idioms' },
-  { id: 'gk', name: 'General Awareness', icon: 'Globe2', color: '#1E6FD9', blurb: 'Polity, history, geography, economy, science' },
-  { id: 'banking', name: 'Banking & Insurance', icon: 'Landmark', color: '#1E6FD9', blurb: 'RBI, banking terms, insurance awareness' },
-  { id: 'computer', name: 'Computer Awareness', icon: 'Monitor', color: '#1E6FD9', blurb: 'Abbreviations, shortcuts, fundamentals' },
-  { id: 'maths', name: 'Mathematics', icon: 'Sigma', color: '#1E6FD9', blurb: 'Class 10, Intermediate & JEE maths' },
-  { id: 'physics', name: 'Physics', icon: 'Atom', color: '#1E6FD9', blurb: 'Mechanics to modern physics' },
-  { id: 'chemistry', name: 'Chemistry', icon: 'FlaskConical', color: '#1E6FD9', blurb: 'Physical, inorganic, organic' },
-  { id: 'biology', name: 'Biology', icon: 'Dna', color: '#1E6FD9', blurb: 'Botany & zoology for NEET and boards' },
-  { id: 'cs', name: 'Computer Science', icon: 'Code2', color: '#1E6FD9', blurb: 'DSA, OS, DBMS, networks, programming' },
-  { id: 'engineering', name: 'Engineering Core', icon: 'Cog', color: '#1E6FD9', blurb: 'Electrical, mechanical, civil, electronics' },
-  { id: 'teaching', name: 'Child Development & Pedagogy', icon: 'GraduationCap', color: '#1E6FD9', blurb: 'CTET/TET learning theories & inclusion' },
-  { id: 'legal', name: 'Legal Reasoning', icon: 'Scale', color: '#1E6FD9', blurb: 'Principles, maxims and constitutional law' },
+  { id: 'quant', name: 'Quantitative Aptitude', icon: 'Calculator', color: '#6366f1', blurb: 'Arithmetic, number system, DI, mensuration' },
+  { id: 'bankq', name: 'Numerical Ability (Bank pattern)', icon: 'BarChart3', color: '#4f46e5', blurb: 'Simplification, approximation, series, quadratic, DI caselets' },
+  { id: 'reasoning', name: 'Logical Reasoning', icon: 'Brain', color: '#8b5cf6', blurb: 'Coding, series, directions, blood relations, syllogism' },
+  { id: 'bankr', name: 'Reasoning Ability (Bank pattern)', icon: 'Puzzle', color: '#7c3aed', blurb: 'Seating & floor puzzles, inequality, syllogism, alphanumeric series' },
+  { id: 'english', name: 'English Language', icon: 'BookOpen', color: '#0ea5e9', blurb: 'Grammar, vocabulary, comprehension, idioms' },
+  { id: 'gk', name: 'General Awareness', icon: 'Globe2', color: '#10b981', blurb: 'Polity, history, geography, economy, science' },
+  { id: 'banking', name: 'Banking & Insurance', icon: 'Landmark', color: '#059669', blurb: 'RBI, banking terms, insurance awareness' },
+  { id: 'computer', name: 'Computer Awareness', icon: 'Monitor', color: '#14b8a6', blurb: 'Abbreviations, shortcuts, fundamentals' },
+  { id: 'maths', name: 'Mathematics', icon: 'Sigma', color: '#f59e0b', blurb: 'Class 10, Intermediate & JEE maths' },
+  { id: 'physics', name: 'Physics', icon: 'Atom', color: '#ef4444', blurb: 'Mechanics to modern physics' },
+  { id: 'chemistry', name: 'Chemistry', icon: 'FlaskConical', color: '#ec4899', blurb: 'Physical, inorganic, organic' },
+  { id: 'biology', name: 'Biology', icon: 'Dna', color: '#22c55e', blurb: 'Botany & zoology for NEET and boards' },
+  { id: 'cs', name: 'Computer Science', icon: 'Code2', color: '#3b82f6', blurb: 'DSA, OS, DBMS, networks, programming' },
+  { id: 'engineering', name: 'Engineering Core', icon: 'Cog', color: '#64748b', blurb: 'Electrical, mechanical, civil, electronics' },
+  { id: 'teaching', name: 'Child Development & Pedagogy', icon: 'GraduationCap', color: '#f97316', blurb: 'CTET/TET learning theories & inclusion' },
+  { id: 'legal', name: 'Legal Reasoning', icon: 'Scale', color: '#a855f7', blurb: 'Principles, maxims and constitutional law' },
 ];
 export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.name ?? id;
 
@@ -144,6 +144,12 @@ export function drawQuestions(filters: Filter[], n: number, o: PickOpts): Q[] {
     used.add(q.id); out.push(q);
   }
   if (o.graded) out.sort((a, b) => a.d - b.d);
+  return out;
+}
+/** Ids of curated items that match the filters (the only questions whose order depends on a user's "seen" history). */
+export function curatedIds(filters: Filter[]): Set<string> {
+  const normalF = filters.filter((f) => !(f.subject === 'bankr' || f.subject === 'bankq'));
+  const out = new Set<string>(); for (const s of SOURCES) if (s.kind === 'cur' && normalF.some((f) => matches(s, f))) out.add(finalizeId(fromCur(s as Extract<Source, { kind: 'cur' }>, mulberry32(1))).id);
   return out;
 }
 export function availableCount(filters: Filter[]): { curated: number; generated: boolean } {

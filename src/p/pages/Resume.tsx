@@ -49,11 +49,11 @@ function Analyze() {
           <div className="card"><div className="card-head"><h3>Checklist</h3></div><ul className="ticks small">{[...res.issues, ...res.tips].slice(0, 9).map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
         <div className="card" style={{ background: 'var(--grad-soft), var(--surface)' }}>
-          <div className="card-head"><h3><Sparkles size={18} color="#FF8A00" />AI analysis & bullet rewrites</h3><span className="tiny muted">{providerLabel()}</span></div>
+          <div className="card-head"><h3><Sparkles size={18} color="#d946ef" />AI analysis & bullet rewrites</h3><span className="tiny muted">{providerLabel()}</span></div>
           <div className="note small"><ShieldCheck size={16} /><div>Your resume is sent to the AI only when you click “AI analyze”.</div></div>
           <button className="btn btn-primary mt12" onClick={aiAnalyze} disabled={aiBusy}><Wand2 size={16} />{aiBusy ? 'Analyzing…' : 'AI analyze'}</button>
           {aiBusy && <Spinner label="Reading your resume (10–60 s)…" />}{aiErr && <Note kind="bad" style={{ marginTop: 10 }}>{aiErr} The rule-based report above is still valid.</Note>}
-          {ai && <div className="mt16 fade"><p>{ai.summary}</p><div className="grid g2 mt12"><div><div className="small bold" style={{ color: 'var(--ok)' }}>Strengths</div><ul className="ticks small">{ai.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div><div><div className="small bold" style={{ color: '#1E6FD9' }}>Gaps</div><ul className="ticks small">{ai.gaps.map((s) => <li key={s}>{s}</li>)}</ul></div></div>
+          {ai && <div className="mt16 fade"><p>{ai.summary}</p><div className="grid g2 mt12"><div><div className="small bold" style={{ color: 'var(--ok)' }}>Strengths</div><ul className="ticks small">{ai.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div><div><div className="small bold" style={{ color: '#b45309' }}>Gaps</div><ul className="ticks small">{ai.gaps.map((s) => <li key={s}>{s}</li>)}</ul></div></div>
             {ai.rewrites.length > 0 && <><div className="bold small mt16 mb8">Suggested rewrites</div><div className="col" style={{ gap: 10 }}>{ai.rewrites.map((r, i) => <div key={i} className="method" style={{ marginTop: 0 }}><div className="small" style={{ color: 'var(--muted)', textDecoration: 'line-through' }}>{r.before}</div><div className="small bold mt8">{r.after}</div></div>)}</div><p className="tiny muted mt8">Replace any [placeholders] with your real numbers. Only claim what you actually did.</p></>}
             {ai.missing_keywords.length > 0 && <div className="row wrap mt12" style={{ gap: 4 }}><span className="tiny bold muted">AI-SUGGESTED KEYWORDS:</span>{ai.missing_keywords.map((k) => <span key={k} className="badge">{k}</span>)}</div>}
           </div>}
@@ -68,7 +68,7 @@ interface RD { name: string; title: string; email: string; phone: string; locati
 const EMPTY: RD = { name: '', title: '', email: '', phone: '', location: '', links: '', summary: '', skills: '', exp: [{ role: '', org: '', dates: '', bullets: '' }], projects: [{ role: '', org: '', dates: '', bullets: '' }], edu: [{ role: '', org: '', dates: '', bullets: '' }], certs: '', template: 'modern' };
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 function html(d: RD): string {
-  const accent = d.template === 'classic' ? '#111' : d.template === 'compact' ? '#1E6FD9' : '#1E6FD9';
+  const accent = d.template === 'classic' ? '#111' : d.template === 'compact' ? '#0f766e' : '#4f46e5';
   const sec = (t: string, body: string) => (body.trim() ? `<section><h2>${t}</h2>${body}</section>` : '');
   const items = (arr: Exp[]) => arr.filter((e) => e.role || e.org).map((e) => `<div class="it"><div class="h"><b>${esc(e.role)}</b>${e.org ? ` · ${esc(e.org)}` : ''}<span>${esc(e.dates)}</span></div>${e.bullets.trim() ? `<ul>${e.bullets.split('\n').filter((b) => b.trim()).map((b) => `<li>${esc(b.replace(/^[•\-*]\s*/, ''))}</li>`).join('')}</ul>` : ''}</div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(d.name || 'Resume')}</title><style>

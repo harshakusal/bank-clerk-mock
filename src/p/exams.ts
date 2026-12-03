@@ -1,14 +1,14 @@
 import type { Filter } from './bank';
 
 export interface Section { name: string; count: number; from: Filter[]; time?: number; pos: number; neg: number }
-export interface Exam { id: string; name: string; short: string; cat: string; body: string; desc: string; minutes: number; sectional?: boolean; opts?: 4 | 5; sections: Section[]; engine?: boolean; approx?: boolean; note?: string; popular?: boolean; tags?: string[] }
+export interface Exam { id: string; name: string; short: string; cat: string; body: string; desc: string; minutes: number; sectional?: boolean; opts?: 4 | 5; calc?: boolean; sections: Section[]; engine?: boolean; approx?: boolean; note?: string; popular?: boolean; tags?: string[] }
 
 export const CATEGORIES = [
-  { id: 'Banking', icon: 'Landmark', color: '#1E6FD9' }, { id: 'Insurance', icon: 'ShieldCheck', color: '#1E6FD9' }, { id: 'SSC', icon: 'BadgeCheck', color: '#1E6FD9' },
-  { id: 'Railways', icon: 'TrainFront', color: '#1E6FD9' }, { id: 'UPSC & Defence', icon: 'Medal', color: '#1E6FD9' }, { id: 'State PSC', icon: 'Building2', color: '#1E6FD9' },
-  { id: 'Teaching', icon: 'GraduationCap', color: '#1E6FD9' }, { id: 'Police', icon: 'Shield', color: '#1E6FD9' }, { id: 'Engineering Entrance', icon: 'Cpu', color: '#1E6FD9' },
-  { id: 'Medical Entrance', icon: 'Stethoscope', color: '#1E6FD9' }, { id: 'MBA & Law', icon: 'Briefcase', color: '#1E6FD9' }, { id: 'University Entrance', icon: 'School', color: '#1E6FD9' },
-  { id: 'GATE & Engineering', icon: 'Cog', color: '#1E6FD9' }, { id: 'B.Tech & Placements', icon: 'Laptop', color: '#1E6FD9' }, { id: 'Class 10', icon: 'BookMarked', color: '#1E6FD9' }, { id: 'Intermediate (11–12)', icon: 'Library', color: '#1E6FD9' },
+  { id: 'Banking', icon: 'Landmark', color: '#4f46e5' }, { id: 'Insurance', icon: 'ShieldCheck', color: '#0891b2' }, { id: 'SSC', icon: 'BadgeCheck', color: '#7c3aed' },
+  { id: 'Railways', icon: 'TrainFront', color: '#dc2626' }, { id: 'UPSC & Defence', icon: 'Medal', color: '#b45309' }, { id: 'State PSC', icon: 'Building2', color: '#0d9488' },
+  { id: 'Teaching', icon: 'GraduationCap', color: '#ea580c' }, { id: 'Police', icon: 'Shield', color: '#1d4ed8' }, { id: 'Engineering Entrance', icon: 'Cpu', color: '#2563eb' },
+  { id: 'Medical Entrance', icon: 'Stethoscope', color: '#16a34a' }, { id: 'MBA & Law', icon: 'Briefcase', color: '#9333ea' }, { id: 'University Entrance', icon: 'School', color: '#0284c7' },
+  { id: 'GATE & Engineering', icon: 'Cog', color: '#475569' }, { id: 'B.Tech & Placements', icon: 'Laptop', color: '#0f766e' }, { id: 'Class 10', icon: 'BookMarked', color: '#db2777' }, { id: 'Intermediate (11–12)', icon: 'Library', color: '#c026d3' },
 ];
 
 // ---------- filter shorthands ----------
@@ -118,9 +118,9 @@ export const EXAMS: Exam[] = [
   { id: 'neet-ug', name: 'NEET UG', short: 'NEET', cat: 'Medical Entrance', body: 'NTA', desc: '180 Qs · 180 min · +4 / −1', minutes: 180, popular: true, sections: [S('Physics', 45, PALL, 4, 1), S('Chemistry', 45, CALL, 4, 1), S('Biology (Botany + Zoology)', 90, BALL, 4, 1)] },
   { id: 'eapcet-am', name: 'TS/AP EAPCET (Agriculture & Pharmacy)', short: 'EAPCET (A&P)', cat: 'Medical Entrance', body: 'State', desc: '160 Qs · 180 min · no negative', minutes: 180, sections: [S('Biology (Botany + Zoology)', 80, BALL, 1, 0), S('Physics', 40, PALL, 1, 0), S('Chemistry', 40, CALL, 1, 0)] },
   // ================= MBA & Law =================
-  { id: 'cat', name: 'CAT', short: 'CAT', cat: 'MBA & Law', body: 'IIMs', desc: '68 Qs · 120 min · 40 min per section', minutes: 120, sectional: true, popular: true, note: 'TITA (type-in) questions are presented as MCQs.', sections: [S('Verbal Ability & Reading Comprehension', 24, EN, 3, 1, 40), S('Data Interpretation & Logical Reasoning', 22, DILR, 3, 1, 40), S('Quantitative Ability', 22, QA.concat(MALL.slice(0, 1)), 3, 1, 40)] },
+  { id: 'cat', name: 'CAT', short: 'CAT', cat: 'MBA & Law', body: 'IIMs', desc: '68 Qs · 120 min · 40 min per section', minutes: 120, sectional: true, calc: true, popular: true, note: 'TITA (type-in) questions are presented as MCQs.', sections: [S('Verbal Ability & Reading Comprehension', 24, EN, 3, 1, 40), S('Data Interpretation & Logical Reasoning', 22, DILR, 3, 1, 40), S('Quantitative Ability', 22, QA.concat(MALL.slice(0, 1)), 3, 1, 40)] },
   { id: 'mat', name: 'MAT', short: 'MAT', cat: 'MBA & Law', body: 'AIMA', desc: '200 Qs · 150 min', minutes: 150, sections: [S('Language Comprehension', 40, EN, 1, 0.25), S('Mathematical Skills', 40, QA, 1, 0.25), S('Data Analysis & Sufficiency', 40, [F('quant', 'Data Interpretation'), F('bankq', 'Data Interpretation')], 1, 0.25), S('Intelligence & Critical Reasoning', 40, LR, 1, 0.25), S('Indian & Global Environment', 40, GA, 1, 0.25)] },
-  { id: 'clat-ug', name: 'CLAT UG', short: 'CLAT', cat: 'MBA & Law', body: 'Consortium of NLUs', desc: '120 Qs · 120 min · +1 / −0.25', minutes: 120, popular: true, sections: [S('English Language', 24, EN, 1, 0.25), S('Current Affairs & GK', 30, GA, 1, 0.25), S('Legal Reasoning', 30, LEGAL, 1, 0.25), S('Logical Reasoning', 24, LR, 1, 0.25), S('Quantitative Techniques', 12, QA, 1, 0.25)] },
+  { id: 'clat-ug', name: 'CLAT UG', short: 'CLAT', cat: 'MBA & Law', body: 'Consortium of NLUs', desc: '120 Qs · 120 min · +1 / −0.25', minutes: 120, popular: true, sections: [S('English Language', 24, EN, 1, 0.25), S('Current Affairs & GK', 28, GA, 1, 0.25), S('Legal Reasoning', 30, LEGAL, 1, 0.25), S('Logical Reasoning', 26, LR, 1, 0.25), S('Quantitative Techniques', 12, QA, 1, 0.25)] },
   // ================= University Entrance =================
   { id: 'cuet-gt', name: 'CUET UG — General Aptitude Test', short: 'CUET GT', cat: 'University Entrance', body: 'NTA', desc: '50 Qs · 60 min · +5 / −1', minutes: 60, popular: true, sections: [S('General Test', 50, GA.concat(LR, QA), 5, 1)] },
   { id: 'cuet-english', name: 'CUET UG — English', short: 'CUET English', cat: 'University Entrance', body: 'NTA', desc: '50 Qs · 60 min', minutes: 60, sections: [S('English', 50, EN, 5, 1)] },
@@ -130,7 +130,7 @@ export const EXAMS: Exam[] = [
   { id: 'cuet-maths', name: 'CUET UG — Mathematics', short: 'CUET Maths', cat: 'University Entrance', body: 'NTA', desc: '50 Qs · 60 min', minutes: 60, sections: [S('Mathematics', 50, MALL, 5, 1)] },
   // ================= GATE & Engineering =================
   ...([['cs', 'Computer Science & IT', CSCORE], ['ee', 'Electrical Engineering', EE], ['me', 'Mechanical Engineering', ME], ['ce', 'Civil Engineering', CE], ['ec', 'Electronics & Communication', EC]] as [string, string, Filter[]][]).map(([k, n, core]): Exam => ({
-    id: `gate-${k}`, name: `GATE ${k.toUpperCase()} — ${n}`, short: `GATE ${k.toUpperCase()}`, cat: 'GATE & Engineering', body: 'IITs', desc: '65 Qs · 180 min · 100 marks', minutes: 180, popular: k === 'cs', note: 'NAT/MSQ questions are presented as single-correct MCQs.',
+    id: `gate-${k}`, name: `GATE ${k.toUpperCase()} — ${n}`, short: `GATE ${k.toUpperCase()}`, cat: 'GATE & Engineering', body: 'IITs', desc: '65 Qs · 180 min · 100 marks', minutes: 180, calc: true, popular: k === 'cs', note: 'NAT/MSQ questions are presented as single-correct MCQs.',
     sections: [S('General Aptitude (1 mark)', 5, GAPT, 1, 1 / 3), S('General Aptitude (2 marks)', 5, GAPT, 2, 2 / 3), S(`${n} + Engg. Maths (1 mark)`, 25, core.concat(EMATH), 1, 1 / 3), S(`${n} + Engg. Maths (2 marks)`, 30, core.concat(EMATH), 2, 2 / 3)],
   })),
   // ================= B.Tech & Placements =================

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp } from 'lucide-react';
+import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History } from 'lucide-react';
 import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
 import { subjectName } from '../bank';
 import { LEVELS, LEVEL_NOTE, type Level } from '../core';
@@ -7,6 +7,10 @@ import { Tile, Note, Spinner, accBadge } from '../ui/kit';
 import { useApp } from '../ctx';
 import { useLaunch, specFromExam } from '../launch';
 import { loadSummaries } from '../store';
+import { ChallengeButton } from '../ui/ChallengeUI';
+import { openChallenge } from '../challenge';
+import { newSeed } from '../launch';
+import { pyqLinks, noLinkNote, PYQ_PATTERNS, examForPattern } from '../pyq';
 
 export default function ExamPage({ id }: { id: string }) {
   const e = examById(id); const { user, nav } = useApp(); const { launch, busy } = useLaunch(); const [level, setLevel] = useState<Level>('Moderate');
@@ -14,6 +18,7 @@ export default function ExamPage({ id }: { id: string }) {
   if (!e) return <div className="card empty"><h4>Exam not found</h4><a className="btn btn-primary btn-sm mt16" href="#/exams">Back to catalog</a></div>;
   const cat = CATEGORIES.find((c) => c.id === e.cat)!;
   const subjects = Array.from(new Set(e.sections.flatMap((s) => s.from.map((f) => f.subject))));
+  const links = pyqLinks(e); const pats = PYQ_PATTERNS[e.id] || [];
   const best = past.length ? Math.max(...past.map((p) => p.score)) : null;
   return (
     <div className="stack">
@@ -47,6 +52,7 @@ export default function ExamPage({ id }: { id: string }) {
             <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs</button>
             <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)</button>
             <button className="btn btn-soft" onClick={() => nav('build?exam=' + e.id)}><SlidersHorizontal size={16} />Customise this exam</button>
+            <ChallengeButton make={() => openChallenge(e.name + ' (mini)', { ...specFromExam(e, level, { scale: 0.25 }), seed: newSeed() })} label="Challenge a friend (mini mock)" />
           </div>
         </div>
       </div>
@@ -54,7 +60,11 @@ export default function ExamPage({ id }: { id: string }) {
         <div className="card"><div className="card-head"><h3>Learn the syllabus</h3></div><div className="row wrap">{subjects.map((s) => <a key={s} className="chip" href={'#/learn/' + s}>{subjectName(s)}</a>)}</div></div>
         <div className="card"><div className="card-head"><h3><TrendingUp size={18} />Your attempts</h3></div>{past.length ? <div className="col" style={{ gap: 4 }}>{past.slice(0, 5).map((p) => <a key={p.id} href={'#/report/' + p.id} className="row between small" style={{ color: 'inherit', padding: '6px 0' }}><span>{new Date(p.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {p.level}</span><span className="row"><b className="mono">{p.score}/{p.max}</b><span className={'badge ' + accBadge(p.accuracy)}>{p.accuracy}%</span></span></a>)}</div> : <p className="small muted">No attempts yet — your scores and trend will show here.</p>}</div>
       </div>
-      
+      <div className="card" id="pyq">
+        <div className="card-head"><h3><History size={18} />Previous year papers</h3></div>
+        {links.length ? <div className="col" style={{ gap: 8 }}>{links.map((l) => <a key={l.url} className="btn btn-outline" style={{ justifyContent: 'flex-start' }} href={l.url} target="_blank" rel="noopener"><FileText size={16} /><span className="flex1" style={{ textAlign: 'left' }}>{l.label}</span><ExternalLink size={14} /></a>)}<p className="tiny muted m0">Official sources. Papers and keys open on the conducting body’s site.</p></div> : <p className="small muted m0">{noLinkNote(e)}</p>}
+        {pats.length > 0 && <><div className="small bold mt16 mb8">Pattern mocks</div><div className="col" style={{ gap: 8 }}>{pats.map((p) => { const pe = examForPattern(e, p); return <button key={p.year} className="btn" style={{ justifyContent: 'space-between' }} onClick={() => launch({ ...specFromExam(pe, level, { pattern: `Based on the ${p.year} pattern (sections, timing and marking). Questions are our own, not the actual paper.` }), key: 'pyq:' + e.id + ':' + p.year })}><span className="row" style={{ gap: 8 }}><Play size={15} />Based on the {p.year} pattern</span><span className="tiny muted">{totalQs(pe)} Qs · {p.minutes} min</span></button>; })}</div><p className="tiny muted mt8 m0">Same sections, timing and marking as that year. Fresh questions from our bank — not the actual paper.</p></>}
+      </div>
     </div>
   );
 }

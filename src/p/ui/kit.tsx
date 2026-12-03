@@ -6,7 +6,7 @@ import {
 const ICONS: Record<string, LucideIcon> = { Calculator, BarChart3, Brain, Puzzle, BookOpen, Globe2, Landmark, Monitor, Sigma, Atom, FlaskConical, Dna, Code2, Cog, GraduationCap, Scale, ShieldCheck, BadgeCheck, TrainFront, Medal, Building2, Shield, Cpu, Stethoscope, Briefcase, School, Laptop, BookMarked, Library };
 export function Icon({ name, size = 20, ...rest }: { name: string; size?: number; color?: string; strokeWidth?: number }) { const C = ICONS[name] ?? Circle; return <C size={size} {...rest} />; }
 export function Tile({ icon, color, size = 42 }: { icon: string; color: string; size?: number }) {
-  return <div className="icon-tile" style={{ width: size, height: size }}><Icon name={icon} size={Math.round(size * 0.48)} /></div>;
+  return <div className="icon-tile" style={{ width: size, height: size, background: `color-mix(in srgb, ${color} 14%, transparent)`, color }}><Icon name={icon} size={Math.round(size * 0.48)} /></div>;
 }
 export function Bar({ value, color, h = 8 }: { value: number; color?: string; h?: number }) { return <div className="bar" style={{ height: h }}><i style={{ width: `${Math.max(0, Math.min(100, value))}%`, ...(color ? { background: color } : {}) }} /></div>; }
 export function Ring({ value, size = 150, stroke = 13, label, sub, color }: { value: number; size?: number; stroke?: number; label: ReactNode; sub?: ReactNode; color?: string }) {
@@ -18,7 +18,7 @@ export function Ring({ value, size = 150, stroke = 13, label, sub, color }: { va
       <svg width={size} height={size}>
         <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5b5cf0" /><stop offset=".55" stopColor="#8b5cf6" /><stop offset="1" stopColor="#d946ef" /></linearGradient></defs>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-3)" strokeWidth={stroke} />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color || 'var(--primary)'} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(0, Math.min(100, v)) / 100)} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: 'stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)' }} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color || `url(#${id})`} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(0, Math.min(100, v)) / 100)} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: 'stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)' }} />
       </svg>
       <div className="c"><div><b>{label}</b>{sub && <span className="muted small">{sub}</span>}</div></div>
     </div>

@@ -9,7 +9,7 @@ export interface AuthProvider { register(name: string, email: string, password: 
 const UK = 'lp.users', SK = 'lp.session';
 const get = <T,>(k: string, f: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : f; } catch { return f; } };
 const set = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* full */ } };
-const COLORS = ['#1E6FD9'];
+const COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#0ea5e9', '#ef4444', '#14b8a6'];
 const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 async function hashPw(pw: string, salt: string): Promise<string> {
   if (!crypto?.subtle) { let h = 0; for (const c of salt + pw) h = (Math.imul(31, h) + c.charCodeAt(0)) | 0; return 'weak' + h; }
@@ -48,7 +48,9 @@ export interface SectionStat { name: string; total: number; attempted: number; c
 export type Kind = 'exam' | 'custom' | 'practice' | 'conquer' | 'ai' | 'daily';
 export interface Summary { id: string; at: string; dateKey: string; kind: Kind; title: string; examId?: string; key: string; level: Level; total: number; attempted: number; correct: number; wrong: number; skipped: number; score: number; max: number; accuracy: number; timeSec: number; sections: SectionStat[]; topics: TopicStat[]; passed?: boolean }
 export interface PaperSection { name: string; start: number; end: number; time?: number; pos: number; neg: number }
-export interface Paper { id: string; title: string; kind: Kind; examId?: string; key: string; level: Level; sections: PaperSection[]; questions: Q[]; minutes: number; sectional: boolean; practice: boolean; createdAt: string; topicKey?: string }
+/** Real-exam metadata shown on the instruction screen and in the CBT header. */
+export interface PaperMeta { examName?: string; body?: string; optCount?: 4 | 5; calc?: boolean; notes?: string[]; custom?: string; pattern?: string; challenge?: string; spec?: unknown; seenUsed?: string[] }
+export interface Paper { id: string; title: string; kind: Kind; examId?: string; key: string; level: Level; sections: PaperSection[]; questions: Q[]; minutes: number; sectional: boolean; practice: boolean; createdAt: string; topicKey?: string; meta?: PaperMeta }
 export interface Attempt { summary: Summary; paper: Paper; answers: (number | null)[]; times: number[]; marked: boolean[] }
 
 const uk = (uid: string, k: string) => `lp.u.${uid}.${k}`;

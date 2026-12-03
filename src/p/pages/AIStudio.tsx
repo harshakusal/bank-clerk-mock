@@ -36,7 +36,7 @@ export default function AIStudio() {
       <div className="hero"><div className="row wrap between" style={{ gap: 20 }}><div><div className="row"><Sparkles size={22} /><span className="bold small" style={{ opacity: .9 }}>AI STUDIO</span></div><h1 className="mt8">Type any topic. Get a test.</h1></div><div className="glass small"><div className="bold">Provider</div><div className="muted">{providerLabel()}</div><a href="#/settings" className="tiny" style={{ textDecoration: 'underline' }}>Change in Settings</a></div></div></div>
       <div>
         <div className="card">
-          <div className="card-head"><h3><Wand2 size={18} color="#FF8A00" />Prompt-to-test</h3></div>
+          <div className="card-head"><h3><Wand2 size={18} color="#d946ef" />Prompt-to-test</h3></div>
           <textarea className="input" rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="e.g. 15 hard questions on Time & Work with pipes and cisterns, SSC CGL level" />
           <div className="row wrap mt8" style={{ gap: 6 }}>{IDEAS.map((i) => <span key={i} className="chip" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setPrompt(i)}>{i}</span>)}</div>
           <div className="grid g3 mt16">

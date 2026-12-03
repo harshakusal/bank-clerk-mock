@@ -6,6 +6,7 @@ import { EXAMS, CATEGORIES, totalQs } from '../exams';
 import { Tile } from '../ui/kit';
 
 const go = (hash: string) => { if (!localStorage.getItem('lp.session')) localStorage.setItem('lp.guest', '1'); location.hash = hash; location.reload(); };
+const FEAT_COLORS = ['#6366f1', '#8b5cf6', '#0ea5e9', '#10b981', '#d946ef', '#ec4899', '#f59e0b', '#14b8a6', '#ef4444'];
 export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; loggedIn?: boolean }) {
   const st = stats(); const [q, setQ] = useState('');
   const popular = EXAMS.filter((e) => e.popular).slice(0, 8);
@@ -47,7 +48,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
       </section>
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="section-title"><h2>Everything in one place</h2></div>
-        <div className="grid gauto-s">{features.map(([ic, t]) => <div key={t} className="card row" style={{ padding: 16 }}><div className="icon-tile">{ic}</div><b className="small">{t}</b></div>)}</div>
+        <div className="grid gauto-s">{features.map(([ic, t], i) => { const c = FEAT_COLORS[i % FEAT_COLORS.length]; return <div key={t} className="card row" style={{ padding: 16 }}><div className="icon-tile" style={{ background: `color-mix(in srgb, ${c} 14%, transparent)`, color: c }}>{ic}</div><b className="small">{t}</b></div>; })}</div>
       </section>
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="section-title"><h2>Exam categories</h2></div>

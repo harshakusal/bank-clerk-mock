@@ -1,8 +1,19 @@
 import sys
 from playwright.sync_api import sync_playwright
+
+def begin(pg, timeout=60000, shot_inst=None, name=None):
+    pg.wait_for_selector('.inst, .cbt', timeout=timeout)
+    if pg.locator('.inst').count():
+        if shot_inst: pg.screenshot(path=shot_inst)
+        pg.click('.inst-foot button:has-text("Next")')
+        if shot_inst: pg.screenshot(path=shot_inst.replace('.png', '-2.png'))
+        if name and pg.locator('.inst input.input').count(): pg.fill('.inst input.input', name)
+        pg.check('.inst-agree input')
+        pg.click('button:has-text("I am ready to begin")')
+        pg.wait_for_selector('.cbt', timeout=10000)
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173/'
 OUT = '/workspace/exam-platform-shots-v2/mobile/'
-PAGES = ['home', 'exams', 'exam/ibps-po-pre', 'build', 'learn', 'learn/quant', 'topic/quant/Percentages', 'topic/quant/Percentages?tab=practice', 'analytics', 'ai', 'skills', 'tutor', 'skills/typing', 'skills/reading', 'skills/writing', 'skills/current-affairs', 'skills/communication', 'resume', 'settings']
+PAGES = ['home', 'exams', 'exam/ibps-po-pre', 'build', 'learn', 'learn/quant', 'topic/quant/Percentages', 'topic/quant/Percentages?tab=practice', 'analytics', 'ai', 'skills', 'tutor', 'skills/typing', 'skills/reading', 'skills/writing', 'skills/current-affairs', 'skills/communication', 'resume', 'settings', 'create', 'my-exams', 'challenges', 'contact', 'exam/gate-cs']
 CHECK = """() => { const W = innerWidth; const over = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); const st = getComputedStyle(e); if (!r.width || st.position === 'fixed') return false; let p = e.parentElement, scroll = false; while (p) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') { scroll = true; break; } p = p.parentElement; } return !scroll && (r.right > W + 1 || r.left < -1); }).slice(0, 5).map(e => e.tagName + '.' + (e.className && e.className.baseVal === undefined ? e.className : '') .toString().slice(0, 40) + ' ' + Math.round(e.getBoundingClientRect().right));
   const small = [...document.querySelectorAll('button, a, input, select, .chip')].filter(e => { const r = e.getBoundingClientRect(); const st = getComputedStyle(e); return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && (r.height < 40) && !e.closest('.tn-menu,.heat,.mock-window,.qtext,p,li,.small,.tiny,summary') && e.tagName !== 'A' || (e.tagName === 'A' && r.height < 32 && r.height > 0 && e.classList.contains('btn')); }).slice(0, 4).map(e => e.tagName + ':' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 18) + ':' + Math.round(e.getBoundingClientRect().height));
   const fonts = [...document.querySelectorAll('input, select, textarea')].filter(e => e.getBoundingClientRect().width && parseFloat(getComputedStyle(e).fontSize) < 16 && e.type !== 'checkbox' && e.type !== 'range' && e.type !== 'file').length;
@@ -24,7 +35,7 @@ with sync_playwright() as p:
             r = pg.evaluate(CHECK)
             if r['sw'] > w or r['over'] or r['fonts'] or r['small']: issues.append(f'{tag} {path} {r}')
         # CBT + palette sheet + report
-        pg.goto(BASE + '#/home'); pg.wait_for_selector('text=Quick 10-Q test'); pg.click('button:has-text("Quick 10-Q test")'); pg.wait_for_selector('.cbt', timeout=60000); pg.wait_for_timeout(500)
+        pg.goto(BASE + '#/home'); pg.wait_for_selector('text=Quick 10-Q test'); pg.click('button:has-text("Quick 10-Q test")'); begin(pg, 60000, shot_inst=f'{OUT}{tag}-29-instructions.png'); pg.wait_for_timeout(500)
         pg.screenshot(path=f'{OUT}{tag}-30-cbt.png'); r = pg.evaluate(CHECK)
         if r['sw'] > w or r['over'] or r['small']: issues.append(f'{tag} cbt {r}')
         pg.locator('.opt').nth(1).click(); pg.click('.cbt-actions button:has-text("Save")')
@@ -43,3 +54,5 @@ with sync_playwright() as p:
         ctx.close()
     b.close()
 print('ISSUES', len(issues)); [print(' -', x[:400]) for x in issues]
+
+

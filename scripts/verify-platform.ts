@@ -48,6 +48,50 @@ for (const ex of EXAMS) {
     void total;
   }
 }
+// ---------- platform features: exact rebuild, 5 options, difficulty mix, PYQ patterns, own-question parsing, calculator ----------
+{
+  const { buildPaper, padTo5, splitMix } = await import('../src/p/paper');
+  const { specFromExam } = await import('../src/p/launch');
+  const { PYQ_PATTERNS, examForPattern } = await import('../src/p/pyq');
+  const { parseOwn } = await import('../src/p/myexams');
+  const { evaluate } = await import('../src/p/ui/Calculator');
+  const sig = (p: { questions: { id: string; q: string; opts: string[]; ans: number }[] }) => p.questions.map((q) => q.id + '|' + q.opts.join('/') + '|' + q.ans).join('\n');
+  let rebuilt = 0;
+  for (const ex of EXAMS) {
+    for (const opts of [{ scale: 1 }, { scale: 0.25 }]) {
+      const base = { ...specFromExam(ex, 'Moderate', opts), seed: 424242 + rebuilt };
+      // challenger had a long "seen" history; the link carries only seenUsed
+      const allSeen = buildPaper({ ...base, seed: 99 }).questions.map((q) => q.id).concat(['zzz', 'yyy']);
+      const p1 = buildPaper({ ...base, seen: allSeen });
+      const p2 = buildPaper({ ...(p1.meta!.spec as typeof base), seen: p1.meta!.seenUsed });
+      if (sig(p1) !== sig(p2)) bad(`${ex.id} scale ${opts.scale}: challenge rebuild differs`);
+      const p3 = buildPaper({ ...(p1.meta!.spec as typeof base), seen: p1.meta!.seenUsed });
+      if (sig(p2) !== sig(p3)) bad(`${ex.id}: rebuild not deterministic`);
+      if (ex.opts === 5) for (const q of p1.questions) { if (q.opts.length !== 5) bad(`${ex.id}: question has ${q.opts.length} options, exam needs 5`); if (new Set(q.opts.map((o) => o.toLowerCase())).size !== q.opts.length) bad(`${ex.id}: duplicate option after padding`); }
+      rebuilt++;
+    }
+  }
+  // padding keeps the key
+  const t = { id: 't', subject: 'quant', topic: 'x', sub: 'x', d: 2 as const, q: 'q', opts: ['1', '2', '3', 'None of these'], ans: 3, exp: [] };
+  const t5 = padTo5(t); if (t5.ans !== 3 || t5.opts[t5.ans] !== 'None of these' || t5.opts.length !== 5 || t5.opts[4] === 'None of these') bad('padTo5 broke a key');
+  for (const n of [1, 7, 33, 100]) for (const m of [[30, 50, 20], [0, 0, 100], [1, 1, 1]] as [number, number, number][]) { const s = splitMix(n, m); if (s[0] + s[1] + s[2] !== n) bad(`splitMix ${n} ${m}`); }
+  const mixed = buildPaper({ ...specFromExam(EXAMS.find((e) => e.id === 'ssc-cgl-t1')!, 'Moderate'), seed: 5, mix: [20, 30, 50] });
+  if (mixed.questions.length !== 100) bad(`mix paper has ${mixed.questions.length} questions`);
+  // PYQ patterns: counts and timings consistent
+  let pats = 0;
+  for (const [id, list] of Object.entries(PYQ_PATTERNS)) { const ex = EXAMS.find((e) => e.id === id); if (!ex) { bad('PYQ pattern for unknown exam ' + id); continue; }
+    for (const p of list) { pats++; const pe = examForPattern(ex, p); const paper = buildPaper({ ...specFromExam(pe, 'Moderate'), seed: 77 }); const want = p.sections.reduce((a, s) => a + s.count, 0);
+      if (paper.questions.length !== want) bad(`${id} ${p.year} pattern: ${paper.questions.length}/${want} questions`);
+      if (p.sectional && p.sections.reduce((a, s) => a + (s.time || 0), 0) !== p.minutes) bad(`${id} ${p.year}: sectional minutes do not add up`); } }
+  // own questions
+  const csv = parseOwn('question,option_a,option_b,option_c,option_d,option_e,answer,explanation\n"What is 15% of 200?",20,25,30,35,,C,"15/100 × 200 = 30"\n"Bad row",a,,,,,Z,\n');
+  if (csv.qs.length !== 1 || csv.qs[0].ans !== 2 || csv.qs[0].opts.length !== 4 || csv.errors.length !== 1) bad('CSV parse ' + JSON.stringify(csv));
+  const txt = parseOwn('Q. 2 + 2 = ?\nA) 3\nB) 4\nC) 5\nD) 6\nAnswer: B\nExplanation: four\n\n1. Sky colour?\n(a) Blue\n(b) Green\nAns: A');
+  if (txt.qs.length !== 2 || txt.qs[0].ans !== 1 || txt.qs[1].ans !== 0) bad('text parse ' + JSON.stringify(txt));
+  for (const [e, v] of [['2+3*4', 14], ['(2+3)*4', 20], ['2^3^2', 512], ['sqrt(16)+10%', 4.1], ['sin(30)', 0.5], ['5!', 120], ['-3+5', 2], ['1/4', 0.25]] as [string, number][]) { const r = evaluate(e); if (Math.abs(r - v) > 1e-9) bad(`calc ${e} = ${r}, want ${v}`); }
+  for (const e of ['2+', 'foo(2)', '(1', 'alert(1)']) { let threw = false; try { evaluate(e); } catch { threw = true; } if (!threw) bad('calc accepted ' + e); }
+  console.log(`Rebuilt ${rebuilt} papers from challenge data (identical), ${pats} PYQ patterns, own-question parser and calculator checked.`);
+}
 const st = stats();
 console.log(`\nChecked ${checked} generated/curated items (${exprChecked} answers re-computed independently).`);
 console.log(`Subjects ${st.subjects}, topics ${st.topics}, subtopics ${st.subs}, generators ${st.generators}, curated items ${st.curated}, exams ${EXAMS.length}.`);

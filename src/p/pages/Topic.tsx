@@ -50,7 +50,7 @@ function LearnTab({ subject, topic, subs, onNext }: { subject: string; topic: st
           <div className="card"><div className="card-head"><h3><BookOpen size={18} color="var(--primary)" />Concept in simple words</h3></div><p style={{ lineHeight: 1.75 }}>{lesson.concept}</p>
             {lesson.formulas?.length ? <><div className="small bold mt16 mb8 row"><Sigma size={15} />Key formulas</div><div className="col" style={{ gap: 6 }}>{lesson.formulas.map((f) => <div key={f} className="formula">{f}</div>)}</div></> : null}
           </div>
-          <div className="card"><div className="card-head"><h3><Layers size={18} color="#5B9BEA" />Methods</h3><span className="small muted">Pick the one that clicks for you</span></div>
+          <div className="card"><div className="card-head"><h3><Layers size={18} color="#8b5cf6" />Methods</h3><span className="small muted">Pick the one that clicks for you</span></div>
             <div className="grid g2">{lesson.methods.map((m, i) => <div key={m.name} className="method" style={{ marginTop: 0, background: 'var(--surface-2)' }}><div className="bold small mb8" style={{ color: 'var(--primary-text)' }}>Method {i + 1} · {m.name}</div><ol style={{ margin: 0, paddingLeft: 18 }} className="small">{m.how.map((h, j) => <li key={j} style={{ margin: '3px 0' }}>{h}</li>)}</ol></div>)}</div>
           </div>
           {(lesson.tricks?.length || lesson.mistakes?.length) ? <div className="grid g2">
@@ -79,7 +79,7 @@ function PracticeTab({ subject, topic, subs }: { subject: string; topic: string;
       {busy && <div className="modal-bg"><div className="modal" style={{ maxWidth: 340 }}><Spinner label="Preparing practice…" /></div></div>}
       <div className="span2 card">
         <div className="card-head"><h3>Choose a practice set</h3></div>
-        <div className="grid g2">{([['Graded', 'Moderate', true, 'Starts easy, ends hard. Best first step.', '#1E6FD9'], ['Easy', 'Easy', false, 'Build confidence with the basics.', '#1E6FD9'], ['Moderate', 'Moderate', false, 'Real exam level.', '#FF8A00'], ['Hard', 'Hard', false, 'Tougher than the exam — multi-step and close options.', '#1E6FD9']] as [string, Level, boolean, string, string][]).map(([l, lv, g, d, c]) => (
+        <div className="grid g2">{([['Graded', 'Moderate', true, 'Starts easy, ends hard. Best first step.', '#6366f1'], ['Easy', 'Easy', false, 'Build confidence with the basics.', '#10b981'], ['Moderate', 'Moderate', false, 'Real exam level.', '#f59e0b'], ['Hard', 'Hard', false, 'Tougher than the exam — multi-step and close options.', '#ef4444']] as [string, Level, boolean, string, string][]).map(([l, lv, g, d, c]) => (
           <button key={l} className="card hover" style={{ textAlign: 'left', borderTop: `3px solid ${c}`, boxShadow: 'none' }} onClick={() => go(lv, g, l)}><div className="row between"><b>{l}</b><Play size={16} color={c} /></div><p className="small muted mt8">{d}</p></button>))}</div>
         
       </div>
