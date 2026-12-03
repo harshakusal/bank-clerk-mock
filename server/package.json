@@ -1,0 +1,25 @@
+{
+  "name": "prepnova-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PrepNova challenge API: challenges + friends' results leaderboard",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "npm run build && node dist/selftest.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "pg-mem": "^3.0.4",
+    "typescript": "^5.6.3"
+  }
+}

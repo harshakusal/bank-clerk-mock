@@ -1,0 +1,24 @@
+// Runs the API against an in-memory Postgres and checks every endpoint.
+import { newDb } from 'pg-mem';
+import { makeApp, SCHEMA } from './app.js';
+const mem = newDb(); const { Pool } = mem.adapters.createPg(); const pool = new Pool();
+await pool.query(SCHEMA);
+const srv = makeApp(pool).listen(0); const port = (srv.address() as any).port; const B = `http://127.0.0.1:${port}`;
+const j = async (path: string, init?: RequestInit) => { const r = await fetch(B + path, { ...init, headers: { 'Content-Type': 'application/json', Origin: 'https://harshakusal.github.io' } }); return { s: r.status, b: await r.json() as any, h: r.headers }; };
+const ok = (c: boolean, m: string) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
+const res = (name: string, score: number, time: number) => ({ name, score, max: 48, accuracy: 70, time, sections: [{ name: 'Quant', score: score / 2, max: 24 }] });
+const c = await j('/challenges', { method: 'POST', body: JSON.stringify({ owner: 'ownerAAA111', title: 'SSC CGL (mini)', challenger: 'Harsha', payload: { v: 1, spec: { sections: [] }, seen: [] }, result: res('x', 30, 600) }) });
+ok(c.s === 201 && typeof c.b.id === 'string', 'create challenge'); ok(c.h.get('access-control-allow-origin') === 'https://harshakusal.github.io', 'CORS header');
+const g = await j('/challenges/' + c.b.id); ok(g.s === 200 && g.b.leaderboard.length === 1 && g.b.leaderboard[0].name === 'Harsha' && g.b.leaderboard[0].owner, 'get challenge with owner result');
+await j(`/challenges/${c.b.id}/results`, { method: 'POST', body: JSON.stringify({ client: 'friendBBB222', ...res('Ravi', 34, 700) }) });
+const p2 = await j(`/challenges/${c.b.id}/results`, { method: 'POST', body: JSON.stringify({ client: 'friendCCC333', ...res('Sita', 30, 500) }) });
+ok(p2.s === 201 && p2.b.leaderboard.map((r: any) => r.name).join(',') === 'Ravi,Sita,Harsha', 'leaderboard order (score, then time)');
+await j(`/challenges/${c.b.id}/results`, { method: 'POST', body: JSON.stringify({ client: 'friendBBB222', ...res('Ravi', 20, 700) }) });
+const g2 = await j('/challenges/' + c.b.id); ok(g2.b.leaderboard.length === 3 && g2.b.leaderboard[2].name === 'Ravi', 'retake updates instead of duplicating');
+const o = await j('/owners/ownerAAA111/challenges'); ok(o.s === 200 && o.b.challenges.length === 1 && o.b.challenges[0].leaderboard.length === 3, 'owner list');
+ok((await j(`/challenges/${c.b.id}/results`, { method: 'POST', body: JSON.stringify({ client: 'friendDDD', name: '', score: 1, max: 2, accuracy: 1, time: 1 }) })).s === 400, 'rejects empty name');
+ok((await j(`/challenges/${c.b.id}/results`, { method: 'POST', body: JSON.stringify({ client: 'friendDDD', name: 'X', score: 99, max: 2, accuracy: 1, time: 1 }) })).s === 400, 'rejects score > max');
+ok((await j('/challenges/nope!!')).s === 400, 'rejects bad id'); ok((await j('/challenges/zzzzzzzzzzzz')).s === 404, '404 unknown challenge');
+let last = 0; for (let i = 0; i < 31; i++) last = (await j(`/challenges/${c.b.id}/results`, { method: 'POST', body: JSON.stringify({ client: 'spam' + i + 'xxxx', ...res('S', 1, 1) }) })).s;
+ok(last === 429, 'rate limit on writes');
+srv.close(); console.log(process.exitCode ? 'SELFTEST FAILED' : 'SELFTEST PASSED');
