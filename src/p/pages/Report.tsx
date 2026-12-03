@@ -9,8 +9,10 @@ import { ChartBox, PALETTE, gradientFill } from '../ui/charts';
 import { QBody, Solution } from '../ui/Solution';
 import { useLaunch, quickSpec } from '../launch';
 import { chat, providerLabel } from '../ai';
-import { ChallengeButton, HeadToHead } from '../ui/ChallengeUI';
-import { challengeFrom, findChallenge, resultOf, saveChallenge } from '../challenge';
+import { ChallengeButton, HeadToHead, Leaderboard } from '../ui/ChallengeUI';
+import { apiPostResult, apiGet, type Row } from '../api';
+import { waLink } from '../share';
+import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
 
 type Tab = 'overview' | 'topics' | 'time' | 'compare' | 'plan' | 'solutions';
 export default function Report({ id }: { id: string }) {
@@ -26,6 +28,13 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
   const myName = (isGuest ? localStorage.getItem('lp.challenge.name') : user.name) || user.name;
   const ch = p.meta?.challenge ? findChallenge(p.meta.challenge) : undefined; const them = ch?.chain[ch.chain.length - 1]; const me = useMemo(() => resultOf(a, myName), [a, myName]);
   useEffect(() => { if (ch && !ch.mine) saveChallenge({ ...ch, mine: me }); }, []); // eslint-disable-line
+  const [board, setBoard] = useState<Row[] | null>(ch?.board ?? null); const [syncErr, setSyncErr] = useState(false);
+  useEffect(() => {
+    if (!ch?.sid) return; let live = true; const sid = ch.sid;
+    const job = ch.role === 'received' && ch.postedFor !== s.id ? apiPostResult(sid, me).then((rows) => { updateChallenge(ch.key, ch.role, { postedFor: s.id, board: rows, mine: me }); return rows; }) : apiGet(sid).then((x) => x.leaderboard);
+    job.then((rows) => { if (live) { setBoard(rows); setSyncErr(false); } }).catch(() => { if (live) setSyncErr(true); });
+    return () => { live = false; };
+  }, [ch?.sid, s.id]); // eslint-disable-line
   const weak = useMemo(() => weakAreas(s), [s]); const strong = useMemo(() => strengths(s), [s]);
   const past = useMemo(() => loadSummaries(user.id).filter((x) => x.key === s.key && x.at <= s.at), [user.id, s]);
   const prev = past.length > 1 ? past[past.length - 2] : null;
@@ -59,6 +68,11 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
         </div>
       </div>
       {them && <HeadToHead them={them} me={me} />}
+      {ch && <div className="card">
+        <div className="card-head"><h3><Trophy size={18} />Challenge leaderboard</h3>{ch.sid && !syncErr && <span className="badge b-ok">Live</span>}</div>
+        {ch.sid && !syncErr ? (board ? <><Leaderboard rows={board} meName={me.name} /><p className="tiny muted mt8 m0">Your result was sent to {them?.name || 'the challenger'} automatically.</p></> : <Spinner label="Sending your result…" />)
+          : <div className="col" style={{ gap: 10 }}><p className="small muted m0">{ch.sid ? 'Couldn’t reach the server.' : 'This is an offline challenge link.'} Send your score to {them?.name || 'your friend'}:</p><a className="btn btn-primary" href={waLink(`I scored ${me.score}/${me.max} (${me.accuracy}% accuracy, ${Math.round(me.time / 60)} min) on your challenge "${ch.title}"!`, '')} target="_blank" rel="noopener">Send my result on WhatsApp</a></div>}
+      </div>}
       <div className="tabs no-print">{([['overview', 'Overview'], ['topics', 'Topics & subtopics'], ['time', 'Time analysis'], ['compare', 'Compare'], ['plan', 'Weak areas & plan'], ['solutions', 'Solutions']] as [Tab, string][]).map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === 'overview' && <Overview a={a} weak={weak} strong={strong} />}
       {tab === 'topics' && <Topics a={a} />}

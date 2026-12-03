@@ -92,7 +92,7 @@ export default function App() {
     case 'tutor': page = <Tutor />; break;
     case 'resume': page = <Resume />; break;
     case 'contact': page = <CreatorPage />; break;
-    case 'challenge': page = <ChallengeOpen code={q.get('c') || ''} />; break;
+    case 'challenge': page = <ChallengeOpen code={q.get('c') || ''} id={q.get('id') || undefined} />; break;
     case 'challenges': page = <Challenges />; break;
     case 'create': page = <CreateExam cfg={q.get('cfg') || ''} edit={q.get('edit') || ''} />; break;
     case 'my-exams': page = <MyExams />; break;
