@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, UserRound, MessagesSquare, BookOpen, PenLine } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -7,6 +7,7 @@ import Landing from './pages/Landing';
 import AuthPage from './pages/Auth';
 import Dashboard from './pages/Dashboard';
 import CBT from './pages/CBT';
+import CreatorPage, { WelcomeCard } from './pages/Creator';
 
 const Catalog = lazy(() => import('./pages/Catalog'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
@@ -36,9 +37,9 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'ai', label: 'AI Studio', icon: <Sparkles size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'analytics', label: 'Analytics', icon: <BarChart2 size={18} />, group: 'Prepare' },
   { to: 'skills', label: 'Skills Hub', icon: <Layers size={18} />, group: 'Skills' },
-  { to: 'skills/communication', label: 'Communication', icon: <Layers size={18} />, group: 'Skills' },
-  { to: 'skills/reading', label: 'Reading speed', icon: <Layers size={18} />, group: 'Skills' },
-  { to: 'skills/writing', label: 'Writing practice', icon: <Layers size={18} />, group: 'Skills' },
+  { to: 'skills/communication', label: 'Communication', icon: <MessagesSquare size={18} />, group: 'Skills' },
+  { to: 'skills/reading', label: 'Reading speed', icon: <BookOpen size={18} />, group: 'Skills' },
+  { to: 'skills/writing', label: 'Writing practice', icon: <PenLine size={18} />, group: 'Skills' },
   { to: 'tutor', label: 'AI English Tutor', icon: <Mic size={18} />, group: 'Skills', tag: 'AI' },
   { to: 'skills/typing', label: 'Typing Test', icon: <Keyboard size={18} />, group: 'Skills' },
   { to: 'skills/current-affairs', label: 'Current Affairs', icon: <Newspaper size={18} />, group: 'Skills' },
@@ -63,6 +64,7 @@ export default function App() {
   const toastEl = toastMsg && <div className="toast" role="status">{toastMsg}</div>;
   const onAuth = (u: User) => { setUser(u); nav(q.get('next') || 'home'); };
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
+  if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
   if (!user || !ctx) { if (p0 && p0 !== 'about') { setTimeout(() => nav('login?next=' + encodeURIComponent(path.join('/') + (q.toString() ? '?' + q : ''))), 0); return null; } return <Landing onGuest={() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); nav('home'); }} />; }
   if (p0 === '' ) { setTimeout(() => nav('home'), 0); }
   if (p0 === 'about') return <AppCtx.Provider value={ctx}><Landing onGuest={() => nav('home')} loggedIn /></AppCtx.Provider>;
@@ -81,6 +83,7 @@ export default function App() {
     case 'skills': page = path[1] === 'typing' ? <Typing /> : path[1] === 'reading' ? <Reading /> : path[1] === 'writing' ? <Writing /> : path[1] === 'current-affairs' ? <CurrentAffairs /> : path[1] === 'communication' ? <Communication /> : <Skills />; break;
     case 'tutor': page = <Tutor />; break;
     case 'resume': page = <Resume />; break;
+    case 'contact': page = <CreatorPage />; break;
     default: page = <Dashboard />;
   }
   const cur = path.join('/');
@@ -109,7 +112,7 @@ export default function App() {
             <div className="flex1 hide-desk" />
             <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
             <details className="tn-user"><summary aria-label="Account"><div className="avatar" style={{ background: 'var(--primary)' }}>{user.name[0]?.toUpperCase()}</div></summary>
-              <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/settings"><Cog size={17} />Settings</a><a href="#/about"><Home size={17} />About</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
+              <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/settings"><Cog size={17} />Settings</a><a href="#/contact"><UserRound size={17} />About & contact</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
             </details>
           </div>
         </header>
@@ -117,10 +120,10 @@ export default function App() {
         <aside className={'drawer' + (open ? ' open' : '')} aria-label="Menu">
           <a className="tn-brand" href="#/home" style={{ padding: '4px 12px 12px' }}><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
           {groups.map((g) => <div key={g}><div className="lbl">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag-ai" style={{ marginLeft: 'auto' }}>AI</span>}</a>)}</div>)}
-          <div className="lbl">More</div><a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={18} />Log out</a>
+          <div className="lbl">More</div><a href="#/contact" className={p0 === 'contact' ? 'active' : ''}><UserRound size={18} />About & contact</a><a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={18} />Log out</a>
         </aside>
         <div className="main">
-          <main className="content fade" key={cur + tick}><Suspense fallback={<Spinner label="Loading…" />}>{page}</Suspense></main>
+          <main className="content fade" key={cur + tick}>{p0 !== 'contact' && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<Spinner label="Loading…" />}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
         </div>
         <nav className="bottom-nav">
           {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}</a>)}

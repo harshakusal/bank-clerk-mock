@@ -138,7 +138,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
             ))}
           </div>
           <div style={{ padding: 14, borderTop: '1px solid var(--border)' }} className="col">
-            <div className="tiny muted">Keys: <span className="kbd">1–{q.opts.length}</span> choose · <span className="kbd">→</span> next · <span className="kbd">←</span> back{!practice && <> · <span className="kbd">M</span> mark</>}</div>
+            <div className="tiny muted hide-sm">Keys: <span className="kbd">1–{q.opts.length}</span> choose · <span className="kbd">→</span> next · <span className="kbd">←</span> back{!practice && <> · <span className="kbd">M</span> mark</>}</div>
             <button className="btn btn-primary" onClick={() => setConfirm(true)}><Send size={15} />{paper.sectional && sec < paper.sections.length - 1 ? 'Submit section' : 'Submit test'}</button>
             <button className="btn btn-ghost btn-sm" onClick={() => { if (window.confirm('Leave this test? Your progress is saved and you can resume it from the dashboard.')) { persist(); done.current = true; onExit(); refresh(); } }}>Save & exit</button>
           </div>

@@ -26,7 +26,7 @@ with sync_playwright() as p:
     n = page.locator('.pq').count()
     for i in range(8):
         page.locator('.opt').nth(i % 4).click(); 
-        if i == 3: page.click('button:has-text("Mark for review")')
+        if i == 3: page.click('button:has-text("Mark & next")')
         else: page.click('button:has-text("Save & next")')
     shot(page, '08-cbt-palette')
     page.click('.cbt-side button:has-text("Submit")'); page.wait_for_selector('.modal'); shot(page, '09-submit-modal')
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     page.goto(BASE + '#/home'); page.wait_for_selector('text=Recent attempts'); shot(page, '23-dashboard', True)
     page.goto(BASE + '#/learn'); page.wait_for_selector('text=Learn · Practice · Conquer'); shot(page, '24-learn', True)
     page.goto(BASE + '#/ai'); page.wait_for_selector('text=Prompt-to-test'); shot(page, '25-ai-studio', True)
-    page.goto(BASE + '#/skills'); page.wait_for_selector('text=Skills hub'); shot(page, '26-skills', True)
+    page.goto(BASE + '#/skills'); page.wait_for_selector('h1:has-text("Skills hub")'); shot(page, '26-skills', True)
     page.goto(BASE + '#/skills/typing'); page.wait_for_selector('textarea'); page.locator('textarea').type('Consistent preparation matters more than long hours. A student', delay=20); shot(page, '27-typing')
     page.goto(BASE + '#/tutor'); page.wait_for_selector('text=Choose a role-play'); shot(page, '28-tutor', True)
     page.goto(BASE + '#/resume'); page.wait_for_selector('text=Your resume')
@@ -59,7 +59,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(400); shot(page, '29-resume-ats', True)
     page.click('.tabs button:has-text("Builder")'); shot(page, '30-resume-builder')
     page.goto(BASE + '#/skills/current-affairs'); page.wait_for_timeout(6000); shot(page, '31-current-affairs')
-    page.goto(BASE + '#/skills/communication'); page.wait_for_selector('text=Tell me about yourself'); shot(page, '32-communication')
+    page.goto(BASE + '#/skills/communication'); page.wait_for_selector('h1:has-text("Communication")'); shot(page, '32-communication')
     page.goto(BASE + '#/settings'); page.wait_for_selector('text=AI provider'); shot(page, '33-settings', True)
     page.evaluate("localStorage.setItem('lp.settings', JSON.stringify({theme:'dark', aiProvider:'pollinations', fontScale:1}))"); page.goto(BASE + '#/home'); page.reload(); page.wait_for_selector('text=Recent attempts'); shot(page, '34-dashboard-dark')
     page.goto(BASE + '#/report/' + page.evaluate("JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.endsWith('.sum')))).slice(-1)[0].id")); page.wait_for_selector('text=Section-wise'); shot(page, '35-report-dark')

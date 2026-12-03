@@ -53,7 +53,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         <div className="section-title"><h2>Exam categories</h2></div>
         <div className="grid gauto-s">{CATEGORIES.map((c) => <button key={c.id} className="card hover cat-card" style={{ textAlign: 'left' }} onClick={() => open('#/exams?cat=' + encodeURIComponent(c.id))}><Tile icon={c.icon} color={c.color} /><div><div className="bold small">{c.id}</div><div className="tiny muted">{EXAMS.filter((e) => e.cat === c.id).length} exams</div></div></button>)}</div>
       </section>
-      <footer className="footer"><div className="row" style={{ justifyContent: 'center', gap: 8 }}><ShieldCheck size={15} />Independent practice platform. Not affiliated with any exam body.</div><div className="mt8"><a href="./classic.html">Classic RRB Clerk mock</a></div></footer>
+      <footer className="footer"><div className="row" style={{ justifyContent: 'center', gap: 8 }}><ShieldCheck size={15} />Independent practice platform. Not affiliated with any exam body.</div><div className="mt8"><a href="#/contact">Contact us</a> · <a href="./classic.html">Classic RRB Clerk mock</a></div><div className="mt8 tiny">Built by Ramisetty Harsha Vardhan</div></footer>
     </div>
   );
 }

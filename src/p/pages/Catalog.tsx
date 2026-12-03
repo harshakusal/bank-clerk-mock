@@ -28,7 +28,7 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
                 <div className="row between"><span className="badge b-pri">{e.body}</span>{e.popular && <span className="badge b-warn"><Star size={11} />Popular</span>}</div>
                 <h4>{e.name}</h4>
                 <div className="small muted">{e.desc}</div>
-                <div className="meta"><span className="badge"><ListChecks size={12} />{totalQs(e)} Qs</span><span className="badge"><Clock size={12} />{e.minutes} min</span><span className="badge">{totalMarks(e)} marks</span>{e.sections[0].neg > 0 ? <span className="badge b-bad">−{e.sections[0].neg}</span> : <span className="badge b-ok">No negative</span>}{e.approx && <span className="badge b-info" title={e.note}><Info size={11} />Approx.</span>}</div>
+                <div className="meta"><span className="badge"><ListChecks size={12} />{totalQs(e)} Qs</span><span className="badge"><Clock size={12} />{e.minutes} min</span><span className="badge">{totalMarks(e)} marks</span>{e.sections[0].neg > 0 ? <span className="badge">−{e.sections[0].neg} neg</span> : <span className="badge b-ok">No negative</span>}{e.approx && <span className="badge b-info" title={e.note}><Info size={11} />Approx.</span>}</div>
                 <div className="row between mt8" style={{ marginTop: 'auto' }}><span className="tiny muted">{e.sections.length} section{e.sections.length > 1 ? 's' : ''}</span><span className="small bold row" style={{ color: 'var(--primary-text)', gap: 2 }}>Open <ChevronRight size={15} /></span></div>
               </div>
             ))}
