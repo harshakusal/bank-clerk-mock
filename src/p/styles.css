@@ -285,3 +285,5 @@ ul.ticks { padding-left: 0; list-style: none; margin: 0; } ul.ticks li { positio
 }
 @media (max-width: 560px) { .g4 { grid-template-columns: 1fr 1fr; } .gauto { grid-template-columns: 1fr; } .hide-sm { display: none !important; } .bubble { max-width: 92%; } }
 @media print { .side, .top, .bottom-nav, .no-print, .scrim { display: none !important; } .main { margin: 0; } .content { padding: 0; } .card { box-shadow: none; } .print-only { display: block; } body { background: #fff; } }
+.btn.burger { display: none; }
+@media (max-width: 900px) { .btn.burger { display: inline-flex; } }
