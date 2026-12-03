@@ -1,4 +1,4 @@
-import type { SectionKey, PaperLevel } from './gen/engine';
+import type { SectionKey, PaperLevel } from '../gen/engine';
 import type { TopicStat } from './analysis';
 
 export interface HistoryEntry {

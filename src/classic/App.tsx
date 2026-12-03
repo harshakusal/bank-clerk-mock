@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { generatePaper, hashStr, shiftName, SECTION_ORDER, SECTION_LABEL, FULL_COUNT, SEC_TIME, fmtNum, PAPER_LEVELS, LEVEL_LABEL, LEVEL_BLURB, type Question, type SectionKey, type PaperLevel } from './gen/engine';
+import { generatePaper, hashStr, shiftName, SECTION_ORDER, SECTION_LABEL, FULL_COUNT, SEC_TIME, fmtNum, PAPER_LEVELS, LEVEL_LABEL, LEVEL_BLURB, type Question, type SectionKey, type PaperLevel } from '../gen/engine';
 import { loadHistory, loadPrefs, savePrefs, nextFreshTestNo, todayKey, clearHistory, dailyStreak, isRRB, type HistoryEntry, type Prefs } from './storage';
 import Progress from './Progress';
 import { Sparkline } from './ui';

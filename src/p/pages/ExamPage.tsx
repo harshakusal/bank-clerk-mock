@@ -1,0 +1,60 @@
+import { useMemo, useState } from 'react';
+import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp } from 'lucide-react';
+import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
+import { subjectName } from '../bank';
+import { LEVELS, LEVEL_NOTE, type Level } from '../core';
+import { Tile, Note, Spinner, accBadge } from '../ui/kit';
+import { useApp } from '../ctx';
+import { useLaunch, specFromExam } from '../launch';
+import { loadSummaries } from '../store';
+
+export default function ExamPage({ id }: { id: string }) {
+  const e = examById(id); const { user, nav } = useApp(); const { launch, busy } = useLaunch(); const [level, setLevel] = useState<Level>('Moderate');
+  const past = useMemo(() => loadSummaries(user.id).filter((s) => s.examId === id).reverse(), [user.id, id]);
+  if (!e) return <div className="card empty"><h4>Exam not found</h4><a className="btn btn-primary btn-sm mt16" href="#/exams">Back to catalog</a></div>;
+  const cat = CATEGORIES.find((c) => c.id === e.cat)!;
+  const subjects = Array.from(new Set(e.sections.flatMap((s) => s.from.map((f) => f.subject))));
+  const best = past.length ? Math.max(...past.map((p) => p.score)) : null;
+  return (
+    <div className="stack">
+      {busy && <div className="modal-bg"><div className="modal" style={{ maxWidth: 340 }}><Spinner label="Generating a fresh paper…" /></div></div>}
+      <a href="#/exams" className="small bold row" style={{ gap: 4 }}><ArrowLeft size={15} />Exam catalog</a>
+      <div className="card" style={{ padding: 24, background: 'var(--grad-soft), var(--surface)' }}>
+        <div className="row wrap" style={{ gap: 16, alignItems: 'flex-start' }}>
+          <Tile icon={cat.icon} color={cat.color} size={56} />
+          <div className="flex1" style={{ minWidth: 240 }}>
+            <div className="row wrap"><span className="badge">{e.cat}</span><span className="badge">{e.body}</span>{e.approx && <span className="badge b-info">Approximate pattern</span>}</div>
+            <h1 className="mt8" style={{ fontSize: 28 }}>{e.name}</h1>
+            <p className="muted mt8">{e.desc}</p>
+            <div className="row wrap mt12"><span className="badge"><ListChecks size={12} />{totalQs(e)} questions</span><span className="badge"><Clock size={12} />{e.minutes} minutes{e.sectional ? ' · sectional timing' : ''}</span><span className="badge">{totalMarks(e)} marks</span><span className="badge">{e.opts === 5 ? '5' : '4'} options</span></div>
+          </div>
+          {best != null && <div className="card" style={{ padding: 14, textAlign: 'center' }}><div className="tiny muted bold">YOUR BEST</div><div className="kpi" style={{ justifyContent: 'center' }}><div className="v">{best}</div></div><div className="tiny muted">{past.length} attempt{past.length > 1 ? 's' : ''}</div></div>}
+        </div>
+      </div>
+      <div className="grid g3">
+        <div className="card span2">
+          <div className="card-head"><h3>Pattern</h3></div>
+          <div className="table-wrap"><table className="table"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>Negative</th><th>Time</th></tr></thead><tbody>{e.sections.map((s) => <tr key={s.name}><td><div className="bold small">{s.name}</div><div className="tiny muted">{Array.from(new Set(s.from.map((f) => subjectName(f.subject)))).join(', ')}</div></td><td>{s.count}</td><td>{Math.round(s.count * s.pos * 100) / 100}</td><td>{s.neg ? `−${s.neg}` : '—'}</td><td>{s.time ? `${s.time / 60} min` : '—'}</td></tr>)}</tbody></table></div>
+          <Note style={{ marginTop: 14 }}>{e.note || PATTERN_NOTE} {e.opts === 5 && !e.engine ? 'Some topic questions show 4 options.' : ''}</Note>
+        </div>
+        <div className="card">
+          <div className="card-head"><h3>Start</h3></div>
+          <div className="small bold mb8">Difficulty</div>
+          <div className="seg" style={{ width: '100%' }}>{LEVELS.map((l) => <button key={l} className={'flex1' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>{l}</button>)}</div>
+          <p className="tiny muted mt8">{LEVEL_NOTE[level]}</p>
+          <div className="col mt16">
+            <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs</button>
+            <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs</button>
+            <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)</button>
+            <button className="btn btn-soft" onClick={() => nav('build?exam=' + e.id)}><SlidersHorizontal size={16} />Customise this exam</button>
+          </div>
+        </div>
+      </div>
+      <div className="grid g2">
+        <div className="card"><div className="card-head"><h3>Learn the syllabus</h3></div><div className="row wrap">{subjects.map((s) => <a key={s} className="chip" href={'#/learn/' + s}>{subjectName(s)}</a>)}</div></div>
+        <div className="card"><div className="card-head"><h3><TrendingUp size={18} />Your attempts</h3></div>{past.length ? <div className="col" style={{ gap: 4 }}>{past.slice(0, 5).map((p) => <a key={p.id} href={'#/report/' + p.id} className="row between small" style={{ color: 'inherit', padding: '6px 0' }}><span>{new Date(p.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {p.level}</span><span className="row"><b className="mono">{p.score}/{p.max}</b><span className={'badge ' + accBadge(p.accuracy)}>{p.accuracy}%</span></span></a>)}</div> : <p className="small muted">No attempts yet — your scores and trend will show here.</p>}</div>
+      </div>
+      <div className="row small muted"><Info size={14} />Questions are generated fresh each time from verified generators and a curated bank, so you can take this mock as many times as you like.</div>
+    </div>
+  );
+}

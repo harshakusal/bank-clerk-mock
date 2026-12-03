@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { SEC_TARGET, fmtNum, PAPER_LEVELS, type SectionKey, type PaperLevel } from './gen/engine';
+import { SEC_TARGET, fmtNum, PAPER_LEVELS, type SectionKey, type PaperLevel } from '../gen/engine';
 import { tipFor, bandOf, MAX_MARKS, type TopicStat } from './analysis';
 import { dailyStreak, exportHistoryJSON, importHistoryJSON, isRRB, type HistoryEntry } from './storage';
 import { TrendChart, Bar } from './ui';

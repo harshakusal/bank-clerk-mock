@@ -1,4 +1,4 @@
-import { SECTION_ORDER, SECTION_LABEL, SEC_TARGET, groupBy, netOf, accOf, estPercentile, quadOf, fmtNum, type Question, type QR, type GroupStat, type SectionKey, type Quad, type PaperLevel } from './gen/engine';
+import { SECTION_ORDER, SECTION_LABEL, SEC_TARGET, groupBy, netOf, accOf, estPercentile, quadOf, fmtNum, type Question, type QR, type GroupStat, type SectionKey, type Quad, type PaperLevel } from '../gen/engine';
 
 export interface ExamResult {
   rows: QR[];

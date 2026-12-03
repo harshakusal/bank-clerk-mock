@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SECTION_ORDER, SECTION_LABEL, SEC_TIME, LETTERS, fmtClock, netOf, type SectionKey } from './gen/engine';
+import { SECTION_ORDER, SECTION_LABEL, SEC_TIME, LETTERS, fmtClock, netOf, type SectionKey } from '../gen/engine';
 import { computeResults, topicStatsOf, type ExamResult } from './analysis';
 import { saveHistory, type HistoryEntry } from './storage';
 import { Modal, DIView, Pre } from './ui';

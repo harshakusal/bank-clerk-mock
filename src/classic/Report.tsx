@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { SECTION_LABEL, LETTERS, SEC_TARGET, netOf, accOf, fmtNum, fmtDur, type Question, type SectionKey, type QR } from './gen/engine';
+import { SECTION_LABEL, LETTERS, SEC_TARGET, netOf, accOf, fmtNum, fmtDur, type Question, type SectionKey, type QR } from '../gen/engine';
 import { buildInsights, readiness, SECTION_CUTOFF, tipFor, bandOf } from './analysis';
 import { isRRB, type HistoryEntry } from './storage';
 import type { Paper } from './App';

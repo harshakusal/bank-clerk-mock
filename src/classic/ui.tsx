@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { DataTable } from './gen/engine';
+import type { DataTable } from '../gen/engine';
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose?: () => void; children: ReactNode; wide?: boolean }) {
   return (
