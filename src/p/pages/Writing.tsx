@@ -8,10 +8,10 @@ import { Note, Spinner, Bar } from '../ui/kit';
 import { clock } from '../analysis';
 
 interface FB { score: number; summary: string; strengths: string[]; improvements: string[]; fixes: { original: string; corrected: string }[]; improved_opening?: string }
-const TARGET: Record<string, [number, number]> = { Essay: [250, 30], 'Formal letter': [150, 20], 'Informal letter': [150, 20], Email: [120, 15], 'Précis': [100, 20] };
+const TARGET: Record<string, [number, number]> = { 'Essay (UPSC)': [1000, 90], 'GS answer (150 words)': [150, 10], 'GS answer (250 words)': [250, 15], 'WAT (200 words)': [200, 20], 'Technical answer': [200, 20], Essay: [250, 30], 'Formal letter': [150, 20], 'Informal letter': [150, 20], Email: [120, 15], 'Précis': [100, 20] };
 
-export default function Writing() {
-  const { user, toast } = useApp(); const types = Object.keys(WRITING_PROMPTS); const [type, setType] = useState(types[0]); const [pi, setPi] = useState(0); const prompt = WRITING_PROMPTS[type][pi % WRITING_PROMPTS[type].length];
+export default function Writing({ only, embedded }: { only?: string[]; embedded?: boolean } = {}) {
+  const { user, toast } = useApp(); const all = Object.keys(WRITING_PROMPTS).filter((t) => !['Essay (UPSC)', 'GS answer (150 words)', 'GS answer (250 words)', 'WAT (200 words)', 'Technical answer'].includes(t) || only); const types = only?.length ? only.filter((t) => WRITING_PROMPTS[t]) : all; const [type, setType] = useState(types[0]); const [pi, setPi] = useState(0); const prompt = WRITING_PROMPTS[type][pi % WRITING_PROMPTS[type].length];
   const [text, setText] = useState(''); const [start, setStart] = useState<number | null>(null); const [now, setNow] = useState(Date.now()); const [fb, setFb] = useState<FB | null>(null); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
   const [target, mins] = TARGET[type];
   useEffect(() => { if (!start) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [start]);
@@ -29,7 +29,7 @@ export default function Writing() {
   }
   return (
     <div className="stack">
-      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Writing practice</h1><p>Write against the clock. Get AI feedback.</p></div></div>
+      {!embedded && <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Writing practice</h1><p>Write against the clock. Get AI feedback.</p></div></div>}
       <div className="row wrap" style={{ gap: 8 }}>{types.map((t) => <span key={t} className={'chip' + (t === type ? ' on' : '')} onClick={() => { setType(t); setPi(0); setFb(null); }}>{t}</span>)}</div>
       <div className="grid g3" style={{ alignItems: 'start' }}>
         <div className="card span2">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History } from 'lucide-react';
+import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight } from 'lucide-react';
 import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
 import { subjectName } from '../bank';
 import { LEVELS, LEVEL_NOTE, type Level } from '../core';
@@ -10,6 +10,8 @@ import { loadSummaries } from '../store';
 import { ChallengeButton } from '../ui/ChallengeUI';
 import { openChallenge } from '../challenge';
 import { newSeed } from '../launch';
+import { journeyFor, stageOf } from '../journeys';
+import { JourneyStepper } from './Journey';
 import { pyqLinks, noLinkNote, PYQ_PATTERNS, examForPattern } from '../pyq';
 
 export default function ExamPage({ id }: { id: string }) {
@@ -19,6 +21,7 @@ export default function ExamPage({ id }: { id: string }) {
   const cat = CATEGORIES.find((c) => c.id === e.cat)!;
   const subjects = Array.from(new Set(e.sections.flatMap((s) => s.from.map((f) => f.subject))));
   const links = pyqLinks(e); const pats = PYQ_PATTERNS[e.id] || [];
+  const jr = journeyFor(id);
   const best = past.length ? Math.max(...past.map((p) => p.score)) : null;
   return (
     <div className="stack">
@@ -36,6 +39,9 @@ export default function ExamPage({ id }: { id: string }) {
           {best != null && <div className="card" style={{ padding: 14, textAlign: 'center' }}><div className="tiny muted bold">YOUR BEST</div><div className="kpi" style={{ justifyContent: 'center' }}><div className="v">{best}</div></div><div className="tiny muted">{past.length} attempt{past.length > 1 ? 's' : ''}</div></div>}
         </div>
       </div>
+      {jr && <div className="card"><div className="card-head"><h3><Route size={18} color="#8b5cf6" />Your full journey · {jr.stages.length} stages</h3><a className="btn btn-sm btn-soft" href={`#/journey/${id}?stage=${stageOf(jr, id)}`}>Open journey<ArrowRight size={14} /></a></div>
+        <p className="small muted">This mock is stage {stageOf(jr, id) + 1}. Tap any stage for its mocks, writing practice, interview prep or guides.</p>
+        <JourneyStepper j={jr} active={stageOf(jr, id)} hrefBase={`#/journey/${id}`} /></div>}
       <div className="grid g3">
         <div className="card span2">
           <div className="card-head"><h3>Pattern</h3></div>

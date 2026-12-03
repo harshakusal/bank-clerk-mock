@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2 } from 'lucide-react';
+import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -21,6 +21,8 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const Skills = lazy(() => import('./pages/Skills'));
 const Tutor = lazy(() => import('./pages/Tutor'));
 const Solve = lazy(() => import('./pages/Solve'));
+const JourneyPage = lazy(() => import('./pages/Journey'));
+const JourneysIndex = lazy(() => import('./pages/Journey').then((m) => ({ default: m.JourneysIndex })));
 const Resume = lazy(() => import('./pages/Resume'));
 const Typing = lazy(() => import('./pages/Typing'));
 const Reading = lazy(() => import('./pages/Reading'));
@@ -40,6 +42,7 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'build', label: 'Custom Test', icon: <SlidersHorizontal size={18} />, group: 'Prepare' },
   { to: 'create', label: 'Create your own exam', icon: <FilePlus size={18} />, group: 'Prepare' },
   { to: 'my-exams', label: 'My Exams', icon: <FolderOpen size={18} />, group: 'Prepare' },
+  { to: 'journeys', label: 'Exam journeys & interview', icon: <Route size={18} />, group: 'Prepare' },
   { to: 'challenges', label: 'My Challenges', icon: <Swords size={18} />, group: 'Prepare' },
   { to: 'learn', label: 'Learn · Practice · Conquer', icon: <BookOpenCheck size={18} />, group: 'Prepare' },
   { to: 'solve', label: 'Solve my problem', icon: <Wand2 size={18} />, group: 'Prepare', tag: 'AI' },
@@ -92,6 +95,8 @@ export default function App() {
     case 'settings': page = <SettingsPage />; break;
     case 'skills': page = path[1] === 'typing' ? <Typing /> : path[1] === 'reading' ? <Reading /> : path[1] === 'writing' ? <Writing /> : path[1] === 'current-affairs' ? <CurrentAffairs /> : path[1] === 'communication' ? <Communication /> : <Skills />; break;
     case 'tutor': page = <Tutor />; break;
+    case 'journey': page = <JourneyPage id={path[1] || ''} stage={q.get('stage') || ''} />; break;
+    case 'journeys': page = <JourneysIndex />; break;
     case 'solve': page = <Solve initial={q.get('q') || ''} />; break;
     case 'resume': page = <Resume />; break;
     case 'contact': page = <CreatorPage />; break;

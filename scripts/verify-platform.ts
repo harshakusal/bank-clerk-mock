@@ -4,6 +4,7 @@ import { ALL_GENS, ALL_SETS, drawQuestions, topicTree, stats } from '../src/p/ba
 import { mulberry32 } from '../src/p/core';
 import { EXAMS } from '../src/p/exams';
 import { waysFor } from '../src/p/methods';
+import { journeyFor, JOURNEYS, INTERVIEW } from '../src/p/journeys';
 import type { Q } from '../src/p/core';
 
 const seenK = new Set<string>();
@@ -101,6 +102,12 @@ const st = stats();
 console.log(`\nChecked ${checked} generated/curated items (${exprChecked} answers re-computed independently).`);
 console.log(`Subjects ${st.subjects}, topics ${st.topics}, subtopics ${st.subs}, generators ${st.generators}, curated items ${st.curated}, exams ${EXAMS.length}.`);
 console.log(Object.entries(topicTree()).map(([k, v]) => `${k}:${v.length}`).join('  '));
+{ // journeys: every exam has a journey; every referenced exam id exists; every journey has 2+ stages
+  const ids = new Set(EXAMS.map((e) => e.id));
+  for (const e of EXAMS) if (!journeyFor(e.id)) bad(`journey: no journey for exam ${e.id}`);
+  for (const j of JOURNEYS) { if (j.stages.length < 2) bad(`journey ${j.id}: <2 stages`); for (const s of j.stages) { for (const x of s.exams || []) if (!ids.has(x)) bad(`journey ${j.id}: unknown exam ${x}`); if (s.preset && !INTERVIEW[s.preset]) bad(`journey ${j.id}: unknown preset`); } }
+  console.log(`Journeys: ${JOURNEYS.length} journeys, ${JOURNEYS.reduce((a, j) => a + j.stages.length, 0)} stages, all ${EXAMS.length} exams mapped.`);
+}
 console.log(`Ways to solve: ${multiWay}/${wayQs} generated questions have 2+ methods; ${genMulti.size}/${ALL_GENS.length} generators give 2+ ways; ${computedWays} computed methods (estimation / digit-sum / unit-digit) all point to the key.`);
 console.log(fails ? `\n${fails} FAILURES` : '\nALL CHECKS PASSED');
 process.exit(fails ? 1 : 0);

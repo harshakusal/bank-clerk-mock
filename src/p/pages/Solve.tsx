@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Wand2, AlertTriangle, Info, CheckCircle2, Eraser, Lightbulb, WifiOff } from 'lucide-react';
 import { chat, extractJSON, providerLabel } from '../ai';
-import { Spinner } from '../ui/kit';
 import Ways from '../ui/Ways';
 import type { Way, WayKind } from '../methods';
 
@@ -49,13 +48,13 @@ export default function Solve({ initial = '' }: { initial?: string }) {
         <label className="small muted" htmlFor="solve-q">Your question (include the options if it is an MCQ)</label>
         <textarea id="solve-q" className="input" rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. A sum doubles in 8 years at simple interest. In how many years will it become 4 times?" style={{ width: '100%', marginTop: 6, resize: 'vertical' }} />
         <div className="row wrap" style={{ gap: 8, marginTop: 10 }}>
-          <button className="btn btn-primary" onClick={solve} disabled={busy}>{busy ? <Spinner /> : <Wand2 size={16} />}{busy ? 'Solving…' : 'Show me all the ways'}</button>
+          <button className="btn btn-primary" onClick={solve} disabled={busy}>{busy ? <span className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} /> : <Wand2 size={16} />}{busy ? 'Solving…' : 'Show me all the ways'}</button>
           {text && <button className="btn btn-ghost" onClick={() => { setText(''); setRes(null); setErr(null); }}><Eraser size={16} />Clear</button>}
           <span className="tiny muted" style={{ marginLeft: 'auto' }}>AI: {providerLabel()} · text questions only</span>
         </div>
         {!text && <div className="solve-ex"><span className="tiny muted">Try an example:</span>{EXAMPLES.map((x) => <button key={x} className="chip" onClick={() => setText(x)}>{x.split('\n')[0].slice(0, 58)}…</button>)}</div>}
       </div>
-      {busy && <div className="card"><div className="row" style={{ gap: 10 }}><Spinner /><span className="muted">Working out the methods… the free AI can take 10–40 seconds.</span></div></div>}
+      {busy && <div className="card"><div className="row" style={{ gap: 10 }}><span className="spinner" /><span className="muted">Working out the methods… the free AI can take 10–40 seconds.</span></div></div>}
       {err && <div className="card note-warn" role="alert"><div className="row" style={{ gap: 10, alignItems: 'flex-start' }}>{err.off ? <WifiOff size={20} /> : <AlertTriangle size={20} />}<div>{err.msg}</div></div></div>}
       {res && <div className="card solve-res">
         <div className="row wrap" style={{ gap: 8, marginBottom: 10 }}>{res.type && <span className="badge">{res.type}</span>}</div>
