@@ -1,6 +1,10 @@
 import { Lightbulb, AlertTriangle, ListChecks, Sparkles } from 'lucide-react';
 import type { Q } from '../core';
 import { DTable } from './kit';
+import Ways from './Ways';
+import { waysFor } from '../methods';
+
+export const solveHref = (q: Q) => location.pathname + '#/solve?q=' + encodeURIComponent((q.passage ? q.passage.slice(0, 600) + '\n' : '') + q.q + '\n' + q.opts.map((o, i) => `${'ABCDE'[i]}) ${o}`).join('\n')).slice(0, 1800);
 
 export function QBody({ q, compact }: { q: Q; compact?: boolean }) {
   const side = !compact && (q.passage || q.table);
@@ -11,10 +15,9 @@ export function QBody({ q, compact }: { q: Q; compact?: boolean }) {
 export function Solution({ q }: { q: Q }) {
   return (
     <div className="sol fade">
-      <h4><ListChecks size={17} color="var(--primary)" />Solution {q.alt?.length ? <span className="badge b-pri">Method 1 · Standard</span> : null}</h4>
-      {q.exp.length > 1 ? <ol>{q.exp.map((s, i) => <li key={i}>{s}</li>)}</ol> : <p>{q.exp[0]}</p>}
-      {q.alt?.map((m, i) => <div key={i} className="method"><div className="bold small mb8" style={{ color: 'var(--primary-text)' }}>Method {i + 2} · {m.name}</div><ol style={{ margin: 0, paddingLeft: 18 }}>{m.steps.map((s, j) => <li key={j} className="small">{s}</li>)}</ol></div>)}
-      {q.tip && <div className="note ok mt12 small"><Lightbulb size={16} /><div><b>Shortcut:</b> {q.tip}</div></div>}
+      <h4><ListChecks size={17} color="var(--primary)" />Solution · Answer {'ABCDE'[q.ans]}</h4>
+      <Ways ways={waysFor(q)} aiHref={q.src === 'ai' ? undefined : solveHref(q)} />
+      {q.tip && q.alt?.length ? <div className="note ok mt12 small"><Lightbulb size={16} /><div><b>Shortcut:</b> {q.tip}</div></div> : null}
       {q.trap && <div className="note warn mt8 small"><AlertTriangle size={16} /><div><b>Common trap:</b> {q.trap}</div></div>}
       {q.src === 'ai' && <div className="note mt8 small"><Sparkles size={16} /><div>AI-generated question — answers are checked for format but not independently verified. Report anything that looks wrong to yourself and cross-check.</div></div>}
     </div>

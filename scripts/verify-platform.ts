@@ -3,9 +3,11 @@
 import { ALL_GENS, ALL_SETS, drawQuestions, topicTree, stats } from '../src/p/bank/index';
 import { mulberry32 } from '../src/p/core';
 import { EXAMS } from '../src/p/exams';
+import { waysFor } from '../src/p/methods';
+import type { Q } from '../src/p/core';
 
 const seenK = new Set<string>();
-let fails = 0, checked = 0, exprChecked = 0;
+let fails = 0, checked = 0, exprChecked = 0; let wayQs = 0, multiWay = 0, computedWays = 0; const genMulti = new Set<string>();
 const bad = (msg: string) => { fails++; const k = msg.slice(0, 40); if (!seenK.has(k)) { seenK.add(k); console.log('FAIL', msg); } };
 const firstNum = (s: string) => { const m = s.replace(/,/g, '').match(/[-−]?\d+(\.\d+)?/); return m ? parseFloat(m[0].replace('−', '-')) : NaN; };
 for (const g of ALL_GENS) {
@@ -14,6 +16,9 @@ for (const g of ALL_GENS) {
       const r = mulberry32(i * 7919 + d * 31 + g.topic.length);
       let q; try { q = g.gen(r, d); } catch (e) { bad(`${g.subject}/${g.sub} d${d} threw ${(e as Error).message}`); break; }
       checked++;
+      { const ws = waysFor(q as unknown as Q); wayQs++; if (ws.length >= 2) { multiWay++; genMulti.add(g.subject + '/' + g.sub); }
+        if (ws.filter((w) => w.fastest).length !== (ws.length > 1 ? 1 : 0)) bad(`${g.sub}: fastest badge count wrong`);
+        for (const w of ws) { if (w.steps.some((x) => !x || /NaN|undefined|Infinity/.test(x))) bad(`${g.sub}: bad method text in ${w.name}`); if (['Approximate & eliminate', 'Digit-sum check (casting out nines)', 'Unit-digit check'].includes(w.name)) { computedWays++; if (!w.steps[w.steps.length - 1].includes(`Answer: ${'ABCDE'[q.ans]}`)) bad(`${g.sub}: computed method ${w.name} points to wrong option`); } } }
       const txt = [q.q, ...q.opts, ...q.exp].join(' ');
       if (/NaN|undefined|Infinity|\[object/.test(txt)) bad(`${g.sub} d${d}: bad text: ${q.q.slice(0, 80)} | ${q.opts.join(' / ')}`);
       if (q.ans < 0 || q.ans >= q.opts.length) bad(`${g.sub}: ans index ${q.ans}`);
@@ -96,5 +101,6 @@ const st = stats();
 console.log(`\nChecked ${checked} generated/curated items (${exprChecked} answers re-computed independently).`);
 console.log(`Subjects ${st.subjects}, topics ${st.topics}, subtopics ${st.subs}, generators ${st.generators}, curated items ${st.curated}, exams ${EXAMS.length}.`);
 console.log(Object.entries(topicTree()).map(([k, v]) => `${k}:${v.length}`).join('  '));
+console.log(`Ways to solve: ${multiWay}/${wayQs} generated questions have 2+ methods; ${genMulti.size}/${ALL_GENS.length} generators give 2+ ways; ${computedWays} computed methods (estimation / digit-sum / unit-digit) all point to the key.`);
 console.log(fails ? `\n${fails} FAILURES` : '\nALL CHECKS PASSED');
 process.exit(fails ? 1 : 0);

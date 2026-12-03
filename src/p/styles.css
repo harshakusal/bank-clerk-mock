@@ -446,3 +446,26 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
 .table.lb td, .table.lb th { white-space: nowrap; }
 .table.lb .lb-tag { margin-left: 6px; font-size: 10.5px; padding: 2px 7px; }
 @media (max-width: 520px) { .table.lb .acc { display: none; } .table.lb td, .table.lb th { padding-left: 8px; padding-right: 8px; } }
+/* N ways to solve */
+.ways { margin-top: 8px; }
+.ways-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ways-head b { font-size: 14px; }
+.ways-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.ways-tab { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-weight: 600; font-size: 13px; cursor: pointer; position: relative; }
+.ways-tab svg { color: var(--k); }
+.ways-tab.on { border-color: var(--k); background: color-mix(in srgb, var(--k) 12%, var(--surface)); color: var(--text); }
+.ways-fast { font-style: normal; display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 800; color: #fff; background: #10b981; border-radius: 999px; padding: 2px 7px; }
+.ways-body { margin-top: 8px; border-left: 4px solid var(--k); background: color-mix(in srgb, var(--k) 6%, var(--surface)); border-radius: 0 12px 12px 0; padding: 12px 14px; }
+.ways-body ol { margin: 8px 0 0; padding-left: 20px; } .ways-body li { margin: 5px 0; line-height: 1.55; }
+.ways-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ways-kind { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--k); }
+.ways-ai { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 700; font-size: 13.5px; min-height: 36px; }
+.solve-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.solve-ex .chip{font-size:12px;text-align:left;max-width:100%;white-space:normal}
+.solve-ans{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.1);color:#047857;margin-bottom:10px}
+.solve-ans b{font-size:18px;color:var(--text,inherit)}
+.note-warn{border-left:4px solid #f59e0b}
+.qcard > .row.between { flex-wrap: wrap; gap: 8px; }
+.qcard > .row.between > .row { flex-wrap: wrap; min-width: 0; gap: 6px; }
+.qcard > .row.between .bold { white-space: nowrap; }
+.qcard > .row.between > .btn { margin-left: auto; }

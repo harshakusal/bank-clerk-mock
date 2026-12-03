@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine } from 'lucide-react';
+import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2 } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -20,6 +20,7 @@ const AIStudio = lazy(() => import('./pages/AIStudio'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const Skills = lazy(() => import('./pages/Skills'));
 const Tutor = lazy(() => import('./pages/Tutor'));
+const Solve = lazy(() => import('./pages/Solve'));
 const Resume = lazy(() => import('./pages/Resume'));
 const Typing = lazy(() => import('./pages/Typing'));
 const Reading = lazy(() => import('./pages/Reading'));
@@ -41,6 +42,7 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'my-exams', label: 'My Exams', icon: <FolderOpen size={18} />, group: 'Prepare' },
   { to: 'challenges', label: 'My Challenges', icon: <Swords size={18} />, group: 'Prepare' },
   { to: 'learn', label: 'Learn · Practice · Conquer', icon: <BookOpenCheck size={18} />, group: 'Prepare' },
+  { to: 'solve', label: 'Solve my problem', icon: <Wand2 size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'ai', label: 'AI Studio', icon: <Sparkles size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'analytics', label: 'Analytics', icon: <BarChart2 size={18} />, group: 'Prepare' },
   { to: 'skills', label: 'Skills Hub', icon: <Layers size={18} />, group: 'Skills' },
@@ -72,7 +74,7 @@ export default function App() {
   const onAuth = (u: User) => { setUser(u); nav(q.get('next') || 'home'); };
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
   if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
-  if ((!user || !ctx) && (p0 === 'challenge' || p0 === 'create')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; }
+  if ((!user || !ctx) && (p0 === 'challenge' || p0 === 'create' || p0 === 'solve')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; }
   if (!user || !ctx) { if (p0 && p0 !== 'about') { setTimeout(() => nav('login?next=' + encodeURIComponent(path.join('/') + (q.toString() ? '?' + q : ''))), 0); return null; } return <Landing onGuest={() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); nav('home'); }} />; }
   if (p0 === '' ) { setTimeout(() => nav('home'), 0); }
   if (p0 === 'about') return <AppCtx.Provider value={ctx}><Landing onGuest={() => nav('home')} loggedIn /></AppCtx.Provider>;
@@ -90,6 +92,7 @@ export default function App() {
     case 'settings': page = <SettingsPage />; break;
     case 'skills': page = path[1] === 'typing' ? <Typing /> : path[1] === 'reading' ? <Reading /> : path[1] === 'writing' ? <Writing /> : path[1] === 'current-affairs' ? <CurrentAffairs /> : path[1] === 'communication' ? <Communication /> : <Skills />; break;
     case 'tutor': page = <Tutor />; break;
+    case 'solve': page = <Solve initial={q.get('q') || ''} />; break;
     case 'resume': page = <Resume />; break;
     case 'contact': page = <CreatorPage />; break;
     case 'challenge': page = <ChallengeOpen code={q.get('c') || ''} id={q.get('id') || undefined} />; break;

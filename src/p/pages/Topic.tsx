@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Play, Trophy, Lightbulb, AlertTriangle, Sigma, RefreshCw, Eye, EyeOff, CheckCircle2, Sparkles, Layers } from 'lucide-react';
 import { SUBJECTS, topicTree, ALL_SETS } from '../bank';
+import Ways from '../ui/Ways';
+import { lessonWays } from '../methods';
 import { lessonFor } from '../lessons';
 import { useApp } from '../ctx';
 import { topicProgress, loadMastery, loadSummaries } from '../store';
@@ -50,8 +52,8 @@ function LearnTab({ subject, topic, subs, onNext }: { subject: string; topic: st
           <div className="card"><div className="card-head"><h3><BookOpen size={18} color="var(--primary)" />Concept in simple words</h3></div><p style={{ lineHeight: 1.75 }}>{lesson.concept}</p>
             {lesson.formulas?.length ? <><div className="small bold mt16 mb8 row"><Sigma size={15} />Key formulas</div><div className="col" style={{ gap: 6 }}>{lesson.formulas.map((f) => <div key={f} className="formula">{f}</div>)}</div></> : null}
           </div>
-          <div className="card"><div className="card-head"><h3><Layers size={18} color="#8b5cf6" />Methods</h3><span className="small muted">Pick the one that clicks for you</span></div>
-            <div className="grid g2">{lesson.methods.map((m, i) => <div key={m.name} className="method" style={{ marginTop: 0, background: 'var(--surface-2)' }}><div className="bold small mb8" style={{ color: 'var(--primary-text)' }}>Method {i + 1} · {m.name}</div><ol style={{ margin: 0, paddingLeft: 18 }} className="small">{m.how.map((h, j) => <li key={j} style={{ margin: '3px 0' }}>{h}</li>)}</ol></div>)}</div>
+          <div className="card"><div className="card-head"><h3><Layers size={18} color="#8b5cf6" />Ways to solve</h3><span className="small muted">Fastest one is marked</span></div>
+            <Ways ways={lessonWays(lesson.methods)} title="ways to solve this topic" startFastest />
           </div>
           {(lesson.tricks?.length || lesson.mistakes?.length) ? <div className="grid g2">
             {lesson.tricks?.length ? <div className="card"><div className="card-head"><h3><Lightbulb size={18} color="#f59e0b" />Tricks</h3></div><ul className="ticks small">{lesson.tricks.map((t) => <li key={t}>{t}</li>)}</ul></div> : null}
