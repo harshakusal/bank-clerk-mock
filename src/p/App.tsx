@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home } from 'lucide-react';
+import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -36,21 +36,22 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'ai', label: 'AI Studio', icon: <Sparkles size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'analytics', label: 'Analytics', icon: <BarChart2 size={18} />, group: 'Prepare' },
   { to: 'skills', label: 'Skills Hub', icon: <Layers size={18} />, group: 'Skills' },
+  { to: 'skills/communication', label: 'Communication', icon: <Layers size={18} />, group: 'Skills' },
+  { to: 'skills/reading', label: 'Reading speed', icon: <Layers size={18} />, group: 'Skills' },
+  { to: 'skills/writing', label: 'Writing practice', icon: <Layers size={18} />, group: 'Skills' },
   { to: 'tutor', label: 'AI English Tutor', icon: <Mic size={18} />, group: 'Skills', tag: 'AI' },
   { to: 'skills/typing', label: 'Typing Test', icon: <Keyboard size={18} />, group: 'Skills' },
   { to: 'skills/current-affairs', label: 'Current Affairs', icon: <Newspaper size={18} />, group: 'Skills' },
   { to: 'resume', label: 'Resume & ATS', icon: <FileText size={18} />, group: 'Career', tag: 'AI' },
-  { to: 'settings', label: 'Settings', icon: <Cog size={18} />, group: 'Account' },
-];
+  ];
 
 export default function App() {
   const [route, setRoute] = useState(parse);
   const [settings, setSettingsS] = useState<Settings>(loadSettings);
   const [user, setUser] = useState<User | null>(() => auth.current() ?? (localStorage.getItem('lp.guest') ? GUEST : null));
   const [paper, setPaper] = useState<Paper | null>(null);
-  const [toastMsg, setToast] = useState(''); const [tick, setTick] = useState(0); const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
+  const [toastMsg, setToast] = useState(''); const [tick, setTick] = useState(0); const [open, setOpen] = useState(false); 
   useEffect(() => { const f = () => { setRoute(parse()); setOpen(false); scrollTo({ top: 0 }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
-  useEffect(() => { const f = () => setScrolled(scrollY > 4); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.style.fontSize = `${settings.fontScale * 100}%`; }, [settings]);
   useEffect(() => { if (!toastMsg) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toastMsg]);
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); }, []);
@@ -83,38 +84,46 @@ export default function App() {
     default: page = <Dashboard />;
   }
   const cur = path.join('/');
-  const isActive = (to: string) => (to === 'home' ? p0 === 'home' || p0 === '' : to === 'skills' ? cur === 'skills' || (p0 === 'skills' && !['typing', 'current-affairs'].includes(path[1])) : cur === to || (to === 'exams' && p0 === 'exam') || (to === 'learn' && p0 === 'topic') || (to !== 'skills' && cur.startsWith(to + '/')));
+  const isActive = (to: string) => (to === 'home' ? p0 === 'home' || p0 === '' : to === 'skills' ? cur === 'skills' || (p0 === 'skills' && !['typing', 'current-affairs'].includes(path[1])) : cur === to || (to === 'exams' && p0 === 'exam') || (to === 'learn' && p0 === 'topic') || (to !== 'skills' && to.indexOf('/') < 0 && cur.startsWith(to + '/')));
   const groups = Array.from(new Set(NAV.map((n) => n.group)));
   const onSearch = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const v = new FormData(e.currentTarget).get('q'); nav('exams?q=' + encodeURIComponent(String(v || ''))); };
+  const PRIMARY = ['home', 'exams', 'learn', 'build', 'ai', 'analytics'];
+  const SHORT: Record<string, string> = { home: 'Dashboard', exams: 'Exams', learn: 'Learn', build: 'Custom test', ai: 'AI Studio', analytics: 'Analytics' };
+  const more = NAV.filter((n) => !PRIMARY.includes(n.to));
+  const closeDetails = (e: React.MouseEvent) => (e.currentTarget.closest('details') as HTMLDetailsElement | null)?.removeAttribute('open');
   return (
     <AppCtx.Provider value={ctx}>
       {paper && <CBT paper={paper} onExit={() => setPaper(null)} />}
       <div className="shell" style={paper ? { display: 'none' } : undefined}>
-        <aside className={'side' + (open ? ' open' : '')}>
-          <a className="brand" href="#/home"><span className="brand-mark"><GraduationCap size={20} /></span><span>{APP_NAME}<small>Learn · Practise · Conquer</small></span></a>
-          <nav className="nav">
-            {groups.map((g) => <div key={g}><div className="nav-label">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag">{n.tag}</span>}</a>)}</div>)}
-            <div className="nav-label">More</div>
-            <a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a>
-            <a href="#/about"><Home size={18} />About {APP_NAME}</a>
-          </nav>
-          <div className="side-foot">
-            <div className="row"><div className="avatar" style={{ background: user.color }}>{user.name[0]?.toUpperCase()}</div><div className="flex1"><div className="bold small" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.name}</div><div className="tiny muted">{ctx.isGuest ? 'Guest · data on this device' : 'Local account'}</div></div><button className="btn btn-ghost btn-icon" title="Log out" aria-label="Log out" onClick={logout}><LogOut size={17} /></button></div>
-          </div>
-        </aside>
-        <div className={'scrim' + (open ? ' open' : '')} onClick={() => setOpen(false)} />
-        <div className="main">
-          <header className={'top' + (scrolled ? ' scrolled' : '')}>
+        <header className="topnav">
+          <div className="tn-inner">
             <button className="btn btn-ghost btn-icon burger" aria-label="Menu" onClick={() => setOpen(true)}><Menu size={20} /></button>
-            <form className="search" onSubmit={onSearch}><Search size={17} /><input className="input" name="q" placeholder="Search 90+ exams — SSC CGL, NEET, IBPS PO…" defaultValue={q.get('q') || ''} key={cur} /></form>
-            <div className="flex1" />
+            <a className="tn-brand" href="#/home"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
+            <nav className="tn-links">
+              {PRIMARY.map((to) => { const n = NAV.find((x) => x.to === to)!; return <a key={to} href={'#/' + to} className={isActive(to) ? 'active' : ''}>{SHORT[to]}{n.tag && <span className="tag-ai">AI</span>}</a>; })}
+              <details className="tn-more"><summary className={more.some((m) => isActive(m.to)) ? 'active' : ''}>More <ChevronDown size={15} /></summary>
+                <div className="tn-menu" onClick={closeDetails}>{more.map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag-ai" style={{ marginLeft: 'auto' }}>AI</span>}</a>)}<a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a></div>
+              </details>
+            </nav>
+            <form className="tn-search" onSubmit={onSearch}><Search size={16} /><input className="input" name="q" placeholder="Search exams" defaultValue={q.get('q') || ''} key={cur} aria-label="Search exams" /></form>
+            <div className="flex1 hide-desk" />
             <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
-            <a className="btn btn-primary btn-sm hide-sm" href="#/build"><SlidersHorizontal size={15} />New test</a>
-          </header>
+            <details className="tn-user"><summary aria-label="Account"><div className="avatar" style={{ background: 'var(--primary)' }}>{user.name[0]?.toUpperCase()}</div></summary>
+              <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/settings"><Cog size={17} />Settings</a><a href="#/about"><Home size={17} />About</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
+            </details>
+          </div>
+        </header>
+        <div className={'drawer-scrim' + (open ? ' open' : '')} onClick={() => setOpen(false)} />
+        <aside className={'drawer' + (open ? ' open' : '')} aria-label="Menu">
+          <a className="tn-brand" href="#/home" style={{ padding: '4px 12px 12px' }}><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
+          {groups.map((g) => <div key={g}><div className="lbl">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag-ai" style={{ marginLeft: 'auto' }}>AI</span>}</a>)}</div>)}
+          <div className="lbl">More</div><a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={18} />Log out</a>
+        </aside>
+        <div className="main">
           <main className="content fade" key={cur + tick}><Suspense fallback={<Spinner label="Loading…" />}>{page}</Suspense></main>
         </div>
         <nav className="bottom-nav">
-          {[['home', 'Home', <LayoutDashboard size={20} key="a" />], ['exams', 'Exams', <Library size={20} key="b" />], ['learn', 'Learn', <BookOpenCheck size={20} key="c" />], ['tutor', 'Tutor', <Mic size={20} key="d" />], ['analytics', 'Stats', <BarChart2 size={20} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}</a>)}
+          {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}</a>)}
         </nav>
       </div>
       {toastEl}

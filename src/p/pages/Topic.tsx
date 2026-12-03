@@ -50,14 +50,14 @@ function LearnTab({ subject, topic, subs, onNext }: { subject: string; topic: st
           <div className="card"><div className="card-head"><h3><BookOpen size={18} color="var(--primary)" />Concept in simple words</h3></div><p style={{ lineHeight: 1.75 }}>{lesson.concept}</p>
             {lesson.formulas?.length ? <><div className="small bold mt16 mb8 row"><Sigma size={15} />Key formulas</div><div className="col" style={{ gap: 6 }}>{lesson.formulas.map((f) => <div key={f} className="formula">{f}</div>)}</div></> : null}
           </div>
-          <div className="card"><div className="card-head"><h3><Layers size={18} color="#8b5cf6" />Methods</h3><span className="small muted">Pick the one that clicks for you</span></div>
+          <div className="card"><div className="card-head"><h3><Layers size={18} color="#5B9BEA" />Methods</h3><span className="small muted">Pick the one that clicks for you</span></div>
             <div className="grid g2">{lesson.methods.map((m, i) => <div key={m.name} className="method" style={{ marginTop: 0, background: 'var(--surface-2)' }}><div className="bold small mb8" style={{ color: 'var(--primary-text)' }}>Method {i + 1} · {m.name}</div><ol style={{ margin: 0, paddingLeft: 18 }} className="small">{m.how.map((h, j) => <li key={j} style={{ margin: '3px 0' }}>{h}</li>)}</ol></div>)}</div>
           </div>
           {(lesson.tricks?.length || lesson.mistakes?.length) ? <div className="grid g2">
             {lesson.tricks?.length ? <div className="card"><div className="card-head"><h3><Lightbulb size={18} color="#f59e0b" />Tricks</h3></div><ul className="ticks small">{lesson.tricks.map((t) => <li key={t}>{t}</li>)}</ul></div> : null}
             {lesson.mistakes?.length ? <div className="card"><div className="card-head"><h3><AlertTriangle size={18} color="#ef4444" />Common mistakes</h3></div><ul className="ticks small">{lesson.mistakes.map((t) => <li key={t}>{t}</li>)}</ul></div> : null}
           </div> : null}
-        </> : <div className="card"><div className="card-head"><h3><BookOpen size={18} />Quick revision</h3></div><p className="small muted">This topic is fact-based. Read the worked examples and revision cards below, then practise — every solution explains the answer.</p>
+        </> : <div className="card"><div className="card-head"><h3><BookOpen size={18} />Quick revision</h3></div>
           <div className="mt12 card" style={{ background: 'var(--grad-soft), var(--surface)', boxShadow: 'none' }}><div className="row between wrap"><div className="small"><b>Want a lesson?</b> <span className="muted">Ask the AI to explain {topic} simply.</span></div><button className="btn btn-sm btn-primary" onClick={explain} disabled={busy}><Sparkles size={14} />{busy ? 'Writing…' : 'Explain with AI'}</button></div>{ai && <div className="small mt12" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>{ai}</div>}{err && <Note kind="bad" style={{ marginTop: 10 }}>{err}</Note>}</div>
         </div>}
         <div className="card"><div className="card-head"><h3>Worked examples · Easy → Hard</h3><button className="btn btn-sm btn-ghost" onClick={() => { setSeed(newSeed()); setShow({}); }}><RefreshCw size={14} />New examples</button></div>
@@ -65,7 +65,7 @@ function LearnTab({ subject, topic, subs, onNext }: { subject: string; topic: st
         </div>
         {!lesson && sets.length > 0 && <div className="card"><div className="card-head"><h3>Revision cards</h3><span className="small muted">{sets.reduce((a, s) => a + s.items.length, 0)} facts</span></div><div className="col" style={{ gap: 8 }}>{sets.flatMap((s) => s.items.slice(0, 40).map((it, i) => <details key={s.sub + i} style={{ border: '1px solid var(--border)', borderRadius: 12, padding: '10px 14px' }}><summary className="small bold" style={{ cursor: 'pointer' }}>{it[0]}</summary><div className="small mt8"><span className="badge b-ok"><CheckCircle2 size={11} />{it[1][0]}</span><p className="muted mt8">{it[2]}</p></div></details>))}</div></div>}
       </div>
-      <div className="card" style={{ position: 'sticky', top: 80 }}><div className="card-head"><h3>Subtopics</h3></div><div className="row wrap" style={{ gap: 6 }}>{subs.map((s) => <span key={s} className="badge">{s}</span>)}</div><div className="divider" /><p className="small muted">Done reading? Move to graded practice with instant feedback.</p><button className="btn btn-primary mt12" style={{ width: '100%' }} onClick={onNext}><Play size={16} />Go to Practice</button></div>
+      <div className="card" style={{ position: 'sticky', top: 80 }}><div className="card-head"><h3>Subtopics</h3></div><div className="row wrap" style={{ gap: 6 }}>{subs.map((s) => <span key={s} className="badge">{s}</span>)}</div><div className="divider" /><button className="btn btn-primary mt12" style={{ width: '100%' }} onClick={onNext}><Play size={16} />Go to Practice</button></div>
     </div>
   );
 }
@@ -79,9 +79,9 @@ function PracticeTab({ subject, topic, subs }: { subject: string; topic: string;
       {busy && <div className="modal-bg"><div className="modal" style={{ maxWidth: 340 }}><Spinner label="Preparing practice…" /></div></div>}
       <div className="span2 card">
         <div className="card-head"><h3>Choose a practice set</h3></div>
-        <div className="grid g2">{([['Graded', 'Moderate', true, 'Starts easy, ends hard. Best first step.', '#6366f1'], ['Easy', 'Easy', false, 'Build confidence with the basics.', '#10b981'], ['Moderate', 'Moderate', false, 'Real exam level.', '#f59e0b'], ['Hard', 'Hard', false, 'Tougher than the exam — multi-step and close options.', '#ef4444']] as [string, Level, boolean, string, string][]).map(([l, lv, g, d, c]) => (
+        <div className="grid g2">{([['Graded', 'Moderate', true, 'Starts easy, ends hard. Best first step.', '#1E6FD9'], ['Easy', 'Easy', false, 'Build confidence with the basics.', '#1E6FD9'], ['Moderate', 'Moderate', false, 'Real exam level.', '#FF8A00'], ['Hard', 'Hard', false, 'Tougher than the exam — multi-step and close options.', '#1E6FD9']] as [string, Level, boolean, string, string][]).map(([l, lv, g, d, c]) => (
           <button key={l} className="card hover" style={{ textAlign: 'left', borderTop: `3px solid ${c}`, boxShadow: 'none' }} onClick={() => go(lv, g, l)}><div className="row between"><b>{l}</b><Play size={16} color={c} /></div><p className="small muted mt8">{d}</p></button>))}</div>
-        <p className="tiny muted mt12">Practice mode: check each answer instantly and see the full solution with alternate methods. Untimed — but time per question is still tracked.</p>
+        
       </div>
       <div className="card"><div className="card-head"><h3>Options</h3></div>
         <label className="field">Questions: {n}<input type="range" min={5} max={40} step={5} value={n} onChange={(e) => setN(+e.target.value)} /></label>
@@ -100,7 +100,7 @@ function ConquerTab({ subject, topic, uid, onLearn }: { subject: string; topic: 
       {busy && <div className="modal-bg"><div className="modal" style={{ maxWidth: 340 }}><Spinner label="Preparing mastery test…" /></div></div>}
       <div className="card" style={{ background: m?.conquered ? 'linear-gradient(135deg, rgba(16,185,129,.12), transparent), var(--surface)' : 'var(--grad-soft), var(--surface)' }}>
         <div className="row"><div className="icon-tile" style={{ background: m?.conquered ? 'var(--ok)' : 'var(--grad)', color: '#fff', width: 56, height: 56 }}><Trophy size={26} /></div><div><h2>{m?.conquered ? 'Topic mastered!' : 'Mastery test'}</h2><p className="muted small">{m?.conquered ? `Conquered on ${new Date(m.at!).toLocaleDateString('en-IN', { dateStyle: 'medium' })}. Retake any time to stay sharp.` : '15 questions · 15 minutes · gets harder as you go · no negative marking'}</p></div></div>
-        <ul className="ticks small mt16"><li>Score <b>80% or more</b> (12/15) to mark {topic} as Mastered.</li><li>Your mastery level shows on the dashboard and in the Mastery map.</li><li>Fresh questions every attempt.</li></ul>
+        <p className="small mt16">Score <b>80%+</b> (12/15) to master {topic}.</p>
         <div className="row mt16"><button className="btn btn-primary btn-lg" onClick={start}><Trophy size={17} />{m?.conquered ? 'Retake' : 'Start Conquer test'}</button><button className="btn" onClick={onLearn}>Revise first</button></div>
         {m && <div className="small muted mt12">Best score: <b>{m.best}%</b></div>}
       </div>

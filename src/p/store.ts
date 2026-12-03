@@ -9,7 +9,7 @@ export interface AuthProvider { register(name: string, email: string, password: 
 const UK = 'lp.users', SK = 'lp.session';
 const get = <T,>(k: string, f: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : f; } catch { return f; } };
 const set = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* full */ } };
-const COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#0ea5e9', '#ef4444', '#14b8a6'];
+const COLORS = ['#1E6FD9'];
 const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 async function hashPw(pw: string, salt: string): Promise<string> {
   if (!crypto?.subtle) { let h = 0; for (const c of salt + pw) h = (Math.imul(31, h) + c.charCodeAt(0)) | 0; return 'weak' + h; }

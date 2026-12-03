@@ -88,7 +88,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
         {practice ? <div className="timer"><CheckCircle2 size={16} />{practiceScore}/{checked.filter(Boolean).length} · {clock(elapsed)}</div> : <div className={'timer' + (left < 60 ? ' low' : '')} aria-live="polite"><Clock size={16} />{clock(left)}</div>}
         <button className="btn btn-sm hide-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={() => setPaused(true)}><Pause size={14} />Pause</button>
         <button className="btn btn-sm btn-icon hide-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={toggleFull} aria-label="Full screen">{full ? <Minimize size={15} /> : <Maximize size={15} />}</button>
-        <button className="btn btn-sm btn-icon burger" style={{ display: 'none', background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={() => setSide(true)} aria-label="Question palette" id="pal-btn"><LayoutGrid size={16} /></button>
+        <button className="btn btn-sm pal-btn" onClick={() => setSide(true)} aria-label="Question palette"><LayoutGrid size={16} />{cur + 1}/{n}</button>
       </div>
       {paper.sections.length > 1 && <div className="cbt-secs">{paper.sections.map((s, i) => <button key={s.name} className={i === sec ? 'on' : ''} disabled={paper.sectional && i !== sec} onClick={() => { setSec(i); setCur(s.start); }}>{s.name}<span className="badge" style={{ background: i === sec ? 'rgba(255,255,255,.25)' : undefined, color: i === sec ? '#fff' : undefined }}>{secCounts[i]}/{s.end - s.start}</span>{paper.sectional && <span className="tiny">{clock(remaining[i])}</span>}</button>)}</div>}
       <div className="cbt-body">
@@ -111,14 +111,15 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               <div className="flex1" />
               {!isChecked ? <button className="btn btn-primary" onClick={check} disabled={sel == null}>Check answer</button> : <button className="btn btn-primary" onClick={() => (cur + 1 < n ? go(cur + 1) : setConfirm(true))}>{cur + 1 < n ? <>Next <ChevronRight size={16} /></> : <>Finish <Send size={15} /></>}</button>}
             </> : <>
-              <button className="btn" onClick={markNext}><Flag size={15} />Mark for review & next</button>
-              <button className="btn" onClick={clear}><Eraser size={15} />Clear response</button>
+              <button className="btn" onClick={markNext}><Flag size={15} />Mark & next</button>
+              <button className="btn" onClick={clear}><Eraser size={15} />Clear</button>
               <div className="flex1" />
               <button className="btn hide-sm" onClick={() => go(cur - 1)} disabled={cur === 0 || (paper.sectional && cur === S.start)}><ChevronLeft size={16} />Previous</button>
               <button className="btn btn-primary" onClick={saveNext}>Save & next <ChevronRight size={16} /></button>
             </>}
           </div>
         </div>
+        {side && <div className="sheet-scrim" onClick={() => setSide(false)} />}
         <aside className={'cbt-side' + (side ? ' open' : '')}>
           <div className="who"><div className="avatar" style={{ background: user.color }}>{user.name[0]}</div><div className="flex1"><div className="bold small">{user.name}</div><div className="tiny muted">{paper.sectional ? S.name : 'All sections'}</div></div><button className="btn btn-ghost btn-icon" style={{ display: side ? 'inline-flex' : 'none' }} onClick={() => setSide(false)} aria-label="Close"><X size={16} /></button></div>
           {!practice && <div className="legend">
@@ -149,7 +150,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
         <div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={() => setConfirm(false)}>Keep working</button>{paper.sectional && sec < paper.sections.length - 1 ? <button className="btn btn-primary" onClick={nextSection}>Next section</button> : <button className="btn btn-primary" onClick={() => submit()}><Send size={15} />Submit</button>}</div>
       </Modal>
       <Modal open={paused} onClose={() => setPaused(false)} title="Test paused"><p className="muted">The timer is stopped. Take a breath.</p><div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn btn-primary" onClick={() => setPaused(false)}><Play size={15} />Resume</button></div></Modal>
-      <style>{`@media (max-width: 900px) { #pal-btn { display: inline-flex !important; } }`}</style>
+      
     </div>
   );
 }

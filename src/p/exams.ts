@@ -4,11 +4,11 @@ export interface Section { name: string; count: number; from: Filter[]; time?: n
 export interface Exam { id: string; name: string; short: string; cat: string; body: string; desc: string; minutes: number; sectional?: boolean; opts?: 4 | 5; sections: Section[]; engine?: boolean; approx?: boolean; note?: string; popular?: boolean; tags?: string[] }
 
 export const CATEGORIES = [
-  { id: 'Banking', icon: 'Landmark', color: '#4f46e5' }, { id: 'Insurance', icon: 'ShieldCheck', color: '#0891b2' }, { id: 'SSC', icon: 'BadgeCheck', color: '#7c3aed' },
-  { id: 'Railways', icon: 'TrainFront', color: '#dc2626' }, { id: 'UPSC & Defence', icon: 'Medal', color: '#b45309' }, { id: 'State PSC', icon: 'Building2', color: '#0d9488' },
-  { id: 'Teaching', icon: 'GraduationCap', color: '#ea580c' }, { id: 'Police', icon: 'Shield', color: '#1d4ed8' }, { id: 'Engineering Entrance', icon: 'Cpu', color: '#2563eb' },
-  { id: 'Medical Entrance', icon: 'Stethoscope', color: '#16a34a' }, { id: 'MBA & Law', icon: 'Briefcase', color: '#9333ea' }, { id: 'University Entrance', icon: 'School', color: '#0284c7' },
-  { id: 'GATE & Engineering', icon: 'Cog', color: '#475569' }, { id: 'B.Tech & Placements', icon: 'Laptop', color: '#0f766e' }, { id: 'Class 10', icon: 'BookMarked', color: '#db2777' }, { id: 'Intermediate (11–12)', icon: 'Library', color: '#c026d3' },
+  { id: 'Banking', icon: 'Landmark', color: '#1E6FD9' }, { id: 'Insurance', icon: 'ShieldCheck', color: '#1E6FD9' }, { id: 'SSC', icon: 'BadgeCheck', color: '#1E6FD9' },
+  { id: 'Railways', icon: 'TrainFront', color: '#1E6FD9' }, { id: 'UPSC & Defence', icon: 'Medal', color: '#1E6FD9' }, { id: 'State PSC', icon: 'Building2', color: '#1E6FD9' },
+  { id: 'Teaching', icon: 'GraduationCap', color: '#1E6FD9' }, { id: 'Police', icon: 'Shield', color: '#1E6FD9' }, { id: 'Engineering Entrance', icon: 'Cpu', color: '#1E6FD9' },
+  { id: 'Medical Entrance', icon: 'Stethoscope', color: '#1E6FD9' }, { id: 'MBA & Law', icon: 'Briefcase', color: '#1E6FD9' }, { id: 'University Entrance', icon: 'School', color: '#1E6FD9' },
+  { id: 'GATE & Engineering', icon: 'Cog', color: '#1E6FD9' }, { id: 'B.Tech & Placements', icon: 'Laptop', color: '#1E6FD9' }, { id: 'Class 10', icon: 'BookMarked', color: '#1E6FD9' }, { id: 'Intermediate (11–12)', icon: 'Library', color: '#1E6FD9' },
 ];
 
 // ---------- filter shorthands ----------

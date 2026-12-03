@@ -10,7 +10,7 @@ export default function Resume() {
   const [tab, setTab] = useState<Tab>('analyze');
   return (
     <div className="stack">
-      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Resume & ATS checker</h1><p>Check how your resume reads to applicant-tracking systems, match it to a job description, get AI rewrites, and build a clean one-page resume PDF.</p></div></div>
+      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Resume & ATS checker</h1><p>ATS score, JD match and a clean resume PDF.</p></div></div>
       <div className="tabs"><button className={tab === 'analyze' ? 'on' : ''} onClick={() => setTab('analyze')}><FileText size={15} />Analyze</button><button className={tab === 'build' ? 'on' : ''} onClick={() => setTab('build')}><LayoutTemplate size={15} />Builder</button></div>
       {tab === 'analyze' ? <Analyze /> : <Builder />}
     </div>
@@ -41,7 +41,7 @@ function Analyze() {
         <div className="card"><div className="card-head"><h3><ClipboardPaste size={18} />Job description (optional)</h3></div><textarea className="input" rows={14} value={jd} onChange={(e) => setJd(e.target.value)} placeholder="Paste the job description to see keyword match and missing skills." /></div>
       </div>
       {res && <>
-        <div className="card"><div className="row wrap" style={{ gap: 28 }}><Ring value={res.score} label={res.score} sub="ATS score" /><div className="flex1" style={{ minWidth: 260 }}><h2>{res.score >= 80 ? 'Strong resume' : res.score >= 60 ? 'Good, with fixable gaps' : 'Needs improvement'}</h2><p className="muted small mt8">Rule-based check of structure, bullet quality, impact, length and {res.jdScore != null ? 'keyword match against your JD' : 'general best practice (add a JD for keyword match)'}. ATS tools differ; use this as a guide.</p>
+        <div className="card"><div className="row wrap" style={{ gap: 28 }}><Ring value={res.score} label={res.score} sub="ATS score" /><div className="flex1" style={{ minWidth: 260 }}><h2>{res.score >= 80 ? 'Strong resume' : res.score >= 60 ? 'Good, with fixable gaps' : 'Needs improvement'}</h2>
           <div className="grid g4 mt16">{[['Words', res.words], ['Bullets', res.bullets], ['Action-verb bullets', `${res.verbBullets}/${res.bullets}`], ['Quantified bullets', `${res.quantified}/${res.bullets}`]].map(([l, v]) => <div key={l as string}><div className="tiny muted bold">{l}</div><div className="bold" style={{ fontSize: 20 }}>{v}</div></div>)}</div></div></div></div>
         <div className="grid g3">
           <div className="card"><div className="card-head"><h3>Sections</h3></div><div className="col" style={{ gap: 6 }}>{res.sections.map((s) => <div key={s.name} className="row small">{s.ok ? <CheckCircle2 size={16} color="var(--ok)" /> : <XCircle size={16} color="var(--bad)" />}{s.name}</div>)}</div></div>
@@ -49,11 +49,11 @@ function Analyze() {
           <div className="card"><div className="card-head"><h3>Checklist</h3></div><ul className="ticks small">{[...res.issues, ...res.tips].slice(0, 9).map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
         <div className="card" style={{ background: 'var(--grad-soft), var(--surface)' }}>
-          <div className="card-head"><h3><Sparkles size={18} color="#d946ef" />AI analysis & bullet rewrites</h3><span className="tiny muted">{providerLabel()}</span></div>
-          <div className="note small"><ShieldCheck size={16} /><div>Privacy: your resume text is sent to the AI provider <b>only when you click “AI analyze”</b>. Remove your phone number or address first if you prefer.</div></div>
+          <div className="card-head"><h3><Sparkles size={18} color="#FF8A00" />AI analysis & bullet rewrites</h3><span className="tiny muted">{providerLabel()}</span></div>
+          <div className="note small"><ShieldCheck size={16} /><div>Your resume is sent to the AI only when you click “AI analyze”.</div></div>
           <button className="btn btn-primary mt12" onClick={aiAnalyze} disabled={aiBusy}><Wand2 size={16} />{aiBusy ? 'Analyzing…' : 'AI analyze'}</button>
           {aiBusy && <Spinner label="Reading your resume (10–60 s)…" />}{aiErr && <Note kind="bad" style={{ marginTop: 10 }}>{aiErr} The rule-based report above is still valid.</Note>}
-          {ai && <div className="mt16 fade"><p>{ai.summary}</p><div className="grid g2 mt12"><div><div className="small bold" style={{ color: 'var(--ok)' }}>Strengths</div><ul className="ticks small">{ai.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div><div><div className="small bold" style={{ color: '#b45309' }}>Gaps</div><ul className="ticks small">{ai.gaps.map((s) => <li key={s}>{s}</li>)}</ul></div></div>
+          {ai && <div className="mt16 fade"><p>{ai.summary}</p><div className="grid g2 mt12"><div><div className="small bold" style={{ color: 'var(--ok)' }}>Strengths</div><ul className="ticks small">{ai.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div><div><div className="small bold" style={{ color: '#1E6FD9' }}>Gaps</div><ul className="ticks small">{ai.gaps.map((s) => <li key={s}>{s}</li>)}</ul></div></div>
             {ai.rewrites.length > 0 && <><div className="bold small mt16 mb8">Suggested rewrites</div><div className="col" style={{ gap: 10 }}>{ai.rewrites.map((r, i) => <div key={i} className="method" style={{ marginTop: 0 }}><div className="small" style={{ color: 'var(--muted)', textDecoration: 'line-through' }}>{r.before}</div><div className="small bold mt8">{r.after}</div></div>)}</div><p className="tiny muted mt8">Replace any [placeholders] with your real numbers. Only claim what you actually did.</p></>}
             {ai.missing_keywords.length > 0 && <div className="row wrap mt12" style={{ gap: 4 }}><span className="tiny bold muted">AI-SUGGESTED KEYWORDS:</span>{ai.missing_keywords.map((k) => <span key={k} className="badge">{k}</span>)}</div>}
           </div>}
@@ -68,7 +68,7 @@ interface RD { name: string; title: string; email: string; phone: string; locati
 const EMPTY: RD = { name: '', title: '', email: '', phone: '', location: '', links: '', summary: '', skills: '', exp: [{ role: '', org: '', dates: '', bullets: '' }], projects: [{ role: '', org: '', dates: '', bullets: '' }], edu: [{ role: '', org: '', dates: '', bullets: '' }], certs: '', template: 'modern' };
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 function html(d: RD): string {
-  const accent = d.template === 'classic' ? '#111' : d.template === 'compact' ? '#0f766e' : '#4f46e5';
+  const accent = d.template === 'classic' ? '#111' : d.template === 'compact' ? '#1E6FD9' : '#1E6FD9';
   const sec = (t: string, body: string) => (body.trim() ? `<section><h2>${t}</h2>${body}</section>` : '');
   const items = (arr: Exp[]) => arr.filter((e) => e.role || e.org).map((e) => `<div class="it"><div class="h"><b>${esc(e.role)}</b>${e.org ? ` · ${esc(e.org)}` : ''}<span>${esc(e.dates)}</span></div>${e.bullets.trim() ? `<ul>${e.bullets.split('\n').filter((b) => b.trim()).map((b) => `<li>${esc(b.replace(/^[•\-*]\s*/, ''))}</li>`).join('')}</ul>` : ''}</div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(d.name || 'Resume')}</title><style>
@@ -89,14 +89,14 @@ function Builder() {
   return (
     <div className="grid g2" style={{ alignItems: 'start' }}>
       <div className="stack">
-        <div className="card"><div className="card-head"><h3>Template</h3></div><div className="seg">{(['modern', 'classic', 'compact'] as const).map((t) => <button key={t} className={d.template === t ? 'on' : ''} onClick={() => up({ template: t })}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div><p className="tiny muted mt8">All templates are single-column and ATS-friendly.</p></div>
+        <div className="card"><div className="card-head"><h3>Template</h3></div><div className="seg">{(['modern', 'classic', 'compact'] as const).map((t) => <button key={t} className={d.template === t ? 'on' : ''} onClick={() => up({ template: t })}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div></div>
         <div className="card"><div className="card-head"><h3>Basics</h3></div><div className="grid g2" style={{ gap: 8 }}>{(['name', 'title', 'email', 'phone', 'location', 'links'] as const).map((k) => <input key={k} className="input" placeholder={{ name: 'Full name', title: 'Headline e.g. Full-Stack Developer', email: 'Email', phone: 'Phone', location: 'City', links: 'LinkedIn / GitHub' }[k]} value={d[k]} onChange={(e) => up({ [k]: e.target.value })} />)}</div><textarea className="input mt8" rows={3} placeholder="Summary: 2–3 lines on who you are, years of experience, key strengths" value={d.summary} onChange={(e) => up({ summary: e.target.value })} style={{ minHeight: 70 }} /><input className="input mt8" placeholder="Skills, comma separated" value={d.skills} onChange={(e) => up({ skills: e.target.value })} /></div>
         <div className="card"><div className="card-head"><h3>Experience</h3></div>{list('exp', ['Role', 'Company', 'Dates', 'One achievement per line — start with a verb, add numbers'])}</div>
         <div className="card"><div className="card-head"><h3>Projects</h3></div>{list('projects', ['Project', 'Tech / link', 'Dates', 'What you built and the result'])}</div>
         <div className="card"><div className="card-head"><h3>Education</h3></div>{list('edu', ['Degree', 'Institution', 'Years', 'CGPA / highlights (optional)'])}</div>
         <div className="card"><div className="card-head"><h3>Certifications & achievements</h3></div><textarea className="input" rows={3} placeholder="One per line" value={d.certs} onChange={(e) => up({ certs: e.target.value })} style={{ minHeight: 70 }} /></div>
       </div>
-      <div className="card" style={{ position: 'sticky', top: 80 }}><div className="card-head"><h3>Preview</h3><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { if (confirm('Clear the builder?')) setD(EMPTY); }}>Clear</button><button className="btn btn-primary btn-sm" onClick={exportPdf}><Download size={14} />Export PDF</button></div></div><iframe title="Resume preview" srcDoc={html(d)} style={{ width: '100%', height: '72vh', border: '1px solid var(--border)', borderRadius: 12, background: '#fff' }} /><p className="tiny muted mt8">Export opens your browser's print dialog — choose “Save as PDF”. Your data is saved on this device only.</p></div>
+      <div className="card" style={{ position: 'sticky', top: 80 }}><div className="card-head"><h3>Preview</h3><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { if (confirm('Clear the builder?')) setD(EMPTY); }}>Clear</button><button className="btn btn-primary btn-sm" onClick={exportPdf}><Download size={14} />Export PDF</button></div></div><iframe title="Resume preview" srcDoc={html(d)} style={{ width: '100%', height: '72vh', border: '1px solid var(--border)', borderRadius: 12, background: '#fff' }} /><p className="tiny muted mt8">Choose “Save as PDF” in the print dialog.</p></div>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export default function Writing() {
   }
   return (
     <div className="stack">
-      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Writing practice</h1><p>Descriptive-paper practice for bank mains, SSC, state exams and placements. Write against the clock, then get AI feedback on grammar, structure and content.</p></div></div>
+      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Writing practice</h1><p>Write against the clock. Get AI feedback.</p></div></div>
       <div className="row wrap" style={{ gap: 8 }}>{types.map((t) => <span key={t} className={'chip' + (t === type ? ' on' : '')} onClick={() => { setType(t); setPi(0); setFb(null); }}>{t}</span>)}</div>
       <div className="grid g3" style={{ alignItems: 'start' }}>
         <div className="card span2">
@@ -45,7 +45,7 @@ export default function Writing() {
       </div>
       {fb && <div className="card fade" style={{ background: 'var(--grad-soft), var(--surface)' }}>
         <div className="row wrap" style={{ gap: 20 }}><div className="kpi"><div><div className="v grad-text" style={{ fontSize: 40 }}>{fb.score}/10</div><div className="l">AI score</div></div></div><p className="flex1" style={{ minWidth: 240 }}>{fb.summary}</p></div>
-        <div className="grid g2 mt16"><div><div className="bold small mb8" style={{ color: 'var(--ok)' }}><CheckCircle2 size={14} /> Strengths</div><ul className="ticks small">{fb.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div><div><div className="bold small mb8" style={{ color: '#b45309' }}><AlertTriangle size={14} /> Improve</div><ul className="ticks small">{fb.improvements.map((s) => <li key={s}>{s}</li>)}</ul></div></div>
+        <div className="grid g2 mt16"><div><div className="bold small mb8" style={{ color: 'var(--ok)' }}><CheckCircle2 size={14} /> Strengths</div><ul className="ticks small">{fb.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div><div><div className="bold small mb8" style={{ color: '#1E6FD9' }}><AlertTriangle size={14} /> Improve</div><ul className="ticks small">{fb.improvements.map((s) => <li key={s}>{s}</li>)}</ul></div></div>
         {fb.fixes.length > 0 && <><div className="bold small mt16 mb8">Corrections</div><div className="col" style={{ gap: 6 }}>{fb.fixes.map((f, i) => <div key={i} className="small row wrap"><s style={{ color: 'var(--bad)' }}>{f.original}</s>→<b style={{ color: 'var(--ok)' }}>{f.corrected}</b></div>)}</div></>}
         {fb.improved_opening && <div className="method mt16"><div className="tiny bold muted">STRONGER OPENING</div><div className="small mt8">{fb.improved_opening}</div></div>}
       </div>}

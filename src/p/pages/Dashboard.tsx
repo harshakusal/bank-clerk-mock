@@ -31,9 +31,9 @@ export default function Dashboard() {
       <div className="hero">
         <div className="row between wrap" style={{ gap: 24, alignItems: 'center' }}>
           <div className="flex1" style={{ minWidth: 260 }}>
-            <div className="small" style={{ opacity: .85, fontWeight: 600 }}>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+            <div className="small muted" style={{ fontWeight: 500 }}>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
             <h1 className="mt8">{greet}, {user.name.split(' ')[0]}</h1>
-            <p className="muted mt8" style={{ maxWidth: 520 }}>{today === 0 ? 'Start today with a quick 10-question test or continue a topic in Learn → Practice → Conquer.' : today >= goal ? `Daily goal reached — ${today} tests today. Keep going, there is no limit.` : `${today} of ${goal} tests done today. ${goal - today} to go.`}</p>
+            <p className="muted mt8" style={{ maxWidth: 520 }}>{today >= goal ? 'Daily goal reached. Keep going!' : `${today} of ${goal} tests today`}</p>
             <div className="row wrap mt16">
               <button className="btn btn-white" onClick={() => launch(quickSpec('Quick 10 · Mixed aptitude', [{ subject: 'quant' }, { subject: 'reasoning' }, { subject: 'english' }], 10, 'Moderate', 10))}><Zap size={16} />Quick 10-Q test</button>
               <a className="btn" href="#/build"><Play size={16} />Custom test</a>
@@ -41,19 +41,19 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="row" style={{ gap: 18 }}>
-            <div className="glass" style={{ textAlign: 'center', minWidth: 120 }}><Ring value={(today / goal) * 100} size={104} stroke={10} color="#fff" label={<span style={{ color: '#fff', fontSize: 24 }}>{today}/{goal}</span>} sub={<span style={{ color: 'rgba(255,255,255,.8)' }}>today</span>} /></div>
+            <div className="glass" style={{ textAlign: 'center', minWidth: 120 }}><Ring value={(today / goal) * 100} size={104} stroke={10} label={<span style={{ fontSize: 22 }}>{today}/{goal}</span>} sub="today" /></div>
             <div className="col">
-              <div className="glass row"><Flame size={22} /><div><div className="bold" style={{ fontSize: 20 }}>{st.current} day{st.current === 1 ? '' : 's'}</div><div className="tiny" style={{ opacity: .8 }}>streak · best {st.best}</div></div></div>
-              <div className="glass row"><Trophy size={22} /><div><div className="bold" style={{ fontSize: 20 }}>{mastered}</div><div className="tiny" style={{ opacity: .8 }}>topics conquered</div></div></div>
+              <div className="glass row"><Flame size={22} /><div><div className="bold" style={{ fontSize: 20 }}>{st.current} day{st.current === 1 ? '' : 's'}</div><div className="tiny muted">streak · best {st.best}</div></div></div>
+              <div className="glass row"><Trophy size={22} /><div><div className="bold" style={{ fontSize: 20 }}>{mastered}</div><div className="tiny muted">topics conquered</div></div></div>
             </div>
           </div>
         </div>
       </div>
 
-      {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#6366f1" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}
+      {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#1E6FD9" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}
 
       <div className="grid g4">
-        {[[<Target key="t" />, '#6366f1', sums.length, 'Tests taken'], [<TrendingUp key="u" />, '#10b981', sums.length ? acc.toFixed(1) + '%' : '—', 'Avg accuracy'], [<BookOpenCheck key="b" />, '#f59e0b', totalQ, 'Questions solved'], [<Clock key="c" />, '#0ea5e9', fmtTime(sums.reduce((a, s) => a + s.timeSec, 0)), 'Time practised']].map(([ic, c, v, l]) => (
+        {[[<Target key="t" />, '#1E6FD9', sums.length, 'Tests taken'], [<TrendingUp key="u" />, '#1E6FD9', sums.length ? acc.toFixed(1) + '%' : '—', 'Avg accuracy'], [<BookOpenCheck key="b" />, '#FF8A00', totalQ, 'Questions solved'], [<Clock key="c" />, '#1E6FD9', fmtTime(sums.reduce((a, s) => a + s.timeSec, 0)), 'Time practised']].map(([ic, c, v, l]) => (
           <div key={l as string} className="card kpi"><div className="icon-tile" style={{ background: `color-mix(in srgb, ${c} 14%, transparent)`, color: c as string }}>{ic}</div><div><div className="v">{v}</div><div className="l">{l}</div></div></div>
         ))}
       </div>
@@ -103,7 +103,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid g3">
-        {[['tutor', <Mic key="m" />, '#ef4444', 'AI English Tutor', `${(skills.speaking || []).length} speaking sessions`], ['skills/typing', <Keyboard key="k" />, '#14b8a6', 'Typing test', (skills.typing || []).length ? `Best ${Math.max(...(skills.typing || []).map((x) => x.score))} WPM` : 'Not tried yet'], ['resume', <FileText key="f" />, '#3b82f6', 'Resume ATS check', 'Match your resume to a JD']].map(([to, ic, c, t, d]) => (
+        {[['tutor', <Mic key="m" />, '#1E6FD9', 'AI English Tutor', `${(skills.speaking || []).length} speaking sessions`], ['skills/typing', <Keyboard key="k" />, '#1E6FD9', 'Typing test', (skills.typing || []).length ? `Best ${Math.max(...(skills.typing || []).map((x) => x.score))} WPM` : 'Not tried yet'], ['resume', <FileText key="f" />, '#1E6FD9', 'Resume ATS check', 'Match your resume to a JD']].map(([to, ic, c, t, d]) => (
           <a key={to as string} href={'#/' + to} className="card hover row" style={{ color: 'inherit' }}><div className="icon-tile" style={{ background: `color-mix(in srgb, ${c} 14%, transparent)`, color: c as string }}>{ic}</div><div className="flex1"><div className="bold">{t}</div><div className="small muted">{d}</div></div><ChevronRight size={18} className="muted" /></a>
         ))}
       </div>

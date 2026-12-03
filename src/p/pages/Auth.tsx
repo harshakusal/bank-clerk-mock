@@ -22,13 +22,13 @@ export default function AuthPage({ mode, onDone }: { mode: 'login' | 'register';
             {['Unlimited custom mock tests every day', 'Topic-wise Learn → Practice → Conquer', 'Detailed reports with a personal study plan', 'AI English tutor, typing tests & resume checker'].map((t) => <li key={t} className="row"><CheckCircle2 size={18} />{t}</li>)}
           </ul>
         </div>
-        <div className="glass small row" style={{ position: 'relative', zIndex: 1 }}><ShieldCheck size={18} />Accounts are stored only on this device with a hashed password. Nothing is uploaded.</div>
+        <div className="small row" style={{ opacity: .9 }}><ShieldCheck size={18} />Stored privately on this device.</div>
       </div>
       <div className="auth-form">
         <div className="auth-card fade">
           <a href="#/" className="brand" style={{ padding: 0, marginBottom: 22 }}><span className="brand-mark"><GraduationCap size={20} /></span>{APP_NAME}</a>
           <h2>{mode === 'register' ? 'Create your free account' : 'Welcome back'}</h2>
-          <p className="muted mt8">{mode === 'register' ? 'Takes 10 seconds. Several people can have separate profiles on one device.' : 'Log in to continue your preparation.'}</p>
+          <p className="muted mt8">{mode === 'register' ? 'Free. Takes 10 seconds.' : 'Log in to continue.'}</p>
           <form className="col mt24" style={{ gap: 14 }} onSubmit={submit}>
             {mode === 'register' && <label className="field">Full name<div style={{ position: 'relative' }}><UserIcon size={16} style={{ position: 'absolute', left: 12, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ paddingLeft: 36 }} name="name" placeholder="e.g. Harsha" required autoComplete="name" /></div></label>}
             <label className="field">Email<div style={{ position: 'relative' }}><Mail size={16} style={{ position: 'absolute', left: 12, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ paddingLeft: 36 }} name="email" type="email" placeholder="you@example.com" required autoComplete="email" /></div></label>

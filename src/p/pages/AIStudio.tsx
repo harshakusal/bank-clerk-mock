@@ -33,10 +33,10 @@ export default function AIStudio() {
   return (
     <div className="stack">
       {(busy || lb) && <div className="modal-bg"><div className="modal" style={{ maxWidth: 380, textAlign: 'center' }}><Spinner label={busy ? 'AI is writing your questions…' : 'Building test…'} /><p className="tiny muted">The free AI can take 10–60 seconds.</p></div></div>}
-      <div className="hero"><div className="row wrap between" style={{ gap: 20 }}><div><div className="row"><Sparkles size={22} /><span className="bold small" style={{ opacity: .9 }}>AI STUDIO</span></div><h1 className="mt8">Type any topic. Get a test.</h1><p className="muted mt8" style={{ maxWidth: 560 }}>Generate a fresh quiz on anything — a chapter, an exam, an interview subject — or ask the AI doubt-solver. If the AI is busy, use the verified built-in bank with one click.</p></div><div className="glass small"><div className="bold">Provider</div><div style={{ opacity: .85 }}>{providerLabel()}</div><a href="#/settings" className="tiny" style={{ color: '#fff', textDecoration: 'underline' }}>Change in Settings</a></div></div></div>
-      <div className="grid g3" style={{ alignItems: 'start' }}>
-        <div className="card span2">
-          <div className="card-head"><h3><Wand2 size={18} color="#d946ef" />Prompt-to-test</h3></div>
+      <div className="hero"><div className="row wrap between" style={{ gap: 20 }}><div><div className="row"><Sparkles size={22} /><span className="bold small" style={{ opacity: .9 }}>AI STUDIO</span></div><h1 className="mt8">Type any topic. Get a test.</h1></div><div className="glass small"><div className="bold">Provider</div><div className="muted">{providerLabel()}</div><a href="#/settings" className="tiny" style={{ textDecoration: 'underline' }}>Change in Settings</a></div></div></div>
+      <div>
+        <div className="card">
+          <div className="card-head"><h3><Wand2 size={18} color="#FF8A00" />Prompt-to-test</h3></div>
           <textarea className="input" rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="e.g. 15 hard questions on Time & Work with pipes and cisterns, SSC CGL level" />
           <div className="row wrap mt8" style={{ gap: 6 }}>{IDEAS.map((i) => <span key={i} className="chip" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setPrompt(i)}>{i}</span>)}</div>
           <div className="grid g3 mt16">
@@ -46,9 +46,9 @@ export default function AIStudio() {
           </div>
           {err && <Note kind="warn" style={{ marginTop: 14 }}>{err}</Note>}
           <div className="row wrap mt16"><button className="btn btn-primary btn-lg" onClick={generate} disabled={busy}><Sparkles size={17} />Generate with AI</button>{fb.length > 0 && <button className="btn btn-lg" onClick={fallback}><BookOpenCheck size={17} />Use verified bank ({fb.map((f) => f.topics?.[0]).slice(0, 3).join(', ')})</button>}</div>
-          <div className="row tiny muted mt12"><AlertTriangle size={13} />AI questions are checked for format (4 distinct options, one answer) but the facts are not independently verified. Built-in bank questions are verified by code.</div>
+          <div className="row tiny muted mt12"><AlertTriangle size={13} />AI questions are not fact-checked. Bank questions are verified.</div>
         </div>
-        <div className="card"><div className="card-head"><h3><Info size={18} />How it works</h3></div><ul className="ticks small"><li>Default AI: <b>Pollinations</b> — free, no key, best-effort; may be slow or rate-limited at busy times.</li><li>Add your own OpenAI or Gemini key in <a href="#/settings">Settings</a> for faster, more reliable results. The key stays in this browser only.</li><li>Only your prompt is sent — never your account or history.</li><li>If the AI fails, we fall back to the built-in generators matched to your words.</li></ul>{fb.length > 0 && <><div className="divider" /><div className="tiny muted bold mb8">MATCHED BUILT-IN TOPICS</div><div className="row wrap" style={{ gap: 6 }}>{fb.map((f) => <span key={f.subject + f.topics} className="badge">{subjectName(f.subject)} › {f.topics?.[0]}</span>)}</div></>}</div>
+        
       </div>
       <Doubts />
     </div>

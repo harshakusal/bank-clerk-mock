@@ -50,7 +50,7 @@ export default function Builder({ examId, preset }: { examId: string; preset: UR
   return (
     <div>
       {busy && <div className="modal-bg"><div className="modal" style={{ maxWidth: 340 }}><Spinner label="Building your test…" /></div></div>}
-      <div className="page-head"><div><h1>Custom test builder</h1><p>Full control: choose an exam pattern or build from any subject, topic and subtopic. Set count, difficulty, timer and marking. No daily limit.</p></div></div>
+      <div className="page-head"><div><h1>Custom test builder</h1><p>Pick topics, difficulty, time and marking.</p></div></div>
       <div className="grid g3" style={{ alignItems: 'start' }}>
         <div className="span2 stack">
           <div className="card">
@@ -77,7 +77,7 @@ export default function Builder({ examId, preset }: { examId: string; preset: UR
                     <Tile icon={info.icon} color={info.color} size={32} /><div className="flex1"><div className="bold small">{info.name}</div><div className="tiny muted">{sel.length ? `${sel.length} of ${tree[s]?.length} topics` : `All ${tree[s]?.length} topics`}</div></div>{isOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                   </button>
                   {isOpen && <div style={{ padding: 12 }}>
-                    <div className="row mb8"><button className="btn btn-sm btn-ghost" onClick={() => setTopics((x) => ({ ...x, [s]: [] }))}>All topics</button><span className="tiny muted">Tap topics to narrow down; expand a topic to pick subtopics.</span></div>
+                    <div className="row mb8"><button className="btn btn-sm btn-ghost" onClick={() => setTopics((x) => ({ ...x, [s]: [] }))}>All topics</button></div>
                     <div className="col" style={{ gap: 6 }}>{(tree[s] || []).map((t) => { const k = `${s}/${t.topic}`; const on = sel.includes(t.topic); return (
                       <div key={t.topic}>
                         <div className="row" style={{ gap: 8 }}>
@@ -123,7 +123,7 @@ export default function Builder({ examId, preset }: { examId: string; preset: UR
             <div><div className="tiny muted bold">LEVEL</div><div className="bold" style={{ fontSize: 22 }}>{level}</div></div>
           </div>
           {short.length > 0 && <Note kind="warn" style={{ marginTop: 14 }}>{short.map(({ s, a }) => `${s.name}: only ${a.curated} unique questions available`).join('; ')}. The test will include what is available.</Note>}
-          {!ex && <p className="tiny muted mt12 row"><Info size={13} />Unseen questions are preferred automatically.</p>}
+          
           <button className="btn btn-primary btn-lg mt16" style={{ width: '100%' }} disabled={!totalQ || busy} onClick={start}><Play size={17} />Start test</button>
         </div>
       </div>

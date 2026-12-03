@@ -54,7 +54,7 @@ export default function ExamPage({ id }: { id: string }) {
         <div className="card"><div className="card-head"><h3>Learn the syllabus</h3></div><div className="row wrap">{subjects.map((s) => <a key={s} className="chip" href={'#/learn/' + s}>{subjectName(s)}</a>)}</div></div>
         <div className="card"><div className="card-head"><h3><TrendingUp size={18} />Your attempts</h3></div>{past.length ? <div className="col" style={{ gap: 4 }}>{past.slice(0, 5).map((p) => <a key={p.id} href={'#/report/' + p.id} className="row between small" style={{ color: 'inherit', padding: '6px 0' }}><span>{new Date(p.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {p.level}</span><span className="row"><b className="mono">{p.score}/{p.max}</b><span className={'badge ' + accBadge(p.accuracy)}>{p.accuracy}%</span></span></a>)}</div> : <p className="small muted">No attempts yet — your scores and trend will show here.</p>}</div>
       </div>
-      <div className="row small muted"><Info size={14} />Questions are generated fresh each time from verified generators and a curated bank, so you can take this mock as many times as you like.</div>
+      
     </div>
   );
 }

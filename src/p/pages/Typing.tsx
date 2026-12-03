@@ -32,7 +32,7 @@ export default function Typing() {
   const win = 260; const from = Math.max(0, typed.length - 80);
   return (
     <div className="stack">
-      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Typing tutor & test</h1><p>Practise drills, then take timed tests with live WPM and accuracy. Modes approximate SSC and court typing tests (patterns can change — check the official notice).</p></div></div>
+      <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Typing tutor & test</h1><p>Drills and timed tests with live WPM.</p></div></div>
       <div className="tabs"><button className={tab === 'test' ? 'on' : ''} onClick={() => setTab('test')}><Timer size={15} />Typing test</button><button className={tab === 'drills' ? 'on' : ''} onClick={() => setTab('drills')}><Keyboard size={15} />Tutor drills</button></div>
       <div className="card">
         <div className="row wrap" style={{ gap: 8 }}>{tab === 'test' ? MODES.map((m) => <span key={m.id} className={'chip' + (mode.id === m.id ? ' on' : '')} onClick={() => setMode(m)}>{m.name}</span>) : DRILLS.map((d, i) => <span key={d.title} className={'chip' + (drill === i ? ' on' : '')} onClick={() => setDrill(i)}>{d.title}</span>)}{tab === 'test' && <select className="select" style={{ width: 'auto', marginLeft: 'auto' }} value={ti} onChange={(e) => setTi(+e.target.value)}>{TYPING_TEXTS.map((t, i) => <option key={t.title} value={i}>Passage: {t.title}</option>)}</select>}</div>
@@ -51,7 +51,7 @@ export default function Typing() {
         {done && <div className="note ok mt16"><Trophy size={16} /><div><b>Result:</b> {net} net WPM ({gross} gross), {acc}% accuracy, {errors} errors, {keys} key depressions in {clock(elapsed)}.{tab === 'test' && !('keys' in mode) ? (net >= mode.target ? ` ✓ Meets the ${mode.target} WPM practice target.` : ` Target: ${mode.target} WPM — keep practising.`) : ''}{'keys' in mode && tab === 'test' ? (keys >= mode.target ? ' ✓ Reached 2000 key depressions.' : ` ${mode.target - keys} key depressions short of 2000.`) : ''}</div></div>}
       </div>
       <div className="card"><div className="card-head"><h3>Your progress</h3><span className="small muted">{hist.length} sessions{hist.length ? ` · best ${Math.max(...hist.map((h) => h.score))} WPM` : ''}</span></div>
-        {hist.length ? <ChartBox height={220} config={{ type: 'line', data: { labels: hist.slice(-25).map((h) => new Date(h.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })), datasets: [{ label: 'Net WPM', data: hist.slice(-25).map((h) => h.score), borderColor: '#14b8a6', backgroundColor: 'rgba(20,184,166,.15)', fill: true, tension: 0.35 }, { label: 'Accuracy %', data: hist.slice(-25).map((h) => Number(h.detail?.acc ?? 0)), borderColor: '#8b5cf6', tension: 0.35 }] } }} /> : <p className="small muted">Finish a test to start your progress chart.</p>}
+        {hist.length ? <ChartBox height={220} config={{ type: 'line', data: { labels: hist.slice(-25).map((h) => new Date(h.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })), datasets: [{ label: 'Net WPM', data: hist.slice(-25).map((h) => h.score), borderColor: '#1E6FD9', backgroundColor: 'rgba(30,111,217,.10)', fill: true, tension: 0.35 }, { label: 'Accuracy %', data: hist.slice(-25).map((h) => Number(h.detail?.acc ?? 0)), borderColor: '#5B9BEA', tension: 0.35 }] } }} /> : <p className="small muted">Finish a test to start your progress chart.</p>}
       </div>
     </div>
   );

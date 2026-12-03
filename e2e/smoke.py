@@ -1,7 +1,7 @@
 import sys, time, re
 from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173/'
-OUT = '/workspace/exam-platform-shots/'
+OUT = sys.argv[2] if len(sys.argv) > 2 else '/workspace/exam-platform-shots-v2/'
 errors = []
 def shot(page, name, full=False):
     page.wait_for_timeout(700); page.screenshot(path=OUT + name + '.png', full_page=full); print('shot', name)
@@ -12,7 +12,7 @@ with sync_playwright() as p:
     page.on('console', lambda m: errors.append(f'{m.type}: {m.text}') if m.type == 'error' else None)
     page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e)))
     page.goto(BASE); page.wait_for_selector('text=Start free'); shot(page, '01-landing', True)
-    page.click('text=Create free account >> nth=0'); page.wait_for_selector('input[name=name]')
+    page.click('text=Sign up free >> nth=0'); page.wait_for_selector('input[name=name]')
     page.fill('input[name=name]', 'Harsha Test'); page.fill('input[name=email]', 'harsha@test.dev'); page.fill('input[name=password]', 'secret123')
     shot(page, '02-register')
     page.click('button:has-text("Create account")'); page.wait_for_selector('text=Quick 10-Q test'); shot(page, '03-dashboard-empty', True)
