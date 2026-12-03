@@ -58,7 +58,7 @@ export default function Instructions({ paper, user, onStart, onCancel, askName }
       </div>
       <footer className="inst-foot">
         {page === 0 ? <><button className="btn" onClick={onCancel}>Cancel</button><div className="flex1" /><button className="btn btn-primary" onClick={() => setPage(1)}>Next <ChevronRight size={16} /></button></>
-          : <><button className="btn" onClick={() => setPage(0)}><ChevronLeft size={16} />Previous</button><div className="flex1" /><button className="btn btn-primary" disabled={!agree || (askName && !name.trim())} onClick={() => onStart(name.trim() || undefined)}>I am ready to begin</button></>}
+          : <><button className="btn" onClick={() => setPage(0)}><ChevronLeft size={16} />Previous</button><div className="flex1" /><button className="btn btn-primary" disabled={!agree || (askName && !name.trim())} onClick={() => onStart(askName ? name.trim() || undefined : undefined)}>I am ready to begin</button></>}
       </footer>
     </div>
   );

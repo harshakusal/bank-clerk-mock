@@ -60,7 +60,8 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   useEffect(() => { const f = (e: BeforeUnloadEvent) => { if (!done.current) { e.preventDefault(); } }; addEventListener('beforeunload', f); return () => removeEventListener('beforeunload', f); }, []);
 
   const status = (i: number): St => { const a = answers[i] != null; return marked[i] ? (a ? 'am' : 'mk') : a ? 'an' : visited[i] ? 'na' : 'nv'; };
-  const go = (i: number) => { if (i < 0 || i >= n) return; const s = secOf(i); if (paper.sectional && s !== sec) return; setCur(i); setSide(false); };
+  const go = (i: number) => { if (i < 0 || i >= n) return; const s = secOf(i); if (paper.sectional && s !== sec) return; setCur(i); if (s !== sec) setSec(s); setSide(false); };
+  useEffect(() => { document.querySelector('.cbt-secs .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, [sec]);
   const commit = (val: number | null) => setAnswers((a) => a.map((x, i) => (i === cur ? val : x)));
   const next = () => { if (cur + 1 < (paper.sectional ? S.end : n)) go(cur + 1); else if (!paper.sectional && cur + 1 >= n) setConfirm(true); else if (paper.sectional && sec < paper.sections.length - 1) setConfirm(true); };
   const saveNext = () => { commit(sel); next(); };
