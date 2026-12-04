@@ -18,8 +18,8 @@ async function call<T>(path: string, key: string): Promise<T> {
 }
 function useData<T>(path: string, key: string, onAuth: () => void, every = 0): { d: T | null; err: string; busy: boolean; reload: () => void } {
   const [d, setD] = useState<T | null>(null); const [err, setErr] = useState(''); const [busy, setBusy] = useState(true); const [n, setN] = useState(0);
-  useEffect(() => { let on = true; setBusy(true); call<T>(path, key).then((x) => { if (on) { setD(x); setErr(''); } }).catch((e) => { if (e instanceof AuthErr) onAuth(); else if (on) setErr((e as Error).message === 'Failed to fetch' ? 'Cannot reach the server.' : (e as Error).message); }).finally(() => on && setBusy(false)); return () => { on = false; }; }, [path, key, n]); // eslint-disable-line
-  useEffect(() => { if (!every) return; const t = setInterval(() => setN((x) => x + 1), every); return () => clearInterval(t); }, [every]);
+  useEffect(() => { if (!key || !path) { setBusy(false); return; } let on = true; setBusy(true); call<T>(path, key).then((x) => { if (on) { setD(x); setErr(''); } }).catch((e) => { if (e instanceof AuthErr) onAuth(); else if (on) setErr((e as Error).message === 'Failed to fetch' ? 'Cannot reach the server.' : (e as Error).message); }).finally(() => on && setBusy(false)); return () => { on = false; }; }, [path, key, n]); // eslint-disable-line
+  useEffect(() => { if (!every || !key) return; const t = setInterval(() => setN((x) => x + 1), every); return () => clearInterval(t); }, [every, key]);
   return { d, err, busy, reload: () => setN((x) => x + 1) };
 }
 
@@ -27,6 +27,8 @@ export default function Admin({ path }: { path: string[] }) {
   const [key, setKey] = useState(() => localStorage.getItem(KEYK) || ''); const [input, setInput] = useState(''); const [bad, setBad] = useState(''); const [checking, setChecking] = useState(false);
   useEffect(() => { document.title = 'PrepNova Admin'; }, []);
   const out = useCallback(() => { localStorage.removeItem(KEYK); setKey(''); setBad('That password did not work.'); }, []);
+  const tab = path[1] || 'overview'; const TABS: [string, string][] = [['overview', 'Overview'], ['users', 'Users'], ['exams', 'Exams'], ['results', 'Results'], ['export', 'Export']];
+  const live = useData<{ live: { count: number } }>(key ? '/admin/overview?range=today' : '', key, out, 30000);
   async function login(e: React.FormEvent) { e.preventDefault(); const k = input.trim(); if (!k) return; setChecking(true); setBad(''); try { await call('/admin/ping', k); localStorage.setItem(KEYK, k); setKey(k); setInput(''); } catch (x) { setBad(x instanceof AuthErr ? 'Wrong password.' : (x as Error).message || 'Could not reach the server.'); } finally { setChecking(false); } }
   if (!key) return (
     <div className="ad-login"><form className="ad-card ad-login-card" onSubmit={login}>
@@ -35,8 +37,6 @@ export default function Admin({ path }: { path: string[] }) {
       {bad && <div className="ad-err" role="alert">{bad}</div>}
       <button className="ad-btn ad-primary" disabled={checking || !input.trim()}>{checking ? 'Checking…' : 'Open dashboard'}</button>
     </form></div>);
-  const tab = path[1] || 'overview'; const TABS: [string, string][] = [['overview', 'Overview'], ['users', 'Users'], ['exams', 'Exams'], ['results', 'Results'], ['export', 'Export']];
-  const live = useData<{ live: { count: number } }>('/admin/overview?range=today', key, out, 30000);
   const active = tab === 'user' ? 'users' : tab === 'exam' ? 'exams' : tab;
   return (
     <div className="ad">
