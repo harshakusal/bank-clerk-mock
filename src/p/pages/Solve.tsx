@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { readText } from '../ocr';
+import { track } from '../track';
 import { Wand2, AlertTriangle, Info, CheckCircle2, Eraser, Lightbulb, WifiOff, Camera, ScanText } from 'lucide-react';
 import { chat, extractJSON, providerLabel } from '../ai';
 import Ways from '../ui/Ways';
@@ -33,6 +34,7 @@ export default function Solve({ initial = '' }: { initial?: string }) {
   async function solve() {
     const p = text.trim(); if (p.length < 8) { setErr({ msg: 'Type or paste the full question first (with options if it has them).' }); return; }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { setErr({ msg: 'You are offline. "Solve my problem" needs the internet because the AI runs online. Meanwhile, every question in Learn and in your reports already shows several ways to solve it, offline.', off: true }); return; }
+    track('solve_use', { src: ocr?.done ? 'photo' : 'text' });
     setBusy(true); setErr(null); setRes(null);
     try {
       const raw = await chat([{ role: 'system', content: SYS }, { role: 'user', content: p.slice(0, 3000) }], { json: true, timeoutMs: 60000, retries: 1, temperature: 0.2 });

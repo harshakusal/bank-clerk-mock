@@ -76,6 +76,7 @@ export default function CreatorPage() {
             <a className="btn btn-outline" href={CREATOR.github} target="_blank" rel="noopener"><Code size={17} />GitHub</a>
           </div>
           <p className="small muted mt16 m0">Feedback, bugs or ideas — email anytime.</p>
+          <p className="tiny muted mt8 m0">Privacy: PrepNova collects anonymous usage stats (no personal data). If you create an account, your name, email and test results are stored so the PrepNova admin can see progress; they are never shown publicly.</p>
         </div>
       </div>
     </div>

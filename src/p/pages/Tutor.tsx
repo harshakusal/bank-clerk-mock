@@ -6,6 +6,7 @@ import { chat, extractJSON, providerLabel, type Msg } from '../ai';
 import { useSTT, speak, stopSpeaking, ttsSupported } from '../speech';
 import { Note, Ring } from '../ui/kit';
 import { ChartBox } from '../ui/charts';
+import { track } from '../track';
 
 interface Turn { role: 'user' | 'ai'; text: string; fix?: { corrected: string; explanation: string } | null; better?: string; score?: number; clarity?: number }
 const SCEN = [
@@ -43,7 +44,7 @@ export default function Tutor() {
     } catch (e) { setErr((e as Error).message); setTurns(history); } finally { setBusy(false); }
   }
   const begin = (s: (typeof SCEN)[number]) => { setSc(s); setTurns([]); setEnded(false); ask([], s); };
-  const send = (t: string, clarity?: number) => { const v = t.trim(); if (!v || !sc || busy) return; stopSpeaking(); const h = [...turns, { role: 'user' as const, text: v, clarity }]; setTurns(h); setText(''); ask(h, sc); };
+  const send = (t: string, clarity?: number) => { const v = t.trim(); if (!v || !sc || busy) return; track('tutor_use', { scenario: sc.id }); stopSpeaking(); const h = [...turns, { role: 'user' as const, text: v, clarity }]; setTurns(h); setText(''); ask(h, sc); };
   const finish = () => { if (userTurns.length >= 2) { addSkill(user.id, 'speaking', { at: new Date().toISOString(), score: fluency, detail: { scenario: sc!.t, turns: userTurns.length, fixes: userTurns.filter((t) => t.fix).length } }); toast(`Session saved · fluency ${fluency}`); } setEnded(true); stopSpeaking(); };
 
   if (!sc) return (

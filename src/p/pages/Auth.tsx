@@ -3,13 +3,15 @@ import { GraduationCap, Mail, Lock, User as UserIcon, ArrowRight, ShieldCheck, C
 import { auth, GUEST, type User } from '../store';
 import { APP_NAME } from '../ctx';
 import { CATEGORIES } from '../exams';
+import { track } from '../track';
+import { syncUser } from '../sync';
 
 export default function AuthPage({ mode, onDone }: { mode: 'login' | 'register'; onDone: (u: User) => void }) {
   const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   const users = auth.list();
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErr(''); setBusy(true); const f = new FormData(e.currentTarget);
-    try { const u = mode === 'register' ? await auth.register(String(f.get('name')), String(f.get('email')), String(f.get('password')), String(f.get('goal') || '')) : await auth.login(String(f.get('email')), String(f.get('password'))); localStorage.removeItem('lp.guest'); onDone(u); }
+    try { const u = mode === 'register' ? await auth.register(String(f.get('name')), String(f.get('email')), String(f.get('password')), String(f.get('goal') || '')) : await auth.login(String(f.get('email')), String(f.get('password'))); localStorage.removeItem('lp.guest'); localStorage.setItem('lp.sync.ack', '1'); track(mode === 'register' ? 'signup' : 'login'); syncUser(u, mode === 'login'); onDone(u); }
     catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   }
   return (
@@ -22,7 +24,7 @@ export default function AuthPage({ mode, onDone }: { mode: 'login' | 'register';
             {['Unlimited custom mock tests every day', 'Topic-wise Learn → Practice → Conquer', 'Detailed reports with a personal study plan', 'AI English tutor, typing tests & resume checker'].map((t) => <li key={t} className="row"><CheckCircle2 size={18} />{t}</li>)}
           </ul>
         </div>
-        <div className="small row" style={{ opacity: .9 }}><ShieldCheck size={18} />Stored privately on this device.</div>
+        <div className="small row" style={{ opacity: .9 }}><ShieldCheck size={18} />Your password stays on this device.</div>
       </div>
       <div className="auth-form">
         <div className="auth-card fade">
@@ -39,7 +41,8 @@ export default function AuthPage({ mode, onDone }: { mode: 'login' | 'register';
           </form>
           <div className="divider" />
           <div className="row between small"><span className="muted">{mode === 'register' ? 'Already have an account?' : 'New here?'}</span><a href={mode === 'register' ? '#/login' : '#/register'} className="bold">{mode === 'register' ? 'Log in' : 'Create account'}</a></div>
-          <button className="btn btn-ghost mt12" style={{ width: '100%' }} onClick={() => { localStorage.setItem('lp.guest', '1'); onDone(GUEST); }}>Continue as guest</button>
+          <p className="tiny muted" style={{ marginTop: 12, textAlign: 'center' }}>Your account details and test results are stored so the PrepNova admin can see progress.</p>
+          <button className="btn btn-ghost mt12" style={{ width: '100%' }} onClick={() => { localStorage.setItem('lp.guest', '1'); track('guest'); onDone(GUEST); }}>Continue as guest</button>
           {mode === 'login' && users.length > 0 && <div className="mt16"><div className="tiny muted bold mb8">PROFILES ON THIS DEVICE</div><div className="row wrap">{users.map((u) => <span key={u.id} className="chip"><span className="avatar" style={{ width: 20, height: 20, fontSize: 11, background: u.color }}>{u.name[0]}</span>{u.email}</span>)}</div></div>}
         </div>
       </div>

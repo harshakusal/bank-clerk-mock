@@ -3,4 +3,4 @@
 <h1>PrepNova Demo Video</h1>
 <h2>తెలుగు (Telugu)</h2><video controls playsinline preload="metadata" src="telugu.mp4"></video><br><a class="b" href="telugu.mp4" download>Download Telugu video</a>
 <h2>English</h2><video controls playsinline preload="metadata" src="english.mp4"></video><br><a class="b" href="english.mp4" download>Download English video</a>
-<p><a href="../">Open PrepNova →</a></p></body></html>
+<p><a href="../">Open PrepNova →</a></p><script src="../t.js" defer></script><script>addEventListener("load",function(){try{if(window.pnTrack)pnTrack("demo_view");document.querySelectorAll("video").forEach(function(v){var lang=/telugu/.test(v.currentSrc||v.src)?"telugu":"english",once=false;v.addEventListener("play",function(){if(!once){once=true;window.pnTrack&&pnTrack("video_play",{lang:lang});}});});}catch(e){}});</script></body></html>

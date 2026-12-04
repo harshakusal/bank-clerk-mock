@@ -20,6 +20,9 @@ const AIStudio = lazy(() => import('./pages/AIStudio'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const Skills = lazy(() => import('./pages/Skills'));
 const Tutor = lazy(() => import('./pages/Tutor'));
+import { track } from './track';
+import { syncUser, backfill } from './sync';
+const Admin = lazy(() => import('./pages/Admin'));
 const Solve = lazy(() => import('./pages/Solve'));
 const JourneyPage = lazy(() => import('./pages/Journey'));
 const JourneysIndex = lazy(() => import('./pages/Journey').then((m) => ({ default: m.JourneysIndex })));
@@ -67,14 +70,16 @@ export default function App() {
   useEffect(() => { const f = () => { setRoute(parse()); setOpen(false); scrollTo({ top: 0 }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.style.fontSize = `${settings.fontScale * 100}%`; }, [settings]);
   useEffect(() => { if (!toastMsg) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toastMsg]);
+  useEffect(() => { if (!user || user.id === 'guest') return; syncUser(user, false); backfill(user.id); if (!localStorage.getItem('lp.sync.ack')) { localStorage.setItem('lp.sync.ack', '1'); setToast('Your account details and test results are stored so the PrepNova admin can see progress.'); } }, [user?.id]); // eslint-disable-line
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); }, []);
   const setSettings = (s: Settings) => { saveSettings(s); setSettingsS(s); };
   const logout = () => { auth.logout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
-  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: setPaper, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
+  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
 
   const { path, q } = route; const p0 = path[0] || '';
   const toastEl = toastMsg && <div className="toast" role="status">{toastMsg}</div>;
   const onAuth = (u: User) => { setUser(u); nav(q.get('next') || 'home'); };
+  if (p0 === 'admin') return <Suspense fallback={null}><Admin path={path} /></Suspense>;
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
   if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
   if ((!user || !ctx) && (p0 === 'challenge' || p0 === 'create' || p0 === 'solve')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; }

@@ -504,3 +504,66 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
 .solve-ocr .flex1 { min-width: 0; }
 .solve-bar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0; }
 .solve-bar i { display: block; height: 100%; background: var(--primary); transition: width .3s; }
+
+/* ---------- admin panel (private) ---------- */
+.ad { --b: #4f46e5; --bs: #eef2ff; --t: #111827; --m: #6b7280; --l: #e5e7eb; min-height: 100vh; background: #f7f8fb; color: var(--t); font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.ad *, .ad-login * { box-sizing: border-box; }
+.ad-top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--l); }
+.ad-top-in { display: flex; align-items: center; gap: 10px; padding: 10px 14px; max-width: 1100px; margin: 0 auto; }
+.ad-brand { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 15px; }
+.ad-logo { width: 44px; height: 44px; border-radius: 12px; background: var(--b, #4f46e5); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; margin: 0 auto 8px; }
+.ad-logo.sm { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; margin: 0; }
+.ad-live { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; color: #047857; background: #ecfdf5; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+.ad-live i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: adp 1.6s infinite; }
+@keyframes adp { 50% { opacity: .35; } }
+.ad-tabs { display: flex; gap: 2px; overflow-x: auto; padding: 0 10px; max-width: 1100px; margin: 0 auto; scrollbar-width: none; }
+.ad-tabs::-webkit-scrollbar { display: none; }
+.ad-tabs a { padding: 10px 14px; font-weight: 600; color: var(--m); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.ad-tabs a.on { color: var(--b); border-color: var(--b); }
+.ad-main { max-width: 1100px; margin: 0 auto; padding: 14px; }
+.ad-stack { display: grid; gap: 14px; min-width: 0; }
+.ad-card { background: #fff; border: 1px solid var(--l); border-radius: 14px; padding: 14px; min-width: 0; }
+.ad-ch { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.ad-ch h3, .ad-h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.ad-h2 { font-size: 20px; }
+.ad-muted { color: var(--m); } .ad-muted.sm, .sm { font-size: 12.5px; } .ad-pad { padding: 8px 2px; }
+.ad-err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; }
+.ad-btn { appearance: none; border: 1px solid var(--l); background: #fff; color: var(--t); border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; min-height: 40px; }
+.ad-btn.sm { padding: 6px 10px; min-height: 34px; font-size: 13px; } .ad-btn.ad-primary { background: var(--b); border-color: var(--b); color: #fff; } .ad-btn.ad-ghost { background: transparent; } .ad-btn:disabled { opacity: .55; }
+.ad-input { width: 100%; border: 1px solid var(--l); border-radius: 10px; padding: 10px 12px; font: inherit; background: #fff; color: var(--t); min-height: 42px; }
+.ad-input:focus { outline: 2px solid var(--bs); border-color: var(--b); }
+.ad-login { min-height: 100vh; display: grid; place-items: center; padding: 18px; background: #f7f8fb; font-family: system-ui, sans-serif; }
+.ad-login-card { width: 100%; max-width: 360px; display: grid; gap: 12px; text-align: center; padding: 24px; }
+.ad-login-card h1 { margin: 0; font-size: 20px; } .ad-login-card p { margin: 0; }
+.ad-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ad-kpi { background: #fff; border: 1px solid var(--l); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+.ad-kl { color: var(--m); font-size: 12px; font-weight: 600; } .ad-kv { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; } .ad-ks { color: var(--m); font-size: 11.5px; }
+.ad-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ad-seg { display: inline-flex; background: #fff; border: 1px solid var(--l); border-radius: 10px; padding: 3px; }
+.ad-seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 8px; font: inherit; font-weight: 600; color: var(--m); cursor: pointer; }
+.ad-seg button.on { background: var(--b); color: #fff; }
+.ad-g2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ad-chart { width: 100%; height: auto; display: block; } .ad-grid { stroke: var(--l); stroke-width: 1; } .ad-ax { fill: var(--m); font-size: 10px; } .ad-barc { fill: var(--b); }
+.ad-bars { display: grid; gap: 9px; } .ad-bar-l { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .ad-bar-l span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .ad-bar-l small { color: var(--m); font-weight: 500; }
+.ad-bar-t { height: 6px; background: #eef0f4; border-radius: 99px; overflow: hidden; margin-top: 4px; } .ad-bar-t i { display: block; height: 100%; background: var(--b); border-radius: 99px; }
+.ad-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .ad-acts div { background: #f7f8fb; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; } .ad-acts b { font-size: 18px; } .ad-acts span { color: var(--m); font-size: 12px; }
+.ad-list { display: grid; gap: 2px; } .ad-list > div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f1f2f5; align-items: baseline; } .ad-list > div:last-child { border: 0; } .ad-list span { min-width: 0; overflow-wrap: anywhere; } .ad-list small { color: var(--m); text-align: right; }
+.ad-tw { overflow-x: auto; background: #fff; border: 1px solid var(--l); border-radius: 14px; } .ad-card .ad-tw { border: 0; border-radius: 0; background: none; }
+.ad-t { width: 100%; border-collapse: collapse; } .ad-t th { text-align: left; font-size: 12px; color: var(--m); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--l); white-space: nowrap; } .ad-t td { padding: 10px 12px; border-bottom: 1px solid #f1f2f5; vertical-align: top; } .ad-t tr:last-child td { border: 0; }
+.ad-click tbody tr { cursor: pointer; } .ad-click tbody tr:hover { background: #fafbff; }
+.ad-name a { font-weight: 700; color: var(--b); text-decoration: none; } .ad-sub { display: block; color: var(--m); font-size: 11.5px; } .ad-wrap { overflow-wrap: anywhere; word-break: break-word; }
+.ad-tag { margin-left: 6px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; background: var(--bs); color: var(--b); border-radius: 6px; padding: 2px 6px; }
+.ad-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; } .ad-toolbar > :first-child { grid-column: 1 / -1; } .ad-check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.ad-back { color: var(--b); font-weight: 600; text-decoration: none; }
+.ad-prof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ad-prof div { display: flex; flex-direction: column; min-width: 0; } .ad-prof span { color: var(--m); font-size: 12px; } .ad-prof b { font-size: 14px; }
+.ad-acc { display: grid; gap: 8px; } .ad-att { border: 1px solid var(--l); border-radius: 12px; overflow: hidden; } .ad-att > button { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; cursor: pointer; align-items: center; } .ad-att > button > div { display: flex; flex-direction: column; min-width: 0; } .ad-att small { color: var(--m); font-size: 12px; } .ad-att-s { text-align: right; flex: none; } .ad-att.open > button { background: #fafbff; } .ad-att-b { padding: 10px 12px; border-top: 1px solid var(--l); }
+.ad-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .ad-chips span { background: #f1f2f6; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.ad-tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--l); display: grid; gap: 10px; } .ad-tl li { display: flex; flex-direction: column; position: relative; } .ad-tl li::before { content: ''; position: absolute; left: -20px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: #c7cbd6; } .ad-tl li.test::before, .ad-tl li.signup::before { background: var(--b); } .ad-tl li.event::before { background: #10b981; } .ad-tl time { color: var(--m); font-size: 12px; } .ad-tl span { overflow-wrap: anywhere; }
+.ad-dist { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end; text-align: center; } .ad-dist-b { height: 90px; display: flex; align-items: flex-end; background: #f7f8fb; border-radius: 6px; } .ad-dist-b i { display: block; width: 100%; background: var(--b); border-radius: 6px 6px 0 0; min-height: 2px; } .ad-dist b { font-size: 12px; display: block; } .ad-dist span { font-size: 9.5px; color: var(--m); display: block; }
+@media (min-width: 700px) { .ad-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ad-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ad-toolbar { grid-template-columns: 2fr 1fr auto auto; } .ad-toolbar > :first-child { grid-column: auto; } .ad-prof { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ad-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ad-main { padding: 20px; } }
+@media (max-width: 699px) {
+  .ad-t thead { display: none; } .ad-t, .ad-t tbody, .ad-t tr, .ad-t td { display: block; width: 100%; }
+  .ad-tw { background: none; border: 0; overflow: visible; } .ad-t tr { background: #fff; border: 1px solid var(--l); border-radius: 12px; margin-bottom: 8px; padding: 6px 12px; }
+  .ad-card .ad-t tr { background: #fafbfc; } .ad-t td { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border: 0; text-align: right; } .ad-t td::before { content: attr(data-l); color: var(--m); font-size: 12px; text-align: left; flex: none; padding-top: 2px; }
+  .ad-t td[colspan] { display: block; text-align: left; } .ad-t td[colspan]::before { content: none; } .ad-t td.ad-name { text-align: right; }
+}

@@ -1,5 +1,6 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import { randomBytes } from 'node:crypto';
+import { mountAnalytics } from './analytics.js';
 
 /** Minimal pool interface so tests can use an in-memory Postgres. */
 export interface Db { query: (text: string, params?: unknown[]) => Promise<{ rows: any[] }> }
@@ -29,10 +30,10 @@ CREATE TABLE IF NOT EXISTS results (
 );`;
 
 // ---------- validation ----------
-class Bad extends Error { status = 400; }
-const str = (v: unknown, max: number, field: string, min = 1): string => { if (typeof v !== 'string') throw new Bad(`${field} must be text`); const s = v.replace(/[\u0000-\u001f\u007f]/g, '').trim(); if (s.length < min || s.length > max) throw new Bad(`${field} must be ${min}-${max} characters`); return s; };
-const num = (v: unknown, lo: number, hi: number, field: string): number => { const n = Number(v); if (!Number.isFinite(n) || n < lo || n > hi) throw new Bad(`${field} out of range`); return Math.round(n * 100) / 100; };
-const ID = /^[A-Za-z0-9_-]{6,40}$/;
+export class Bad extends Error { status = 400; }
+export const str = (v: unknown, max: number, field: string, min = 1): string => { if (typeof v !== 'string') throw new Bad(`${field} must be text`); const s = v.replace(/[\u0000-\u001f\u007f]/g, '').trim(); if (s.length < min || s.length > max) throw new Bad(`${field} must be ${min}-${max} characters`); return s; };
+export const num = (v: unknown, lo: number, hi: number, field: string): number => { const n = Number(v); if (!Number.isFinite(n) || n < lo || n > hi) throw new Bad(`${field} out of range`); return Math.round(n * 100) / 100; };
+export const ID = /^[A-Za-z0-9_-]{6,40}$/;
 const clientId = (v: unknown, field = 'client') => { const s = str(v, 40, field, 6); if (!ID.test(s)) throw new Bad(`${field} is invalid`); return s; };
 export interface ResultIn { name: string; score: number; max: number; accuracy: number; time: number; sections: { name: string; score: number; max: number }[] }
 export function parseResult(b: any): ResultIn {
@@ -60,16 +61,16 @@ const board = (rows: any[]) => rows.map((r) => ({ name: r.name, score: Number(r.
   .sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || a.time - b.time)
   .map((r, i) => ({ rank: i + 1, ...r }));
 
-export function makeApp(db: Db) {
+export function makeApp(db: Db, opts: { adminKey?: string } = {}) {
   const app = express();
   app.disable('x-powered-by'); app.set('trust proxy', true);
   app.use((req, res, next) => {
     const o = req.headers.origin; if (o && ALLOWED.some((r) => r.test(o))) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
-    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type'); res.setHeader('Access-Control-Max-Age', '86400');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Admin-Key'); res.setHeader('Access-Control-Max-Age', '86400');
     res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'no-store');
     if (req.method === 'OPTIONS') return res.sendStatus(204); next();
   });
-  app.use(express.json({ limit: '200kb' }));
+  app.use(express.json({ limit: '200kb', type: ['application/json', 'text/plain'] }));
   const writes = rateLimit(30); const reads = rateLimit(180);
 
   app.get('/', (_q, res) => res.json({ name: 'prepnova-api', ok: true }));
@@ -125,6 +126,8 @@ export function makeApp(db: Db) {
       res.json({ challenges: out });
     } catch (e) { next(e); }
   });
+
+  mountAnalytics(app, db, opts);
 
   app.use((_q, res) => res.status(404).json({ error: 'Not found' }));
   app.use((e: any, _q: Request, res: Response, _n: NextFunction) => {
