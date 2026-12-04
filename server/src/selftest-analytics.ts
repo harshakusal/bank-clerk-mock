@@ -38,5 +38,13 @@ const rs = (await adm('/admin/results?limit=2')).b; ok(rs.results.length === 2 &
 const cu = await adm('/admin/export/users.csv'); ok(cu.s === 200 && String(cu.h.get('content-type')).startsWith('text/csv') && cu.b.includes('test@example.com'), 'users.csv'); const cr = await adm('/admin/export/results.csv'); ok(cr.b.split('\n').length === 5 && cr.b.includes('Quant 3/10'), 'results.csv');
 const pg1 = await fetch(B + '/admin/purge-test', { method: 'POST', headers: { 'X-Admin-Key': KEY } }); const pj: any = await pg1.json(); ok(pg1.status === 200 && pj.visitors === 2 && pj.attempts === 3 && pj.users === 1, 'purge-test removes test rows ' + JSON.stringify(pj));
 ok((await adm('/admin/overview')).b.totals.visitors === 0, 'clean after purge');
+const adPost = async (path: string, body: unknown, key = KEY) => { const r = await fetch(B + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key, Origin: O }, body: JSON.stringify(body) }); return { s: r.status, b: await r.json().catch(() => null) as any }; };
+ok((await adPost('/admin/set-password', { password: 'longenough' }, 'wrong')).s === 401, 'set-password rejects wrong key');
+ok((await adPost('/admin/set-password', { password: 'short' })).s === 400, 'set-password rejects short password');
+ok((await adPost('/admin/set-password', { password: 'correct-horse' })).s === 200, 'set-password stores hash with admin key');
+ok((await adm('/admin/ping', 'correct-horse')).s === 200, 'admin password is accepted');
+ok((await adm('/admin/ping')).s === 200, 'original admin key still works');
+ok((await adPost('/admin/set-password', { password: 'another-long' }, 'correct-horse')).s === 401, 'set-password does not accept the password, only the key');
+ok((await adm('/admin/overview?range=today', 'correct-horse')).s === 200, 'password can read overview');
 let last = 0; for (let i = 0; i < 11; i++) last = (await adm('/admin/ping', 'bad' + i)).s; ok(last === 429, 'wrong-key lockout (429)');
 srv.close(); console.log(process.exitCode ? 'ANALYTICS SELFTEST FAILED' : 'ANALYTICS SELFTEST PASSED'); process.exit(process.exitCode || 0);

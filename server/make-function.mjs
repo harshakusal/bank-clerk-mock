@@ -4,7 +4,7 @@ const strip = (t) => t.replace(/^import .*$/gm, '').replace(/^export /gm, '');
 const analytics = strip(readFileSync(new URL('./src/analytics.ts', import.meta.url), 'utf8'));
 const appSrc = readFileSync(new URL('./src/app.ts', import.meta.url), 'utf8')
   .replace("import express, { type Request, type Response, type NextFunction } from 'express';", "import express, { type Request, type Response, type NextFunction } from 'express@4';\nimport pg from 'pg@8';")
-  .replace(/^import \{ mountAnalytics.*$/m, "import { createHash, timingSafeEqual } from 'node:crypto';")
+  .replace(/^import \{ mountAnalytics.*$/m, "import { createHash, timingSafeEqual, scryptSync, randomBytes } from 'node:crypto';")
   .replace(/^export /gm, '');
 const app = appSrc;
 const entry = `

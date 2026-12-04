@@ -15,7 +15,7 @@
     var br = /EdgA?\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Other';
     var ref = ''; try { var h = new URL(document.referrer).hostname; if (h !== location.hostname) ref = h; } catch (e) {}
     var s = (q.get('utm_source') || q.get('src') || '').toLowerCase(); var src = s ? (s === 'whatsapp' || s === 'wa' ? 'WhatsApp' : s) : /whatsapp|wa\.me/.test(ref) ? 'WhatsApp' : /t\.me|telegram/.test(ref) ? 'Telegram' : /google\./.test(ref) ? 'Google' : ref || 'Direct';
-    var page = location.pathname.replace(/^.*\/bank-clerk-mock\/?/, '').replace(/index\.html$/, '').replace(/\.html$/, '') || 'home'; page = page === 'demo/' || page === 'demo' ? 'demo' : page;
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, ''); if (path.indexOf('/bank-clerk-mock/') === 0) path = path.slice(16); else if (path === '/bank-clerk-mock') path = '/'; var page = path.replace(/^\/+/, '').replace(/\/+$/, '') || 'home'; if (page === 'demo') page = 'demo';
     var meta = { dev: dev, br: br, src: src.slice(0, 40), med: q.get('utm_medium') || '', cmp: q.get('utm_campaign') || '', ref: ref, entry: page };
     var buf = [{ t: 'view', r: page }], last = Date.now();
     function send(beacon) {

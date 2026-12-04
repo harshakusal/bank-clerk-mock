@@ -13,7 +13,7 @@ const go = (h: string) => { location.hash = '#/admin' + (h ? '/' + h : ''); };
 class AuthErr extends Error {}
 async function call<T>(path: string, key: string): Promise<T> {
   const r = await fetch(API_BASE + path, { headers: { 'X-Admin-Key': key } });
-  if (r.status === 401) throw new AuthErr('Wrong key');
+  if (r.status === 401) throw new AuthErr('Wrong password');
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j as { error?: string }).error || `Error ${r.status}`); return j as T;
 }
 function useData<T>(path: string, key: string, onAuth: () => void, every = 0): { d: T | null; err: string; busy: boolean; reload: () => void } {
@@ -26,12 +26,12 @@ function useData<T>(path: string, key: string, onAuth: () => void, every = 0): {
 export default function Admin({ path }: { path: string[] }) {
   const [key, setKey] = useState(() => localStorage.getItem(KEYK) || ''); const [input, setInput] = useState(''); const [bad, setBad] = useState(''); const [checking, setChecking] = useState(false);
   useEffect(() => { document.title = 'PrepNova Admin'; }, []);
-  const out = useCallback(() => { localStorage.removeItem(KEYK); setKey(''); setBad('That key did not work.'); }, []);
-  async function login(e: React.FormEvent) { e.preventDefault(); const k = input.trim(); if (!k) return; setChecking(true); setBad(''); try { await call('/admin/ping', k); localStorage.setItem(KEYK, k); setKey(k); setInput(''); } catch (x) { setBad(x instanceof AuthErr ? 'Wrong key.' : (x as Error).message || 'Could not reach the server.'); } finally { setChecking(false); } }
+  const out = useCallback(() => { localStorage.removeItem(KEYK); setKey(''); setBad('That password did not work.'); }, []);
+  async function login(e: React.FormEvent) { e.preventDefault(); const k = input.trim(); if (!k) return; setChecking(true); setBad(''); try { await call('/admin/ping', k); localStorage.setItem(KEYK, k); setKey(k); setInput(''); } catch (x) { setBad(x instanceof AuthErr ? 'Wrong password.' : (x as Error).message || 'Could not reach the server.'); } finally { setChecking(false); } }
   if (!key) return (
     <div className="ad-login"><form className="ad-card ad-login-card" onSubmit={login}>
-      <div className="ad-logo">P</div><h1>PrepNova Admin</h1><p className="ad-muted">Private. Enter the admin key once — this device will remember it.</p>
-      <input className="ad-input" type="password" autoComplete="current-password" placeholder="Admin key" value={input} onChange={(e) => setInput(e.target.value)} autoFocus aria-label="Admin key" />
+      <div className="ad-logo">P</div><h1>PrepNova Admin</h1><p className="ad-muted">Private. Enter the admin password once — this device will remember it.</p>
+      <input className="ad-input" type="password" autoComplete="current-password" placeholder="Admin password" value={input} onChange={(e) => setInput(e.target.value)} autoFocus aria-label="Admin password" />
       {bad && <div className="ad-err" role="alert">{bad}</div>}
       <button className="ad-btn ad-primary" disabled={checking || !input.trim()}>{checking ? 'Checking…' : 'Open dashboard'}</button>
     </form></div>);

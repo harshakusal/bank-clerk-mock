@@ -58,7 +58,7 @@ with sync_playwright() as p:
     routes = {x['route'] for x in ov['pages']}; ok({'exams', 'solve', 'learn'} <= routes and any(r.startswith('exam/ssc-cgl-t1') for r in routes), 'hash routes tracked: ' + ', '.join(sorted(routes))[:120])
     ok(ov['kpi']['avg_sec'] > 3, f"time on site recorded (avg {round(ov['kpi']['avg_sec'])}s)")
     for n in ['signup', 'mock_start', 'solve_use', 'demo_view', 'video_play']: ok(n in ev, 'event ' + n)
-    ok('/classic' in routes and '/demo/' in routes, 'classic.html and /demo/ page views tracked')
+    ok(any('classic' in r for r in routes) and any('demo' in r for r in routes), 'classic.html and /demo/ page views tracked')
     ok(any(d['k'] == 'desktop' for d in ov['devices']), 'device detected'); ok(any(d['k'] == 'Chrome' for d in ov['browsers']), 'browser detected'); ok(len(ov['sources']) >= 1, 'source: ' + ','.join(s['k'] for s in ov['sources']))
     print('   country values:', [c['k'] for c in ov['countries']])
     users = adm('/admin/users')['users']; me = [u for u in users if (u['email'] or '') == f'zz-test-{R}@example.com']
@@ -101,7 +101,7 @@ with sync_playwright() as p:
         cx.close()
     # login gate
     cx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2); pg = cx.new_page(); pg.add_init_script("localStorage.setItem('lp.notrack','1')"); pg.goto(BASE + '#/admin'); pg.wait_for_selector('.ad-login-card')
-    pg.fill('input[type=password]', 'definitely-wrong'); pg.click('button:has-text("Open dashboard")'); pg.wait_for_selector('.ad-err'); ok('Wrong key' in pg.locator('.ad-err').inner_text(), 'wrong key is rejected in the UI'); pg.screenshot(path=OUT + 'm390-login.png')
+    pg.fill('input[type=password]', 'definitely-wrong'); pg.click('button:has-text("Open dashboard")'); pg.wait_for_selector('.ad-err'); ok('Wrong password' in pg.locator('.ad-err').inner_text(), 'wrong key is rejected in the UI'); pg.screenshot(path=OUT + 'm390-login.png')
     ok(pg.evaluate("localStorage.getItem('lp.admin.key')") is None, 'wrong key is not remembered')
     cx.close()
     # ?notrack: nothing sent

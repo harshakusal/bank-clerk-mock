@@ -1,7 +1,7 @@
 // Anonymous usage analytics + account/result sync + private admin API.
-// Public endpoints (CORS-restricted, rate-limited): POST /a/collect, /a/user, /a/attempts. Admin endpoints need X-Admin-Key.
+// Public endpoints (CORS-restricted, rate-limited): POST /a/collect, /a/user, /a/attempts. Admin endpoints need X-Admin-Key or the admin password.
 import type { Express, Request, Response, NextFunction } from 'express';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual, scryptSync, randomBytes } from 'node:crypto';
 import { Bad, str, num, ID, rateLimit, type Db } from './app.js';
 
 export const ANALYTICS_SCHEMA = `
@@ -18,7 +18,8 @@ CREATE TABLE IF NOT EXISTS an_users (uid TEXT PRIMARY KEY, vid TEXT, name TEXT N
 CREATE TABLE IF NOT EXISTS an_attempts (id TEXT NOT NULL, vid TEXT NOT NULL, uid TEXT, at TIMESTAMPTZ NOT NULL DEFAULT now(), kind TEXT, exam_id TEXT, title TEXT, level TEXT, total INT, attempted INT, correct INT, wrong INT, skipped INT, score DOUBLE PRECISION, max DOUBLE PRECISION, accuracy DOUBLE PRECISION, time_sec INT, passed BOOLEAN, challenge BOOLEAN NOT NULL DEFAULT false, sections JSONB, topics JSONB, PRIMARY KEY (id, vid));
 CREATE INDEX IF NOT EXISTS an_attempts_at_idx ON an_attempts (at);
 CREATE INDEX IF NOT EXISTS an_attempts_uid_idx ON an_attempts (uid);
-CREATE INDEX IF NOT EXISTS an_attempts_exam_idx ON an_attempts (exam_id);`;
+CREATE INDEX IF NOT EXISTS an_attempts_exam_idx ON an_attempts (exam_id);
+CREATE TABLE IF NOT EXISTS an_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());`;
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max) : '');
 const opt = (v: unknown, max: number) => clean(v, max) || null;
@@ -34,17 +35,56 @@ const csvCell = (v: unknown) => { let s = v == null ? '' : v instanceof Date ? v
 const csv = (head: string[], rows: unknown[][]) => [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
 const pct = (s: number, m: number) => (m > 0 ? Math.max(0, Math.min(100, (100 * s) / m)) : 0);
 
+
+const hashPassword = (pw: string) => {
+  const salt = randomBytes(16);
+  const hash = scryptSync(pw, salt, 32, { N: 16384, r: 8, p: 1 }) as Buffer;
+  return `scrypt$${salt.toString('base64')}$${hash.toString('base64')}`;
+};
+const verifyPassword = (pw: string, stored: string) => {
+  try {
+    const parts = stored.split('$');
+    if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+    const salt = Buffer.from(parts[1], 'base64');
+    const expected = Buffer.from(parts[2], 'base64');
+    if (!salt.length || expected.length !== 32) return false;
+    const actual = scryptSync(pw, salt, 32, { N: 16384, r: 8, p: 1 }) as Buffer;
+    return actual.length === expected.length && timingSafeEqual(actual, expected);
+  } catch { return false; }
+};
+const keyMatches = (given: string, expected?: string) => {
+  if (!expected || !given) return false;
+  const a = sha(given), b = sha(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+};
+
 export function mountAnalytics(app: Express, db: Db, opts: { adminKey?: string } = {}) {
   const collectLimit = rateLimit(600); const writeLimit = rateLimit(120); const adminLimit = rateLimit(90);
   const fails = new Map<string, number[]>();
   const ipOf = (req: Request) => (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0].trim() || req.socket.remoteAddress || 'x';
-  const adminAuth = (req: Request, res: Response, next: NextFunction) => {
+  const locked = (req: Request, res: Response) => {
     const ip = ipOf(req); const now = Date.now(); const f = (fails.get(ip) || []).filter((t) => t > now - 60_000);
-    if (f.length >= 10) { res.setHeader('Retry-After', '60'); return res.status(429).json({ error: 'Too many wrong keys. Wait a minute.' }); }
+    if (f.length >= 10) { res.setHeader('Retry-After', '60'); res.status(429).json({ error: 'Too many wrong keys. Wait a minute.' }); return null; }
+    return { ip, now, f };
+  };
+  const reject = (box: { ip: string; now: number; f: number[] }, res: Response) => { box.f.push(box.now); fails.set(box.ip, box.f); return res.status(401).json({ error: 'Wrong admin key.' }); };
+  const keyOnlyAuth = (req: Request, res: Response, next: NextFunction) => {
+    const box = locked(req, res); if (!box) return;
     if (!opts.adminKey) return res.status(503).json({ error: 'Admin is not configured.' });
-    const k = String(req.headers['x-admin-key'] || '');
-    if (!k || !timingSafeEqual(sha(k), sha(opts.adminKey))) { f.push(now); fails.set(ip, f); return res.status(401).json({ error: 'Wrong admin key.' }); }
+    const k = String(req.headers['x-admin-key'] || '').slice(0, 200);
+    if (!keyMatches(k, opts.adminKey)) return reject(box, res);
     next();
+  };
+  const adminAuth = (req: Request, res: Response, next: NextFunction) => {
+    const box = locked(req, res); if (!box) return;
+    if (!opts.adminKey) return res.status(503).json({ error: 'Admin is not configured.' });
+    const k = String(req.headers['x-admin-key'] || '').slice(0, 200);
+    if (keyMatches(k, opts.adminKey)) return next();
+    db.query("SELECT v FROM an_settings WHERE k = 'admin_password'").then((r) => {
+      const hash = r.rows[0]?.v as string | undefined;
+      if (hash && k && verifyPassword(k, hash)) return next();
+      return reject(box, res);
+    }).catch(next);
   };
   const A = [adminLimit, adminAuth];
   const wrap = (fn: (req: Request, res: Response) => Promise<unknown>) => (req: Request, res: Response, next: NextFunction) => { fn(req, res).catch(next); };
@@ -105,6 +145,14 @@ export function mountAnalytics(app: Express, db: Db, opts: { adminKey?: string }
 
   // ------------------------------ admin ------------------------------
   app.get('/admin/ping', ...A, (_q, res) => res.json({ ok: true }));
+  // ADMIN_KEY only: stores a salted scrypt hash of the admin password. The password itself is never saved.
+  app.post('/admin/set-password', adminLimit, keyOnlyAuth, wrap(async (req, res) => {
+    const pw = clean((req.body || {}).password, 200);
+    if (pw.length < 8) throw new Bad('Password must be at least 8 characters.');
+    await db.query("INSERT INTO an_settings (k, v) VALUES ('admin_password', $1) ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v, updated_at = now()", [hashPassword(pw)]);
+    res.json({ ok: true });
+  }));
+
 
   app.get('/admin/overview', ...A, wrap(async (req, res) => {
     const range = String(req.query.range || '7d'); const n = range === 'today' ? 1 : range === '30d' ? 30 : 7; const q = (s: string, p: unknown[] = [n]) => db.query(s, p).then((r) => r.rows);
