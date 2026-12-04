@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Wand2, AlertTriangle, Info, CheckCircle2, Eraser, Lightbulb, WifiOff } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { readText } from '../ocr';
+import { Wand2, AlertTriangle, Info, CheckCircle2, Eraser, Lightbulb, WifiOff, Camera, ScanText } from 'lucide-react';
 import { chat, extractJSON, providerLabel } from '../ai';
 import Ways from '../ui/Ways';
 import type { Way, WayKind } from '../methods';
@@ -19,6 +20,15 @@ Reply ONLY with JSON: {"problem_type":"...","key_idea":"one line","methods":[{"n
 
 export default function Solve({ initial = '' }: { initial?: string }) {
   const [text, setText] = useState(initial); const [busy, setBusy] = useState(false); const [err, setErr] = useState<{ msg: string; off?: boolean } | null>(null);
+  const [ocr, setOcr] = useState<{ pct: number; stage: string; thumb: string; done?: boolean; conf?: number } | null>(null); const fileRef = useRef<HTMLInputElement>(null);
+  async function fromImage(f: File) {
+    setErr(null); setRes(null); const thumb = URL.createObjectURL(f); setOcr({ pct: 1, stage: 'Starting', thumb });
+    try {
+      const { text: t, confidence } = await readText(f, (pct, stage) => setOcr((o) => (o ? { ...o, pct, stage } : o)));
+      if (t.replace(/\s/g, '').length < 6) throw new Error('No readable text found. Use a clear, well-lit photo of a printed question, or type it.');
+      setText(t); setOcr({ pct: 100, stage: 'Done', thumb, done: true, conf: confidence });
+    } catch (e) { setOcr(null); URL.revokeObjectURL(thumb); setErr({ msg: (e as Error).message || 'Could not read the image.', off: typeof navigator !== 'undefined' && navigator.onLine === false }); }
+  }
   const [res, setRes] = useState<{ ways: Way[]; type: string; answer: string; idea: string } | null>(null);
   async function solve() {
     const p = text.trim(); if (p.length < 8) { setErr({ msg: 'Type or paste the full question first (with options if it has them).' }); return; }
@@ -43,15 +53,20 @@ export default function Solve({ initial = '' }: { initial?: string }) {
   }
   return (
     <div className="stack">
-      <div className="page-head"><div><h1><Wand2 size={26} color="#8b5cf6" /> Solve my problem</h1><p className="muted">Paste any maths, reasoning or aptitude question. The AI shows every way to solve it, marks the fastest, and explains each step simply.</p></div></div>
+      <div className="page-head"><div><h1><Wand2 size={26} color="#8b5cf6" /> Solve my problem</h1><p className="muted">Type, paste or snap a photo of any maths, reasoning or aptitude question. The AI shows every way to solve it, marks the fastest, and explains each step simply.</p></div></div>
       <div className="card">
         <label className="small muted" htmlFor="solve-q">Your question (include the options if it is an MCQ)</label>
-        <textarea id="solve-q" className="input" rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. A sum doubles in 8 years at simple interest. In how many years will it become 4 times?" style={{ width: '100%', marginTop: 6, resize: 'vertical' }} />
+        <textarea id="solve-q" className="input" rows={6} value={text} onChange={(e) => setText(e.target.value)} onPaste={(e) => { const it = Array.from(e.clipboardData.items).find((x) => x.type.startsWith('image/')); const f = it?.getAsFile(); if (f) { e.preventDefault(); fromImage(f); } }} placeholder="e.g. A sum doubles in 8 years at simple interest. In how many years will it become 4 times?" style={{ width: '100%', marginTop: 6, resize: 'vertical' }} />
         <div className="row wrap" style={{ gap: 8, marginTop: 10 }}>
           <button className="btn btn-primary" onClick={solve} disabled={busy}>{busy ? <span className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} /> : <Wand2 size={16} />}{busy ? 'Solving…' : 'Show me all the ways'}</button>
-          {text && <button className="btn btn-ghost" onClick={() => { setText(''); setRes(null); setErr(null); }}><Eraser size={16} />Clear</button>}
-          <span className="tiny muted" style={{ marginLeft: 'auto' }}>AI: {providerLabel()} · text questions only</span>
+          <button className="btn" onClick={() => fileRef.current?.click()} disabled={busy || (!!ocr && !ocr.done)}><Camera size={16} />Photo of question</button>
+          <input ref={fileRef} type="file" accept="image/*" hidden data-testid="solve-file" onChange={(e) => { const f = e.target.files?.[0]; if (f) fromImage(f); e.target.value = ''; }} />
+          {text && <button className="btn btn-ghost" onClick={() => { setText(''); setRes(null); setErr(null); setOcr(null); }}><Eraser size={16} />Clear</button>}
+          <span className="tiny muted" style={{ marginLeft: 'auto' }}>AI: {providerLabel()}</span>
         </div>
+        {ocr && <div className="solve-ocr"><img src={ocr.thumb} alt="Your photo" />
+          <div className="flex1">{ocr.done ? <><div className="small bold"><ScanText size={14} /> Text read from your photo{ocr.conf != null ? ` · ${ocr.conf}% sure` : ''}</div><div className="tiny muted">Check the box above and fix any misread numbers or symbols, then tap “Show me all the ways”.</div></> :
+            <><div className="small bold">{ocr.stage}… {ocr.pct}%</div><div className="solve-bar"><i style={{ width: ocr.pct + '%' }} /></div><div className="tiny muted">Read on your phone — the photo is not uploaded.</div></>}</div></div>}
         {!text && <div className="solve-ex"><span className="tiny muted">Try an example:</span>{EXAMPLES.map((x) => <button key={x} className="chip" onClick={() => setText(x)}>{x.split('\n')[0].slice(0, 58)}…</button>)}</div>}
       </div>
       {busy && <div className="card"><div className="row" style={{ gap: 10 }}><span className="spinner" /><span className="muted">Working out the methods… the free AI can take 10–40 seconds.</span></div></div>}

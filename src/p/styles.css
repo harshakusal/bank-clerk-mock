@@ -499,3 +499,8 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
 .jr-fb p { margin: 4px 0; }
 .jr-card-steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 @media (max-width: 620px) { .jr-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; } .jr-step { min-width: 0; padding: 9px 10px; } .jr-step::after { display: none; } .jr-txt b { font-size: 13px; } }
+.solve-ocr { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 10px; border: 1px dashed var(--border-2, #cbd5e1); border-radius: 12px; }
+.solve-ocr img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 64px; }
+.solve-ocr .flex1 { min-width: 0; }
+.solve-bar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0; }
+.solve-bar i { display: block; height: 100%; background: var(--primary); transition: width .3s; }

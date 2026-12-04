@@ -19,7 +19,7 @@ for (const g of ALL_GENS) {
       checked++;
       { const ws = waysFor(q as unknown as Q); wayQs++; if (ws.length >= 2) { multiWay++; genMulti.add(g.subject + '/' + g.sub); }
         if (ws.filter((w) => w.fastest).length !== (ws.length > 1 ? 1 : 0)) bad(`${g.sub}: fastest badge count wrong`);
-        for (const w of ws) { if (w.steps.some((x) => !x || /NaN|undefined|Infinity/.test(x))) bad(`${g.sub}: bad method text in ${w.name}`); if (['Approximate & eliminate', 'Digit-sum check (casting out nines)', 'Unit-digit check'].includes(w.name)) { computedWays++; if (!w.steps[w.steps.length - 1].includes(`Answer: ${'ABCDE'[q.ans]}`)) bad(`${g.sub}: computed method ${w.name} points to wrong option`); } } }
+        for (const w of ws) { if (w.steps.some((x) => !x || /NaN|undefined|Infinity/.test(x))) bad(`${g.sub}: bad method text in ${w.name}`); if (w.computed) { computedWays++; if (!w.steps[w.steps.length - 1].includes(`Answer: ${'ABCDE'[q.ans]}`)) bad(`${g.sub}: computed method ${w.name} points to wrong option`); } } }
       const txt = [q.q, ...q.opts, ...q.exp].join(' ');
       if (/NaN|undefined|Infinity|\[object/.test(txt)) bad(`${g.sub} d${d}: bad text: ${q.q.slice(0, 80)} | ${q.opts.join(' / ')}`);
       if (q.ans < 0 || q.ans >= q.opts.length) bad(`${g.sub}: ans index ${q.ans}`);
@@ -108,6 +108,6 @@ console.log(Object.entries(topicTree()).map(([k, v]) => `${k}:${v.length}`).join
   for (const j of JOURNEYS) { if (j.stages.length < 2) bad(`journey ${j.id}: <2 stages`); for (const s of j.stages) { for (const x of s.exams || []) if (!ids.has(x)) bad(`journey ${j.id}: unknown exam ${x}`); if (s.preset && !INTERVIEW[s.preset]) bad(`journey ${j.id}: unknown preset`); } }
   console.log(`Journeys: ${JOURNEYS.length} journeys, ${JOURNEYS.reduce((a, j) => a + j.stages.length, 0)} stages, all ${EXAMS.length} exams mapped.`);
 }
-console.log(`Ways to solve: ${multiWay}/${wayQs} generated questions have 2+ methods; ${genMulti.size}/${ALL_GENS.length} generators give 2+ ways; ${computedWays} computed methods (estimation / digit-sum / unit-digit) all point to the key.`);
+console.log(`Ways to solve: ${multiWay}/${wayQs} generated questions have 2+ methods; ${genMulti.size}/${ALL_GENS.length} generators give 2+ ways; ${computedWays} computed methods (topic methods, estimation, digit-sum, unit-digit) all point to the key.`);
 console.log(fails ? `\n${fails} FAILURES` : '\nALL CHECKS PASSED');
 process.exit(fails ? 1 : 0);

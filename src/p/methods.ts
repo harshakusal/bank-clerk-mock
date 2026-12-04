@@ -1,10 +1,11 @@
+import { subWays } from './subways';
 // "N ways to solve": merges the standard explanation, generator-supplied alternative methods and
 // methods computed from the question's verified expression (estimation, digit-sum, unit-digit),
 // then estimates a time for each and marks the fastest.
 import type { Q } from './core';
 
 export type WayKind = 'standard' | 'shortcut' | 'elimination' | 'check' | 'visual';
-export interface Way { name: string; kind: WayKind; steps: string[]; secs: number; fastest?: boolean }
+export interface Way { name: string; kind: WayKind; steps: string[]; secs: number; fastest?: boolean; computed?: boolean }
 
 export const KIND_LABEL: Record<WayKind, string> = { standard: 'Conventional', shortcut: 'Shortcut', elimination: 'Options / approximation', check: 'Digit check', visual: 'Visual / diagram' };
 export const KIND_COLOR: Record<WayKind, string> = { standard: '#6366f1', shortcut: '#10b981', elimination: '#f59e0b', check: '#0ea5e9', visual: '#d946ef' };
@@ -39,7 +40,7 @@ function estimationWay(q: Q): Way | null {
   const E = evalExpr(rough); const V = vals[q.ans]; if (!Number.isFinite(E) || V === 0) return null;
   const err = Math.abs(E - V); if (err / Math.abs(V) > 0.08) return null;
   const others = vals.filter((_, i) => i !== q.ans); if (!others.every((o) => Math.abs(o - E) > Math.max(2.5 * err, 0.04 * Math.abs(V)))) return null;
-  return { name: 'Approximate & eliminate', kind: 'elimination', steps: [`Round the numbers to easy values: ${changed.join(', ')}.`, `Quick rough answer ≈ ${nice(E)}.`, `Compare with the options: ${q.opts.map((o, i) => `${L[i]}) ${o}`).join(', ')}.`, `Only option ${L[q.ans]} (${q.opts[q.ans]}) is close to ${nice(E)} — the rest are far off. Answer: ${L[q.ans]}.`], secs: 0 };
+  return { name: 'Approximate & eliminate', kind: 'elimination', steps: [`Round the numbers to easy values: ${changed.join(', ')}.`, `Quick rough answer ≈ ${nice(E)}.`, `Compare with the options: ${q.opts.map((o, i) => `${L[i]}) ${o}`).join(', ')}.`, `Only option ${L[q.ans]} (${q.opts[q.ans]}) is close to ${nice(E)} — the rest are far off. Answer: ${L[q.ans]}.`], secs: 0, computed: true };
 }
 const mod9 = (n: number) => ((n % 9) + 9) % 9;
 const dsum = (n: number): number => { const s = String(Math.abs(Math.trunc(n))).split('').reduce((a, c) => a + +c, 0); return s >= 10 ? dsum(s) : s; };
@@ -50,7 +51,7 @@ function digitSumWay(q: Q): Way | null {
   const want = mod9(evalExpr(e.replace(/\d+/g, (m) => String(mod9(+m)))));
   const matches = vals.map((v) => mod9(v) === want); if (matches.filter(Boolean).length !== 1 || !matches[q.ans]) return null;
   const nums = (e.match(/\d+/g) || []).slice(0, 4);
-  return { name: 'Digit-sum check (casting out nines)', kind: 'check', steps: [`Find the digit sum of each number: ${nums.map((n) => `${n} → ${dsum(+n)}`).join(', ')}.`, `Do the same operations on the digit sums and reduce to one digit: result → ${want === 0 ? 9 : want}.`, `Digit sums of the options: ${vals.map((v, i) => `${L[i]}) ${dsum(v) || 9}`).join(', ')}.`, `Only option ${L[q.ans]} matches. Answer: ${L[q.ans]}.`], secs: 0 };
+  return { name: 'Digit-sum check (casting out nines)', kind: 'check', steps: [`Find the digit sum of each number: ${nums.map((n) => `${n} → ${dsum(+n)}`).join(', ')}.`, `Do the same operations on the digit sums and reduce to one digit: result → ${want === 0 ? 9 : want}.`, `Digit sums of the options: ${vals.map((v, i) => `${L[i]}) ${dsum(v) || 9}`).join(', ')}.`, `Only option ${L[q.ans]} matches. Answer: ${L[q.ans]}.`], secs: 0, computed: true };
 }
 function unitDigitWay(q: Q): Way | null {
   const e = q.expr; if (!e || !/^[\d\s*()]+$/.test(e) || !e.includes('*')) return null;
@@ -58,7 +59,7 @@ function unitDigitWay(q: Q): Way | null {
   if (evalExpr(e) !== vals[q.ans]) return null;
   const units = vals.map((v) => Math.abs(v) % 10); if (new Set(units).size !== units.length) return null;
   const nums = e.match(/\d+/g) || []; const u = nums.reduce((a, n) => (a * (+n % 10)) % 10, 1);
-  return { name: 'Unit-digit check', kind: 'check', steps: [`Multiply only the last digits: ${nums.map((n) => +n % 10).join(' × ')} → last digit ${u}.`, `Options end in: ${vals.map((v, i) => `${L[i]}) ${Math.abs(v) % 10}`).join(', ')}.`, `Only option ${L[q.ans]} ends in ${u}. Answer: ${L[q.ans]}.`], secs: 0 };
+  return { name: 'Unit-digit check', kind: 'check', steps: [`Multiply only the last digits: ${nums.map((n) => +n % 10).join(' × ')} → last digit ${u}.`, `Options end in: ${vals.map((v, i) => `${L[i]}) ${Math.abs(v) % 10}`).join(', ')}.`, `Only option ${L[q.ans]} ends in ${u}. Answer: ${L[q.ans]}.`], secs: 0, computed: true };
 }
 
 /** All ways to solve a question, fastest first-marked. */
@@ -66,6 +67,7 @@ export function waysFor(q: Q): Way[] {
   const out: Way[] = [{ name: 'Step-by-step', kind: 'standard', steps: q.exp, secs: 0 }];
   for (const m of q.alt || []) out.push({ name: m.name, kind: classify(m.name), steps: m.steps, secs: 0 });
   if (q.tip && !(q.alt || []).length) out.push({ name: 'Quick trick', kind: 'shortcut', steps: [q.tip], secs: 0 });
+  for (const w of subWays(q)) if (!out.some((x) => x.name === w.name)) out.push(w);
   for (const f of [estimationWay, digitSumWay, unitDigitWay]) { try { const w = f(q); if (w && !out.some((x) => x.kind === w.kind && x.name === w.name)) out.push(w); } catch { /* skip */ } }
   out.forEach((w) => { w.secs = estimate(w.kind, w.steps.length, q.d); });
   if (out.length > 1) { const best = out.reduce((a, b) => (b.secs < a.secs ? b : a)); best.fastest = true; }
