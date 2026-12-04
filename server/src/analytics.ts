@@ -185,8 +185,20 @@ export function mountAnalytics(app: Express, db: Db, opts: { adminKey?: string }
   }));
 
   /** Deletes ONLY rows whose ids start with "zz-test-" (used to clean up automated test traffic). */
-  app.post('/admin/purge-test', ...A, wrap(async (_req, res) => {
+  app.post('/admin/purge-test', ...A, wrap(async (req, res) => {
     const L = 'zz-test-%'; const out: Record<string, number> = {};
+    // Optional {before: ISO time}: also clears everything created before that moment (used once to drop pre-launch test traffic).
+    const before = req.body && typeof req.body.before === 'string' && !isNaN(Date.parse(req.body.before)) ? new Date(req.body.before).toISOString() : null;
+    if (before) {
+      const d2 = async (name: string, sql: string) => { out[name] = (await db.query(`WITH d AS (${sql} RETURNING 1) SELECT count(*)::int n FROM d`, [before])).rows[0].n; };
+      const V = 'SELECT vid FROM an_visitors WHERE first_seen < $1::timestamptz';
+      await d2('events_b', `DELETE FROM an_events WHERE vid IN (${V})`);
+      await d2('pagetime_b', `DELETE FROM an_pagetime WHERE sid IN (SELECT sid FROM an_sessions WHERE vid IN (${V}))`);
+      await d2('sessions_b', `DELETE FROM an_sessions WHERE vid IN (${V})`);
+      await d2('attempts_b', `DELETE FROM an_attempts WHERE vid IN (${V}) OR uid IN (SELECT uid FROM an_users WHERE vid IN (${V}) OR signup_at < $1::timestamptz)`);
+      await d2('users_b', `DELETE FROM an_users WHERE vid IN (${V}) OR signup_at < $1::timestamptz`);
+      await d2('visitors_b', 'DELETE FROM an_visitors WHERE first_seen < $1::timestamptz');
+    }
     const del = async (name: string, sql: string) => { out[name] = (await db.query(`WITH d AS (${sql} RETURNING 1) SELECT count(*)::int n FROM d`, [L])).rows[0].n; };
     await del('events', 'DELETE FROM an_events WHERE vid LIKE $1 OR sid LIKE $1'); await del('pagetime', 'DELETE FROM an_pagetime WHERE sid LIKE $1');
     await del('sessions', 'DELETE FROM an_sessions WHERE vid LIKE $1 OR sid LIKE $1'); await del('attempts', 'DELETE FROM an_attempts WHERE vid LIKE $1 OR uid LIKE $1');

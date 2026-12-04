@@ -18,13 +18,17 @@ def post(path, body):
     r = urllib.request.Request(API + path, json.dumps(body).encode(), {'Content-Type': 'text/plain', 'Origin': 'https://harshakusal.github.io'}); return urllib.request.urlopen(r, timeout=30).status
 VID = f'zz-test-v{R}'; SID = f'zz-test-s{R}'
 def init(pg, vid=VID, sid=SID):
-    pg.add_init_script(f"if(!localStorage.getItem('lp.vid')) localStorage.setItem('lp.vid','{vid}'); if(!sessionStorage.getItem('lp.sid')) sessionStorage.setItem('lp.sid','{sid}'); sessionStorage.setItem('lp.welcome.closed','1');")
+    pg.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); pg.add_init_script(f"if(!localStorage.getItem('lp.vid')) localStorage.setItem('lp.vid','{vid}'); if(!sessionStorage.getItem('lp.sid')) sessionStorage.setItem('lp.sid','{sid}'); sessionStorage.setItem('lp.welcome.closed','1');")
 def begin(pg):
     pg.wait_for_selector('.inst, .cbt', timeout=90000)
     if pg.locator('.inst').count():
         pg.click('.inst-foot button:has-text("Next")'); pg.check('.inst-agree input'); pg.click('button:has-text("I am ready to begin")'); pg.wait_for_selector('.cbt')
 with sync_playwright() as p:
     b = p.chromium.launch()
+    _nc = b.new_context
+    def _ctx(*a, **k):  # the site ignores automated browsers; this test pretends to be a real visitor
+        c = _nc(*a, **k); c.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false,configurable:true})"); return c
+    b.new_context = _ctx
     # ---- 1. a real visitor flow: landing -> register -> mock -> solve -> classic -> demo
     cx = b.new_context(viewport={'width': 1280, 'height': 860}); pg = cx.new_page(); init(pg)
     pg.on('pageerror', lambda e: errs.append(f'pageerror {e}'))
@@ -101,10 +105,10 @@ with sync_playwright() as p:
     ok(pg.evaluate("localStorage.getItem('lp.admin.key')") is None, 'wrong key is not remembered')
     cx.close()
     # ?notrack: nothing sent
-    cx = b.new_context(); pg = cx.new_page(); nv = f'zz-test-n{R}'; pg.add_init_script(f"localStorage.setItem('lp.vid','{nv}')"); reqs = []
+    cx = b.new_context(); pg = cx.new_page(); pg.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); nv = f'zz-test-n{R}'; pg.add_init_script(f"localStorage.setItem('lp.vid','{nv}')"); reqs = []
     pg.on('request', lambda r: reqs.append(r.url) if '/a/collect' in r.url else None); pg.goto(BASE + '?notrack'); pg.wait_for_timeout(2500); pg.goto(BASE + '#/exams'); pg.wait_for_timeout(1500)
     ok(len(reqs) == 0, '?notrack sends no analytics requests'); cx.close()
-    cx = b.new_context(); pg = cx.new_page(); reqs2 = []; pg.add_init_script("Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'})"); pg.on('request', lambda r: reqs2.append(r.url) if '/a/collect' in r.url else None); pg.goto(BASE); pg.wait_for_timeout(2500)
+    cx = b.new_context(); pg = cx.new_page(); reqs2 = []; pg.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); pg.add_init_script("Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'})"); pg.on('request', lambda r: reqs2.append(r.url) if '/a/collect' in r.url else None); pg.goto(BASE); pg.wait_for_timeout(2500)
     ok(len(reqs2) == 0, 'Do Not Track sends no analytics requests'); cx.close()
     b.close()
 # ---- 5. clean up

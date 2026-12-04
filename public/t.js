@@ -5,7 +5,7 @@
     var L = localStorage, S = sessionStorage;
     var q = new URLSearchParams(location.search); var nt = q.get('notrack');
     if (nt === '0') L.removeItem('lp.notrack'); else if (nt !== null) L.setItem('lp.notrack', '1');
-    if (L.getItem('lp.notrack') === '1' || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    if (navigator.webdriver || L.getItem('lp.notrack') === '1' || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     function rnd() { var b = crypto.getRandomValues(new Uint8Array(12)); return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
     var ok = /^[A-Za-z0-9_-]{6,40}$/;
     var vid = L.getItem('lp.vid'); if (!ok.test(vid || '')) { vid = rnd(); L.setItem('lp.vid', vid); }

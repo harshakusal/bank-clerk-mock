@@ -9,10 +9,10 @@ import { auth } from './store';
 const SAFE = /^[A-Za-z0-9_-]{6,40}$/;
 function rnd(n = 12) { try { const b = crypto.getRandomValues(new Uint8Array(n)); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch { return Math.random().toString(36).slice(2, 14) + Date.now().toString(36); } }
 export function getVid(): string { try { let v = localStorage.getItem('lp.vid'); if (!v || !SAFE.test(v)) { v = rnd(); localStorage.setItem('lp.vid', v); } return v; } catch { return 'nostorage' + rnd(6); } }
-const dnt = () => { try { return navigator.doNotTrack === '1' || (window as unknown as { doNotTrack?: string }).doNotTrack === '1' || (navigator as unknown as { msDoNotTrack?: string }).msDoNotTrack === '1'; } catch { return false; } };
+const dnt = () => { try { if (navigator.webdriver) return true; return navigator.doNotTrack === '1' || (window as unknown as { doNotTrack?: string }).doNotTrack === '1' || (navigator as unknown as { msDoNotTrack?: string }).msDoNotTrack === '1'; } catch { return false; } };
 /** ?notrack (or #/…?notrack) switches ALL analytics and account/result sync off on this device; ?notrack=0 switches it back on. */
 function readFlag() { try { const p = new URLSearchParams(location.search); const h = location.hash.includes('?') ? new URLSearchParams(location.hash.split('?')[1]) : null; const v = p.get('notrack') ?? h?.get('notrack') ?? null; if (v === '0') localStorage.removeItem('lp.notrack'); else if (v !== null) localStorage.setItem('lp.notrack', '1'); } catch { /* ignore */ } }
-export const notracked = () => { try { return localStorage.getItem('lp.notrack') === '1'; } catch { return false; } };
+export const notracked = () => { try { if (navigator.webdriver) return true; return localStorage.getItem('lp.notrack') === '1'; } catch { return false; } };
 export const anonTrackingOn = () => !dnt() && !notracked();
 
 const isAdmin = () => /^#\/?admin/.test(location.hash);
