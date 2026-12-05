@@ -10,6 +10,8 @@ import { CUR_GK } from './cur-gk';
 import { CUR_PRO } from './cur-pro';
 import { CUR_DEEP } from './cur-deep';
 import { ENGG } from './engg';
+import { MORE } from './more';
+import { CUR_DEEP2 } from './cur-deep2';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
 export interface SubjectInfo { id: string; name: string; icon: string; color: string; blurb: string }
@@ -37,6 +39,7 @@ export const SUBJECTS: SubjectInfo[] = [
   { id: 'pharma', name: 'Pharmacy', icon: 'Pill', color: '#7c3aed', blurb: 'Pharmacology & pharmaceutics basics (GPAT)' },
   { id: 'agri', name: 'Agriculture', icon: 'Sprout', color: '#16a34a', blurb: 'Agronomy, soils, fertilisers (ICAR / agri officer)' },
   { id: 'commerce', name: 'Commerce & Accounts', icon: 'Receipt', color: '#2563eb', blurb: 'Accounting & business economics basics (CA Foundation)' },
+  { id: 'medical', name: 'Pre-clinical Medicine', icon: 'Stethoscope', color: '#dc2626', blurb: 'Anatomy, physiology, biochemistry, microbiology, pathology basics (not clinical subjects)' },
   { id: 'teaching', name: 'Child Development & Pedagogy', icon: 'GraduationCap', color: '#f97316', blurb: 'CTET/TET learning theories & inclusion' },
   { id: 'legal', name: 'Legal Reasoning', icon: 'Scale', color: '#a855f7', blurb: 'Principles, maxims and constitutional law' },
 ];
@@ -44,8 +47,8 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
-const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG];
-const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP];
+const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE];
+const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2];
 const SOURCES: Source[] = [
   ...GENS.map((g) => ({ kind: 'gen' as const, subject: g.subject, topic: g.topic, sub: g.sub, g })),
   ...SETS.flatMap((set) => set.items.map((_, i) => ({ kind: 'cur' as const, subject: set.subject, topic: set.topic, sub: set.sub, set, i }))),
