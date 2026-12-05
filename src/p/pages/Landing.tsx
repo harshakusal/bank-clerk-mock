@@ -89,7 +89,7 @@ const FAQ: [string, string][] = [
   ['Do I need an account?', 'No. Try as a guest. An account just keeps your progress under your name on this device.'],
   ['Where is my data stored?', 'In your browser, on your device. Nothing is uploaded unless you use an AI feature.'],
   ['Does it work on mobile?', 'Yes. It is built mobile-first and can be installed like an app.'],
-  ['Which exams are covered?', `${EXAMS.length}+ exams: banking, SSC, railways, UPSC & defence, state PSC, teaching, police, JEE, NEET, GATE, CAT, CLAT, CUET, placements and school boards.`],
+  ['Which exams are covered?', `${EXAMS.length} exam papers: banking, SSC, railways, UPSC & defence, state PSC, teaching, police, JEE, NEET, all GATE papers, ESE, JE/AE and PSU branch papers, polytechnic & ECET, ICET/LAWCET/EdCET/PGECET, UGC NET, CAT, CLAT, CUET, pharmacy, nursing, agriculture, placements and school boards. Some are marked “Approx.” where the official pattern varies or our bank is still small. Not listed? Build it with AI.`],
   ['How does the AI work?', 'It uses a free AI service by default. You can add your own OpenAI or Gemini key in Settings.'],
 ];
 
@@ -118,7 +118,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           <div className="lp-hero-copy">
             <span className="lp-pill"><Gift size={14} />100% free · no paywall</span>
             <h1>Crack your exam with <span className="lp-hl">real-pattern</span> mock tests</h1>
-            <p className="lp-sub">Mocks, reports and AI help for {EXAMS.length}+ exams.</p>
+            <p className="lp-sub">Mocks, reports and AI help for {EXAMS.length} exam papers.</p>
             <form className="lp-search" onSubmit={(e) => { e.preventDefault(); open('#/exams?q=' + encodeURIComponent(q)); }}>
               <Search size={20} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search SSC CGL, IBPS PO, NEET…" aria-label="Search exams" /><button className="lp-btn lp-btn-grad">Search</button>
             </form>

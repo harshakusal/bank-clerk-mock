@@ -23,7 +23,7 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
           {CATEGORIES.map((k) => <span key={k.id} className={'chip' + (c === k.id ? ' on' : '')} onClick={() => setC(c === k.id ? '' : k.id)}>{k.id} · {EXAMS.filter((e) => e.cat === k.id).length}</span>)}
         </div>
         <div className="row wrap mt8 chip-scroll branch-chips" style={{ gap: 6 }} aria-label="Filter by engineering branch">
-          <span className="tiny muted" style={{ alignSelf: 'center' }}>Branch:</span>
+          <span className="tiny muted" style={{ alignSelf: 'center', whiteSpace: 'nowrap', flex: 'none' }}>Branch:</span>
           {BRANCHES.map(([id, label]) => { const n = EXAMS.filter((e) => (e.tags || []).includes(id)).length; return <span key={id} className={'chip chip-sm' + (br === id ? ' on' : '')} onClick={() => setBr(br === id ? '' : id)}>{label} · {n}</span>; })}
         </div>
       </div>
