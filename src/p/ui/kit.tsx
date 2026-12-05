@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import {
-  Calculator, BarChart3, Brain, Puzzle, BookOpen, Globe2, Landmark, Monitor, Sigma, Atom, FlaskConical, Dna, Code2, Cog, GraduationCap, Scale, ShieldCheck, BadgeCheck, TrainFront, Medal, Building2, Shield, Cpu, Stethoscope, Briefcase, School, Laptop, BookMarked, Library, Circle, type LucideIcon, X, Info,
+  Calculator, BarChart3, Brain, Puzzle, BookOpen, Globe2, Landmark, Monitor, Sigma, Atom, FlaskConical, Dna, Code2, Cog, GraduationCap, Scale, ShieldCheck, BadgeCheck, TrainFront, Medal, Building2, Shield, Cpu, Stethoscope, Briefcase, School, Laptop, BookMarked, Library, HardHat, Wrench, Zap, Radio, Gauge, Beaker, Pill, Sprout, Receipt, Circle, type LucideIcon, X, Info,
 } from 'lucide-react';
 
-const ICONS: Record<string, LucideIcon> = { Calculator, BarChart3, Brain, Puzzle, BookOpen, Globe2, Landmark, Monitor, Sigma, Atom, FlaskConical, Dna, Code2, Cog, GraduationCap, Scale, ShieldCheck, BadgeCheck, TrainFront, Medal, Building2, Shield, Cpu, Stethoscope, Briefcase, School, Laptop, BookMarked, Library };
+const ICONS: Record<string, LucideIcon> = { Calculator, BarChart3, Brain, Puzzle, BookOpen, Globe2, Landmark, Monitor, Sigma, Atom, FlaskConical, Dna, Code2, Cog, GraduationCap, Scale, ShieldCheck, BadgeCheck, TrainFront, Medal, Building2, Shield, Cpu, Stethoscope, Briefcase, School, Laptop, BookMarked, Library, HardHat, Wrench, Zap, Radio, Gauge, Beaker, Pill, Sprout, Receipt };
 export function Icon({ name, size = 20, ...rest }: { name: string; size?: number; color?: string; strokeWidth?: number }) { const C = ICONS[name] ?? Circle; return <C size={size} {...rest} />; }
 export function Tile({ icon, color, size = 42 }: { icon: string; color: string; size?: number }) {
   return <div className="icon-tile" style={{ width: size, height: size, background: `color-mix(in srgb, ${color} 14%, transparent)`, color }}><Icon name={icon} size={Math.round(size * 0.48)} /></div>;

@@ -1,6 +1,6 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import { randomBytes } from 'node:crypto';
-import { mountAnalytics } from './analytics.js';
+import { mountAnalytics, mountAIProxy } from './analytics.js';
 
 /** Minimal pool interface so tests can use an in-memory Postgres. */
 export interface Db { query: (text: string, params?: unknown[]) => Promise<{ rows: any[] }> }
@@ -61,7 +61,7 @@ const board = (rows: any[]) => rows.map((r) => ({ name: r.name, score: Number(r.
   .sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || a.time - b.time)
   .map((r, i) => ({ rank: i + 1, ...r }));
 
-export function makeApp(db: Db, opts: { adminKey?: string } = {}) {
+export function makeApp(db: Db, opts: { adminKey?: string; aiEnv?: Record<string, string | undefined> } = {}) {
   const app = express();
   app.disable('x-powered-by'); app.set('trust proxy', true);
   app.use((req, res, next) => {
@@ -128,6 +128,7 @@ export function makeApp(db: Db, opts: { adminKey?: string } = {}) {
   });
 
   mountAnalytics(app, db, opts);
+  mountAIProxy(app, opts.aiEnv);
 
   app.use((_q, res) => res.status(404).json({ error: 'Not found' }));
   app.use((e: any, _q: Request, res: Response, _n: NextFunction) => {

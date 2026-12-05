@@ -46,5 +46,15 @@ ok((await adm('/admin/ping', 'correct-horse')).s === 200, 'admin password is acc
 ok((await adm('/admin/ping')).s === 200, 'original admin key still works');
 ok((await adPost('/admin/set-password', { password: 'another-long' }, 'correct-horse')).s === 401, 'set-password does not accept the password, only the key');
 ok((await adm('/admin/overview?range=today', 'correct-horse')).s === 200, 'password can read overview');
+const ais = await (await fetch(B + '/ai/status', { headers: { Origin: O } })).json(); ok(ais.enabled === false, 'AI proxy off without a key');
+ok((await post('/ai/chat', { messages: [{ role: 'user', content: 'hi' }] })).s === 503, 'AI proxy refuses when not configured');
+{ // AI proxy with a fake OpenAI-compatible upstream
+  const { createServer } = await import('node:http');
+  const up = createServer((rq, rs) => { let body = ''; rq.on('data', (c) => (body += c)); rq.on('end', () => { const j = JSON.parse(body); rs.setHeader('Content-Type', 'application/json'); rs.end(JSON.stringify({ choices: [{ message: { content: 'echo:' + j.messages.at(-1).content + ':' + (rq.headers.authorization === 'Bearer fake-key') } }] })); }); }).listen(0);
+  const s2 = makeApp(db, { adminKey: KEY, aiEnv: { AI_API_KEY: 'fake-key', AI_BASE_URL: `http://127.0.0.1:${(up.address() as any).port}`, AI_DAILY_CAP: '2' } }).listen(0); const B2 = `http://127.0.0.1:${(s2.address() as any).port}`;
+  const call = async () => { const r = await fetch(B2 + '/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: O }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }); return { s: r.status, b: await r.json() as any }; };
+  ok((await (await fetch(B2 + '/ai/status')).json()).enabled === true, 'AI proxy on with a key'); const c1 = await call(); ok(c1.s === 200 && c1.b.reply === 'echo:hi:true', 'AI proxy forwards with server key');
+  await call(); ok((await call()).s === 429, 'AI proxy daily cap'); s2.close(); up.close();
+}
 let last = 0; for (let i = 0; i < 11; i++) last = (await adm('/admin/ping', 'bad' + i)).s; ok(last === 429, 'wrong-key lockout (429)');
 srv.close(); console.log(process.exitCode ? 'ANALYTICS SELFTEST FAILED' : 'ANALYTICS SELFTEST PASSED'); process.exit(process.exitCode || 0);

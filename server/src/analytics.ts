@@ -254,3 +254,28 @@ export function mountAnalytics(app: Express, db: Db, opts: { adminKey?: string }
     res.json(out);
   }));
 }
+
+// ------------------------------ optional AI proxy ------------------------------
+// Off by default. To enable, set on the challenge-api service: AI_API_KEY (an OpenAI-compatible key),
+// optionally AI_BASE_URL (default https://api.openai.com/v1), AI_MODEL (default gpt-4o-mini), AI_DAILY_CAP (default 500 requests/day).
+export function mountAIProxy(app: Express, env: Record<string, string | undefined> = process.env) {
+  const key = env.AI_API_KEY; const base = (env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, ''); const model = env.AI_MODEL || 'gpt-4o-mini';
+  const cap = Math.max(1, Number(env.AI_DAILY_CAP) || 500); let day = ''; let used = 0;
+  const limit = rateLimit(20);
+  app.get('/ai/status', (_q, res) => res.json({ enabled: !!key }));
+  app.post('/ai/chat', limit, async (req: Request, res: Response) => {
+    if (!key) return res.status(503).json({ error: 'Server AI is not configured.' });
+    const today = new Date().toISOString().slice(0, 10); if (today !== day) { day = today; used = 0; }
+    if (used >= cap) return res.status(429).json({ error: 'Daily AI limit reached.' });
+    const b = req.body || {}; const msgs: { role: string; content: string }[] = Array.isArray(b.messages) ? b.messages.slice(-16) : [];
+    const clean = msgs.filter((m) => m && ['system', 'user', 'assistant'].includes(m.role) && typeof m.content === 'string').map((m) => ({ role: m.role, content: m.content.slice(0, 12000) }));
+    if (!clean.length || clean.reduce((a, m) => a + m.content.length, 0) > 40000) return res.status(400).json({ error: 'bad messages' });
+    used++;
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 60000);
+    try {
+      const r = await fetch(base + '/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body: JSON.stringify({ model, messages: clean, temperature: Math.min(1, Math.max(0, Number(b.temperature) || 0.6)), max_tokens: 1500, ...(b.json ? { response_format: { type: 'json_object' } } : {}) }) });
+      if (!r.ok) return res.status(r.status === 429 ? 429 : 502).json({ error: `AI upstream error ${r.status}` });
+      const j: any = await r.json(); res.json({ reply: String(j.choices?.[0]?.message?.content ?? '') });
+    } catch { res.status(504).json({ error: 'AI upstream timeout' }); } finally { clearTimeout(t); }
+  });
+}

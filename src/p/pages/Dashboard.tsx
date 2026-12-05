@@ -9,6 +9,7 @@ import { hashStr } from '../core';
 import { Ring, Tile, Bar, Empty, Mastery, accBadge, Spinner } from '../ui/kit';
 import { useLaunch, specFromExam, quickSpec } from '../launch';
 import { fmtTime } from '../analysis';
+import Coach from '../ui/Coach';
 
 export default function Dashboard() {
   const { user, nav, tick, startPaper } = useApp(); const { launch, busy } = useLaunch();
@@ -50,6 +51,7 @@ export default function Dashboard() {
         </div>
       </div>
 
+      <Coach uid={user.id} goal={user.goal} tick={tick} />
       {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#6366f1" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}
 
       <div className="grid g4">

@@ -22,6 +22,9 @@ const Skills = lazy(() => import('./pages/Skills'));
 const Tutor = lazy(() => import('./pages/Tutor'));
 import { track } from './track';
 import { syncUser, backfill } from './sync';
+import AskAI from './ui/AskAI';
+import { setPageCtx } from './aictx';
+import { EXAMS } from './exams';
 const Admin = lazy(() => import('./pages/Admin'));
 const Solve = lazy(() => import('./pages/Solve'));
 const JourneyPage = lazy(() => import('./pages/Journey'));
@@ -69,6 +72,12 @@ export default function App() {
   const [toastMsg, setToast] = useState(''); const [tick, setTick] = useState(0); const [open, setOpen] = useState(false); 
   useEffect(() => { const f = () => { setRoute(parse()); setOpen(false); scrollTo({ top: 0 }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.style.fontSize = `${settings.fontScale * 100}%`; }, [settings]);
+  useEffect(() => {
+    const LABEL: Record<string, string> = { home: 'Dashboard', '': 'Dashboard', exams: 'Exam catalog', exam: 'Exam page', build: 'Custom test builder', report: 'Test report', analytics: 'My analytics', learn: 'Learn', topic: 'Topic lesson', ai: 'AI Studio', settings: 'Settings', skills: 'Skills', tutor: 'Speaking tutor', journey: 'Learning journey', journeys: 'Learning journeys', solve: 'Solve my problem', resume: 'Resume', contact: 'About', challenge: 'Challenge', challenges: 'Challenges', create: 'Create exam', 'my-exams': 'My exams' };
+    const path = route.path; const p0 = path[0] || '';
+    const ex = p0 === 'exam' ? EXAMS.find((e) => e.id === path[1]) : undefined;
+    setPageCtx({ route: path.join('/'), label: paper ? `Test: ${paper.title}` : LABEL[p0] ?? p0, examId: paper?.examId ?? ex?.id, exam: paper?.title ?? ex?.name, subject: p0 === 'topic' ? path[1] : undefined, topic: p0 === 'topic' ? decodeURIComponent(path[2] || '') : undefined });
+  }, [route.path.join('/'), paper?.id]); // eslint-disable-line
   useEffect(() => { if (!toastMsg) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toastMsg]);
   useEffect(() => { if (!user || user.id === 'guest') return; syncUser(user, false); backfill(user.id); if (!localStorage.getItem('lp.sync.ack')) { localStorage.setItem('lp.sync.ack', '1'); setToast('Your account details and test results are stored so the PrepNova admin can see progress.'); } }, [user?.id]); // eslint-disable-line
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); }, []);
@@ -154,6 +163,7 @@ export default function App() {
           {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}</a>)}
         </nav>
       </div>
+      <AskAI uid={user.id} goal={user.goal} hideFab={!!paper} />
       {toastEl}
     </AppCtx.Provider>
   );

@@ -1,5 +1,6 @@
 import { type Q, type Level, hashStr } from './core';
 import { loadSettings } from './store';
+import { API_BASE } from './api';
 
 /**
  * AI provider abstraction.
@@ -9,49 +10,82 @@ import { loadSettings } from './store';
  */
 export const DEFAULT_PROVIDER: 'pollinations' | 'openai' | 'gemini' = 'pollinations';
 export interface Msg { role: 'system' | 'user' | 'assistant'; content: string }
-export interface ChatOpts { json?: boolean; timeoutMs?: number; retries?: number; temperature?: number }
+export interface ChatOpts { json?: boolean; timeoutMs?: number; retries?: number; temperature?: number; signal?: AbortSignal }
 
-export class AIError extends Error { constructor(msg: string, public kind: 'timeout' | 'rate' | 'network' | 'bad' = 'network') { super(msg); } }
+export class AIError extends Error { constructor(msg: string, public kind: 'timeout' | 'rate' | 'network' | 'bad' | 'cancel' = 'network') { super(msg); } }
 
-async function withTimeout(p: (s: AbortSignal) => Promise<Response>, ms: number): Promise<Response> {
-  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
-  try { return await p(c.signal); } catch (e) { if ((e as Error).name === 'AbortError') throw new AIError('The AI service took too long to respond.', 'timeout'); throw new AIError('Could not reach the AI service. Check your connection.', 'network'); } finally { clearTimeout(t); }
+/**
+ * Provider chain (pluggable). Each provider is tried in order with its own timeout + retries; the first non-empty answer wins.
+ *  1. Your own key (Settings → OpenAI / Gemini), if you added one.
+ *  2. PrepNova server proxy (Railway challenge-api /ai/chat) — only if the server has an AI key configured (it has none by default).
+ *  3. Pollinations OpenAI-compatible endpoint (free, keyless).
+ *  4. Pollinations plain-text endpoint (free, keyless; different route on the same service — a backup, not an independent provider).
+ * Never commit API keys to this public repository.
+ */
+export interface Provider { id: string; label: string; enabled: () => boolean | Promise<boolean>; call: (m: Msg[], o: ChatOpts, signal: AbortSignal) => Promise<string>; tries: number }
+export let lastProvider = '';
+
+async function timed<T>(fn: (s: AbortSignal) => Promise<T>, ms: number, outer?: AbortSignal): Promise<T> {
+  const c = new AbortController(); let timedOut = false; const t = setTimeout(() => { timedOut = true; c.abort(); }, ms);
+  const onOuter = () => c.abort(); outer?.addEventListener('abort', onOuter);
+  try { return await fn(c.signal); }
+  catch (e) {
+    if (e instanceof AIError) throw e;
+    if ((e as Error).name === 'AbortError') { if (outer?.aborted) throw new AIError('Stopped.', 'cancel'); if (timedOut) throw new AIError('The AI service took too long to respond.', 'timeout'); }
+    throw new AIError('Could not reach the AI service. Check your connection.', 'network');
+  } finally { clearTimeout(t); outer?.removeEventListener('abort', onOuter); }
 }
+const okText = async (r: Response, who: string) => {
+  if (r.status === 429) throw new AIError(`${who} is busy (rate limit).`, 'rate');
+  if (!r.ok) throw new AIError(`${who} returned an error (${r.status}).`, 'bad');
+  const ct = r.headers.get('content-type') || '';
+  if (ct.includes('json')) { const j = await r.json(); return String(j.choices?.[0]?.message?.content ?? j.reply ?? ''); }
+  return await r.text();
+};
+let serverOn: Promise<boolean> | null = null;
+export const serverAIEnabled = () => (serverOn ||= fetch(API_BASE + '/ai/status').then((r) => (r.ok ? r.json() : { enabled: false })).then((j) => !!j.enabled).catch(() => false));
 
-async function callOnce(messages: Msg[], o: ChatOpts): Promise<string> {
-  const s = loadSettings(); const provider = s.aiKey ? s.aiProvider : DEFAULT_PROVIDER; const ms = o.timeoutMs ?? 60000;
-  if (provider === 'openai' && s.aiKey) {
-    const r = await withTimeout((signal) => fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.aiKey}` }, body: JSON.stringify({ model: s.aiModel || 'gpt-4o-mini', messages, temperature: o.temperature ?? 0.6, ...(o.json ? { response_format: { type: 'json_object' } } : {}) }) }), ms);
-    if (r.status === 429) throw new AIError('Rate limited by OpenAI.', 'rate'); if (!r.ok) throw new AIError(`OpenAI error ${r.status}`, 'bad');
-    const j = await r.json(); return j.choices?.[0]?.message?.content ?? '';
-  }
-  if (provider === 'gemini' && s.aiKey) {
-    const model = s.aiModel || 'gemini-2.0-flash';
+export const PROVIDERS: Provider[] = [
+  { id: 'openai', label: 'OpenAI (your key)', tries: 2, enabled: () => { const s = loadSettings(); return !!s.aiKey && s.aiProvider === 'openai'; }, call: async (messages, o, signal) => {
+    const s = loadSettings(); const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.aiKey}` }, body: JSON.stringify({ model: s.aiModel || 'gpt-4o-mini', messages, temperature: o.temperature ?? 0.6, ...(o.json ? { response_format: { type: 'json_object' } } : {}) }) });
+    return okText(r, 'OpenAI'); } },
+  { id: 'gemini', label: 'Google Gemini (your key)', tries: 2, enabled: () => { const s = loadSettings(); return !!s.aiKey && s.aiProvider === 'gemini'; }, call: async (messages, o, signal) => {
+    const s = loadSettings(); const model = s.aiModel || 'gemini-2.0-flash';
     const sys = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n');
     const contents = messages.filter((m) => m.role !== 'system').map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
-    const r = await withTimeout((signal) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(s.aiKey!)}`, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents, ...(sys ? { systemInstruction: { parts: [{ text: sys }] } } : {}), generationConfig: { temperature: o.temperature ?? 0.6, ...(o.json ? { responseMimeType: 'application/json' } : {}) } }) }), ms);
-    if (r.status === 429) throw new AIError('Rate limited by Gemini.', 'rate'); if (!r.ok) throw new AIError(`Gemini error ${r.status}`, 'bad');
-    const j = await r.json(); return j.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('') ?? '';
-  }
-  // Free default: Pollinations OpenAI-compatible endpoint (no key).
-  const r = await withTimeout((signal) => fetch('https://text.pollinations.ai/openai', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages, temperature: o.temperature ?? 0.6, seed: Math.floor(Math.random() * 1e6), ...(o.json ? { response_format: { type: 'json_object' } } : {}), referrer: 'prepnova' }) }), ms);
-  if (r.status === 429) throw new AIError('The free AI service is busy (rate limit). Please wait a minute and try again.', 'rate');
-  if (!r.ok) throw new AIError(`The free AI service returned an error (${r.status}).`, 'bad');
-  const ct = r.headers.get('content-type') || '';
-  if (ct.includes('json')) { const j = await r.json(); return j.choices?.[0]?.message?.content ?? ''; }
-  return await r.text();
-}
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(s.aiKey!)}`, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents, ...(sys ? { systemInstruction: { parts: [{ text: sys }] } } : {}), generationConfig: { temperature: o.temperature ?? 0.6, ...(o.json ? { responseMimeType: 'application/json' } : {}) } }) });
+    if (r.status === 429) throw new AIError('Gemini is busy (rate limit).', 'rate'); if (!r.ok) throw new AIError(`Gemini returned an error (${r.status}).`, 'bad');
+    const j = await r.json(); return j.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('') ?? ''; } },
+  { id: 'server', label: 'PrepNova server AI', tries: 1, enabled: serverAIEnabled, call: async (messages, o, signal) => {
+    const r = await fetch(API_BASE + '/ai/chat', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: messages.map((m) => ({ role: m.role, content: m.content.slice(0, 12000) })), json: !!o.json, temperature: o.temperature ?? 0.6 }) });
+    return okText(r, 'PrepNova server AI'); } },
+  { id: 'pollinations', label: 'Pollinations (free, no key)', tries: 2, enabled: () => true, call: async (messages, o, signal) => {
+    const r = await fetch('https://text.pollinations.ai/openai', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages, temperature: o.temperature ?? 0.6, seed: Math.floor(Math.random() * 1e6), ...(o.json ? { response_format: { type: 'json_object' } } : {}), referrer: 'prepnova' }) });
+    return okText(r, 'The free AI service'); } },
+  { id: 'pollinations-get', label: 'Pollinations backup route (free)', tries: 1, enabled: () => true, call: async (messages, o, signal) => {
+    const sys = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n'); const conv = messages.filter((m) => m.role !== 'system').slice(-6).map((m) => (m.role === 'user' ? 'Student: ' : 'Tutor: ') + m.content).join('\n\n');
+    const prompt = (conv + (o.json ? '\n\nReply with JSON only.' : '')).slice(-5000);
+    const r = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=openai&referrer=prepnova&seed=${Math.floor(Math.random() * 1e6)}${sys ? '&system=' + encodeURIComponent(sys.slice(0, 1500)) : ''}${o.json ? '&json=true' : ''}`, { signal });
+    return okText(r, 'The free AI backup'); } },
+];
 
+/** Ask the AI. Tries every enabled provider in order (with retries and timeouts). Throws AIError if all fail — callers must show that honestly. */
 export async function chat(messages: Msg[], o: ChatOpts = {}): Promise<string> {
-  const retries = o.retries ?? 2; let last: unknown;
-  for (let i = 0; i <= retries; i++) {
-    try { const out = (await callOnce(messages, o)).trim(); if (out) return out; last = new AIError('Empty response.', 'bad'); }
-    catch (e) { last = e; if ((e as AIError).kind === 'timeout' && i === retries) break; }
-    await new Promise((res) => setTimeout(res, 1200 * (i + 1) + Math.random() * 600));
+  let last: unknown = null; const ms = o.timeoutMs ?? 60000;
+  for (const p of PROVIDERS) {
+    let on = false; try { on = !!(await p.enabled()); } catch { on = false; } if (!on) continue;
+    const tries = o.retries != null ? Math.min(o.retries + 1, p.tries) : p.tries;
+    for (let i = 0; i < tries; i++) {
+      if (o.signal?.aborted) throw new AIError('Stopped.', 'cancel');
+      try { const out = (await timed((s) => p.call(messages, o, s), ms, o.signal)).trim(); if (out) { lastProvider = p.label; return out; } last = new AIError('The AI gave an empty reply.', 'bad'); }
+      catch (e) { last = e; if ((e as AIError).kind === 'cancel') throw e; if ((e as AIError).kind === 'timeout') break; }
+      if (i < tries - 1) await new Promise((res) => setTimeout(res, 900 * (i + 1) + Math.random() * 500));
+    }
   }
-  throw last instanceof Error ? last : new AIError('AI request failed.');
+  const e = last instanceof AIError ? last : new AIError('AI request failed.');
+  throw new AIError(`AI is unavailable right now (${e.message.replace(/\.$/, '')}). Nothing was made up — please try again in a minute.`, e.kind);
 }
-export const providerLabel = () => { const s = loadSettings(); return s.aiKey ? (s.aiProvider === 'openai' ? 'OpenAI (your key)' : s.aiProvider === 'gemini' ? 'Google Gemini (your key)' : 'Pollinations (free)') : 'Pollinations (free, no key)'; };
+export const providerLabel = () => { const s = loadSettings(); return s.aiKey ? (s.aiProvider === 'openai' ? 'OpenAI (your key)' : s.aiProvider === 'gemini' ? 'Google Gemini (your key)' : 'Pollinations (free)') : 'Free AI (Pollinations, no key) with automatic backup'; };
 
 export function extractJSON<T = unknown>(text: string): T {
   const t = text.replace(/```(?:json)?/gi, '').trim();
@@ -78,6 +112,36 @@ export function validateAIQuestions(raw: unknown, subject: string, fallbackTopic
     out.push({ id: 'a' + hashStr(q + opts.join('|')).toString(36), subject, topic: (x.topic || fallbackTopic).slice(0, 60), sub: (x.subtopic || x.topic || fallbackTopic).slice(0, 60), d: d as 1 | 2 | 3, q, opts: opts.slice(0, 4), ans: Math.min(ans, 3), exp: [String(x.explanation || 'No explanation provided.')], tip: x.shortcut, src: 'ai' as Q['src'] });
   }
   return out;
+}
+
+/**
+ * Second-pass answer check: the AI solves each question again WITHOUT seeing the key.
+ * A question is kept only if the independent answer matches the key and it is not flagged ambiguous.
+ * Returns null if the check itself could not run (then questions stay tagged "not double-checked").
+ */
+export async function verifyAIQuestions(qs: Q[], signal?: AbortSignal): Promise<{ kept: Q[]; dropped: number } | null> {
+  if (!qs.length) return { kept: [], dropped: 0 };
+  const list = qs.map((q, i) => `Q${i + 1}. ${q.q}\n` + q.opts.map((o, j) => `${'ABCD'[j]}) ${o}`).join('\n')).join('\n\n');
+  try {
+    const text = await chat([{ role: 'system', content: 'You are a strict exam answer checker. Solve each question yourself carefully. Output ONLY JSON.' }, { role: 'user', content: `Solve each multiple-choice question independently. If a question has no correct option, more than one correct option, or is unclear, mark it ambiguous.\nReturn JSON: {"answers":[{"n":1,"answer":"A","ambiguous":false}]}\n\n${list}` }], { json: true, timeoutMs: 90000, temperature: 0, signal });
+    const j = extractJSON<{ answers?: { n?: number; answer?: string | number; ambiguous?: boolean }[] }>(text); const ans = Array.isArray(j?.answers) ? j.answers : [];
+    const kept: Q[] = [];
+    qs.forEach((q, i) => {
+      const a = ans.find((x) => Number(x.n) === i + 1) ?? ans[i]; if (!a || a.ambiguous) return;
+      const v = typeof a.answer === 'number' ? a.answer : /^[A-Da-d]/.test(String(a.answer ?? '').trim()) ? String(a.answer).trim().toUpperCase().charCodeAt(0) - 65 : -1;
+      if (v === q.ans) kept.push({ ...q, aiv: 1 });
+    });
+    return { kept, dropped: qs.length - kept.length };
+  } catch (e) { if ((e as AIError).kind === 'cancel') throw e; return null; }
+}
+
+export interface AIQResult { questions: Q[]; checked: boolean; dropped: number }
+/** Generate AI MCQs, validate format, then double-check the answer key with a second AI pass (drops disagreements). */
+export async function aiQuestionsChecked(prompt: string, n: number, level: Level, subject = 'ai'): Promise<AIQResult> {
+  const raw = await aiQuestions(prompt, Math.min(30, n + Math.ceil(n / 3)), level, subject);
+  const v = await verifyAIQuestions(raw);
+  if (!v) return { questions: raw.slice(0, n), checked: false, dropped: 0 };
+  return { questions: v.kept.slice(0, n), checked: true, dropped: v.dropped };
 }
 
 export async function aiQuestions(prompt: string, n: number, level: Level, subject = 'ai'): Promise<Q[]> {

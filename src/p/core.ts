@@ -29,6 +29,8 @@ export interface Q {
   /** For generated numeric questions: an independent JS expression whose value must equal the correct option (checked by scripts/verify-platform.ts). */
   expr?: string;
   src?: 'gen' | 'bank' | 'fact' | 'rrb' | 'ai';
+  /** AI questions only: 1 = answer key confirmed by an independent second AI pass. */
+  aiv?: 1;
   group?: string;      // questions sharing a passage/table
 }
 

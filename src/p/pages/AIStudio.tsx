@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Sparkles, Wand2, Play, BookOpenCheck, Send, Bot, AlertTriangle, Info, Settings } from 'lucide-react';
 import { useApp } from '../ctx';
-import { aiQuestions, chat, providerLabel, type Msg } from '../ai';
+import { aiQuestionsChecked, chat, providerLabel, type Msg } from '../ai';
 import { LEVELS, type Level } from '../core';
 import { Note, Spinner } from '../ui/kit';
 import { useLaunch } from '../launch';
@@ -19,9 +19,10 @@ export default function AIStudio() {
     if (prompt.trim().length < 3) { setErr('Describe the topic first.'); return; }
     setBusy(true); setErr('');
     try {
-      const qs = await aiQuestions(prompt.trim(), n, level);
-      if (qs.length < Math.min(3, n)) throw new Error('The AI returned too few valid questions.');
-      const paper: Paper = { id: Date.now().toString(36), title: 'AI · ' + prompt.trim().slice(0, 60), kind: 'ai', key: 'ai:' + prompt.trim().toLowerCase().slice(0, 40), level, sections: [{ name: 'AI quiz', start: 0, end: qs.length, pos: 1, neg: practice ? 0 : 0.25 }], questions: qs, minutes: mins, sectional: false, practice, createdAt: new Date().toISOString() };
+      const r = await aiQuestionsChecked(prompt.trim(), n, level); const qs = r.questions;
+      if (qs.length < Math.min(3, n)) throw new Error(r.dropped ? `The AI's answers failed our double-check (${r.dropped} questions dropped), so we did not use them.` : 'The AI returned too few valid questions.');
+      const aiNote = `AI-generated questions — verify. ${r.checked ? `Each answer key was double-checked by a second AI pass${r.dropped ? `; ${r.dropped} question${r.dropped === 1 ? ' was' : 's were'} dropped because the check disagreed` : ''}.` : 'The second-pass answer check could not run, so answers are format-checked only.'}`;
+      const paper: Paper = { id: Date.now().toString(36), title: 'AI · ' + prompt.trim().slice(0, 60), kind: 'ai', key: 'ai:' + prompt.trim().toLowerCase().slice(0, 40), level, sections: [{ name: 'AI quiz', start: 0, end: qs.length, pos: 1, neg: practice ? 0 : 0.25 }], questions: qs, minutes: mins, sectional: false, practice, createdAt: new Date().toISOString(), meta: { aiNote } };
       toast(`${qs.length} AI questions ready`); startPaper(paper);
     } catch (e) {
       const f = matchTopics(prompt);
@@ -29,7 +30,7 @@ export default function AIStudio() {
     } finally { setBusy(false); }
   }
   const fb = matchTopics(prompt);
-  const fallback = () => launch({ title: 'Bank · ' + prompt.trim().slice(0, 50), kind: practice ? 'practice' : 'custom', key: 'fb:' + fb.map((f) => f.topics?.[0]).join('+'), level, minutes: practice ? 0 : mins, sectional: false, practice, sections: [{ name: 'Mixed', count: n, from: fb, pos: 1, neg: practice ? 0 : 0.25 }] });
+  const fallback = () => launch({ title: 'Bank · ' + prompt.trim().slice(0, 50), kind: practice ? 'practice' : 'custom', key: 'fb:' + fb.map((f) => f.topics?.[0]).join('+'), level, minutes: practice ? 0 : mins, sectional: false, practice, sections: [{ name: 'Mixed', count: n, from: fb, pos: 1, neg: practice ? 0 : 0.25 }], meta: { aiNote: err ? 'AI was unavailable, so these are built-in verified questions from the closest topics instead.' : 'Built-in verified questions from the closest topics (no AI used).' } });
   return (
     <div className="stack">
       {(busy || lb) && <div className="modal-bg"><div className="modal" style={{ maxWidth: 380, textAlign: 'center' }}><Spinner label={busy ? 'AI is writing your questions…' : 'Building test…'} /><p className="tiny muted">The free AI can take 10–60 seconds.</p></div></div>}

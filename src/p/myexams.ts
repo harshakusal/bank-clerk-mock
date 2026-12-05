@@ -2,7 +2,7 @@ import type { Filter } from './bank';
 import { SUBJECTS, topicTree } from './bank';
 import { hashStr, type Q, type Level } from './core';
 import { matchTopics } from './topicMatch';
-import { aiQuestions, chat, extractJSON } from './ai';
+import { aiQuestionsChecked, chat, extractJSON } from './ai';
 import type { BuildSpec, SpecSection } from './paper';
 
 export interface OwnQ { q: string; opts: string[]; ans: number; exp?: string }
@@ -67,20 +67,20 @@ export const ownToQ = (o: OwnQ, section: string): Q => ({ id: 'o' + (hashStr(o.q
 
 /** Build a runnable spec. AI sections call the free AI; if it fails, the closest bank topics fill in. */
 export async function toSpec(e: CustomExam, level: Level, onNote?: (s: string) => void): Promise<Omit<BuildSpec, 'seen' | 'seed'>> {
-  const sections: SpecSection[] = [];
+  const sections: SpecSection[] = []; const notes: string[] = [];
   for (const s of e.sections) {
     const extra: Q[] = (s.own || []).map((o) => ownToQ(o, s.name)); let from: Filter[] = s.topics.length ? s.topics.map((f) => (f.topics?.length ? f : { subject: f.subject })) : [];
     const need = s.count - extra.length;
     if (s.ai && need > 0) {
-      try { onNote?.(`AI is writing questions for “${s.name}”…`); const ai = await aiQuestions(s.ai, Math.min(need, 25), level, 'custom'); extra.push(...ai.map((q) => ({ ...q, topic: s.name, sub: q.sub || s.name }))); if (ai.length < Math.min(need, 25)) onNote?.(`AI gave ${ai.length} valid questions for “${s.name}”; the rest come from the closest bank topics.`); }
-      catch { onNote?.(`AI was unavailable for “${s.name}”; using the closest bank topics.`); }
+      try { onNote?.(`AI is writing and double-checking questions for “${s.name}”…`); const r = await aiQuestionsChecked(s.ai, Math.min(need, 25), level, 'custom'); const ai = r.questions; extra.push(...ai.map((q) => ({ ...q, topic: s.name, sub: q.sub || s.name }))); if (ai.length < Math.min(need, 25)) notes.push(`AI gave ${ai.length} checked questions for “${s.name}”${r.dropped ? ` (${r.dropped} dropped because a second check disagreed with the answer key)` : ''}; the rest are built-in verified questions from the closest topics.`); if (!r.checked && ai.length) notes.push(`AI answers for “${s.name}” could not be double-checked — they are tagged “AI-generated — verify”.`); }
+      catch { notes.push(`AI was unavailable for “${s.name}”, so built-in verified questions from the closest topics were used instead.`); }
       if (!from.length) from = matchTopics(s.ai, 6);
     }
     if (!from.length && extra.length < s.count) from = matchTopics(s.name, 6);
     if (!from.length && extra.length < s.count) from = [{ subject: 'quant' }, { subject: 'reasoning' }];
     sections.push({ name: s.name, count: s.count, from, pos: s.pos, neg: s.neg, time: e.timing === 'sectional' ? s.minutes * 60 : undefined, extra });
   }
-  return { title: e.name || 'My exam', kind: 'custom', key: 'my:' + (e.id || e.name), level, minutes: durationOf(e), sectional: e.timing === 'sectional', practice: false, sections, mix: e.mix, optCount: e.opts, meta: { examName: e.name || 'My exam', custom: e.instructions || undefined, optCount: e.opts } };
+  return { title: e.name || 'My exam', kind: 'custom', key: 'my:' + (e.id || e.name), level, minutes: durationOf(e), sectional: e.timing === 'sectional', practice: false, sections, mix: e.mix, optCount: e.opts, meta: { examName: e.name || 'My exam', custom: e.instructions || undefined, optCount: e.opts, aiNote: notes.join(' ') || undefined } };
 }
 
 /** "Create a mock like TCS NQT with 3 sections…" → builder config (validated). */

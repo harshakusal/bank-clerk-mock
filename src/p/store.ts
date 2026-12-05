@@ -49,7 +49,7 @@ export type Kind = 'exam' | 'custom' | 'practice' | 'conquer' | 'ai' | 'daily';
 export interface Summary { id: string; at: string; dateKey: string; kind: Kind; title: string; examId?: string; key: string; level: Level; total: number; attempted: number; correct: number; wrong: number; skipped: number; score: number; max: number; accuracy: number; timeSec: number; sections: SectionStat[]; topics: TopicStat[]; passed?: boolean }
 export interface PaperSection { name: string; start: number; end: number; time?: number; pos: number; neg: number }
 /** Real-exam metadata shown on the instruction screen and in the CBT header. */
-export interface PaperMeta { examName?: string; body?: string; optCount?: 4 | 5; calc?: boolean; notes?: string[]; custom?: string; pattern?: string; challenge?: string; spec?: unknown; seenUsed?: string[] }
+export interface PaperMeta { examName?: string; body?: string; optCount?: 4 | 5; calc?: boolean; notes?: string[]; custom?: string; pattern?: string; challenge?: string; spec?: unknown; seenUsed?: string[]; aiNote?: string }
 export interface Paper { id: string; title: string; kind: Kind; examId?: string; key: string; level: Level; sections: PaperSection[]; questions: Q[]; minutes: number; sectional: boolean; practice: boolean; createdAt: string; topicKey?: string; meta?: PaperMeta }
 export interface Attempt { summary: Summary; paper: Paper; answers: (number | null)[]; times: number[]; marked: boolean[] }
 

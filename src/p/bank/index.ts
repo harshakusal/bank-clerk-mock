@@ -8,6 +8,8 @@ import { FACTS } from './facts';
 import { CUR_SCI, type CSet } from './cur-sci';
 import { CUR_GK } from './cur-gk';
 import { CUR_PRO } from './cur-pro';
+import { CUR_DEEP } from './cur-deep';
+import { ENGG } from './engg';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
 export interface SubjectInfo { id: string; name: string; icon: string; color: string; blurb: string }
@@ -26,6 +28,15 @@ export const SUBJECTS: SubjectInfo[] = [
   { id: 'biology', name: 'Biology', icon: 'Dna', color: '#22c55e', blurb: 'Botany & zoology for NEET and boards' },
   { id: 'cs', name: 'Computer Science', icon: 'Code2', color: '#3b82f6', blurb: 'DSA, OS, DBMS, networks, programming' },
   { id: 'engineering', name: 'Engineering Core', icon: 'Cog', color: '#64748b', blurb: 'Electrical, mechanical, civil, electronics' },
+  { id: 'civil', name: 'Civil Engineering', icon: 'HardHat', color: '#b45309', blurb: 'SOM, structures, RCC, geotech, fluids, hydrology, environmental, transportation, surveying' },
+  { id: 'mech', name: 'Mechanical Engineering', icon: 'Wrench', color: '#475569', blurb: 'TOM, SOM, thermo, fluids, heat transfer, manufacturing, design, IC engines, RAC, IE' },
+  { id: 'elec', name: 'Electrical Engineering', icon: 'Zap', color: '#ca8a04', blurb: 'Circuits, machines, power systems' },
+  { id: 'ece', name: 'Electronics & Communication', icon: 'Radio', color: '#0891b2', blurb: 'Analog, digital, communication' },
+  { id: 'inst', name: 'Instrumentation', icon: 'Gauge', color: '#0d9488', blurb: 'Measurements, transducers, control basics' },
+  { id: 'cheme', name: 'Chemical Engineering', icon: 'Beaker', color: '#be185d', blurb: 'Process calculations, fluid flow, mass transfer' },
+  { id: 'pharma', name: 'Pharmacy', icon: 'Pill', color: '#7c3aed', blurb: 'Pharmacology & pharmaceutics basics (GPAT)' },
+  { id: 'agri', name: 'Agriculture', icon: 'Sprout', color: '#16a34a', blurb: 'Agronomy, soils, fertilisers (ICAR / agri officer)' },
+  { id: 'commerce', name: 'Commerce & Accounts', icon: 'Receipt', color: '#2563eb', blurb: 'Accounting & business economics basics (CA Foundation)' },
   { id: 'teaching', name: 'Child Development & Pedagogy', icon: 'GraduationCap', color: '#f97316', blurb: 'CTET/TET learning theories & inclusion' },
   { id: 'legal', name: 'Legal Reasoning', icon: 'Scale', color: '#a855f7', blurb: 'Principles, maxims and constitutional law' },
 ];
@@ -33,8 +44,8 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
-const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS];
-const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO];
+const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG];
+const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP];
 const SOURCES: Source[] = [
   ...GENS.map((g) => ({ kind: 'gen' as const, subject: g.subject, topic: g.topic, sub: g.sub, g })),
   ...SETS.flatMap((set) => set.items.map((_, i) => ({ kind: 'cur' as const, subject: set.subject, topic: set.topic, sub: set.sub, set, i }))),
