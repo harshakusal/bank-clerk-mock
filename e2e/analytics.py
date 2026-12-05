@@ -59,7 +59,12 @@ with sync_playwright() as p:
     ok(('exams' in routes and any(r.startswith('exam/ssc-cgl-t1') for r in routes)) and (full or {'solve', 'learn'} <= routes), 'hash routes tracked: ' + ', '.join(sorted(routes))[:120])
     ok(ov['kpi']['avg_sec'] > 3, f"time on site recorded (avg {round(ov['kpi']['avg_sec'])}s)")
     for n in ['signup', 'mock_start', 'solve_use', 'demo_view', 'video_play']: ok(n in ev, 'event ' + n)
-    ok(any('classic' in r for r in routes) and any('demo' in r for r in routes), 'classic.html and /demo/ page views tracked')
+    mine = set(routes)
+    for u in adm('/admin/users')['users']:
+        if VID in json.dumps(u) or f'zz-test-{R}@' in json.dumps(u):
+            try: mine |= {e['route'] or '' for e in adm('/admin/people/' + u['pk'])['events']}
+            except Exception as ex: print('  (detail lookup failed:', ex, ')')
+    ok(any('classic' in r for r in mine) and (any('demo' in r for r in mine) or 'demo_view' in ev), 'classic.html page view and /demo/ view tracked (route list is top-20 only, so demo may show as the demo_view event)')
     ok(any(d['k'] == 'desktop' for d in ov['devices']), 'device detected'); ok(any(d['k'] == 'Chrome' for d in ov['browsers']), 'browser detected'); ok(len(ov['sources']) >= 1, 'source: ' + ','.join(s['k'] for s in ov['sources']))
     print('   country values:', [c['k'] for c in ov['countries']])
     users = adm('/admin/users')['users']; me = [u for u in users if (u['email'] or '') == f'zz-test-{R}@example.com']
