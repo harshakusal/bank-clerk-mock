@@ -22,6 +22,7 @@ const att = (id: string, sc: number) => ({ id, at: new Date().toISOString(), kin
 ok((await post('/a/attempts', { vid: V2, uid: 'zz-test-user1', attempts: [att('zzatt0001', 14), att('zzatt0002', 18), { id: '!' }] })).b?.saved === 2, 'attempts saved (bad one skipped)');
 await post('/a/attempts', { vid: V2, uid: 'zz-test-user1', attempts: [att('zzatt0001', 15)] });
 await post('/a/attempts', { vid: V, uid: 'guest', attempts: [att('zzatt0003', 9)] });
+{ const pr = await fetch(B + '/a/percentile?exam=ibps-po-pre&pct=50'); const pj: any = await pr.json(); ok(pr.status === 200 && pj.n === 0 && pj.min === 30 && pj.percentile === undefined, `percentile excludes zz-test data and hides below minimum (${JSON.stringify(pj)})`); ok((await fetch(B + '/a/percentile?exam=bad%20id&pct=5')).status === 400, 'percentile rejects bad exam id'); }
 ok((await adm('/admin/ping', 'wrong')).s === 401, 'wrong key rejected'); ok((await fetch(B + '/admin/overview')).status === 401, 'no key rejected');
 const ov = (await adm('/admin/overview?range=today')).b;
 ok(ov.kpi.visitors === 2 && ov.kpi.sessions === 3, `overview visitors/sessions (${ov.kpi.visitors}/${ov.kpi.sessions})`);

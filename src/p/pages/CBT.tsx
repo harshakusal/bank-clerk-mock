@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { Clock, Flag, ChevronLeft, ChevronRight, Eraser, Send, LayoutGrid, X, Pause, Play, CheckCircle2, XCircle, Maximize, Minimize, Calculator as CalcIcon } from 'lucide-react';
+import { Clock, Flag, ChevronLeft, ChevronRight, Eraser, Send, LayoutGrid, X, Pause, Play, CheckCircle2, XCircle, Maximize, Minimize, Calculator as CalcIcon, User as UserIcon, FileText, Info, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useApp } from '../ctx';
 import { saveAttempt, type Paper } from '../store';
 import { syncAttempt } from '../sync';
 import { scoreAttempt, clock } from '../analysis';
 import { subjectName } from '../bank';
+import { examById } from '../exams';
 import { Modal } from '../ui/kit';
 import { QBody, Solution } from '../ui/Solution';
 import Instructions, { rollNo } from '../ui/Instructions';
@@ -25,7 +26,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const [remaining, setRemaining] = useState<number[]>(restored?.remaining ?? secTimes);
   const [sec, setSec] = useState(restored?.sec ?? 0); const [cur, setCur] = useState(restored?.cur ?? 0);
   const [sel, setSel] = useState<number | null>(null); const [confirm, setConfirm] = useState(false); const [side, setSide] = useState(false); const [paused, setPaused] = useState(false); const [full, setFull] = useState(false);
-  const [elapsed, setElapsed] = useState(0); const done = useRef(false);
+  const [elapsed, setElapsed] = useState(0); const [qp, setQp] = useState(false); const [inst, setInst] = useState(false); const [collapsed, setCollapsed] = useState(false); const done = useRef(false);
   const [started, setStarted] = useState(!!restored || paper.practice); const [calc, setCalc] = useState(false); const startedRef = useRef(started); startedRef.current = started;
   const [cand, setCand] = useState(() => (paper.meta?.challenge && isGuest ? localStorage.getItem('lp.challenge.name') || '' : user.name));
   const q = paper.questions[cur]; const S = paper.sections[sec] ?? paper.sections[0];
@@ -69,7 +70,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const saveNext = () => { commit(sel); next(); };
   const markNext = () => { commit(sel); setMarked((m) => m.map((x, i) => (i === cur ? true : x))); next(); };
   const clear = () => { setSel(null); commit(null); setMarked((m) => m.map((x, i) => (i === cur ? false : x))); };
-  const choose = (k: number) => { if (practice && checked[cur]) return; setSel(k); if (!practice) commit(k); };
+  const choose = (k: number) => { if (practice && checked[cur]) return; setSel(k); };
   const check = () => { if (sel == null) return; commit(sel); setChecked((c) => c.map((x, i) => (i === cur ? true : x))); };
   const nextSection = () => { setConfirm(false); if (sec < paper.sections.length - 1) { setRemaining((r) => r.map((x, i) => (i === sec ? 0 : x))); setSec(sec + 1); setCur(paper.sections[sec + 1].start); } };
 
@@ -90,30 +91,42 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const isChecked = practice && checked[cur];
 
   if (!started) return <Instructions paper={paper} user={{ ...user, name: cand || user.name }} askName={!!paper.meta?.challenge && isGuest} onCancel={() => { localStorage.removeItem(SK); done.current = true; onExit(); }} onStart={(nm) => { if (nm) { setCand(nm); localStorage.setItem('lp.challenge.name', nm); } setStarted(true); }} />;
+  const ex = paper.examId ? examById(paper.examId) : undefined; const shortName = ex?.short || paper.meta?.examName || paper.title;
+  const who = cand || user.name; const unsaved = !practice && sel !== answers[cur];
+  const secStat = (s: { start: number; end: number }) => { const c = { an: 0, na: 0, nv: 0, mk: 0, am: 0 }; for (let i = s.start; i < s.end; i++) c[status(i)]++; return c; };
+  const qpRange = paper.sectional ? [S.start, S.end] : [0, n];
+  const lg = (cls: St, v: number, label: React.ReactNode, wide = false) => <span style={wide ? { gridColumn: '1 / -1', alignItems: 'flex-start' } : undefined}><i className={'pq lg ' + cls}>{v}</i>{label}</span>;
   return (
-    <div className="cbt">
+    <div className={'cbt' + (practice ? '' : ' real') + (collapsed ? ' collapsed' : '')}>
       <div className="cbt-top">
-        <div className="flex1" style={{ minWidth: 0 }}><div className="title" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{paper.title}</div><div className="tiny" style={{ opacity: .8 }}><span className="hide-sm">{cand || user.name} · Roll {rollNo(user)} · </span>{paper.level} · {n} questions{practice ? ' · Practice mode (instant feedback)' : ` · +${S.pos}/−${S.neg}`}</div></div>
-        {practice ? <div className="timer"><CheckCircle2 size={16} />{practiceScore}/{checked.filter(Boolean).length} · {clock(elapsed)}</div> : <div className={'timer' + (left < 60 ? ' low' : '')} aria-live="polite"><Clock size={16} />{clock(left)}</div>}
-        {paper.meta?.calc && <button className="btn btn-sm btn-icon" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={() => setCalc((c) => !c)} aria-label="Calculator"><CalcIcon size={16} /></button>}
-        <button className="btn btn-sm hide-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={() => setPaused(true)}><Pause size={14} />Pause</button>
-        <button className="btn btn-sm btn-icon hide-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'transparent' }} onClick={toggleFull} aria-label="Full screen">{full ? <Minimize size={15} /> : <Maximize size={15} />}</button>
+        <div className="flex1" style={{ minWidth: 0 }}>
+          <div className="title" title={paper.title}><span className="hide-sm">{paper.title}</span><span className="show-sm">{shortName}{paper.title.includes('(mini)') ? ' (mini)' : ''}</span></div>
+          <div className="tiny sub">{practice ? <>{paper.level} · {n} questions · Practice mode (instant feedback)</> : <><span className="es-tag" title="This screen copies the layout of computer-based tests. It is not affiliated with IBPS, SBI, SSC, TCS or any exam body.">Exam-style interface</span><span className="hide-sm"> · {paper.level} · {n} questions</span></>}</div>
+        </div>
+        {!practice && <label className="viewin hide-sm" title="Questions are available in English only">View in <select aria-label="Question language" value="en" onChange={() => {}}><option value="en">English</option></select></label>}
+        {practice ? <div className="timer"><CheckCircle2 size={16} />{practiceScore}/{checked.filter(Boolean).length} · {clock(elapsed)}</div> : <div className={'timer' + (left < 60 ? ' low' : '')} aria-live="polite"><Clock size={16} /><span className="hide-sm">Time Left:&nbsp;</span>{clock(left)}</div>}
+        {paper.meta?.calc && <button className="btn btn-sm btn-icon top-btn" onClick={() => setCalc((c) => !c)} aria-label="Calculator"><CalcIcon size={16} /></button>}
+        <button className="btn btn-sm top-btn hide-sm" onClick={() => setPaused(true)}><Pause size={14} />Pause</button>
+        <button className="btn btn-sm btn-icon top-btn hide-sm" onClick={toggleFull} aria-label="Full screen">{full ? <Minimize size={15} /> : <Maximize size={15} />}</button>
         <button className="btn btn-sm pal-btn" onClick={() => setSide(true)} aria-label="Question palette"><LayoutGrid size={16} />{cur + 1}/{n}</button>
       </div>
-      {paper.sections.length > 1 && <div className="cbt-secs">{paper.sections.map((s, i) => <button key={s.name} className={i === sec ? 'on' : ''} disabled={paper.sectional && i !== sec} onClick={() => { setSec(i); setCur(s.start); }}>{s.name}<span className="badge" style={{ background: i === sec ? 'rgba(255,255,255,.25)' : undefined, color: i === sec ? '#fff' : undefined }}>{secCounts[i]}/{s.end - s.start}</span>{paper.sectional && <span className="tiny">{clock(remaining[i])}</span>}</button>)}</div>}
+      {paper.sections.length > 1 && <div className="cbt-secs">{!practice && <span className="secs-l hide-sm">Sections</span>}{paper.sections.map((s, i) => <button key={s.name} className={i === sec ? 'on' : ''} disabled={paper.sectional && i !== sec} onClick={() => { setSec(i); setCur(s.start); }} title={paper.sectional && i !== sec ? 'Sectional timing: this section is locked' : undefined}>{s.name}<span className="badge cnt">{secCounts[i]}/{s.end - s.start}</span>{paper.sectional && <span className="tiny mono">{clock(remaining[i])}</span>}</button>)}</div>}
       <div className="cbt-body">
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
           <div className="cbt-q" style={{ flex: 1 }}>
             <div className="qhead">
-              <div className="row wrap"><span className="bold">Question {cur + 1}</span><span className="badge">{subjectName(q.subject)}</span><span className="badge b-pri">{q.topic}</span>{q.sub !== q.topic && <span className="badge hide-sm">{q.sub}</span>}{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}<span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span></div>
-              <span className="tiny muted mono">Time on this question: {clock(times.current[cur] || 0)}</span>
+              {practice ? <div className="row wrap"><span className="bold">Question {cur + 1}</span><span className="badge">{subjectName(q.subject)}</span><span className="badge b-pri">{q.topic}</span>{q.sub !== q.topic && <span className="badge hide-sm">{q.sub}</span>}{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}<span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span></div>
+                : <div className="row wrap" style={{ gap: 8 }}><span className="bold qno">Question No. {cur + 1}</span>{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify</span>}</div>}
+              {practice ? <span className="tiny muted mono">Time on this question: {clock(times.current[cur] || 0)}</span>
+                : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{S.pos}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{S.neg}</b><span className="mono muted" style={{ marginLeft: 8 }}>{clock(times.current[cur] || 0)}</span></span>}
             </div>
             {paper.meta?.aiNote && cur === paper.sections[sec]?.start && <div className="note small mb8 ai-note" role="note">{paper.meta.aiNote}</div>}
             <QBody q={q} />
             <div className="opts" role="radiogroup">
               {q.opts.map((o, i) => { let cls = 'opt'; if (isChecked) { if (i === q.ans) cls += ' right'; else if (i === answers[cur]) cls += ' wrong'; } else if (sel === i) cls += ' sel'; return (
-                <button key={i} className={cls} onClick={() => choose(i)} disabled={isChecked} role="radio" aria-checked={sel === i}><span className="k">{'ABCDE'[i]}</span><span style={{ whiteSpace: 'pre-wrap' }}>{o}</span>{isChecked && i === q.ans && <CheckCircle2 size={18} color="var(--ok)" style={{ marginLeft: 'auto' }} />}{isChecked && i === answers[cur] && i !== q.ans && <XCircle size={18} color="var(--bad)" style={{ marginLeft: 'auto' }} />}</button>); })}
+                <button key={i} className={cls} onClick={() => choose(i)} disabled={isChecked} role="radio" aria-checked={sel === i}>{practice ? <span className="k">{'ABCDE'[i]}</span> : <span className="radio" aria-hidden="true" />}<span style={{ whiteSpace: 'pre-wrap' }}>{practice ? o : <>{o}</>}</span>{isChecked && i === q.ans && <CheckCircle2 size={18} color="var(--ok)" style={{ marginLeft: 'auto' }} />}{isChecked && i === answers[cur] && i !== q.ans && <XCircle size={18} color="var(--bad)" style={{ marginLeft: 'auto' }} />}</button>); })}
             </div>
+            {unsaved && sel != null && <p className="tiny unsaved mt12">Not saved yet — press <b>Save & Next</b> or <b>Mark for Review & Next</b>. As in the real exam, moving away without saving keeps your previous answer.</p>}
             {isChecked && <><div className={'note mt16 ' + (answers[cur] === q.ans ? 'ok' : 'bad')}><div className="bold">{answers[cur] === q.ans ? 'Correct! Well done.' : `Not quite — the answer is ${'ABCDE'[q.ans]}.`}</div></div><Solution q={q} user={answers[cur]} /></>}
           </div>
           <div className="cbt-actions">
@@ -122,25 +135,27 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               <div className="flex1" />
               {!isChecked ? <button className="btn btn-primary" onClick={check} disabled={sel == null}>Check answer</button> : <button className="btn btn-primary" onClick={() => (cur + 1 < n ? go(cur + 1) : setConfirm(true))}>{cur + 1 < n ? <>Next <ChevronRight size={16} /></> : <>Finish <Send size={15} /></>}</button>}
             </> : <>
-              <button className="btn" onClick={markNext}><Flag size={15} /><span className="hide-sm">Mark for Review & Next</span><span className="show-sm">Mark & next</span></button>
-              <button className="btn" onClick={clear}><Eraser size={15} /><span className="hide-sm">Clear Response</span><span className="show-sm">Clear</span></button>
+              <button className="btn act-mark" onClick={markNext}><Flag size={15} /><span className="hide-sm">Mark for Review & Next</span><span className="show-sm">Mark & Next</span></button>
+              <button className="btn act-clear" onClick={clear}><Eraser size={15} /><span className="hide-sm">Clear Response</span><span className="show-sm">Clear</span></button>
               <div className="flex1" />
-              <button className="btn hide-sm" onClick={() => go(cur - 1)} disabled={cur === 0 || (paper.sectional && cur === S.start)}><ChevronLeft size={16} />Previous</button>
-              <button className="btn btn-primary" onClick={saveNext}>Save & Next <ChevronRight size={16} /></button>
+              <button className="btn hide-sm" onClick={() => go(cur - 1)} disabled={cur === 0 || (paper.sectional && cur === S.start)}><ChevronLeft size={16} />Back</button>
+              <button className="btn btn-primary act-save" onClick={saveNext}>Save & Next <ChevronRight size={16} /></button>
             </>}
           </div>
         </div>
+        {!practice && <button className="pal-toggle hide-sm" onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? 'Show question palette' : 'Hide question palette'} title={collapsed ? 'Show question palette' : 'Hide question palette'}>{collapsed ? <PanelRightOpen size={15} /> : <PanelRightClose size={15} />}</button>}
         {side && <div className="sheet-scrim" onClick={() => setSide(false)} />}
         <aside className={'cbt-side' + (side ? ' open' : '')}>
-          <div className="who"><div className="avatar" style={{ background: user.color }}>{(cand || user.name)[0]}</div><div className="flex1"><div className="bold small">{cand || user.name}</div><div className="tiny muted">{paper.sectional ? S.name : 'All sections'}</div></div><button className="btn btn-ghost btn-icon" style={{ display: side ? 'inline-flex' : 'none' }} onClick={() => setSide(false)} aria-label="Close"><X size={16} /></button></div>
+          <div className="who">{practice ? <div className="avatar" style={{ background: user.color }}>{who[0]}</div> : <div className="photo" aria-label="Candidate photo placeholder"><UserIcon size={30} /></div>}<div className="flex1" style={{ minWidth: 0 }}><div className="bold small">{who}</div>{!practice && <div className="tiny muted">Roll No: {rollNo(user)}</div>}<div className="tiny muted">{paper.sectional ? S.name : 'All sections'}</div></div><button className="btn btn-ghost btn-icon" style={{ display: side ? 'inline-flex' : 'none' }} onClick={() => setSide(false)} aria-label="Close"><X size={16} /></button></div>
           {!practice && <div className="legend">
-            <span><i className="pq an" style={{ width: 22, height: 20, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.an}</i>Answered</span>
-            <span><i className="pq na" style={{ width: 22, height: 20, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.na}</i>Not answered</span>
-            <span><i className="pq nv" style={{ width: 22, height: 20, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.nv}</i>Not visited</span>
-            <span><i className="pq mk" style={{ width: 22, height: 22, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.mk}</i>Marked</span>
-            <span style={{ gridColumn: 'span 2' }}><i className="pq am" style={{ width: 22, height: 22, display: 'inline-grid', placeItems: 'center', fontSize: 10 }}>{counts.am}</i>Answered & marked (will be evaluated)</span>
+            {lg('an', counts.an, 'Answered')}
+            {lg('na', counts.na, 'Not Answered')}
+            {lg('nv', counts.nv, 'Not Visited')}
+            {lg('mk', counts.mk, 'Marked for Review')}
+            {lg('am', counts.am, <b style={{ minWidth: 0, fontWeight: 400, display: 'block' }}>Answered & Marked for Review <em className="muted" style={{ fontStyle: 'normal' }}>(will be considered for evaluation)</em></b>, true)}
           </div>}
           <div className="palette">
+            {!practice && <div className="pal-head">{paper.sectional || paper.sections.length === 1 ? <>You are viewing <b>{S.name}</b> section</> : 'Choose a question'}</div>}
             {paper.sections.map((s, si) => (
               <div key={s.name} style={{ marginBottom: 14, opacity: paper.sectional && si !== sec ? 0.45 : 1 }}>
                 <div className="tiny bold muted mb8" style={{ textTransform: 'uppercase', letterSpacing: '.05em' }}>{s.name}</div>
@@ -149,20 +164,27 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
             ))}
           </div>
           <div style={{ padding: 14, borderTop: '1px solid var(--border)' }} className="col">
-            <div className="tiny muted hide-sm">Keys: <span className="kbd">1–{q.opts.length}</span> choose · <span className="kbd">→</span> next · <span className="kbd">←</span> back{!practice && <> · <span className="kbd">M</span> mark</>}</div>
-            <button className="btn btn-primary" onClick={() => setConfirm(true)}><Send size={15} />{paper.sectional && sec < paper.sections.length - 1 ? 'Submit section' : 'Submit test'}</button>
+            {!practice && <div className="row" style={{ gap: 8 }}><button className="btn btn-sm flex1" onClick={() => { setQp(true); setSide(false); }}><FileText size={14} />Question Paper</button><button className="btn btn-sm flex1" onClick={() => { setInst(true); setSide(false); }}><Info size={14} />Instructions</button></div>}
+            <div className="tiny muted hide-sm">Keys: <span className="kbd">1–{q.opts.length}</span> choose · <span className="kbd">→</span> save & next · <span className="kbd">←</span> back{!practice && <> · <span className="kbd">M</span> mark</>}</div>
+            <button className="btn btn-primary submit-btn" onClick={() => setConfirm(true)}><Send size={15} />{paper.sectional && sec < paper.sections.length - 1 ? 'Submit section' : 'Submit'}</button>
             <button className="btn btn-ghost btn-sm" onClick={() => { if (window.confirm('Leave this test? Your progress is saved and you can resume it from the dashboard.')) { persist(); done.current = true; onExit(); refresh(); } }}>Save & exit</button>
           </div>
         </aside>
       </div>
-      <Modal open={confirm} onClose={() => setConfirm(false)} title={paper.sectional && sec < paper.sections.length - 1 ? `Submit ${S.name}?` : 'Submit test?'}>
-        <div className="table-wrap"><table className="table"><thead><tr><th>Section</th><th>Answered</th><th>Marked</th><th>Not answered</th></tr></thead><tbody>{paper.sections.map((s, i) => { let m = 0, na = 0; for (let j = s.start; j < s.end; j++) { if (marked[j]) m++; if (answers[j] == null) na++; } return <tr key={s.name}><td className="bold small">{s.name}</td><td>{secCounts[i]}</td><td>{m}</td><td>{na}</td></tr>; })}</tbody></table></div>
-        <p className="small muted mt12">{paper.sectional && sec < paper.sections.length - 1 ? 'You cannot return to this section after submitting it.' : 'You will see a detailed report with solutions right after submitting.'}</p>
-        <div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={() => setConfirm(false)}>Keep working</button>{paper.sectional && sec < paper.sections.length - 1 ? <button className="btn btn-primary" onClick={nextSection}>Next section</button> : <button className="btn btn-primary" onClick={() => submit()}><Send size={15} />Submit</button>}</div>
+      <Modal open={confirm} onClose={() => setConfirm(false)} title={paper.sectional && sec < paper.sections.length - 1 ? `Submit ${S.name}?` : 'Exam summary'}>
+        <div className="table-wrap"><table className="table sum-table"><thead><tr><th>Section</th><th>Qs</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Ans. &amp; marked</th><th>Not visited</th></tr></thead><tbody>{paper.sections.map((s, i) => { const c = secStat(s); return <tr key={s.name} className={i === sec ? 'cur' : ''}><td className="bold small">{s.name}</td><td>{s.end - s.start}</td><td>{c.an + c.am}</td><td>{c.na}</td><td>{c.mk}</td><td>{c.am}</td><td>{c.nv}</td></tr>; })}</tbody></table></div>
+        {!practice && <p className="small mt12">Time left: <b className="mono">{clock(left)}</b>{paper.sectional ? ` in ${S.name}` : ''}. Answers you selected but did not save are not counted.</p>}
+        <p className="small muted mt8">{paper.sectional && sec < paper.sections.length - 1 ? 'You cannot return to this section after submitting it.' : 'Are you sure you want to submit? You will see your score, sectional analysis and solutions right after.'}</p>
+        <div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={() => setConfirm(false)}>{practice ? 'Keep working' : 'No, go back'}</button>{paper.sectional && sec < paper.sections.length - 1 ? <button className="btn btn-primary" onClick={nextSection}>Yes, next section</button> : <button className="btn btn-primary" onClick={() => submit()}><Send size={15} />Yes, submit</button>}</div>
+      </Modal>
+      <Modal open={qp} onClose={() => setQp(false)} title={`Question paper${paper.sectional ? ' · ' + S.name : ''}`}>
+        <div className="qp-list">{paper.questions.slice(qpRange[0], qpRange[1]).map((x, j) => { const i = qpRange[0] + j; return <button key={i} className="qp-item" onClick={() => { go(i); setQp(false); }}><b>Q{i + 1}.</b> <span>{x.q.length > 220 ? x.q.slice(0, 220) + '…' : x.q}</span></button>; })}</div>
+      </Modal>
+      <Modal open={inst} onClose={() => setInst(false)} title="Instructions">
+        <ul className="small ticks"><li>The timer at the top shows the time left{paper.sectional ? ' in this section' : ''}; the test is submitted automatically when it reaches zero.</li><li><b>Save & Next</b> saves your answer. <b>Mark for Review & Next</b> saves and marks it. <b>Clear Response</b> removes the saved answer.</li><li>Clicking a question number in the palette does <b>not</b> save the answer to the current question.</li><li>Answered & Marked for Review questions are evaluated.</li><li>Marking: +{S.pos} for a correct answer, −{S.neg} for a wrong one, 0 for unanswered.</li></ul>
       </Modal>
       {calc && <Calculator onClose={() => setCalc(false)} />}
-      <Modal open={paused} onClose={() => setPaused(false)} title="Test paused"><p className="muted">The timer is stopped. Take a breath.</p><div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn btn-primary" onClick={() => setPaused(false)}><Play size={15} />Resume</button></div></Modal>
-      
+      <Modal open={paused} onClose={() => setPaused(false)} title="Test paused"><p className="muted">The timer is stopped. (The real exam has no pause — use it only when you must.)</p><div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn btn-primary" onClick={() => setPaused(false)}><Play size={15} />Resume</button></div></Modal>
     </div>
   );
 }

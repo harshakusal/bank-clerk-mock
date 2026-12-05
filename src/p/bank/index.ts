@@ -11,6 +11,7 @@ import { CUR_PRO } from './cur-pro';
 import { CUR_DEEP } from './cur-deep';
 import { ENGG } from './engg';
 import { MORE } from './more';
+import { HARD } from './hard';
 import { CUR_DEEP2 } from './cur-deep2';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
@@ -47,7 +48,7 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
-const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE];
+const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE, ...HARD];
 const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2];
 const SOURCES: Source[] = [
   ...GENS.map((g) => ({ kind: 'gen' as const, subject: g.subject, topic: g.topic, sub: g.sub, g })),
@@ -99,6 +100,7 @@ function genD(r: RNG, level: Level): 1 | 2 | 3 {
   const x = r();
   if (level === 'Easy') return x < 0.75 ? 1 : 2;
   if (level === 'Moderate') return x < 0.2 ? 1 : x < 0.8 ? 2 : 3;
+  if (level === 'Exam-level') return x < 0.15 ? 1 : x < 0.6 ? 2 : 3;
   return x < 0.35 ? 2 : 3;
 }
 
@@ -110,7 +112,7 @@ const enginePool: Record<string, Q[]> = {};
 function engineQs(seed: number, level: Level): Q[] {
   const key = `${seed}|${level}`; if (enginePool[key]) return enginePool[key];
   const date = `x${seed % 100000}`;
-  const paper = generatePaper(date, 4 + (seed % 997), eHash(date), level as PaperLevel);
+  const paper = generatePaper(date, 4 + (seed % 997), eHash(date), (level === 'Exam-level' ? 'Hard' : level) as PaperLevel);
   const out = paper.map((q, i) => finalizeId({ id: '', subject: q.section === 'Reasoning' ? 'bankr' : 'bankq', topic: engTopic(q), sub: engTopic(q), d: (q.difficulty === 'Easy' ? 1 : q.difficulty === 'Moderate' ? 2 : 3) as 1 | 2 | 3, q: q.question, opts: q.options, ans: q.correctIndex, exp: q.explanation, tip: q.shortcut, trap: q.commonTrap, passage: q.passage, passageTitle: q.passageTitle, table: q.table, src: 'rrb' as const, group: q.passage || q.table ? `g${seed}-${q.passageTitle || q.topic}-${(q.passage || q.table?.title || '').length}` : undefined, _i: i } as Q & { group?: string; _i: number }));
   enginePool[key] = out; return out;
 }

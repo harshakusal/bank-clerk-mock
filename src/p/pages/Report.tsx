@@ -10,7 +10,7 @@ import { QBody, Solution } from '../ui/Solution';
 import { useLaunch, quickSpec } from '../launch';
 import { chat, providerLabel } from '../ai';
 import { ChallengeButton, HeadToHead, Leaderboard } from '../ui/ChallengeUI';
-import { apiPostResult, apiGet, type Row } from '../api';
+import { apiPostResult, apiGet, apiPercentile, type Row } from '../api';
 import { waLink } from '../share';
 import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
 
@@ -35,6 +35,8 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
     job.then((rows) => { if (live) { setBoard(rows); setSyncErr(false); } }).catch(() => { if (live) setSyncErr(true); });
     return () => { live = false; };
   }, [ch?.sid, s.id]); // eslint-disable-line
+  const [pctl, setPctl] = useState<{ n: number; min: number; percentile?: number } | null>(null);
+  useEffect(() => { if (!s.examId || s.kind !== 'exam' || !s.max) return; let live = true; const t = setTimeout(() => apiPercentile(s.examId!, (s.score / s.max) * 100).then((x) => { if (live) setPctl(x); }).catch(() => {}), 1500); return () => { live = false; clearTimeout(t); }; }, [s.id]); // eslint-disable-line
   const weak = useMemo(() => weakAreas(s), [s]); const strong = useMemo(() => strengths(s), [s]);
   const past = useMemo(() => loadSummaries(user.id).filter((x) => x.key === s.key && x.at <= s.at), [user.id, s]);
   const prev = past.length > 1 ? past[past.length - 2] : null;
@@ -67,6 +69,9 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
             <div key={i} className="kpi" style={{ padding: 12, borderRadius: 14, background: 'var(--surface-2)' }}><div style={{ color: c as string }}>{ic}</div><div><div className="v" style={{ fontSize: 21 }}>{v}</div><div className="l">{l}</div></div></div>))}
         </div>
       </div>
+      {pctl && (pctl.percentile != null
+        ? <div className="card row wrap" style={{ gap: 12 }}><Award size={18} color="#d946ef" /><div className="flex1"><b>Percentile {pctl.percentile}</b> <span className="small muted">— you scored higher than {pctl.percentile}% of {pctl.n} real attempts of this exam on PrepNova (all difficulty levels).</span></div></div>
+        : <div className="tiny muted no-print" style={{ padding: '0 4px' }}>Percentile is shown once this exam has at least {pctl.min} real attempts on PrepNova ({pctl.n} so far). We do not show made-up ranks.</div>)}
       {them && <HeadToHead them={them} me={me} />}
       {ch && <div className="card">
         <div className="card-head"><h3><Trophy size={18} />Challenge leaderboard</h3>{ch.sid && !syncErr && <span className="badge b-ok">Live</span>}</div>
@@ -87,11 +92,15 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
 
 function Overview({ a, weak, strong }: { a: Attempt; weak: ReturnType<typeof weakAreas>; strong: ReturnType<typeof strengths> }) {
   const s = a.summary;
+  const showT = s.kind === 'exam' && s.sections.length > 1;
+  const byD = [1, 2, 3].map((d) => { let n = 0, c = 0, w = 0; a.paper.questions.forEach((q, i) => { if (q.d !== d) return; n++; const x = a.answers[i]; if (x == null) return; if (x === q.ans) c++; else w++; }); return { d, n, c, w }; }).filter((x) => x.n);
   const bySub = Object.values(s.topics.reduce((m, t) => { const k = t.subject; const x = (m[k] ||= { k, c: 0, w: 0, n: 0 }); x.c += t.correct; x.w += t.wrong; x.n += t.total; return m; }, {} as Record<string, { k: string; c: number; w: number; n: number }>));
   return (
     <div className="grid g2">
       <div className="card"><div className="card-head"><h3>Section-wise</h3></div>
-        <div className="table-wrap"><table className="table"><thead><tr><th>Section</th><th>Score</th><th>✓ / ✗ / –</th><th>Accuracy</th><th>Time</th></tr></thead><tbody>{s.sections.map((x) => { const acc = x.attempted ? (x.correct / x.attempted) * 100 : 0; return <tr key={x.name}><td className="bold small">{x.name}</td><td className="mono">{x.score}/{x.max}</td><td className="small"><span style={{ color: 'var(--ok)' }}>{x.correct}</span> / <span style={{ color: 'var(--bad)' }}>{x.wrong}</span> / {x.total - x.attempted}</td><td><span className={'badge ' + accBadge(acc)}>{acc.toFixed(0)}%</span></td><td className="small">{fmtTime(x.timeSec)}</td></tr>; })}</tbody></table></div>
+        <div className="table-wrap"><table className="table"><thead><tr><th>Section</th><th>Score</th>{showT && <th title="Rule of thumb: about 35% of the section's marks. Not an official cutoff.">Est. target*</th>}<th>✓ / ✗ / –</th><th>Accuracy</th><th>Time</th></tr></thead><tbody>{s.sections.map((x) => { const acc = x.attempted ? (x.correct / x.attempted) * 100 : 0; const tg = Math.round(x.max * 0.35 * 4) / 4; return <tr key={x.name}><td className="bold small">{x.name}</td><td className="mono">{x.score}/{x.max}</td>{showT && <td className="small"><span className="mono">{tg}</span> <span className={'badge ' + (x.score >= tg ? 'b-ok' : 'b-bad')}>{x.score >= tg ? 'Cleared' : 'Below'}</span></td>}<td className="small"><span style={{ color: 'var(--ok)' }}>{x.correct}</span> / <span style={{ color: 'var(--bad)' }}>{x.wrong}</span> / {x.total - x.attempted}</td><td><span className={'badge ' + accBadge(acc)}>{acc.toFixed(0)}%</span></td><td className="small">{fmtTime(x.timeSec)}</td></tr>; })}</tbody></table></div>
+        {showT && <p className="tiny muted mt8">* Estimated target = about 35% of each section's marks, a rule of thumb for clearing sectional cutoffs. It is <b>not</b> an official cutoff — real cutoffs change every year.</p>}
+        {byD.length > 1 && <div className="mt12"><div className="small bold mb8">By difficulty</div><div className="row wrap" style={{ gap: 8 }}>{byD.map((x) => <span key={x.d} className={'badge ' + (x.d === 1 ? 'b-ok' : x.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][x.d]}: {x.c}/{x.n} correct{x.w ? ` · ${x.w} wrong` : ''}</span>)}</div></div>}
       </div>
       <div className="card"><div className="card-head"><h3>Answer split</h3></div><ChartBox height={240} config={{ type: 'doughnut', data: { labels: ['Correct', 'Wrong', 'Skipped'], datasets: [{ data: [s.correct, s.wrong, s.skipped], backgroundColor: ['#10b981', '#ef4444', '#cbd5e1'], borderWidth: 0 }] }, options: { cutout: '68%' } as never }} /></div>
       <div className="card"><div className="card-head"><h3>Subject accuracy</h3></div><ChartBox height={Math.max(180, bySub.length * 44)} config={{ type: 'bar', data: { labels: bySub.map((x) => subjectName(x.k)), datasets: [{ label: 'Accuracy %', data: bySub.map((x) => (x.c + x.w ? Math.round((x.c / (x.c + x.w)) * 100) : 0)), backgroundColor: bySub.map((_, i) => PALETTE[i % PALETTE.length]), borderRadius: 8, maxBarThickness: 26 }] }, options: { indexAxis: 'y', scales: { x: { min: 0, max: 100 } } } as never }} /></div>
@@ -194,7 +203,7 @@ function Solutions({ a }: { a: Attempt }) {
       <div className="card row wrap" style={{ padding: 12 }}><FilterIcon size={16} className="muted" />{(['all', 'wrong', 'skipped', 'correct', 'marked'] as const).map((k) => <span key={k} className={'chip' + (f === k ? ' on' : '')} onClick={() => setF(k)}>{k[0].toUpperCase() + k.slice(1)} · {qs.filter((x) => k === 'all' || (k === 'wrong' && x.ans != null && x.ans !== x.q.ans) || (k === 'skipped' && x.ans == null) || (k === 'correct' && x.ans === x.q.ans) || (k === 'marked' && x.m)).length}</span>)}<select className="select" style={{ width: 'auto', marginLeft: 'auto' }} value={topic} onChange={(e) => setTopic(e.target.value)}><option value="">All topics</option>{topics.map((t) => <option key={t}>{t}</option>)}</select></div>
       <div className="mt16">{list.map(({ q, i, ans, t }) => { const pk = q.passage || q.table?.title || ''; const showP = pk && !shownPassages.has(pk); if (pk) shownPassages.add(pk); return (
         <div key={i} className="qcard">
-          <div className="row between wrap mb8"><div className="row wrap"><span className="bold">Q{i + 1}</span><span className="badge b-pri">{q.topic}</span><span className="badge">{q.sub}</span>{q.src === 'ai' && <span className="badge b-ai">AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}{ans == null ? <span className="badge">Skipped</span> : ans === q.ans ? <span className="badge b-ok"><CheckCircle2 size={12} />Correct</span> : <span className="badge b-bad"><XCircle size={12} />Wrong</span>}</div><span className="tiny muted mono">{clock(t)}</span></div>
+          <div className="row between wrap mb8"><div className="row wrap"><span className="bold">Q{i + 1}</span><span className="badge b-pri">{q.topic}</span><span className="badge">{q.sub}</span><span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span>{q.src === 'rrb' && <span className="badge" title="Written in the style and pattern of recent bank-exam papers. It is not an actual past-year question.">Previous-year style</span>}{q.src === 'ai' && <span className="badge b-ai">AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}{ans == null ? <span className="badge">Skipped</span> : ans === q.ans ? <span className="badge b-ok"><CheckCircle2 size={12} />Correct</span> : <span className="badge b-bad"><XCircle size={12} />Wrong</span>}</div><span className="tiny muted mono">{clock(t)}</span></div>
           {showP || !pk ? <QBody q={q} compact /> : <><div className="tiny muted mb8">(Uses the same passage/table as above)</div><div className="qtext">{q.q}</div></>}
           <div className="opts" style={{ marginTop: 12 }}>{q.opts.map((o, k) => <div key={k} className={'opt' + (k === q.ans ? ' right' : k === ans ? ' wrong' : '')} style={{ cursor: 'default', padding: '9px 12px' }}><span className="k">{'ABCDE'[k]}</span>{o}{k === ans && <span className="badge" style={{ marginLeft: 'auto' }}>Your answer</span>}</div>)}</div>
           <Solution q={q} user={ans} />

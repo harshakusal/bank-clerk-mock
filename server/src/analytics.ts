@@ -125,6 +125,18 @@ export function mountAnalytics(app: Express, db: Db, opts: { adminKey?: string }
     res.sendStatus(204);
   }));
 
+  /** Public: percentile of a score among real attempts of one exam. Returns only counts — no names, no rows. */
+  app.get('/a/percentile', collectLimit, wrap(async (req, res) => {
+    const exam = clean(req.query.exam, 60); const pct = Number(req.query.pct); const MIN = 30;
+    if (!exam || !/^[A-Za-z0-9_.:-]+$/.test(exam) || !isFinite(pct) || pct < -1000 || pct > 1000) throw new Bad('bad query');
+    const { rows } = await db.query(
+      `SELECT count(*)::int AS n, count(*) FILTER (WHERE 100.0 * score / max < $2)::int AS below, count(*) FILTER (WHERE abs(100.0 * score / max - $2) < 0.005)::int AS eq
+       FROM an_attempts WHERE exam_id = $1 AND kind = 'exam' AND max > 0 AND vid NOT LIKE 'zz-test-%' AND id NOT LIKE 'zz-test-%' AND (uid IS NULL OR uid NOT LIKE 'zz-test-%')`, [exam, pct]);
+    const r = rows[0] || { n: 0, below: 0, eq: 0 };
+    if (r.n < MIN) return res.json({ n: r.n, min: MIN });
+    res.json({ n: r.n, min: MIN, percentile: Math.round(((r.below + r.eq / 2) / r.n) * 1000) / 10 });
+  }));
+
   app.post('/a/attempts', writeLimit, wrap(async (req, res) => {
     const b = req.body || {}; const vid = vidOf(b.vid); const uidRaw = clean(b.uid, 40); const uid = uidRaw && uidRaw !== 'guest' && ID.test(uidRaw) ? uidRaw : null;
     const list: any[] = Array.isArray(b.attempts) ? b.attempts.slice(0, 50) : []; let saved = 0;

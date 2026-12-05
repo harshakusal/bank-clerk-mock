@@ -15,7 +15,7 @@ import { JourneyStepper } from './Journey';
 import { pyqLinks, noLinkNote, PYQ_PATTERNS, examForPattern } from '../pyq';
 
 export default function ExamPage({ id }: { id: string }) {
-  const e = examById(id); const { user, nav } = useApp(); const { launch, busy } = useLaunch(); const [level, setLevel] = useState<Level>('Moderate');
+  const e = examById(id); const { user, nav } = useApp(); const { launch, busy } = useLaunch(); const [level, setLevel] = useState<Level>('Exam-level');
   const past = useMemo(() => loadSummaries(user.id).filter((s) => s.examId === id).reverse(), [user.id, id]);
   if (!e) return <div className="card empty"><h4>Exam not found</h4><a className="btn btn-primary btn-sm mt16" href="#/exams">Back to catalog</a></div>;
   const cat = CATEGORIES.find((c) => c.id === e.cat)!;

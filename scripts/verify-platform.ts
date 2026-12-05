@@ -54,6 +54,24 @@ for (const ex of EXAMS) {
     void total;
   }
 }
+// Exam-level papers: every exam builds in full, and generated/curated papers really carry a hard share.
+{
+  const { buildPaper } = await import('../src/p/paper');
+  const { specFromExam } = await import('../src/p/launch');
+  let d3 = 0, all = 0, built = 0;
+  for (const ex of EXAMS) {
+    const spec = specFromExam(ex, 'Exam-level');
+    const p = buildPaper({ ...spec, seed: 9090 });
+    const want = spec.sections.reduce((a: number, s: { count: number }) => a + s.count, 0);
+    if (p.questions.length < want) bad(`${ex.id} Exam-level: built ${p.questions.length}/${want}`);
+    const core = p.questions.filter((q) => ['quant', 'reasoning', 'maths', 'bankq', 'bankr'].includes(q.subject));
+    all += core.length; d3 += core.filter((q) => q.d === 3).length;
+    built++;
+  }
+  const share = all ? d3 / all : 0;
+  if (share < 0.33) bad(`Exam-level quant/reasoning/maths hard share only ${(share * 100).toFixed(1)}%`);
+  console.log(`exam-level: ${built} exams built, quant/reasoning/maths hard share ${(share * 100).toFixed(1)}% of ${all} questions`);
+}
 // ---------- platform features: exact rebuild, 5 options, difficulty mix, PYQ patterns, own-question parsing, calculator ----------
 {
   const { buildPaper, padTo5, splitMix } = await import('../src/p/paper');

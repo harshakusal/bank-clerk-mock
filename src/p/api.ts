@@ -28,3 +28,6 @@ export const apiCreate = async (c: Challenge, challenger: string): Promise<strin
 export const apiGet = (id: string) => req<ServerChallenge>('/challenges/' + encodeURIComponent(id));
 export const apiPostResult = async (id: string, r: Result): Promise<Row[]> => (await req<{ leaderboard: Row[] }>(`/challenges/${encodeURIComponent(id)}/results`, { client: clientId(), name: r.name, ...plain(r) })).leaderboard;
 export const apiMine = async () => (await req<{ challenges: Omit<ServerChallenge, 'payload'>[] }>(`/owners/${clientId()}/challenges`)).challenges;
+
+/** Percentile among real attempts of the same exam (server counts only real, non-test attempts; null below its minimum). */
+export const apiPercentile = (exam: string, pct: number) => req<{ n: number; min: number; percentile?: number }>(`/a/percentile?exam=${encodeURIComponent(exam)}&pct=${pct.toFixed(2)}`, undefined, 6000);

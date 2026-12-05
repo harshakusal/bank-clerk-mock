@@ -1,4 +1,4 @@
-import { type Q, type Level, hashStr, mulberry32, shuffle } from './core';
+import { type Q, type Level, EXAM_MIX, hashStr, mulberry32, shuffle } from './core';
 import { drawQuestions, rrbPaper, curatedIds, type Filter } from './bank';
 import type { Paper, Kind, PaperMeta } from './store';
 
@@ -39,7 +39,8 @@ export function buildPaper(spec: BuildSpec): Paper {
       own.forEach((q) => used.add(q.id));
       const need = s.count - own.length; let drawn: Q[] = [];
       if (need > 0 && s.from.length) {
-        if (spec.mix) { const parts = splitMix(need, spec.mix); parts.forEach((k, li) => { if (k > 0) drawn.push(...drawQuestions(s.from, k, { level: LV[li], seed: seed + li * 7919, seen, used })); }); if (drawn.length < need) drawn.push(...drawQuestions(s.from, need - drawn.length, { level: spec.level, seed: seed + 31, seen, used })); drawn = shuffle(r, drawn); }
+        const mix = spec.mix ?? (spec.level === 'Exam-level' && !spec.graded ? EXAM_MIX : undefined);
+        if (mix) { const parts = splitMix(need, mix); parts.forEach((k, li) => { if (k > 0) drawn.push(...drawQuestions(s.from, k, { level: LV[li], seed: seed + li * 7919, seen, used })); }); if (drawn.length < need) drawn.push(...drawQuestions(s.from, need - drawn.length, { level: spec.level, seed: seed + 31, seen, used })); drawn = shuffle(r, drawn); }
         else drawn = drawQuestions(s.from, need, { level: spec.level, seed, seen, used, graded: spec.graded });
       }
       const part = [...own, ...drawn].slice(0, s.count);

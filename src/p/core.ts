@@ -1,12 +1,15 @@
 // Core types and helpers shared by the question bank, paper builder and UI.
-export type Level = 'Easy' | 'Moderate' | 'Hard';
-export const LEVELS: Level[] = ['Easy', 'Moderate', 'Hard'];
+export type Level = 'Easy' | 'Moderate' | 'Exam-level' | 'Hard';
+export const LEVELS: Level[] = ['Easy', 'Moderate', 'Exam-level', 'Hard'];
+/** Exam-level papers mix question difficulties instead of using one level: share of Easy / Moderate / Hard. */
+export const EXAM_MIX: [number, number, number] = [10, 35, 55];
 export const LEVEL_NOTE: Record<Level, string> = {
   Easy: 'Concept-building: direct questions, smaller numbers, one step.',
-  Moderate: 'Real-exam standard: the mix you will see in the actual paper.',
+  Moderate: 'Standard practice: mostly two-step questions with fair options.',
+  'Exam-level': 'Closest to the real paper: weighted towards hard — about 4 in 10 quant, reasoning and maths questions are multi-step, with close options and trap answers.',
   Hard: 'Tougher than the real exam: multi-step, trap options, tighter numbers.',
 };
-export const lvlNum = (l: Level): 1 | 2 | 3 => (l === 'Easy' ? 1 : l === 'Moderate' ? 2 : 3);
+export const lvlNum = (l: Level): 1 | 2 | 3 => (l === 'Easy' ? 1 : l === 'Moderate' || l === 'Exam-level' ? 2 : 3);
 
 export interface DataTable { title: string; columns: string[]; rows: string[][]; chart?: 'bar' | 'line' | 'pie'; total?: number }
 
