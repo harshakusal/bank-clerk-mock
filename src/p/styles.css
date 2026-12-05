@@ -616,3 +616,7 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
 .coach-ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary-text); flex-shrink: 0; }
 .coach-why { flex-shrink: 0; }
 @media (max-width: 560px) { .coach-edit { grid-template-columns: 1fr; } .coach-list li { flex-wrap: wrap; } .coach-why { margin-left: 42px; } }
+/* catalog: branch chips + AI build CTA */
+.chip.chip-sm { padding: 4px 10px; font-size: 12.5px; }
+.ai-build-cta { display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none; color: inherit; border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); background: color-mix(in srgb, var(--primary) 6%, var(--surface)); }
+.ai-build-cta .ai-dot { flex: none; }

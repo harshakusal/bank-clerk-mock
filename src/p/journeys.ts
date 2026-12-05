@@ -56,9 +56,9 @@ const J: Journey[] = [
     { name: 'Mains', kind: 'mock', what: 'Final merit on Mains. No interview for Office Assistant.', exams: ['ibps-rrb-clerk-mains'] },
     DV,
   ] },
-  { id: 'ibps-so', title: 'IBPS SO (IT Officer)', stages: [
+  { id: 'ibps-so', title: 'IBPS SO (IT Officer / Agriculture Field Officer)', stages: [
     { name: 'Prelims', kind: 'mock', what: 'Qualifying online test: English, Reasoning and Quant (or General Awareness for some posts).', exams: ['ibps-so-it-pre'] },
-    { name: 'Mains (Professional knowledge)', kind: 'mock', what: 'Professional knowledge test for your specialisation.', exams: ['ibps-so-it-mains'] },
+    { name: 'Mains (Professional knowledge)', kind: 'mock', what: 'Professional knowledge test for your specialisation.', exams: ['ibps-so-it-mains', 'ibps-so-afo-mains'] },
     { name: 'Interview', kind: 'interview', what: 'Personal interview, often with technical questions from your field.', preset: 'technical' },
   ] },
   { id: 'rbi-assistant', title: 'RBI Assistant', stages: [
@@ -123,7 +123,7 @@ const J: Journey[] = [
     MED,
   ] },
   { id: 'ssc-je', title: 'SSC JE', stages: [
-    { name: 'Paper 1', kind: 'mock', what: 'Objective: Reasoning, GA and your engineering branch.', exams: ['ssc-je-p1'] },
+    { name: 'Paper 1', kind: 'mock', what: 'Objective: Reasoning, GA and your engineering branch.', exams: ['ssc-je-ce', 'ssc-je-me', 'ssc-je-ee', 'ssc-je-p1'] },
     { name: 'Paper 2 (conventional)', kind: 'descriptive', what: 'Descriptive technical paper in your branch.', writing: ['Technical answer'] },
     DV,
   ] },
@@ -151,7 +151,7 @@ const J: Journey[] = [
   ] },
   { id: 'rrb-je', title: 'RRB JE', stages: [
     { name: 'CBT 1', kind: 'mock', what: 'Objective test: Maths, Reasoning, GA, General Science.', exams: ['rrb-je-cbt1'] },
-    { name: 'CBT 2', kind: 'mock', what: 'Technical abilities of your branch + GA, Physics & Chemistry, Computer, Environment.', practice: [{ label: 'B.Tech core practice', href: '#/exams?cat=B.Tech%20%26%20Placements' }] },
+    { name: 'CBT 2', kind: 'mock', what: 'Technical abilities of your branch + GA, Physics & Chemistry, Computer, Environment.', exams: ['rrb-je-cbt2-ce', 'rrb-je-cbt2-me', 'rrb-je-cbt2-ee', 'rrb-je-cbt2-ec'] },
     { ...DV, name: 'Document verification & medical' },
   ] },
   { id: 'upsc-cse', title: 'UPSC Civil Services', stages: [
@@ -262,7 +262,31 @@ const J: Journey[] = [
   ] },
   { id: 'gate', title: 'Engineering practice → GATE / PSU', note: 'GATE scores are used for M.Tech admissions and by many PSUs; PSU selection rounds vary.', stages: [
     { name: 'Subject practice & mocks', kind: 'mock', what: 'Engineering maths and core subjects.', exams: ['btech-eng-maths', 'btech-cs-core', 'btech-core-eee', 'btech-core-mech-civil'] },
+    { name: 'GATE (your paper)', kind: 'mock', what: 'Full GATE-pattern mocks for every paper: 65 questions, 3 hours, negative marking on MCQs.', exams: EXAMS.filter((e) => e.id.startsWith('gate-')).map((e) => e.id) },
     { name: 'PSU GD / interview or IIT interview (some)', kind: 'interview', what: 'Shortlisted candidates may face a GD and/or interview — varies by PSU/institute.', preset: 'technical', generic: true },
+  ] },
+  { id: 'engg-jobs', title: 'Engineering jobs (ESE / JE / AE / PSU / ISRO / BARC)', note: 'Stages differ by recruiter — check the notification. Many PSUs, BARC and DRDO also shortlist through GATE.', stages: [
+    { name: 'Written / CBT', kind: 'mock', what: 'General studies and aptitude plus your branch technical paper.', exams: EXAMS.filter((e) => e.cat === 'Engineering Jobs').map((e) => e.id) },
+    { name: 'Conventional / descriptive paper (some exams)', kind: 'descriptive', what: 'ESE Mains and some state AE exams have descriptive technical papers.', writing: ['Technical answer'], generic: true },
+    { name: 'Interview / personality test (some exams)', kind: 'interview', what: 'ESE, PSUs, ISRO and BARC hold interviews.', preset: 'technical', generic: true },
+    DV,
+  ] },
+  { id: 'diploma', title: 'POLYCET / ECET → counselling', stages: [
+    { name: 'Entrance test', kind: 'mock', what: 'POLYCET after Class 10; ECET after diploma for B.Tech lateral entry.', exams: EXAMS.filter((e) => e.cat === 'Diploma & Polytechnic').map((e) => e.id) },
+    { name: 'Web counselling', kind: 'counselling', what: 'State online counselling with certificate verification and web options.', counselling: 'generic' },
+  ] },
+  { id: 'pg-professional', title: 'PG, NET & professional entrances', note: 'Each exam has its own admission or qualifying process — check the official site.', stages: [
+    { name: 'Entrance / qualifying test', kind: 'mock', what: 'ICET, LAWCET, EdCET, PGECET, UGC NET/SET, CSIR NET Part A, CA Foundation and design aptitude practice.', exams: EXAMS.filter((e) => e.cat === 'PG, NET & Professional').map((e) => e.id) },
+    { name: 'Counselling / admission / next stage', kind: 'counselling', what: 'State counselling, university admission, or the next level of the professional course.', counselling: 'generic', generic: true },
+  ] },
+  { id: 'pharma-med-agri', title: 'Pharmacy, nursing, NEET PG & agriculture', note: 'Practice papers — some subject banks are still small.', stages: [
+    { name: 'Entrance / recruitment test', kind: 'mock', what: 'GPAT, NEET PG (pre-clinical practice), nursing, agriculture and IBPS AFO.', exams: EXAMS.filter((e) => e.cat === 'Pharmacy, Nursing & Agriculture').map((e) => e.id) },
+    { name: 'Counselling / interview', kind: 'counselling', what: 'Counselling for admissions; interview for jobs such as IBPS AFO.', counselling: 'generic', generic: true },
+  ] },
+  { id: 'govt-jobs', title: 'Central & state government jobs', note: 'Stages vary by recruiter — check the notification.', stages: [
+    { name: 'Written test', kind: 'mock', what: 'Objective test of GK, English, reasoning and arithmetic (varies).', exams: EXAMS.filter((e) => e.cat === 'Central & State Govt Jobs').map((e) => e.id) },
+    { name: 'Skill test / Phase II (some posts)', kind: 'skill', what: 'Typing or computer test for clerical posts; Phase II for officer posts.', practice: [typing], generic: true },
+    DV,
   ] },
   { id: 'boards', title: 'Board exams', stages: [
     { name: 'Concepts & chapter practice', kind: 'revision', what: 'Finish chapters with practice questions; make short notes.', practice: [{ label: 'Learn subjects', href: '#/learn' }] },
@@ -284,8 +308,9 @@ const MAP: Record<string, string> = {
   'ctet-p1': 'teaching', 'ctet-p2-ms': 'teaching', 'ctet-p2-sst': 'teaching', 'ts-tet-p1': 'teaching', 'kvs-prt': 'teaching', 'dsssb-prt': 'teaching',
   'police-ts-ap-pre': 'police', 'police-si-ts': 'police', 'delhi-police-const': 'police', 'jee-main': 'jee', 'jee-adv-style': 'jee', 'ts-eapcet-e': 'eapcet', 'ap-eapcet-e': 'eapcet', 'eapcet-am': 'eapcet',
   bitsat: 'bitsat', 'neet-ug': 'neet', cat: 'cat', mat: 'mat', 'clat-ug': 'clat', 'placement-aptitude': 'placement', 'btech-cs-core': 'placement', 'btech-eng-maths': 'gate', 'btech-core-eee': 'gate', 'btech-core-mech-civil': 'gate',
+  'ssc-je-ce': 'ssc-je', 'ssc-je-me': 'ssc-je', 'ssc-je-ee': 'ssc-je', 'rrb-je-cbt2-ce': 'rrb-je', 'rrb-je-cbt2-me': 'rrb-je', 'rrb-je-cbt2-ee': 'rrb-je', 'rrb-je-cbt2-ec': 'rrb-je', 'appsc-g1-pre': 'psc-g1', 'state-psc-g1-generic': 'psc-g1', 'tspsc-g2-p1': 'psc-g2', 'state-psc-g2-generic': 'psc-g2', 'tspsc-g3-p1': 'psc-g4', 'tnpsc-g4': 'psc-g4', 'state-psc-g3-g4-generic': 'psc-g4', 'ibps-so-afo-mains': 'ibps-so',
 };
-const BY_CAT: Record<string, string> = { Banking: 'ibps-po', Insurance: 'lic-aao', SSC: 'ssc-cgl', Railways: 'rrb-ntpc', 'UPSC & Defence': 'upsc-cse', 'State PSC': 'psc-g1', Teaching: 'teaching', Police: 'police', 'Engineering Entrance': 'jee', 'Medical Entrance': 'neet', 'MBA & Law': 'cat', 'University Entrance': 'cuet', 'GATE & Engineering': 'gate', 'B.Tech & Placements': 'placement' };
+const BY_CAT: Record<string, string> = { Banking: 'ibps-po', Insurance: 'lic-aao', SSC: 'ssc-cgl', Railways: 'rrb-ntpc', 'UPSC & Defence': 'upsc-cse', 'State PSC': 'psc-g1', Teaching: 'teaching', Police: 'police', 'Engineering Entrance': 'jee', 'Medical Entrance': 'neet', 'MBA & Law': 'cat', 'University Entrance': 'cuet', 'GATE & Engineering': 'gate', 'B.Tech & Placements': 'placement', 'Engineering Jobs': 'engg-jobs', 'Diploma & Polytechnic': 'diploma', 'PG, NET & Professional': 'pg-professional', 'Pharmacy, Nursing & Agriculture': 'pharma-med-agri', 'Central & State Govt Jobs': 'govt-jobs' };
 
 export const JOURNEYS = J;
 export const journeyById = (id: string) => J.find((j) => j.id === id);
