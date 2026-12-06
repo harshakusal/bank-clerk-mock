@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight } from 'lucide-react';
 import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
 import { subjectName } from '../bank';
-import { LEVELS, LEVEL_NOTE, type Level } from '../core';
+import { LEVELS, LEVEL_NOTE, hashStr, type Level } from '../core';
 import { Tile, Note, Spinner, accBadge } from '../ui/kit';
 import { useApp } from '../ctx';
 import { useLaunch, specFromExam } from '../launch';
@@ -14,6 +14,7 @@ import { journeyFor, stageOf } from '../journeys';
 import { JourneyStepper } from './Journey';
 import { pyqLinks, noLinkNote, PYQ_PATTERNS, examForPattern } from '../pyq';
 
+const SERIES_N = 10;
 export default function ExamPage({ id }: { id: string }) {
   const e = examById(id); const { user, nav } = useApp(); const { launch, busy } = useLaunch(); const [level, setLevel] = useState<Level>('Exam-level');
   const past = useMemo(() => loadSummaries(user.id).filter((s) => s.examId === id).reverse(), [user.id, id]);
@@ -51,7 +52,7 @@ export default function ExamPage({ id }: { id: string }) {
         <div className="card">
           <div className="card-head"><h3>Start</h3></div>
           <div className="small bold mb8">Difficulty</div>
-          <div className="seg" style={{ width: '100%' }}>{LEVELS.map((l) => <button key={l} className={'flex1' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>{l}</button>)}</div>
+          <div className="seg seg-grid" style={{ width: '100%' }}>{LEVELS.map((l) => <button key={l} className={'flex1' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>{l}</button>)}</div>
           <p className="tiny muted mt8">{LEVEL_NOTE[level]}</p>
           <div className="col mt16">
             <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs</button>
@@ -61,6 +62,15 @@ export default function ExamPage({ id }: { id: string }) {
             <ChallengeButton make={() => openChallenge(e.name + ' (mini)', { ...specFromExam(e, level, { scale: 0.25 }), seed: newSeed() })} label="Challenge a friend (mini mock)" />
           </div>
         </div>
+      </div>
+      <div className="start-spacer" aria-hidden="true" />
+      <div className="start-bar"><button className="btn btn-primary" disabled={busy} onClick={() => launch(specFromExam(e, level))}><Play size={16} />Start full test</button><button className="btn" disabled={busy} onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={15} />Short test</button></div>
+      <div className="card" id="series">
+        <div className="card-head"><h3><ListChecks size={18} />Test series · {SERIES_N} fixed mocks</h3><span className="small muted">Exam-level · same paper every time you open it</span></div>
+        <div className="series-grid">{Array.from({ length: SERIES_N }, (_, i) => { const n = i + 1; const key = `exam:${id}:m${n}`; const tries = past.filter((p) => p.key === key); const top = tries.length ? tries.reduce((a, b) => (b.score > a.score ? b : a)) : null;
+          return <button key={n} className={'series-item' + (top ? ' done' : '')} disabled={busy} onClick={() => launch({ ...specFromExam(e, 'Exam-level'), title: `${e.name} · Mock ${n}`, key, seed: (hashStr(id + '#' + n) >>> 0), seen: [] })}>
+            <span className="series-n">Mock {n}</span><span className="series-s">{top ? `Best ${top.score}/${top.max} · ${tries.length}×` : 'Not attempted'}</span></button>; })}</div>
+        <p className="tiny muted mt12">Mocks are generated from our own question bank in the exam's pattern, so you can compare your own attempts over time. They are not official papers.</p>
       </div>
       <div className="grid g2">
         <div className="card"><div className="card-head"><h3>Learn the syllabus</h3></div><div className="row wrap">{subjects.map((s) => <a key={s} className="chip" href={'#/learn/' + s}>{subjectName(s)}</a>)}</div></div>

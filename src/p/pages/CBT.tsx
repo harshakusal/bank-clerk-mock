@@ -10,6 +10,7 @@ import { Modal } from '../ui/kit';
 import { QBody, Solution } from '../ui/Solution';
 import Instructions, { rollNo } from '../ui/Instructions';
 import Calculator from '../ui/Calculator';
+import BookmarkBtn from '../ui/Bookmark';
 
 type St = 'nv' | 'na' | 'an' | 'mk' | 'am';
 interface Saved { paper: Paper; answers: (number | null)[]; marked: boolean[]; visited: boolean[]; times: number[]; remaining: number[]; sec: number; cur: number; checked: boolean[]; savedAt: string }
@@ -115,7 +116,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
           <div className="cbt-q" style={{ flex: 1 }}>
             <div className="qhead">
-              {practice ? <div className="row wrap"><span className="bold">Question {cur + 1}</span><span className="badge">{subjectName(q.subject)}</span><span className="badge b-pri">{q.topic}</span>{q.sub !== q.topic && <span className="badge hide-sm">{q.sub}</span>}{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}<span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span></div>
+              {practice ? <div className="row wrap"><span className="bold">Question {cur + 1}</span><BookmarkBtn q={q} /><span className="badge">{subjectName(q.subject)}</span><span className="badge b-pri">{q.topic}</span>{q.sub !== q.topic && <span className="badge hide-sm">{q.sub}</span>}{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}<span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span></div>
                 : <div className="row wrap" style={{ gap: 8 }}><span className="bold qno">Question No. {cur + 1}</span>{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify</span>}</div>}
               {practice ? <span className="tiny muted mono">Time on this question: {clock(times.current[cur] || 0)}</span>
                 : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{S.pos}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{S.neg}</b><span className="mono muted" style={{ marginLeft: 8 }}>{clock(times.current[cur] || 0)}</span></span>}

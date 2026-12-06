@@ -118,3 +118,15 @@ export function exportData(uid: string): string {
 }
 export function importData(uid: string, text: string) { const j = JSON.parse(text); if (!j?.data) throw new Error('Not a backup file.'); for (const [k, v] of Object.entries(j.data)) set(uk(uid, k), v); }
 export const GUEST: User = { id: 'guest', name: 'Guest', email: '', salt: '', hash: '', createdAt: new Date().toISOString(), dailyGoal: 10, color: '#64748b' };
+
+// ---------- Revision list (bookmarked questions), stored only on this device ----------
+const bmKey = (uid: string) => `lp.u.${uid}.bm`;
+export function loadBookmarks(uid: string): Q[] { try { const a = JSON.parse(localStorage.getItem(bmKey(uid)) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
+export function isBookmarked(uid: string, id: string): boolean { return loadBookmarks(uid).some((q) => q.id === id); }
+/** Adds or removes a question; returns true when it is now saved. */
+export function toggleBookmark(uid: string, q: Q): boolean {
+  const all = loadBookmarks(uid); const i = all.findIndex((x) => x.id === q.id); let saved: boolean;
+  if (i >= 0) { all.splice(i, 1); saved = false; } else { all.unshift(q); saved = true; }
+  try { localStorage.setItem(bmKey(uid), JSON.stringify(all.slice(0, 300))); } catch { /* storage full */ }
+  dispatchEvent(new Event('lp-bm')); return saved;
+}

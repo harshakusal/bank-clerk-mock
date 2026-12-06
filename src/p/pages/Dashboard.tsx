@@ -9,6 +9,7 @@ import { hashStr } from '../core';
 import { Ring, Tile, Bar, Empty, Mastery, accBadge, Spinner } from '../ui/kit';
 import { useLaunch, specFromExam, quickSpec } from '../launch';
 import { fmtTime } from '../analysis';
+import QuickPractice from '../ui/QuickPractice';
 import Coach from '../ui/Coach';
 
 export default function Dashboard() {
@@ -41,9 +42,9 @@ export default function Dashboard() {
               <a className="btn" href="#/ai"><Sparkles size={16} />AI quiz</a>
             </div>
           </div>
-          <div className="row" style={{ gap: 18 }}>
-            <div className="glass" style={{ textAlign: 'center', minWidth: 120 }}><Ring value={(today / goal) * 100} size={104} stroke={10} label={<span style={{ fontSize: 22 }}>{today}/{goal}</span>} sub="today" /></div>
-            <div className="col">
+          <div className="row hero-stats" style={{ gap: 18 }}>
+            <div className="glass hero-ring" style={{ textAlign: 'center', minWidth: 120 }}><Ring value={(today / goal) * 100} size={104} stroke={10} label={<span style={{ fontSize: 22 }}>{today}/{goal}</span>} sub="today" /></div>
+            <div className="col hero-mini">
               <div className="glass row"><Flame size={22} /><div><div className="bold" style={{ fontSize: 20 }}>{st.current} day{st.current === 1 ? '' : 's'}</div><div className="tiny muted">streak · best {st.best}</div></div></div>
               <div className="glass row"><Trophy size={22} /><div><div className="bold" style={{ fontSize: 20 }}>{mastered}</div><div className="tiny muted">topics conquered</div></div></div>
             </div>
@@ -51,6 +52,7 @@ export default function Dashboard() {
         </div>
       </div>
 
+      <QuickPractice tick={tick} />
       <Coach uid={user.id} goal={user.goal} tick={tick} />
       {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#6366f1" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}
 

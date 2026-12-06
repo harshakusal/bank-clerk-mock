@@ -149,4 +149,5 @@ export const LESSONS: Record<string, Lesson> = {
   'chemistry/Atomic Structure': L('Atoms have protons (Z), neutrons (A − Z) and electrons (Z minus charge).', [['Counting', ['Neutrons = A − Z; electrons in an ion = Z − charge.']]]),
 };
 
-export function lessonFor(subject: string, topic: string): Lesson | undefined { return LESSONS[`${subject}/${topic}`]; }
+import { LESSONS2 } from './lessons2';
+export function lessonFor(subject: string, topic: string): Lesson | undefined { const k = `${subject}/${topic}`; return LESSONS[k] ?? LESSONS2[k]; }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route } from 'lucide-react';
+import { Bookmark, LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -39,6 +39,7 @@ const Challenges = lazy(() => import('./pages/Challenges'));
 const ChallengeOpen = lazy(() => import('./pages/Challenges').then((m) => ({ default: m.ChallengeOpen })));
 const CreateExam = lazy(() => import('./pages/CreateExam'));
 const MyExams = lazy(() => import('./pages/MyExams'));
+const Revision = lazy(() => import('./pages/Revision'));
 
 function parse(): { path: string[]; q: URLSearchParams } { const h = location.hash.replace(/^#\/?/, ''); const [p, qs] = h.split('?'); return { path: p.split('/').filter(Boolean).map(decodeURIComponent), q: new URLSearchParams(qs || '') }; }
 
@@ -47,6 +48,7 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'exams', label: 'Exam Catalog', icon: <Library size={18} />, group: 'Prepare' },
   { to: 'build', label: 'Custom Test', icon: <SlidersHorizontal size={18} />, group: 'Prepare' },
   { to: 'create', label: 'Create your own exam', icon: <FilePlus size={18} />, group: 'Prepare' },
+  { to: 'revision', label: 'Revision list', icon: <Bookmark size={18} />, group: 'Prepare' },
   { to: 'my-exams', label: 'My Exams', icon: <FolderOpen size={18} />, group: 'Prepare' },
   { to: 'journeys', label: 'Exam journeys & interview', icon: <Route size={18} />, group: 'Prepare' },
   { to: 'challenges', label: 'My Challenges', icon: <Swords size={18} />, group: 'Prepare' },
@@ -73,7 +75,7 @@ export default function App() {
   useEffect(() => { const f = () => { setRoute(parse()); setOpen(false); scrollTo({ top: 0 }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.style.fontSize = `${settings.fontScale * 100}%`; }, [settings]);
   useEffect(() => {
-    const LABEL: Record<string, string> = { home: 'Dashboard', '': 'Dashboard', exams: 'Exam catalog', exam: 'Exam page', build: 'Custom test builder', report: 'Test report', analytics: 'My analytics', learn: 'Learn', topic: 'Topic lesson', ai: 'AI Studio', settings: 'Settings', skills: 'Skills', tutor: 'Speaking tutor', journey: 'Learning journey', journeys: 'Learning journeys', solve: 'Solve my problem', resume: 'Resume', contact: 'About', challenge: 'Challenge', challenges: 'Challenges', create: 'Create exam', 'my-exams': 'My exams' };
+    const LABEL: Record<string, string> = { revision: 'Revision list', home: 'Dashboard', '': 'Dashboard', exams: 'Exam catalog', exam: 'Exam page', build: 'Custom test builder', report: 'Test report', analytics: 'My analytics', learn: 'Learn', topic: 'Topic lesson', ai: 'AI Studio', settings: 'Settings', skills: 'Skills', tutor: 'Speaking tutor', journey: 'Learning journey', journeys: 'Learning journeys', solve: 'Solve my problem', resume: 'Resume', contact: 'About', challenge: 'Challenge', challenges: 'Challenges', create: 'Create exam', 'my-exams': 'My exams' };
     const path = route.path; const p0 = path[0] || '';
     const ex = p0 === 'exam' ? EXAMS.find((e) => e.id === path[1]) : undefined;
     setPageCtx({ route: path.join('/'), label: paper ? `Test: ${paper.title}` : LABEL[p0] ?? p0, examId: paper?.examId ?? ex?.id, exam: paper?.title ?? ex?.name, subject: p0 === 'topic' ? path[1] : undefined, topic: p0 === 'topic' ? decodeURIComponent(path[2] || '') : undefined });
@@ -118,6 +120,7 @@ export default function App() {
     case 'challenges': page = <Challenges />; break;
     case 'create': page = <CreateExam cfg={q.get('cfg') || ''} edit={q.get('edit') || ''} />; break;
     case 'my-exams': page = <MyExams />; break;
+    case 'revision': page = <Revision />; break;
     default: page = <Dashboard />;
   }
   const cur = path.join('/');
@@ -157,7 +160,7 @@ export default function App() {
               </details>
             </div>
           </header>
-          <main className="content fade" key={cur + tick}>{p0 !== 'contact' && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<Spinner label="Loading…" />}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
+          <main className="content fade" key={cur + tick}>{p0 !== 'contact' && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<div className="sk-page" aria-busy="true" aria-label="Loading"><div className="skeleton sk-title" /><div className="skeleton sk-line" style={{ width: '72%' }} /><div className="skeleton sk-card" /><div className="skeleton sk-card" /></div>}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
         </div>
         <nav className="bottom-nav">
           {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}</a>)}
