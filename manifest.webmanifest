@@ -1,0 +1,3 @@
+{ "name": "PrepNova — Learn, Practise, Conquer", "short_name": "PrepNova", "start_url": "./index.html#/home", "scope": "./", "display": "standalone", "background_color": "#f5f6fb", "theme_color": "#5b5cf0",
+  "description": "Free mock tests, topic-wise learning, AI English tutor, typing tests and resume ATS checker for Indian exams.",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
