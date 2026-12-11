@@ -15,6 +15,7 @@ import { apiPostResult, apiGet, type Row } from '../api';
 import LiveRank from '../ui/LiveRank';
 import MistakeCoach from '../ui/MistakeCoach';
 import { examKeyOf } from '../cloud';
+import { requireAccount, useSignedIn } from '../ui/Gate';
 import { waLink } from '../share';
 import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
 
@@ -28,6 +29,7 @@ export default function Report({ id }: { id: string }) {
 }
 
 function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab) => void }) {
+  const signedIn = useSignedIn();
   const { user, isGuest } = useApp(); const { launch, busy } = useLaunch(); const s = a.summary; const p = a.paper;
   const myName = (isGuest ? localStorage.getItem('lp.challenge.name') : user.name) || user.name;
   const ch = p.meta?.challenge ? findChallenge(p.meta.challenge) : undefined; const them = ch?.chain[ch.chain.length - 1]; const me = useMemo(() => resultOf(a, myName), [a, myName]);
@@ -73,8 +75,8 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
             <div key={i} className="kpi" style={{ padding: 12, borderRadius: 14, background: 'var(--surface-2)' }}><div style={{ color: c as string }}>{ic}</div><div><div className="v" style={{ fontSize: 21 }}>{v}</div><div className="l">{l}</div></div></div>))}
         </div>
       </div>
-      {s.total > 0 && s.max > 0 && (s.kind === 'exam' || s.kind === 'custom' || s.kind === 'daily') && <LiveRank exam={examKeyOf(s)} pct={pct} level={s.level} />}
-      <MistakeCoach a={a} />
+      {signedIn && s.total > 0 && s.max > 0 && (s.kind === 'exam' || s.kind === 'custom' || s.kind === 'daily') && <LiveRank exam={examKeyOf(s)} pct={pct} level={s.level} />}
+      {signedIn ? <MistakeCoach a={a} /> : <div className="card no-print row between wrap" style={{ gap: 10 }}><div className="small"><b>AI Mistake Coach, Live Rank and cloud sync</b> need a free account.</div><button className="btn btn-primary btn-sm" onClick={() => requireAccount('AI Mistake Coach and Live Rank')}>Create Free Account / Log In</button></div>}
       {them && <HeadToHead them={them} me={me} />}
       {ch && <div className="card">
         <div className="card-head"><h3><Trophy size={18} />Challenge leaderboard</h3>{ch.sid && !syncErr && <span className="badge b-ok">Live</span>}</div>

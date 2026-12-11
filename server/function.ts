@@ -152,6 +152,7 @@ function makeApp(db: Db, opts: { adminKey?: string; aiEnv?: Record<string, strin
 
 
 
+
 const ANALYTICS_SCHEMA = `
 CREATE TABLE IF NOT EXISTS an_visitors (vid TEXT PRIMARY KEY, first_seen TIMESTAMPTZ NOT NULL DEFAULT now(), last_seen TIMESTAMPTZ NOT NULL DEFAULT now(), sessions INT NOT NULL DEFAULT 0, country TEXT, device TEXT, browser TEXT, uid TEXT);
 CREATE TABLE IF NOT EXISTS an_sessions (sid TEXT PRIMARY KEY, vid TEXT NOT NULL, uid TEXT, started TIMESTAMPTZ NOT NULL DEFAULT now(), last_seen TIMESTAMPTZ NOT NULL DEFAULT now(), active_sec INT NOT NULL DEFAULT 0, pages INT NOT NULL DEFAULT 0, is_new BOOLEAN NOT NULL DEFAULT false, device TEXT, browser TEXT, country TEXT, source TEXT, medium TEXT, campaign TEXT, referrer TEXT, pwa BOOLEAN NOT NULL DEFAULT false, entry TEXT);
@@ -424,6 +425,7 @@ function mountAIProxy(app: Express, env: Record<string, string | undefined> = pr
   const limit = rateLimit(20);
   app.get('/ai/status', (_q, res) => res.json({ enabled: !!key }));
   app.post('/ai/chat', limit, async (req: Request, res: Response) => {
+    if (!(await coreTokenUser(req).catch(() => false))) return res.status(401).json({ error: 'Please create a free account or log in to use AI features.', code: 'auth' });
     if (!key) return res.status(503).json({ error: 'Server AI is not configured.' });
     const today = new Date().toISOString().slice(0, 10); if (today !== day) { day = today; used = 0; }
     if (used >= cap) return res.status(429).json({ error: 'Daily AI limit reached.' });
@@ -565,6 +567,7 @@ function coreToQ(x: any, fallback: { subject: string; topic: string }, salt: str
 // ---------------- mount ----------------
 interface CoreOpts { jwtSecret?: string; adminKey?: string; geminiKey?: string; geminiModel?: string; geminiFallbacks?: string[]; gemini?: CoreGemini; userDailyAI?: number; guestDailyAI?: number; globalDailyAI?: number }
 
+let coreTokenUser: (req: Request) => Promise<boolean> = async () => false;
 function mountCore(app: Express, db: Db, o: CoreOpts = {}) {
   const secret = o.jwtSecret || ''; if (!secret) console.warn('JWT_SECRET is not set — /api/auth is disabled');
   const model = o.geminiModel || 'gemini-3.5-flash-lite';
@@ -572,18 +575,28 @@ function mountCore(app: Express, db: Db, o: CoreOpts = {}) {
   const aiOn = !!(o.gemini || o.geminiKey);
   const userCap = o.userDailyAI ?? 20, guestCap = o.guestDailyAI ?? 5, globalCap = o.globalDailyAI ?? 5000;
   const authLimit = rateLimit(12), writeLimit = rateLimit(90), readLimit = rateLimit(240), aiLimit = rateLimit(15);
+  coreTokenUser = async (req) => !!(await tokenUser(req));
   const isAdmin = (req: Request) => { const k = String(req.headers['x-admin-key'] || ''); if (!o.adminKey || !k) return false; const a = Buffer.from(coreSha(k)), b = Buffer.from(coreSha(o.adminKey)); return timingSafeEqual(a, b); };
 
   // ---- identity ----
   interface Who { uid?: string; gid?: string; key: string; user?: any }
+  const aiGate = (): never => { const e = new Bad('Please create a free account or log in to use AI features.'); (e as any).status = 401; throw e; };
+  /** Bearer JWT → user id, or null. */
+  async function tokenUser(req: Request): Promise<string | null> {
+    const h = String(req.headers.authorization || ''); const tok = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
+    const p = tok && secret ? coreVerifyJwt(tok, secret) : null; if (!p?.sub) return null;
+    return (await db.query('SELECT id FROM users WHERE id = $1', [p.sub])).rows[0]?.id ?? null;
+  }
   async function who(req: Request, opt: { required?: boolean } = {}): Promise<Who> {
     const h = String(req.headers.authorization || ''); const tok = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
     const gidRaw = String(req.headers['x-guest-id'] || (req.body && typeof req.body === 'object' ? req.body.guest_id || '' : '')); const gid = CORE_GUEST.test(gidRaw) ? gidRaw : undefined;
     if (tok && secret) {
       const p = coreVerifyJwt(tok, secret);
       if (p?.sub) { const u = (await db.query('SELECT id, email, name, target_exam, language, is_test, created_at FROM users WHERE id = $1', [p.sub])).rows[0]; if (u) return { uid: u.id, gid, key: 'u:' + u.id, user: u }; }
+      if (/^\/api\/ai\/(explain|mistake-coach|doubt-solver|flashcards)$/.test(req.path || '')) return aiGate();
       const e = new Bad('Your session has expired. Please log in again.'); (e as any).status = 401; throw e;
     }
+    if (/^\/api\/ai\/(explain|mistake-coach|doubt-solver|flashcards)$/.test(req.path || '')) return aiGate();
     if (opt.required) { const e = new Bad('Please log in first.'); (e as any).status = 401; throw e; }
     if (!gid) throw new Bad('Missing guest id');
     return { gid, key: 'g:' + gid };
@@ -880,6 +893,8 @@ function mountCore(app: Express, db: Db, o: CoreOpts = {}) {
   // AI errors → JSON
   app.use('/api', (e: any, _q: Request, res: Response, next: NextFunction) => { if (e instanceof CoreAIError) return res.status(e.status).json({ error: e.message, code: e.code }); if (e instanceof Bad && (e as any).status === 401) return res.status(401).json({ error: e.message, code: 'auth' }); next(e); });
 }
+
+// Legacy /ai/chat (Ask AI) also needs a signed-in account.
 
 // ---------- entry (Railway Function, Bun runtime) ----------
 const env = process.env;

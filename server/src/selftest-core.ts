@@ -91,20 +91,25 @@ ok((await j(`/api/flashcards/${due.b.cards[0].id}/review`, { grade: 'good' }, A2
 ok((await j('/api/flashcards/due', undefined, A)).b.counts.due === 3, 'reviewed card not due');
 
 // guest quota by IP (cap 2) + mistake coach + doubt solver
-const GG = { 'X-Guest-Id': 'guestBBB222' };
+const GG = A3; // AI now requires a signed-in account
 const mc = await j('/api/ai/mistake-coach', { language: 'en', exam: 'RRB Clerk', items: [{ q: 'What is 15% of 80?', opts: ['12', '10', '14', '16'], ans: 0, chosen: 1, time_sec: 4, topic: 'Percentage', subject: 'quant' }, { q: 'Next in 2,6,12,20?', opts: ['30', '28', '32', '24'], ans: 0, chosen: null, time_sec: 0, topic: 'Series' }], avg_time_sec: 30 }, GG);
 ok(mc.s === 200 && mc.b.drill.length === 6 && mc.b.drill[0].src === 'ai' && mc.b.patterns[0].type === 'speed', 'mistake coach drill in PrepNova format', mc.b);
 ok(lastParts[0].text.includes('very fast and wrong') && lastParts[0].text.includes('skipped without reading'), 'deterministic timing signals sent');
 const img = 'data:image/png;base64,' + Buffer.from('fakepng').toString('base64');
 const ds = await j('/api/ai/doubt-solver', { text: 'help', image: img, language: 'en' }, GG); ok(ds.s === 200 && ds.b.similar_questions.length === 2 && ds.b.used_image && lastParts[0].inline_data?.mime_type === 'image/png', 'doubt solver with image', ds.b);
-const gOver = await j('/api/ai/doubt-solver', { text: 'another' }, GG); ok(gOver.s === 429, 'guest quota (2/day)');
+const gOver = await j('/api/ai/doubt-solver', { text: 'another' }, GG); await j('/api/ai/doubt-solver', { text: 'third' }, GG); const gOver2 = await j('/api/ai/doubt-solver', { text: 'fourth' }, GG); ok(gOver.s !== 401 && gOver2.s === 429, 'account quota enforced');
 ok((await j('/api/ai/doubt-solver', { image: 'data:text/html;base64,AAAA' }, GG)).s === 400, 'rejects non-image');
 const big = await j('/api/ai/doubt-solver', { text: 'x', image: 'data:image/png;base64,' + 'A'.repeat(5_700_000) }, GG); ok(big.s === 400, 'rejects too-large image (but accepts body)');
 
 // AI not configured
 const srv2 = makeApp(db, { core: { jwtSecret: 's' } }).listen(0); const B2 = `http://127.0.0.1:${(srv2.address() as any).port}`;
 const nk = await fetch(B2 + '/api/ai/explain', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Guest-Id': 'guestCCC333' }, body: JSON.stringify({ ...Q, question_id: 'nokey', language: 'en' }) }); const nkb: any = await nk.json();
-ok(nk.status === 503 && nkb.code === 'ai_not_configured', 'clear message when key missing', nkb); srv2.close();
+ok(nk.status === 401, 'guest explain → 401 (account required)', nkb);
+const su4 = await (await fetch(B2 + '/api/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'No Key', email: 'nokey@prepnova.test', password: 'secret12' }) })).json() as any;
+const nk2 = await fetch(B2 + '/api/ai/explain', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + su4.token }, body: JSON.stringify({ ...Q, question_id: 'nokey', language: 'en' }) }); const nk2b: any = await nk2.json();
+ok(nk2.status === 503 && nk2b.code === 'ai_not_configured', 'clear message when key missing', nk2b);
+const g401 = await j('/api/ai/flashcards', { topic: 'Ratio' }, { 'X-Guest-Id': 'guestDDD444' }); ok(g401.s === 401 && /create a free account/.test(g401.b.error), 'guest flashcards AI → 401');
+const c401 = await j('/ai/chat', { messages: [{ role: 'user', content: 'hi' }] }, { 'X-Guest-Id': 'guestDDD444' }); ok(c401.s === 401, 'guest /ai/chat → 401'); srv2.close();
 ok((await j('/api/stats/overview')).b.accounts === 1, 'overview counts only real accounts');
 
 srv.close(); await pg.close();

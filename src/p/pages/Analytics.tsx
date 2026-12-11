@@ -8,6 +8,7 @@ import { Empty, Mastery, accBadge, Tile, Bar, accColor } from '../ui/kit';
 import { fmtTime } from '../analysis';
 import LiveRank from '../ui/LiveRank';
 import { examKeyOf } from '../cloud';
+import { isSignedIn } from '../ui/Gate';
 
 type Tab = 'overview' | 'topics' | 'history' | 'skills';
 export default function Analytics({ tab: t0 }: { tab: string }) {
@@ -23,7 +24,7 @@ export default function Analytics({ tab: t0 }: { tab: string }) {
       </div>
       <div className="tabs">{([['overview', 'Overview'], ['topics', 'Mastery map'], ['history', 'History'], ['skills', 'Skills']] as [Tab, string][]).map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === 'overview' && (sums.length ? <Overview sums={sums} days={st.days} prog={prog} /> : <div className="card"><Empty icon={<BarChart2 size={20} />} title="No data yet" text="Take a test or practice set — charts, trends and your mastery map will build up automatically." action={<a className="btn btn-primary btn-sm" href="#/exams">Start a test</a>} /></div>)}
-      {tab === 'overview' && lastExam && <LiveRank exam={examKeyOf(lastExam)} pct={lastExam.max ? Math.max(0, (lastExam.score / lastExam.max) * 100) : 0} title={`latest: ${lastExam.title}`.slice(0, 70)} />}
+      {tab === 'overview' && lastExam && isSignedIn() && <LiveRank exam={examKeyOf(lastExam)} pct={lastExam.max ? Math.max(0, (lastExam.score / lastExam.max) * 100) : 0} title={`latest: ${lastExam.title}`.slice(0, 70)} />}
       {tab === 'topics' && <Topics prog={prog} />}
       {tab === 'history' && <History sums={sums} />}
       {tab === 'skills' && <SkillsTab skills={skills} />}

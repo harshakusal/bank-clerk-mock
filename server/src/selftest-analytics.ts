@@ -2,10 +2,12 @@
 import { PGlite } from '@electric-sql/pglite';
 import { makeApp, SCHEMA } from './app.js';
 import { ANALYTICS_SCHEMA } from './analytics.js';
+import { CORE_SCHEMA } from './core.js';
+await pg.exec(CORE_SCHEMA);
 const pg = new PGlite(); const db = { query: async (t: string, p?: unknown[]) => { const r = await pg.query(t, p as any[]); return { rows: r.rows as any[] }; } };
 await pg.exec(SCHEMA); await pg.exec(ANALYTICS_SCHEMA);
 const KEY = 'test-key-' + Math.random().toString(36).slice(2);
-const srv = makeApp(db, { adminKey: KEY }).listen(0); const B = `http://127.0.0.1:${(srv.address() as any).port}`;
+const srv = makeApp(db, { adminKey: KEY, core: { jwtSecret: 'an-test' } }).listen(0); const B = `http://127.0.0.1:${(srv.address() as any).port}`;
 const O = 'https://harshakusal.github.io';
 const post = async (path: string, body: unknown, ct = 'application/json') => { const r = await fetch(B + path, { method: 'POST', headers: { 'Content-Type': ct, Origin: O }, body: JSON.stringify(body) }); return { s: r.status, b: await r.json().catch(() => null) as any }; };
 const adm = async (path: string, key = KEY) => { const r = await fetch(B + path, { headers: { 'X-Admin-Key': key, Origin: O } }); const t = await r.text(); let b: any = t; try { b = JSON.parse(t); } catch { /* csv */ } return { s: r.status, b, h: r.headers }; };
@@ -47,13 +49,14 @@ ok((await adm('/admin/ping', 'correct-horse')).s === 200, 'admin password is acc
 ok((await adm('/admin/ping')).s === 200, 'original admin key still works');
 ok((await adPost('/admin/set-password', { password: 'another-long' }, 'correct-horse')).s === 401, 'set-password does not accept the password, only the key');
 ok((await adm('/admin/overview?range=today', 'correct-horse')).s === 200, 'password can read overview');
+const TOK = ((await (await fetch(B + '/api/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'AI User', email: 'aiuser@prepnova.test', password: 'secret12' }) })).json()) as any).token;
 const ais = await (await fetch(B + '/ai/status', { headers: { Origin: O } })).json(); ok(ais.enabled === false, 'AI proxy off without a key');
-ok((await post('/ai/chat', { messages: [{ role: 'user', content: 'hi' }] })).s === 503, 'AI proxy refuses when not configured');
+ok((await fetch(B + '/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOK }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) })).status === 503, 'AI proxy refuses when not configured');
 { // AI proxy with a fake OpenAI-compatible upstream
   const { createServer } = await import('node:http');
   const up = createServer((rq, rs) => { let body = ''; rq.on('data', (c) => (body += c)); rq.on('end', () => { const j = JSON.parse(body); rs.setHeader('Content-Type', 'application/json'); rs.end(JSON.stringify({ choices: [{ message: { content: 'echo:' + j.messages.at(-1).content + ':' + (rq.headers.authorization === 'Bearer fake-key') } }] })); }); }).listen(0);
-  const s2 = makeApp(db, { adminKey: KEY, aiEnv: { AI_API_KEY: 'fake-key', AI_BASE_URL: `http://127.0.0.1:${(up.address() as any).port}`, AI_DAILY_CAP: '2' } }).listen(0); const B2 = `http://127.0.0.1:${(s2.address() as any).port}`;
-  const call = async () => { const r = await fetch(B2 + '/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: O }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }); return { s: r.status, b: await r.json() as any }; };
+  const s2 = makeApp(db, { adminKey: KEY, core: { jwtSecret: 'an-test' }, aiEnv: { AI_API_KEY: 'fake-key', AI_BASE_URL: `http://127.0.0.1:${(up.address() as any).port}`, AI_DAILY_CAP: '2' } }).listen(0); const B2 = `http://127.0.0.1:${(s2.address() as any).port}`;
+  const call = async () => { const r = await fetch(B2 + '/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: O, Authorization: 'Bearer ' + TOK }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }); return { s: r.status, b: await r.json() as any }; };
   ok((await (await fetch(B2 + '/ai/status')).json()).enabled === true, 'AI proxy on with a key'); const c1 = await call(); ok(c1.s === 200 && c1.b.reply === 'echo:hi:true', 'AI proxy forwards with server key');
   await call(); ok((await call()).s === 429, 'AI proxy daily cap'); s2.close(); up.close();
 }

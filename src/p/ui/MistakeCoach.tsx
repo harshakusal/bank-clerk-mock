@@ -4,6 +4,7 @@ import { useApp } from '../ctx';
 import type { Attempt, Paper } from '../store';
 import { aiCoach, coachItems, prefLang, setPrefLang, type Coach, type Lang } from '../cloud';
 import LangSwitch from './LangSwitch';
+import { requireAccount } from './Gate';
 
 const LABEL: Record<string, [string, string]> = { speed: ['Speed / rushing', 'b-warn'], careless: ['Careless slip', 'b-warn'], calculation_slip: ['Calculation slip', 'b-warn'], concept_gap: ['Concept gap', 'b-bad'], strategy: ['Test strategy', 'b-pri'] };
 /** Post-mock AI mistake coach: diagnoses wrong & skipped questions from timing + answers, then builds a recovery drill. */
@@ -24,7 +25,7 @@ export default function MistakeCoach({ a }: { a: Attempt }) {
       {!c && <>
         <p className="small muted">Looks at your {n} wrong and skipped question{n === 1 ? '' : 's'} together with the time you spent on each, finds the exact pattern (rushing, concept gap or calculation slip) and builds a short drill to fix it.</p>
         {err && <div className="note warn small mt8"><AlertTriangle size={16} /><div>{err}</div></div>}
-        <button className="btn btn-primary mt12" disabled={busy} onClick={() => void run()}>{busy ? <><div className="spinner" style={{ width: 16, height: 16, borderTopColor: '#fff' }} />Diagnosing…</> : <><Crosshair size={16} />Diagnose my mistakes</>}</button>
+        <button className="btn btn-primary mt12" disabled={busy} onClick={() => { if (requireAccount('The AI Mistake Coach')) void run(); }}>{busy ? <><div className="spinner" style={{ width: 16, height: 16, borderTopColor: '#fff' }} />Diagnosing…</> : <><Crosshair size={16} />Diagnose my mistakes</>}</button>
       </>}
       {c && <div className="stack" style={{ gap: 12 }}>
         <p className="coach-summary">{c.summary}</p>

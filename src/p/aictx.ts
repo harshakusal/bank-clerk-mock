@@ -1,3 +1,4 @@
+import { session } from './cloud';
 /** Shared context for the always-available AI tutor: what page/exam/topic/question the student is looking at. */
 import type { Q } from './core';
 
@@ -23,6 +24,7 @@ export function subscribe(f: () => void) { subs.add(f); return () => { subs.dele
 
 /** Open the tutor (optionally about a question, and optionally run a quick action or prompt). */
 export function askAI(o: AskOpts = {}) {
+  if (!session()) { dispatchEvent(new CustomEvent('lp-gate', { detail: 'The Ask AI tutor' })); return; }
   if (o.q) qctx = { q: o.q, user: o.user ?? null };
   emit();
   window.dispatchEvent(new CustomEvent('pn-ask-ai', { detail: { prompt: o.prompt, action: o.action } }));

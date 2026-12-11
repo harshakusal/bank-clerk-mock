@@ -44,6 +44,7 @@ const Account = lazy(() => import('./pages/Account'));
 const Flashcards = lazy(() => import('./pages/Flashcards'));
 const Doubt = lazy(() => import('./pages/Doubt'));
 import CloudBadge from './ui/CloudBadge';
+import { GateHost, GatePage, isSignedIn, requireAccount } from './ui/Gate';
 import { session as cloudSession, cloudLogout, syncAll as cloudSyncAll } from './cloud';
 import { loadSummaries } from './store';
 
@@ -98,7 +99,7 @@ export default function App() {
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); }, []);
   const setSettings = (s: Settings) => { saveSettings(s); setSettingsS(s); };
   const logout = () => { auth.logout(); cloudLogout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
-  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
+  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { if (!requireAccount('Starting a mock or practice test')) return; track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
 
   const { path, q } = route; const p0 = path[0] || '';
   const toastEl = toastMsg && <div className="toast" role="status">{toastMsg}</div>;
@@ -117,7 +118,7 @@ export default function App() {
     case 'exam': page = <ExamPage id={path[1]} />; break;
     case 'build': page = <Builder examId={q.get('exam') || ''} preset={q} />; break;
     case 'report': page = <Report id={path[1]} />; break;
-    case 'analytics': page = <Analytics tab={q.get('tab') || 'overview'} />; break;
+    case 'analytics': page = !isSignedIn() ? <GatePage reason="Full analytics and live rank" /> : <Analytics tab={q.get('tab') || 'overview'} />; break;
     case 'learn': page = <Learn subject={path[1] || ''} />; break;
     case 'topic': page = <Topic subject={path[1]} topic={path[2]} tab={q.get('tab') || 'learn'} />; break;
     case 'ai': page = <AIStudio />; break;
@@ -135,8 +136,8 @@ export default function App() {
     case 'my-exams': page = <MyExams />; break;
     case 'revision': page = <Revision />; break;
     case 'account': page = <Account />; break;
-    case 'flashcards': page = <Flashcards />; break;
-    case 'doubt': page = <Doubt />; break;
+    case 'flashcards': page = isSignedIn() ? <Flashcards /> : <GatePage reason="Daily flashcards" />; break;
+    case 'doubt': page = isSignedIn() ? <Doubt /> : <GatePage reason="The Snap & ask a doubt solver" />; break;
     default: page = <Dashboard />;
   }
   const cur = path.join('/');
@@ -186,6 +187,7 @@ export default function App() {
       </div>
       <AskAI uid={user.id} goal={user.goal} hideFab={!!paper} />
       {toastEl}
+      <GateHost />
     </AppCtx.Provider>
   );
 }

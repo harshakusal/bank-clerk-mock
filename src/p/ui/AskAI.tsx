@@ -5,6 +5,7 @@ import { getPage, getQ, setQCtx, subscribe, type QCtx } from '../aictx';
 import { coachData, coachSummary } from '../coach';
 import type { Q } from '../core';
 import Md from './Md';
+import { requireAccount } from './Gate';
 
 interface Item { id: string; role: 'user' | 'assistant'; text: string; err?: boolean; retry?: Req; mcq?: Q; via?: string }
 interface Req { kind: string; label: string; prompt?: string }
@@ -89,7 +90,7 @@ export default function AskAI({ uid, goal, hideFab }: { uid: string; goal?: stri
   const actions = qc ? ACTIONS : ACTIONS.filter((a) => a.kind !== 'simpler' || items.some((x) => x.role === 'assistant' && !x.err));
 
   return <>
-    {!open && !hideFab && <button type="button" className="ai-fab" onClick={() => setOpen(true)} aria-label="Ask AI tutor"><Sparkles size={20} /><span>Ask AI</span></button>}
+    {!open && !hideFab && <button type="button" className="ai-fab" onClick={() => { if (requireAccount('The Ask AI tutor')) setOpen(true); }} aria-label="Ask AI tutor"><Sparkles size={20} /><span>Ask AI</span></button>}
     {open && <div className="ai-scrim" onClick={() => setOpen(false)} />}
     {open && <section className="ai-panel" role="dialog" aria-label="AI tutor" aria-modal="true">
       <header className="ai-head">

@@ -3,6 +3,7 @@
 import type { Express, Request, Response, NextFunction } from 'express';
 import { createHash, timingSafeEqual, scryptSync, randomBytes } from 'node:crypto';
 import { Bad, str, num, ID, rateLimit, type Db } from './app.js';
+import { coreTokenUser } from './core.js';
 
 export const ANALYTICS_SCHEMA = `
 CREATE TABLE IF NOT EXISTS an_visitors (vid TEXT PRIMARY KEY, first_seen TIMESTAMPTZ NOT NULL DEFAULT now(), last_seen TIMESTAMPTZ NOT NULL DEFAULT now(), sessions INT NOT NULL DEFAULT 0, country TEXT, device TEXT, browser TEXT, uid TEXT);
@@ -276,6 +277,7 @@ export function mountAIProxy(app: Express, env: Record<string, string | undefine
   const limit = rateLimit(20);
   app.get('/ai/status', (_q, res) => res.json({ enabled: !!key }));
   app.post('/ai/chat', limit, async (req: Request, res: Response) => {
+    if (!(await coreTokenUser(req).catch(() => false))) return res.status(401).json({ error: 'Please create a free account or log in to use AI features.', code: 'auth' });
     if (!key) return res.status(503).json({ error: 'Server AI is not configured.' });
     const today = new Date().toISOString().slice(0, 10); if (today !== day) { day = today; used = 0; }
     if (used >= cap) return res.status(429).json({ error: 'Daily AI limit reached.' });
