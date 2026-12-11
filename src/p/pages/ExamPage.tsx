@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight } from 'lucide-react';
 import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
 import { subjectName } from '../bank';
-import { LEVELS, LEVEL_NOTE, hashStr, type Level } from '../core';
+import { LEVELS, LEVEL_NOTE, hashStr, fmtMark, type Level } from '../core';
 import { Tile, Note, Spinner, accBadge } from '../ui/kit';
 import { useApp } from '../ctx';
 import { useLaunch, specFromExam } from '../launch';
@@ -46,7 +46,7 @@ export default function ExamPage({ id }: { id: string }) {
       <div className="grid g3">
         <div className="card span2">
           <div className="card-head"><h3>Pattern</h3></div>
-          <div className="table-wrap"><table className="table"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>Negative</th><th>Time</th></tr></thead><tbody>{e.sections.map((s) => <tr key={s.name}><td><div className="bold small">{s.name}</div><div className="tiny muted">{Array.from(new Set(s.from.map((f) => subjectName(f.subject)))).join(', ')}</div></td><td>{s.count}</td><td>{Math.round(s.count * s.pos * 100) / 100}</td><td>{s.neg ? `−${s.neg}` : '—'}</td><td>{s.time ? `${s.time / 60} min` : '—'}</td></tr>)}</tbody></table></div>
+          <div className="table-wrap"><table className="table"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>Negative</th><th>Time</th></tr></thead><tbody>{e.sections.map((s) => <tr key={s.name}><td><div className="bold small">{s.name}</div><div className="tiny muted">{Array.from(new Set(s.from.map((f) => subjectName(f.subject)))).join(', ')}</div></td><td>{s.count}</td><td>{Math.round(s.count * s.pos * 100) / 100}</td><td>{s.neg ? `−${fmtMark(s.neg)}` : '—'}</td><td>{s.time ? `${s.time / 60} min` : '—'}</td></tr>)}</tbody></table></div>
           <Note style={{ marginTop: 14 }}>{e.note || PATTERN_NOTE} {e.opts === 5 && !e.engine ? 'Some topic questions show 4 options.' : ''}</Note>
         </div>
         <div className="card">

@@ -6,6 +6,7 @@ import { syncAttempt } from '../sync';
 import { scoreAttempt, clock } from '../analysis';
 import { subjectName } from '../bank';
 import { examById } from '../exams';
+import { fmtMark } from '../core';
 import { Modal } from '../ui/kit';
 import { QBody, Solution } from '../ui/Solution';
 import Instructions, { rollNo } from '../ui/Instructions';
@@ -102,7 +103,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
       <div className="cbt-top">
         <div className="flex1" style={{ minWidth: 0 }}>
           <div className="title" title={paper.title}><span className="hide-sm">{paper.title}</span><span className="show-sm">{shortName}{paper.title.includes('(mini)') ? ' (mini)' : ''}</span></div>
-          <div className="tiny sub">{practice ? <>{paper.level} · {n} questions · Practice mode (instant feedback)</> : <><span className="es-tag" title="This screen copies the layout of computer-based tests. It is not affiliated with IBPS, SBI, SSC, TCS or any exam body.">Exam-style interface</span><span className="hide-sm"> · {paper.level} · {n} questions</span></>}</div>
+          <div className="tiny sub">{practice ? <>{paper.level} · {n} questions · Practice mode (instant feedback)</> : <><span className="es-tag" title="This screen copies the layout of computer-based tests. It is not affiliated with IBPS, SBI, SSC, TCS or any exam body."><span className="hide-sm">Exam-style interface</span><span className="show-sm">Exam-style</span></span><span className="hide-sm"> · {paper.level} · {n} questions</span></>}</div>
         </div>
         {!practice && <label className="viewin hide-sm" title="Questions are available in English only">View in <select aria-label="Question language" value="en" onChange={() => {}}><option value="en">English</option></select></label>}
         {practice ? <div className="timer"><CheckCircle2 size={16} />{practiceScore}/{checked.filter(Boolean).length} · {clock(elapsed)}</div> : <div className={'timer' + (left < 60 ? ' low' : '')} aria-live="polite"><Clock size={16} /><span className="hide-sm">Time Left:&nbsp;</span>{clock(left)}</div>}
@@ -119,7 +120,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               {practice ? <div className="row wrap"><span className="bold">Question {cur + 1}</span><BookmarkBtn q={q} /><span className="badge">{subjectName(q.subject)}</span><span className="badge b-pri">{q.topic}</span>{q.sub !== q.topic && <span className="badge hide-sm">{q.sub}</span>}{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}<span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span></div>
                 : <div className="row wrap" style={{ gap: 8 }}><span className="bold qno">Question No. {cur + 1}</span>{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify</span>}</div>}
               {practice ? <span className="tiny muted mono">Time on this question: {clock(times.current[cur] || 0)}</span>
-                : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{S.pos}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{S.neg}</b><span className="mono muted" style={{ marginLeft: 8 }}>{clock(times.current[cur] || 0)}</span></span>}
+                : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{fmtMark(S.pos)}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{fmtMark(S.neg)}</b><span className="mono muted" style={{ marginLeft: 8 }}>{clock(times.current[cur] || 0)}</span></span>}
             </div>
             {paper.meta?.aiNote && cur === paper.sections[sec]?.start && <div className="note small mb8 ai-note" role="note">{paper.meta.aiNote}</div>}
             <QBody q={q} />
@@ -182,7 +183,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
         <div className="qp-list">{paper.questions.slice(qpRange[0], qpRange[1]).map((x, j) => { const i = qpRange[0] + j; return <button key={i} className="qp-item" onClick={() => { go(i); setQp(false); }}><b>Q{i + 1}.</b> <span>{x.q.length > 220 ? x.q.slice(0, 220) + '…' : x.q}</span></button>; })}</div>
       </Modal>
       <Modal open={inst} onClose={() => setInst(false)} title="Instructions">
-        <ul className="small ticks"><li>The timer at the top shows the time left{paper.sectional ? ' in this section' : ''}; the test is submitted automatically when it reaches zero.</li><li><b>Save & Next</b> saves your answer. <b>Mark for Review & Next</b> saves and marks it. <b>Clear Response</b> removes the saved answer.</li><li>Clicking a question number in the palette does <b>not</b> save the answer to the current question.</li><li>Answered & Marked for Review questions are evaluated.</li><li>Marking: +{S.pos} for a correct answer, −{S.neg} for a wrong one, 0 for unanswered.</li></ul>
+        <ul className="small ticks"><li>The timer at the top shows the time left{paper.sectional ? ' in this section' : ''}; the test is submitted automatically when it reaches zero.</li><li><b>Save & Next</b> saves your answer. <b>Mark for Review & Next</b> saves and marks it. <b>Clear Response</b> removes the saved answer.</li><li>Clicking a question number in the palette does <b>not</b> save the answer to the current question.</li><li>Answered & Marked for Review questions are evaluated.</li><li>Marking: +{fmtMark(S.pos)} for a correct answer, −{fmtMark(S.neg)} for a wrong one, 0 for unanswered.</li></ul>
       </Modal>
       {calc && <Calculator onClose={() => setCalc(false)} />}
       <Modal open={paused} onClose={() => setPaused(false)} title="Test paused"><p className="muted">The timer is stopped. (The real exam has no pause — use it only when you must.)</p><div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn btn-primary" onClick={() => setPaused(false)}><Play size={15} />Resume</button></div></Modal>

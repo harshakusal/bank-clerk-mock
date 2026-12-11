@@ -333,7 +333,7 @@ ul.ticks { padding-left: 0; list-style: none; margin: 0; } ul.ticks li { positio
 .qtext { font-size: 16px; color: var(--text); }
 
 /* ---------- mobile-first fixes ---------- */
-html, body { overflow-x: hidden; }
+html, body { overflow-x: hidden; overflow-x: clip; } /* clip: stops sideways scrolling of the page itself (e.g. focusing a tab in a scrollable tab bar) */
 .grid > *, .row > .flex1 { min-width: 0; }
 .card, .qcard, .bubble { overflow-wrap: anywhere; }
 .pal-btn { display: none; background: rgba(255,255,255,.16) !important; color: #fff !important; border-color: transparent !important; }
@@ -737,3 +737,41 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
 .seg.seg-grid button:nth-child(odd) { border-right: 1px solid var(--border); }
 .seg.seg-grid button:nth-last-child(-n+2) { border-bottom: 0; }
 @media (max-width: 900px) { .seg.seg-grid { display: inline-flex; } .seg.seg-grid button { border-bottom: 0; border-right: 1px solid var(--border); } .seg.seg-grid button:last-child { border-right: 0; } }
+
+/* ---------- Day 4: result page + phone polish ---------- */
+.neg-note { margin-bottom: 0; }
+@media (max-width: 600px) {
+  /* icon-only Ask AI button so it covers less content */
+  .ai-fab { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 50%; }
+  .ai-fab span { display: none; }
+  /* section-wise table: numbers stay on one line; the table scrolls sideways inside its card if needed */
+  .sec-table { font-size: 12.5px; }
+  .sec-table th, .sec-table td { padding: 8px 7px; white-space: nowrap; }
+  .sec-table td:first-child { white-space: normal; min-width: 96px; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+}
+@media (max-width: 560px) {
+  /* topic Learn / Practice / Conquer tabs: compact, no overlapping text */
+  .lpc { gap: 8px; }
+  .lpc .step { padding: 10px 6px; text-align: center; }
+  .lpc .step > .row { flex-direction: column; gap: 4px; justify-content: center; }
+  .lpc .step .n { font-size: 10.5px; letter-spacing: .04em; }
+  .lpc .step .small { display: none; }
+}
+@media (max-width: 600px) {
+  /* time per section is also in the Time analysis tab */
+  .sec-table .sec-time { display: none; }
+  .sec-table th, .sec-table td { padding: 8px 5px; }
+}
+@media (max-width: 600px) {
+  .sec-table .sec-tg .badge { display: block; width: fit-content; margin: 3px auto 0; }
+  .sec-table td:first-child { min-width: 80px; }
+}
+@media (max-width: 600px) {
+  .sec-table th { font-size: 10.5px; letter-spacing: 0; }
+  .sec-table th, .sec-table td { padding: 8px 3px; }
+  .sec-table .badge { padding-left: 6px; padding-right: 6px; }
+}
+@media (max-width: 900px) {
+  /* tab bars never grow wider than the screen; they scroll inside themselves */
+  .tabs { max-width: 100%; }
+}

@@ -62,6 +62,12 @@ export function shuffle<T>(r: RNG, arr: readonly T[]): T[] {
 export function gcd(a: number, b: number): number { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }
 export const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
 export const round = (n: number, dp = 2) => Math.round(n * 10 ** dp) / 10 ** dp;
+/** Display a marking value: 1/3 → "1/3", 2/3 → "2/3", otherwise the shortest decimal form (up to 4 dp). */
+export function fmtMark(x: number): string {
+  for (const [v, t] of [[1 / 3, '1/3'], [2 / 3, '2/3'], [1 / 6, '1/6']] as [number, string][]) if (Math.abs(x - v) < 1e-9) return t;
+  const r2 = Math.round(x * 100) / 100; if (Math.abs(r2 - x) < 1e-9) return String(r2);
+  return String(Math.round(x * 10000) / 10000);
+}
 export function fmt(n: number, dp = 2): string {
   const v = round(n, dp);
   return Object.is(v, -0) ? '0' : String(v);

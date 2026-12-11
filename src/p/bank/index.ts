@@ -14,6 +14,7 @@ import { MORE } from './more';
 import { HARD } from './hard';
 import { CUR_DEEP2 } from './cur-deep2';
 import { CUR_DEEP3 } from './cur-deep3';
+import { CUR_DEEP4 } from './cur-deep4';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
 export interface SubjectInfo { id: string; name: string; icon: string; color: string; blurb: string }
@@ -50,7 +51,7 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
 const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE, ...HARD];
-const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3];
+const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4];
 const SOURCES: Source[] = [
   ...GENS.map((g) => ({ kind: 'gen' as const, subject: g.subject, topic: g.topic, sub: g.sub, g })),
   ...SETS.flatMap((set) => set.items.map((_, i) => ({ kind: 'cur' as const, subject: set.subject, topic: set.topic, sub: set.sub, set, i }))),

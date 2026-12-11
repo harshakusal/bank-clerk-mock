@@ -30,7 +30,7 @@ export const CUR_DEEP: CSet[] = [
   { subject: 'biology', topic: 'Genetics & Evolution', sub: 'Molecular basis of inheritance', items: [
     ['Which enzyme makes RNA using a DNA template?', ['RNA polymerase', 'DNA polymerase', 'Ligase', 'Helicase'], 'Transcription is carried out by RNA polymerase.', 1],
     ['Okazaki fragments are formed on the:', ['Lagging strand', 'Leading strand', 'mRNA', 'tRNA'], 'The lagging strand is made discontinuously in short pieces joined by ligase.', 2],
-    ['The start codon AUG codes for:', ['Methionine', 'Glycine', 'Alanine', 'No amino acid'], 'AUG is the initiation codon and codes for methionine.', 1],
+    // dup-removed     ['The start codon AUG codes for:', ['Methionine', 'Glycine', 'Alanine', 'No amino acid'], 'AUG is the initiation codon and codes for methionine.', 1],
     ['Which of these is a stop codon?', ['UAA', 'AUG', 'UUU', 'GGG'], 'UAA, UAG and UGA are stop codons.', 1],
     ['The lac operon is an example of:', ['An inducible operon in prokaryotes', 'A repressible operon', 'Eukaryotic splicing', 'DNA replication control'], 'Lactose (allolactose) acts as an inducer by inactivating the repressor.', 2],
     ['Semi-conservative replication of DNA was experimentally proved by:', ['Meselson and Stahl', 'Watson and Crick', 'Griffith', 'Hershey and Chase'], 'They used ¹⁵N/¹⁴N labelling and density-gradient centrifugation (1958).', 2],
@@ -90,7 +90,7 @@ export const CUR_DEEP: CSet[] = [
     ['The hybridisation of carbon atoms in ethyne (C₂H₂) is:', ['sp', 'sp²', 'sp³', 'sp³d'], 'Linear molecule with a triple bond.', 1],
     ['The shape of the ammonia (NH₃) molecule is:', ['Trigonal pyramidal', 'Trigonal planar', 'Tetrahedral', 'Linear'], 'Three bond pairs + one lone pair.', 2],
     ['The H–O–H bond angle in water is about:', ['104.5°', '109.5°', '120°', '90°'], 'Two lone pairs compress the tetrahedral angle.', 2],
-    ['The most electronegative element is:', ['Fluorine', 'Oxygen', 'Chlorine', 'Nitrogen'], 'Fluorine has Pauling electronegativity 4.0.', 1],
+    // dup-removed     ['The most electronegative element is:', ['Fluorine', 'Oxygen', 'Chlorine', 'Nitrogen'], 'Fluorine has Pauling electronegativity 4.0.', 1],
   ] },
   { subject: 'chemistry', topic: 'Organic Chemistry', sub: 'Nomenclature, reactions & polymers', items: [
     ['The IUPAC name of CH₃COCH₃ is:', ['Propanone', 'Propanal', 'Ethanone', 'Propan-2-ol'], 'Acetone is a 3-carbon ketone.', 1],

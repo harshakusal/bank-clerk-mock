@@ -89,4 +89,45 @@ export const LESSONS2: Record<string, Lesson> = {
     ['Geography', ['Godavari (Dakshina Ganga) and Krishna are the main rivers. Telangana is landlocked; Andhra Pradesh has a long coast.', 'Know projects: Nagarjuna Sagar, Srisailam (Krishna); Sriram Sagar, Kaleshwaram, Polavaram (Godavari).']],
     ['Culture and schemes', ['Kuchipudi (AP), Bathukamma and Bonalu (Telangana), Pochampally ikat, Kondapalli toys, Kalamkari.', 'Rythu Bandhu, Mission Kakatiya, Mission Bhagiratha, Haritha Haram (Telangana); Aarogyasri, Neeru-Chettu (AP).']],
   ], [], ['Make a one-page timeline and a one-page river-project map; most questions come from these two.'], ['Mixing up Telangana and Andhra Pradesh state symbols (Telangana: spotted deer; Andhra Pradesh: blackbuck).']),
+  // ---- Day 4 (2026-12-11): lessons for the new topics ----
+  'agri/Horticulture': L('Horticulture is the science of growing fruits, vegetables, flowers, spices and plantation crops. Exams ask the branch names, how crops are propagated, and which plant part or compound gives colour, pungency or flavour.', [
+    ['Branch names', ['Pomology = fruits; olericulture = vegetables; floriculture = flowers; plantation crops = coconut, arecanut, cashew, tea, coffee.', 'Match the "-culture" word to the crop type.']],
+    ['Propagation', ['Seedless or true-to-type crops are grown vegetatively: banana by suckers, potato by tubers, ginger by rhizomes.', 'Grafting joins a scion (top) to a rootstock (roots).']],
+    ['Colour and pungency', ['Chilli: capsanthin (red) and capsaicin (pungent). Turmeric: curcumin (yellow). Onion and garlic: sulphur compounds.', 'Ethylene is the ripening hormone.']],
+  ], ['India: largest producer of mango, banana and papaya; second largest producer of fruits and vegetables'], ['Remember: rootstock = bottom (roots), scion = top.'], ['Calling ginger a tuber — it is a rhizome.', 'Mixing up capsanthin (colour) and capsaicin (pungency).']),
+  'agri/Genetics & Plant Breeding': L('Plant breeding improves crops by selecting or crossing plants and releasing better varieties. Questions test breeding terms, pollination type, and the seed chain from nucleus seed to certified seed.', [
+    ['Breeding terms', ['Heterosis = hybrid vigour. Emasculation = removing anthers before pollination. Mutation = sudden heritable change.', 'Backcross breeding transfers one or a few genes into a good variety.']],
+    ['Pollination type decides the method', ['Self-pollinated: wheat, rice, groundnut → pure line, pedigree, bulk methods.', 'Cross-pollinated: maize → mass selection, hybrids; CMS helps make hybrid seed.']],
+    ['Seed chain and tags', ['Nucleus → breeder (golden yellow tag) → foundation (white tag) → certified (azure blue tag).', 'Each step multiplies the seed for farmers.']],
+  ], ['Colchicine induces chromosome doubling (polyploidy)'], ['Maize is cross-pollinated; wheat and rice are mostly self-pollinated.'], ['Swapping breeder (golden yellow) and certified (azure blue) tag colours.']),
+  'agri/Animal Husbandry & Dairy': L('Animal husbandry questions are mostly about breeds, gestation and incubation periods, diseases, and milk processing. Learn them as small tables.', [
+    ['Breeds', ['Cattle (milch): Sahiwal, Gir, Red Sindhi. Buffalo: Murrah. Goat: Jamunapari.', 'Murrah buffaloes come from Haryana and Punjab.']],
+    ['Periods', ['Cow ≈ 280 days; buffalo ≈ 310 days; pig ≈ 114 days.', 'Hen egg incubation = 21 days; duck ≈ 28 days.']],
+    ['Milk and disease', ['Pasteurisation (HTST): about 72 °C for 15 seconds.', 'Mastitis = udder infection; foot and mouth = virus; anthrax = Bacillus anthracis.']],
+  ], ['India is the largest milk producer in the world', 'Operation Flood (White Revolution) — Verghese Kurien'], ['Buffalo milk has more fat than cow milk.'], ['Mixing up cow (280) and buffalo (310) gestation periods.']),
+  'pharma/Pharmaceutical Chemistry': L('Pharmaceutical chemistry links a drug\'s chemical structure to its class. Exams ask which ring or group a drug has and which chemical class it belongs to.', [
+    ['Class by structure', ['β-lactam ring → penicillins and cephalosporins.', 'Benzodiazepines → diazepam; phenothiazines → chlorpromazine; arylpropionic acids → ibuprofen.']],
+    ['Alkaloid classes', ['Tropane → atropine; phenanthrene → morphine; xanthine (purine) → caffeine; quinoline → quinine.', 'Group alkaloids by their ring system.']],
+    ['Names and ideas', ['Aspirin = acetylsalicylic acid; paracetamol = para-aminophenol derivative; isoniazid = isonicotinic acid hydrazide.', 'A prodrug is inactive until the body converts it.']],
+  ], ['Sulphonamides resemble PABA, so they block bacterial folic acid synthesis'], ['"-azepam" → benzodiazepine; "-profen" → propionic acid NSAID.'], ['Calling aspirin salicylic acid — it is the acetyl derivative.']),
+  'pharma/Pharmaceutical Analysis': L('Pharmaceutical analysis checks the identity, purity and strength of drugs. Most questions ask which technique measures what, or which reagent is used in a limit test.', [
+    ['Which technique?', ['UV–visible: concentration (Beer–Lambert). IR: functional groups. NMR: hydrogen environments. Mass spectrometry: mass-to-charge ratio.', 'Polarimeter: optical rotation; refractometer: refractive index.']],
+    ['Chromatography', ['HPLC uses a liquid mobile phase; GC uses a gas.', 'Rf = distance moved by compound ÷ distance moved by solvent front (0 to 1).']],
+    ['Titrations and limit tests', ['Karl Fischer → water; Kjeldahl → nitrogen; EDTA → metal ions (complexometric).', 'Limit test for chloride → silver nitrate; for sulphate → barium chloride.']],
+  ], ['A = ε·c·l (Beer–Lambert law)', 'Rf = distance of compound ÷ distance of solvent front'], ['Chloride → silver; sulphate → barium.'], ['Saying Rf can be more than 1.', 'Mixing up HPLC (liquid) and GC (gas) mobile phases.']),
+  'pharma/Biopharmaceutics': L('Biopharmaceutics studies how the dosage form affects how fast and how much drug reaches the blood. The BCS classes and the plasma curve terms (Cmax, Tmax, AUC) are common questions.', [
+    ['BCS classes', ['Class I: high solubility, high permeability. Class II: low solubility, high permeability.', 'Class III: high solubility, low permeability. Class IV: low solubility, low permeability.']],
+    ['Plasma curve', ['Cmax = peak concentration; Tmax = time of the peak; AUC = extent of absorption.', 'Bioavailability compares AUC with an IV dose.']],
+    ['Absorption', ['Most drugs are absorbed by passive diffusion, mainly in the small intestine.', 'Unionised, lipophilic forms cross membranes better (pH partition theory).']],
+  ], ['Bioavailability F = AUC(oral) ÷ AUC(IV)'], ['Class II drugs are limited by dissolution — micronisation helps.'], ['Swapping Class II and Class III.', 'Confusing Cmax (how high) with Tmax (when).']),
+  'mech/Aircraft Structures & Materials': L('Aircraft structures must be light yet strong. Questions ask which part carries which load, what load factor means, and why certain materials and design ideas are used.', [
+    ['Who carries what?', ['Spars carry bending and shear; ribs keep the aerofoil shape; stringers stiffen the skin.', 'Semi-monocoque fuselage: skin + frames + longerons share the loads.']],
+    ['Load factor', ['n = lift ÷ weight; n = 1 in steady level flight.', 'In a level turn n = 1 ÷ cos φ, so n > 1.']],
+    ['Design ideas', ['Limit load = maximum expected in service; ultimate load = 1.5 × limit load.', 'Fail-safe design uses several load paths so one failure is not fatal.']],
+  ], ['n = L ÷ W', 'n (level turn) = 1 ÷ cos φ', 'Ultimate load = 1.5 × limit load'], ['Composites and aluminium alloys are used for high strength-to-weight ratio.'], ['Thinking ribs carry the main bending load — spars do.']),
+  'mech/Propulsion & Space Mechanics': L('Propulsion questions compare engines (turbojet, turbofan, ramjet, rockets). Space mechanics questions use Kepler\'s laws and orbit terms like perigee, apogee and geostationary orbit.', [
+    ['Engine types', ['Turbofan: bypass air → efficient at subsonic speed. Turboprop: most thrust from the propeller.', 'Ramjet: no compressor or turbine. Scramjet: supersonic combustion.']],
+    ['Rockets', ['Rockets carry their own oxidiser and work in vacuum.', 'Specific impulse = thrust per unit weight flow of propellant.']],
+    ['Orbits', ['Perigee = closest (fastest); apogee = farthest (slowest).', 'Geostationary orbit: 24-hour period, about 36,000 km above the equator.']],
+  ], ['Bypass ratio = bypass air ÷ core air', 'Escape velocity from Earth ≈ 11.2 km/s', 'Δv = Isp·g₀·ln(m₀ ÷ m_f)'], ['Kepler 2: equal areas in equal times.'], ['Thinking rockets push against air.', 'Swapping perigee and apogee.']),
 };

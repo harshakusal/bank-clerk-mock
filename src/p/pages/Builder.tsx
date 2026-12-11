@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Play, ChevronDown, ChevronRight, Check, SlidersHorizontal, Timer, Target, Layers, Info, RotateCcw } from 'lucide-react';
 import { SUBJECTS, topicTree, availableCount, type Filter } from '../bank';
 import { EXAMS, examById, CATEGORIES } from '../exams';
-import { LEVELS, LEVEL_NOTE, type Level } from '../core';
+import { LEVELS, LEVEL_NOTE, fmtMark, type Level } from '../core';
 import { Tile, Note, Spinner } from '../ui/kit';
 import { useLaunch } from '../launch';
 import type { SpecSection } from '../paper';
@@ -62,7 +62,7 @@ export default function Builder({ examId, preset }: { examId: string; preset: UR
             {ex && <div className="mt16 col" style={{ gap: 10 }}>{ex.sections.map((s, i) => (
               <div key={s.name} className="row" style={{ padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 12, opacity: secOn[i] ? 1 : 0.5 }}>
                 <input type="checkbox" checked={secOn[i]} onChange={() => setSecOn((x) => x.map((v, j) => (j === i ? !v : v)))} aria-label={'Include ' + s.name} />
-                <div className="flex1"><div className="bold small">{s.name}</div><div className="tiny muted">{s.time ? `${s.time / 60} min sectional · ` : ''}+{s.pos}/−{s.neg}</div></div>
+                <div className="flex1"><div className="bold small">{s.name}</div><div className="tiny muted">{s.time ? `${s.time / 60} min sectional · ` : ''}+{fmtMark(s.pos)}/−{fmtMark(s.neg)}</div></div>
                 <input className="input" type="number" min={1} max={200} style={{ width: 84 }} value={secCounts[i]} onChange={(e) => setSecCounts((x) => x.map((v, j) => (j === i ? Math.max(0, Math.min(200, +e.target.value || 0)) : v)))} aria-label="Questions" />
                 <span className="tiny muted">Qs</span>
               </div>))}</div>}
