@@ -66,8 +66,17 @@ export async function loadAttempt(uid: string, id: string): Promise<Attempt | nu
 export async function saveAttempt(uid: string, a: Attempt) {
   const s = loadSummaries(uid).filter((x) => x.id !== a.summary.id); s.push(a.summary); saveSummaries(uid, s);
   await idbPut(`${uid}:${a.summary.id}`, a);
+  void import('./cloud').then((m) => m.pushAttempt(a)).catch(() => undefined); // cloud sync (guest or account), silent offline
   const seen = new Set(get<string[]>(uk(uid, 'seen'), [])); a.paper.questions.forEach((q) => seen.add(q.id)); set(uk(uid, 'seen'), Array.from(seen).slice(-4000));
   if (a.summary.kind === 'conquer' && a.paper.topicKey) { const m = loadMastery(uid); const cur = m[a.paper.topicKey] || { conquered: false, best: 0 }; cur.best = Math.max(cur.best, a.summary.accuracy); if (a.summary.passed) { cur.conquered = true; cur.at = a.summary.at; } m[a.paper.topicKey] = cur; set(uk(uid, 'mastery'), m); }
+}
+/** Guest → account on this device: copy local summaries, progress and full attempts (IndexedDB) to the new profile. */
+export async function migrateLocal(from: string, to: string) {
+  if (from === to || loadSummaries(to).length) return 0;
+  Object.keys(localStorage).filter((k) => k.startsWith(`lp.u.${from}.`)).forEach((k) => { const v = localStorage.getItem(k); if (v != null) localStorage.setItem(k.replace(`lp.u.${from}.`, `lp.u.${to}.`), v); });
+  let n = 0;
+  for (const s of loadSummaries(from)) { const a = await loadAttempt(from, s.id); if (a) { await idbPut(`${to}:${s.id}`, a); n++; } }
+  return n;
 }
 export const loadSeen = (uid: string) => new Set(get<string[]>(uk(uid, 'seen'), []));
 export interface MasteryRec { conquered: boolean; best: number; at?: string }

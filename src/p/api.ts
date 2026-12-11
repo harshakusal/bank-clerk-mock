@@ -1,7 +1,7 @@
 /** PrepNova challenge API (Railway). Only display names and scores are sent — never email, id or history. */
 import type { Challenge, Result } from './challenge';
 
-export const API_BASE = 'https://challenge-api-production-c2326a1c.up.railway.app';
+export const API_BASE = 'https://prepnova-core-production.up.railway.app';
 export interface Row { rank: number; name: string; score: number; max: number; accuracy: number; time: number; owner: boolean; at: string }
 export interface ServerChallenge { id: string; title: string; challenger: string; payload: Challenge; createdAt: string; leaderboard: Row[] }
 

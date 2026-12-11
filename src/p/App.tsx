@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { Bookmark, LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route } from 'lucide-react';
+import { Bookmark, LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route, Camera, Layers3, Cloud } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -40,6 +40,12 @@ const ChallengeOpen = lazy(() => import('./pages/Challenges').then((m) => ({ def
 const CreateExam = lazy(() => import('./pages/CreateExam'));
 const MyExams = lazy(() => import('./pages/MyExams'));
 const Revision = lazy(() => import('./pages/Revision'));
+const Account = lazy(() => import('./pages/Account'));
+const Flashcards = lazy(() => import('./pages/Flashcards'));
+const Doubt = lazy(() => import('./pages/Doubt'));
+import CloudBadge from './ui/CloudBadge';
+import { session as cloudSession, cloudLogout, syncAll as cloudSyncAll } from './cloud';
+import { loadSummaries } from './store';
 
 function parse(): { path: string[]; q: URLSearchParams } { const h = location.hash.replace(/^#\/?/, ''); const [p, qs] = h.split('?'); return { path: p.split('/').filter(Boolean).map(decodeURIComponent), q: new URLSearchParams(qs || '') }; }
 
@@ -53,6 +59,8 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'journeys', label: 'Exam journeys & interview', icon: <Route size={18} />, group: 'Prepare' },
   { to: 'challenges', label: 'My Challenges', icon: <Swords size={18} />, group: 'Prepare' },
   { to: 'learn', label: 'Learn · Practice · Conquer', icon: <BookOpenCheck size={18} />, group: 'Prepare' },
+  { to: 'doubt', label: 'Snap & ask a doubt', icon: <Camera size={18} />, group: 'Prepare', tag: 'AI' },
+  { to: 'flashcards', label: 'Daily flashcards', icon: <Layers3 size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'solve', label: 'Solve my problem', icon: <Wand2 size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'ai', label: 'AI Studio', icon: <Sparkles size={18} />, group: 'Prepare', tag: 'AI' },
   { to: 'analytics', label: 'Analytics', icon: <BarChart2 size={18} />, group: 'Prepare' },
@@ -82,14 +90,19 @@ export default function App() {
   }, [route.path.join('/'), paper?.id]); // eslint-disable-line
   useEffect(() => { if (!toastMsg) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toastMsg]);
   useEffect(() => { if (!user || user.id === 'guest') return; syncUser(user, false); backfill(user.id); if (!localStorage.getItem('lp.sync.ack')) { localStorage.setItem('lp.sync.ack', '1'); setToast('Your account details and test results are stored so the PrepNova admin can see progress.'); } }, [user?.id]); // eslint-disable-line
+  useEffect(() => { // keep the cloud session tied to the matching profile, then quietly upload unsynced tests
+    if (!user) return; const cs = cloudSession();
+    if (cs && user.id !== 'guest' && user.email && cs.user.email.toLowerCase() !== user.email.toLowerCase()) { cloudLogout(); return; }
+    const t = setTimeout(() => { void cloudSyncAll(loadSummaries(user.id)).catch(() => undefined); }, 4000); return () => clearTimeout(t);
+  }, [user?.id]); // eslint-disable-line
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); }, []);
   const setSettings = (s: Settings) => { saveSettings(s); setSettingsS(s); };
-  const logout = () => { auth.logout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
+  const logout = () => { auth.logout(); cloudLogout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
   const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
 
   const { path, q } = route; const p0 = path[0] || '';
   const toastEl = toastMsg && <div className="toast" role="status">{toastMsg}</div>;
-  const onAuth = (u: User) => { setUser(u); nav(q.get('next') || 'home'); };
+  const onAuth = (u: User) => { setUser(u); const cm = localStorage.getItem('lp.cloud.msg'); if (cm) { localStorage.removeItem('lp.cloud.msg'); setToast(cm); } nav(q.get('next') || 'home'); };
   if (p0 === 'admin') return <Suspense fallback={null}><Admin path={path} /></Suspense>;
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
   if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
@@ -121,6 +134,9 @@ export default function App() {
     case 'create': page = <CreateExam cfg={q.get('cfg') || ''} edit={q.get('edit') || ''} />; break;
     case 'my-exams': page = <MyExams />; break;
     case 'revision': page = <Revision />; break;
+    case 'account': page = <Account />; break;
+    case 'flashcards': page = <Flashcards />; break;
+    case 'doubt': page = <Doubt />; break;
     default: page = <Dashboard />;
   }
   const cur = path.join('/');
@@ -141,6 +157,7 @@ export default function App() {
           <nav className="nav">
             {groups.map((g) => <div key={g}><div className="nav-label">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag">AI</span>}</a>)}</div>)}
             <div className="nav-label">Account</div>
+            <a href="#/account" className={p0 === 'account' ? 'active' : ''}><Cloud size={18} />Account & sync</a>
             <a href="#/settings" className={p0 === 'settings' ? 'active' : ''}><Cog size={18} />Settings</a>
             <a href="#/contact" className={p0 === 'contact' ? 'active' : ''}><UserRound size={18} />About & contact</a>
             <a href="./classic.html"><History size={18} />Classic RRB Clerk mock</a>
@@ -154,9 +171,10 @@ export default function App() {
               <a className="tn-brand" href="#/home"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
               <form className="tn-search" onSubmit={onSearch}><Search size={16} /><input className="input" name="q" placeholder="Search exams" defaultValue={q.get('q') || ''} key={cur} aria-label="Search exams" /></form>
               <div className="flex1" />
+              <CloudBadge />
               <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
               <details className="tn-user"><summary aria-label="Account"><div className="avatar" style={{ background: user.color }}>{user.name[0]?.toUpperCase()}</div></summary>
-                <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/settings"><Cog size={17} />Settings</a><a href="#/contact"><UserRound size={17} />About & contact</a><a href="#/challenges"><Swords size={17} />My challenges</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
+                <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/account"><Cloud size={17} />Account & sync</a><a href="#/settings"><Cog size={17} />Settings</a><a href="#/contact"><UserRound size={17} />About & contact</a><a href="#/challenges"><Swords size={17} />My challenges</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
               </details>
             </div>
           </header>

@@ -1,17 +1,35 @@
 import { useState } from 'react';
 import { GraduationCap, Mail, Lock, User as UserIcon, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
-import { auth, GUEST, type User } from '../store';
+import { auth, GUEST, migrateLocal, type User } from '../store';
 import { APP_NAME } from '../ctx';
 import { CATEGORIES } from '../exams';
 import { track } from '../track';
 import { syncUser } from '../sync';
+import { cloudAfterLocalAuth, cloudLogin } from '../cloud';
 
 export default function AuthPage({ mode, onDone }: { mode: 'login' | 'register'; onDone: (u: User) => void }) {
   const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   const users = auth.list();
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErr(''); setBusy(true); const f = new FormData(e.currentTarget);
-    try { const u = mode === 'register' ? await auth.register(String(f.get('name')), String(f.get('email')), String(f.get('password')), String(f.get('goal') || '')) : await auth.login(String(f.get('email')), String(f.get('password'))); localStorage.removeItem('lp.guest'); localStorage.setItem('lp.sync.ack', '1'); track(mode === 'register' ? 'signup' : 'login'); syncUser(u, mode === 'login'); onDone(u); }
+    try {
+      const email = String(f.get('email')), pw = String(f.get('password')); const wasGuest = !!localStorage.getItem('lp.guest');
+      let u: User; let cloudMsg = '';
+      if (mode === 'register') u = await auth.register(String(f.get('name')), email, pw, String(f.get('goal') || ''));
+      else {
+        try { u = await auth.login(email, pw); }
+        catch (localErr) { // not on this device yet → try the PrepNova cloud account and create the local profile from it
+          const r = await cloudLogin(email, pw).catch(() => { throw localErr; });
+          u = auth.list().some((x) => x.email === r.user.email) ? await auth.login(email, pw) : await auth.register(r.user.name, r.user.email, pw, r.user.target_exam || undefined);
+          cloudMsg = `Welcome back, ${r.user.name.split(' ')[0]} — your account is synced to this device`;
+        }
+      }
+      if (wasGuest && mode === 'register') await migrateLocal('guest', u.id).catch(() => 0);
+      localStorage.removeItem('lp.guest'); localStorage.setItem('lp.sync.ack', '1'); track(mode === 'register' ? 'signup' : 'login'); syncUser(u, mode === 'login');
+      if (!cloudMsg) cloudMsg = await cloudAfterLocalAuth(mode, u, pw);
+      if (cloudMsg) localStorage.setItem('lp.cloud.msg', cloudMsg);
+      onDone(u);
+    }
     catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   }
   return (
@@ -24,7 +42,7 @@ export default function AuthPage({ mode, onDone }: { mode: 'login' | 'register';
             {['Unlimited custom mock tests every day', 'Topic-wise Learn → Practice → Conquer', 'Detailed reports with a personal study plan', 'AI English tutor, typing tests & resume checker'].map((t) => <li key={t} className="row"><CheckCircle2 size={18} />{t}</li>)}
           </ul>
         </div>
-        <div className="small row" style={{ opacity: .9 }}><ShieldCheck size={18} />Your password stays on this device.</div>
+        <div className="small row" style={{ opacity: .9 }}><ShieldCheck size={18} />Your progress syncs securely to your PrepNova account.</div>
       </div>
       <div className="auth-form">
         <div className="auth-card fade">

@@ -1,6 +1,7 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import { randomBytes } from 'node:crypto';
 import { mountAnalytics, mountAIProxy } from './analytics.js';
+import { mountCore, type CoreOpts } from './core.js';
 
 /** Minimal pool interface so tests can use an in-memory Postgres. */
 export interface Db { query: (text: string, params?: unknown[]) => Promise<{ rows: any[] }> }
@@ -61,16 +62,17 @@ const board = (rows: any[]) => rows.map((r) => ({ name: r.name, score: Number(r.
   .sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || a.time - b.time)
   .map((r, i) => ({ rank: i + 1, ...r }));
 
-export function makeApp(db: Db, opts: { adminKey?: string; aiEnv?: Record<string, string | undefined> } = {}) {
+export function makeApp(db: Db, opts: { adminKey?: string; aiEnv?: Record<string, string | undefined>; core?: CoreOpts } = {}) {
   const app = express();
   app.disable('x-powered-by'); app.set('trust proxy', true);
   app.use((req, res, next) => {
     const o = req.headers.origin; if (o && ALLOWED.some((r) => r.test(o))) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
-    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Admin-Key'); res.setHeader('Access-Control-Max-Age', '86400');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Guest-Id, X-Admin-Key'); res.setHeader('Access-Control-Max-Age', '86400');
     res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'no-store');
     if (req.method === 'OPTIONS') return res.sendStatus(204); next();
   });
-  app.use(express.json({ limit: '200kb', type: ['application/json', 'text/plain'] }));
+  const jsonSmall = express.json({ limit: '200kb', type: ['application/json', 'text/plain'] }); const jsonBig = express.json({ limit: '7mb', type: ['application/json', 'text/plain'] });
+  app.use((req, res, next) => (req.path === '/api/ai/doubt-solver' ? jsonBig : jsonSmall)(req, res, next));
   const writes = rateLimit(30); const reads = rateLimit(180);
 
   app.get('/', (_q, res) => res.json({ name: 'prepnova-api', ok: true }));
@@ -127,6 +129,7 @@ export function makeApp(db: Db, opts: { adminKey?: string; aiEnv?: Record<string
     } catch (e) { next(e); }
   });
 
+  mountCore(app, db, { adminKey: opts.adminKey, ...opts.core });
   mountAnalytics(app, db, opts);
   mountAIProxy(app, opts.aiEnv);
 

@@ -11,7 +11,10 @@ import BookmarkBtn from '../ui/Bookmark';
 import { useLaunch, quickSpec } from '../launch';
 import { chat, providerLabel } from '../ai';
 import { ChallengeButton, HeadToHead, Leaderboard } from '../ui/ChallengeUI';
-import { apiPostResult, apiGet, apiPercentile, type Row } from '../api';
+import { apiPostResult, apiGet, type Row } from '../api';
+import LiveRank from '../ui/LiveRank';
+import MistakeCoach from '../ui/MistakeCoach';
+import { examKeyOf } from '../cloud';
 import { waLink } from '../share';
 import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
 
@@ -36,8 +39,6 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
     job.then((rows) => { if (live) { setBoard(rows); setSyncErr(false); } }).catch(() => { if (live) setSyncErr(true); });
     return () => { live = false; };
   }, [ch?.sid, s.id]); // eslint-disable-line
-  const [pctl, setPctl] = useState<{ n: number; min: number; percentile?: number } | null>(null);
-  useEffect(() => { if (!s.examId || s.kind !== 'exam' || !s.max) return; let live = true; const t = setTimeout(() => apiPercentile(s.examId!, (s.score / s.max) * 100).then((x) => { if (live) setPctl(x); }).catch(() => {}), 1500); return () => { live = false; clearTimeout(t); }; }, [s.id]); // eslint-disable-line
   const weak = useMemo(() => weakAreas(s), [s]); const strong = useMemo(() => strengths(s), [s]);
   const past = useMemo(() => loadSummaries(user.id).filter((x) => x.key === s.key && x.at <= s.at), [user.id, s]);
   const prev = past.length > 1 ? past[past.length - 2] : null;
@@ -72,9 +73,8 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
             <div key={i} className="kpi" style={{ padding: 12, borderRadius: 14, background: 'var(--surface-2)' }}><div style={{ color: c as string }}>{ic}</div><div><div className="v" style={{ fontSize: 21 }}>{v}</div><div className="l">{l}</div></div></div>))}
         </div>
       </div>
-      {pctl && (pctl.percentile != null
-        ? <div className="card row wrap" style={{ gap: 12 }}><Award size={18} color="#d946ef" /><div className="flex1"><b>Percentile {pctl.percentile}</b> <span className="small muted">— you scored higher than {pctl.percentile}% of {pctl.n} real attempts of this exam on PrepNova (all difficulty levels).</span></div></div>
-        : <div className="tiny muted no-print" style={{ padding: '0 4px' }}>Percentile is shown once this exam has at least {pctl.min} real attempts on PrepNova ({pctl.n} so far). We do not show made-up ranks.</div>)}
+      {s.total > 0 && s.max > 0 && (s.kind === 'exam' || s.kind === 'custom' || s.kind === 'daily') && <LiveRank exam={examKeyOf(s)} pct={pct} level={s.level} />}
+      <MistakeCoach a={a} />
       {them && <HeadToHead them={them} me={me} />}
       {ch && <div className="card">
         <div className="card-head"><h3><Trophy size={18} />Challenge leaderboard</h3>{ch.sid && !syncErr && <span className="badge b-ok">Live</span>}</div>

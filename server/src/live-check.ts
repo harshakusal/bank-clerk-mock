@@ -1,0 +1,36 @@
+// Live verification against a deployed API: BASE=https://... ADMIN_KEY=... node dist/live-check.js
+// Uses an @prepnova.test account, which is flagged is_test and excluded from public stats.
+import { readFileSync, existsSync } from 'node:fs';
+const B = process.env.BASE || 'https://prepnova-core-production.up.railway.app'; const AK = process.env.ADMIN_KEY || '';
+const H = { 'Content-Type': 'application/json', Origin: 'https://harshakusal.github.io' };
+const j = async (p: string, body?: unknown, h: Record<string, string> = {}, method?: string) => { const t = Date.now(); const r = await fetch(B + p, { method: method || (body ? 'POST' : 'GET'), headers: { ...H, ...h }, body: body ? JSON.stringify(body) : undefined }); const b: any = await r.json().catch(() => ({})); return { s: r.status, b, ms: Date.now() - t, cors: r.headers.get('access-control-allow-origin') }; };
+let fails = 0; const ok = (c: boolean, m: string, x?: unknown) => { console.log(c ? 'ok  ' : 'FAIL', m, x !== undefined ? JSON.stringify(x).slice(0, 260) : ''); if (!c) fails++; };
+const stamp = Date.now().toString(36); const gid = 'e2eguest' + stamp;
+const h = await j('/api/health'); ok(h.s === 200 && h.b.db && h.b.auth && h.b.ai && h.cors === 'https://harshakusal.github.io', 'health + CORS', h.b);
+const att = (id: string, score: number) => ({ client_id: id, exam_id: 'e2e-live-exam', title: 'E2E live check', kind: 'exam', level: 'Moderate', total: 20, attempted: 18, correct: Math.round(score), wrong: 18 - Math.round(score), skipped: 2, score, max: 20, accuracy: Math.round((score / 18) * 100), time_sec: 900, sections: [{ name: 'Quant', attempted: 18, correct: Math.round(score), timeSec: 900 }], topics: [{ subject: 'quant', topic: 'Percentage', total: 10, attempted: 9, correct: 3, wrong: 6, timeSec: 400 }, { subject: 'quant', topic: 'Ratio', total: 10, attempted: 9, correct: 8, wrong: 1, timeSec: 500 }] });
+const g = await j('/api/attempts', { attempt: att('guestrun1', 10) }, { 'X-Guest-Id': gid }); ok(g.s === 201, 'guest attempt saved', g.b);
+const email = `e2e+${stamp}@prepnova.test`;
+const su = await j('/api/auth/signup', { name: 'E2E Tester', email, password: 'e2e-pass-123', target_exam: 'IBPS RRB Clerk', language: 'en', guest_id: gid }); ok(su.s === 201 && su.b.migrated?.attempts === 1, 'signup (bcrypt+JWT) + guest migration', su.b.migrated);
+const A = { Authorization: 'Bearer ' + su.b.token };
+const li = await j('/api/auth/login', { email, password: 'e2e-pass-123' }); ok(li.s === 200 && !!li.b.token, 'login');
+ok((await j('/api/auth/me', undefined, A)).b.user?.email === email, 'me');
+ok((await j('/api/me', { language: 'te' }, A, 'PATCH')).b.user?.language === 'te', 'profile update');
+const s2 = await j('/api/attempts', { attempt: att('acctrun2', 16), responses: [{ question_id: 'e2e-q1', topic: 'Percentage', chosen: 2, correct: false, time_sec: 30 }] }, A); ok(s2.s === 201 && s2.b.pct === 80, 'account attempt saved', s2.b);
+const pa = await j('/api/stats/percentile?exam=e2e-live-exam&pct=80', undefined, { 'X-Admin-Key': AK }); ok(pa.b.attempts >= 2 && typeof pa.b.percentile === 'number', 'real percentile (admin view incl. test data)', pa.b);
+const pp = await j('/api/stats/percentile?exam=e2e-live-exam&pct=80'); ok(pp.b.attempts === 0 && pp.b.percentile === null, 'public view excludes test account (no fake counts)', pp.b);
+const lb = await j('/api/stats/leaderboard?exam=e2e-live-exam', undefined, { ...A, 'X-Admin-Key': AK }); ok(lb.b.leaderboard?.some((r: any) => r.you), 'leaderboard (admin)', lb.b.leaderboard?.slice(0, 3));
+const wk = await j('/api/stats/weak-topics', undefined, A); ok(wk.b.weak?.[0]?.topic === 'Percentage', 'weak-topic analytics', wk.b.weak?.[0]);
+ok((await j('/api/streak', undefined, A)).b.current >= 1, 'streak');
+await j('/api/bookmarks', { question_id: 'e2e-q1', payload: { q: 'x' } }, A); ok((await j('/api/bookmarks', undefined, A)).b.bookmarks?.length === 1, 'bookmark');
+const Q = { question_id: 'e2e-live-q-' + stamp, language: 'te', question: { q: 'A sum doubles in 8 years at simple interest. What is the rate of interest per annum?', opts: ['10%', '12.5%', '15%', '8%', '20%'], ans: 1, topic: 'Simple Interest' } };
+const e1 = await j('/api/ai/explain', Q, A); ok(e1.s === 200 && !!e1.b.shortcut_trick && e1.b.step_by_step?.length > 0 && e1.b.cached === false, `explain (Telugu) ${e1.ms}ms`, { s: e1.s, shortcut: e1.b.shortcut_trick?.slice(0, 120), err: e1.b.error });
+const e2 = await j('/api/ai/explain', Q, { 'X-Guest-Id': 'e2eother' + stamp }); ok(e2.s === 200 && e2.b.cached === true, `explain cache hit for 2nd student ${e2.ms}ms`);
+const mc = await j('/api/ai/mistake-coach', { language: 'en', exam: 'IBPS RRB Clerk', count: 5, items: [{ q: 'What is 15% of 240?', opts: ['36', '32', '30', '40', '38'], ans: 0, chosen: 1, time_sec: 6, topic: 'Percentage', subject: 'quant' }, { q: 'Find the wrong number: 2, 6, 12, 20, 31, 42', opts: ['6', '12', '20', '31', '42'], ans: 3, chosen: null, time_sec: 70, topic: 'Number Series', subject: 'quant' }] }, A);
+ok(mc.s === 200 && mc.b.drill?.length >= 3, `mistake coach ${mc.ms}ms`, { s: mc.s, drill: mc.b.drill?.length, patterns: mc.b.patterns?.map((p: any) => p.type), err: mc.b.error });
+const img = existsSync('/tmp/q.png') ? 'data:image/png;base64,' + readFileSync('/tmp/q.png').toString('base64') : undefined;
+const ds = await j('/api/ai/doubt-solver', { language: 'hi', image: img, text: img ? '' : 'Rs 690 at 15% profit, cost price?' }, A); ok(ds.s === 200 && !!ds.b.answer && ds.b.similar_questions?.length >= 1, `doubt solver (photo, Hindi) ${ds.ms}ms`, { s: ds.s, answer: ds.b.answer, read: ds.b.question_read?.slice(0, 80), similar: ds.b.similar_questions?.length, err: ds.b.error });
+const fc = await j('/api/ai/flashcards', { topic: 'Simple Interest', language: 'en', count: 5 }, A); ok(fc.s === 200 && fc.b.added >= 2, `AI flashcards ${fc.ms}ms`, { s: fc.s, added: fc.b.added, quota: fc.b.quota, err: fc.b.error });
+const due = await j('/api/flashcards/due', undefined, A); const rv = due.b.cards?.[0] ? await j(`/api/flashcards/${due.b.cards[0].id}/review`, { grade: 'good' }, A) : { s: 0, b: {} as any };
+ok(rv.s === 200 && rv.b.card?.interval_days === 1, 'SM-2 review', due.b.counts);
+const st = await j('/api/ai/status', undefined, A); ok(st.b.enabled && st.b.quota?.limit === 20, 'AI status + quota', st.b.quota);
+console.log(fails ? `LIVE CHECK FAILED (${fails})` : 'LIVE CHECK PASSED'); process.exit(fails ? 1 : 0);

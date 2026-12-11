@@ -775,3 +775,40 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
   /* tab bars never grow wider than the screen; they scroll inside themselves */
   .tabs { max-width: 100%; }
 }
+
+/* ---------- PrepNova Cloud: sync badge, AI tutor, live rank, coach, flashcards, doubt solver ---------- */
+.cloud-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); text-decoration: none; white-space: nowrap; }
+.cloud-badge.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); background: var(--ok-soft); }
+.cloud-badge.warn { color: var(--primary-text); background: var(--primary-soft); border-color: transparent; }
+.cloud-badge.off { color: var(--muted); }
+div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.lang-seg { flex-wrap: nowrap; max-width: 100%; } .lang-seg button { padding: 7px 11px; font-size: 13px; } .lang-ic { display: inline-flex; align-items: center; padding: 0 4px 0 10px; color: var(--muted); }
+.tutor-panel { margin-top: 12px; padding: 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border)); background: color-mix(in srgb, var(--primary) 4%, var(--surface)); }
+.tutor-tabs { display: flex; width: 100%; } .tutor-tabs button { flex: 1 1 0; justify-content: center; padding: 8px 6px; font-size: 13px; min-width: 0; }
+.tutor-short, .doubt-ans { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.6; } .tutor-short svg, .doubt-ans svg { flex: none; margin-top: 3px; }
+.tutor-steps { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.6; }
+.tutor-body, .tutor-steps li, .coach-summary, .fc-front, .fc-back { overflow-wrap: anywhere; }
+.live-rank .lr-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpi-mini { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; min-width: 0; } .kpi-mini b { font-size: 22px; } .kpi-mini span { font-size: 12px; color: var(--muted); }
+.lb-list { display: grid; gap: 4px; } .lb-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--surface-2); font-size: 14px; min-width: 0; }
+.lb-row.you { background: var(--primary-soft); } .lb-rank { width: 22px; font-weight: 800; color: var(--muted); } .lb-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coach-summary { font-size: 15px; line-height: 1.6; margin: 0; } .coach-pat { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; background: var(--surface-2); } .coach-pat .badge { flex: none; } .mt4 { margin-top: 4px; }
+.kpi-card { display: flex; gap: 12px; align-items: center; } .kpi-card b { font-size: 22px; display: block; } .kpi-card span { font-size: 12.5px; color: var(--muted); }
+.fc-wrap { display: grid; gap: 14px; max-width: 640px; width: 100%; }
+.fc-card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 14px; min-height: 190px; padding: 22px; border-radius: 18px; border: 1px solid var(--border); background: linear-gradient(160deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow-sm); align-content: center; text-align: center; }
+.fc-card:focus-visible { outline: 2px solid var(--primary); } .fc-front { font-size: 18px; font-weight: 700; line-height: 1.5; } .fc-back { font-size: 15.5px; line-height: 1.6; padding-top: 14px; border-top: 1px dashed var(--border-2); color: var(--text-2); }
+.fc-tap { display: inline-flex; gap: 6px; justify-content: center; align-items: center; }
+.fc-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .fc-grades .btn { flex-direction: column; gap: 2px; padding: 9px 4px; min-width: 0; }
+.fc-again { background: var(--bad-soft); color: var(--bad); border-color: transparent; } .fc-hard { background: var(--warn-soft); border-color: transparent; } .fc-good { background: var(--ok-soft); color: var(--ok); border-color: transparent; } .fc-easy { background: var(--info-soft); border-color: transparent; }
+.doubt-img { position: relative; max-width: 420px; } .doubt-img img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); background: #fff; } .doubt-img button { position: absolute; top: 6px; right: 6px; background: var(--surface); }
+.doubt-q { padding: 12px; border-radius: 12px; background: var(--surface-2); } .opt-btn { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font: inherit; color: var(--text); }
+.opt-btn.ok { border-color: var(--ok); background: var(--ok-soft); } .opt-btn.bad { border-color: var(--bad); background: var(--bad-soft); } .opt-btn:disabled { cursor: default; }
+.spin { animation: spin 1s linear infinite; }
+@media (max-width: 520px) {
+  .cloud-badge span { display: none; } .cloud-badge { padding: 7px; }
+  .tutor-tabs button { font-size: 12px; gap: 4px; padding: 8px 4px; } .tutor-tabs button svg { display: none; }
+  .lang-seg button { padding: 7px 8px; font-size: 12.5px; }
+  .kpi-mini b { font-size: 18px; } .kpi-mini { padding: 8px; }
+  .fc-front { font-size: 16.5px; } .fc-card { padding: 18px 14px; min-height: 170px; }
+  .sol-actions { width: 100%; } .sol-actions .btn { flex: 1 1 auto; }
+}
