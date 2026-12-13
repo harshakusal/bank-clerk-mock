@@ -18,7 +18,7 @@ const F = (subject: string, ...topics: string[]): Filter => ({ subject, topics: 
 const QA = [F('quant')]; const LR = [F('reasoning')]; const EN = [F('english')]; const BQ = [F('bankq')]; const BR = [F('bankr')];
 const GA = [F('gk')]; const BA = [F('banking'), F('gk', 'Indian Economy')]; const CA = [F('computer')];
 const GSCI = [F('physics', 'Units & Measurement', 'Optics', 'Waves & Sound', 'Heat & Thermodynamics', 'Current Electricity', 'Laws of Motion', 'Magnetism & EMI', 'Modern Physics'), F('chemistry', 'Everyday Chemistry', 'Chemical Reactions & Acids', 'Periodic Table', 'Metallurgy'), F('biology', 'Human Health & Disease', 'Human Physiology', 'Cell Biology', 'Plant Physiology', 'Diversity of Living World'), F('gk', 'Science & Technology')];
-const GS_UPSC = [F('gk', 'Indian Polity', 'Indian History', 'Geography', 'Indian Economy', 'Environment & Ecology', 'Art & Culture', 'Science & Technology'), F('biology', 'Ecology & Environment', 'Biotechnology', 'Human Health & Disease')];
+const GS_UPSC = [F('gk', 'Indian Polity', 'Indian History', 'Geography', 'Indian Economy', 'Environment & Ecology', 'Art & Culture', 'Science & Technology', 'Current Affairs'), F('biology', 'Ecology & Environment', 'Biotechnology', 'Human Health & Disease')];
 const GS_TSAP = GS_UPSC.concat([F('gk', 'Telangana & Andhra Pradesh')]);
 const RC = [F('english', 'Reading Comprehension', 'Vocabulary')];
 const M10 = [F('maths', 'Real Numbers', 'Polynomials', 'Linear Equations', 'Quadratic Equations', 'Arithmetic Progressions', 'Coordinate Geometry', 'Trigonometry', 'Statistics', 'Probability (School)', 'Surface Areas & Volumes')];
@@ -41,8 +41,8 @@ const CE = [F('engineering', 'Civil Engineering'), F('quant', 'Mensuration'), F(
 const EC = [F('engineering', 'Electronics & Communication'), F('physics', 'Modern Physics', 'Current Electricity', 'Electrostatics'), F('cs', 'Digital Logic & Number Systems')];
 const HINDI = [F('hindi')];
 const POLICE_LAW = [F('gk', 'Police & Criminal Law'), F('gk', 'Indian Polity')];
-const GK_BASE = [F('gk', 'Indian Polity', 'Indian History', 'Geography', 'Indian Economy', 'Science & Technology', 'Environment & Ecology', 'Art & Culture', 'Police & Criminal Law')];
-const GK_UP = GK_BASE.concat([F('gk', 'Uttar Pradesh GK')]); const GK_BIHAR = GK_BASE.concat([F('gk', 'Bihar GK')]); const GK_RAJ = [F('gk', 'Rajasthan GK', 'Geography', 'Indian History', 'Art & Culture')]; const GK_MH = GK_BASE.concat([F('gk', 'Maharashtra GK')]);
+const GK_BASE = [F('gk', 'Indian Polity', 'Indian History', 'Geography', 'Indian Economy', 'Science & Technology', 'Environment & Ecology', 'Art & Culture', 'Police & Criminal Law', 'Current Affairs')];
+const GK_UP = GK_BASE.concat([F('gk', 'Uttar Pradesh GK')]); const GK_BIHAR = GK_BASE.concat([F('gk', 'Bihar GK')]); const GK_RAJ = [F('gk', 'Rajasthan GK', 'Geography', 'Indian History', 'Art & Culture', 'Current Affairs')]; const GK_MH = GK_BASE.concat([F('gk', 'Maharashtra GK')]);
 const CDP = [F('teaching')]; const LEGAL = [F('legal'), F('gk', 'Indian Polity')];
 const EVS = [F('gk', 'Geography', 'Environment & Ecology', 'Science & Technology'), F('biology', 'Ecology & Environment', 'Human Health & Disease', 'Plant Physiology')];
 const MATH_PRIMARY = [F('quant', 'Simplification', 'Number System', 'Percentages', 'Averages', 'Mensuration', 'Ratio & Proportion'), F('maths', 'Real Numbers', 'Statistics')];

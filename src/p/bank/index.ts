@@ -16,6 +16,7 @@ import { CUR_DEEP2 } from './cur-deep2';
 import { CUR_DEEP3 } from './cur-deep3';
 import { CUR_DEEP4 } from './cur-deep4';
 import { CUR_POLICE } from './cur-police';
+import { CUR_CA, CA_BANK_TOPIC, CA_BANK_TOPIC_BANKING } from './cur-affairs';
 import { qfp } from '../seen';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
@@ -54,7 +55,17 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
 const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE, ...HARD];
-const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4, ...CUR_POLICE];
+const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4, ...CUR_POLICE, ...CUR_CA];
+/** Verified Current Affairs get a mild ordering boost so GA / banking-awareness sections reliably include fresh 2025–26 questions (still subject to the no-repeat registry). */
+const CA_BOOST = 0.9;
+/** …but never more than this share of a broad draw, so Current Affairs stay a realistic slice of GA (and the 50-question pool lasts across many mocks). Explicit 'Current Affairs'-only practice is uncapped. */
+const CA_SHARE = 0.2;
+function capCa<T>(arr: T[], n: number, setOf: (x: T) => CSet, hasOthers: boolean): T[] {
+  if (!hasOthers) return arr; const quota = Math.max(1, Math.ceil(n * CA_SHARE)); let c = 0; const keep: T[] = []; const over: T[] = [];
+  for (const x of arr) { if (isCaSet(setOf(x))) { if (c++ < quota) keep.push(x); else over.push(x); } else keep.push(x); }
+  return keep.concat(over);
+}
+const isCaSet = (s: CSet) => s.topic === CA_BANK_TOPIC || s.topic === CA_BANK_TOPIC_BANKING;
 const SOURCES: Source[] = [
   ...GENS.map((g) => ({ kind: 'gen' as const, subject: g.subject, topic: g.topic, sub: g.sub, g })),
   ...SETS.flatMap((set) => set.items.map((_, i) => ({ kind: 'cur' as const, subject: set.subject, topic: set.topic, sub: set.sub, set, i }))),
@@ -168,7 +179,9 @@ export function drawQuestions(filters: Filter[], n: number, o: PickOpts): Q[] {
   const curated = srcs.filter((s) => s.kind === 'cur') as Extract<Source, { kind: 'cur' }>[];
   const gens = srcs.filter((s) => s.kind === 'gen') as Extract<Source, { kind: 'gen' }>[];
   // order curated: unseen first, closer difficulty first, random within
-  const scored = shuffle(r, curated).map((s) => { const d = s.set.items[s.i][3] ?? 2; const id = finalizeId(fromCur(s, mulberry32(1))).id; return { s, id, score: (o.seen?.has(id) ? 10 : 0) + Math.abs(d - target) * (o.level === 'Hard' ? 1.5 : 1) + r() * 1.2 }; }).sort((a, b) => a.score - b.score);
+  const hasOthers = gens.length > 0 || curated.some((s) => !isCaSet(s.set));
+  const scored0 = shuffle(r, curated).map((s) => { const d = s.set.items[s.i][3] ?? 2; const id = finalizeId(fromCur(s, mulberry32(1))).id; return { s, id, score: (o.seen?.has(id) ? 10 : 0) + Math.abs(d - target) * (o.level === 'Hard' ? 1.5 : 1) + r() * 1.2 - (isCaSet(s.set) ? CA_BOOST : 0) }; }).sort((a, b) => a.score - b.score);
+  const scored = capCa(scored0, n, (x) => x.s.set, hasOthers);
   let ci = 0, guard = 0;
   const wantGenFrac = gens.length ? Math.min(0.85, gens.length / (gens.length + curated.length / 6)) : 0;
   while (out.length < n && guard++ < n * 60) {
@@ -201,7 +214,9 @@ function drawStrict(filters: Filter[], n: number, o: PickOpts): Q[] {
   const curated = srcs.filter((s) => s.kind === 'cur') as Extract<Source, { kind: 'cur' }>[];
   const gens = srcs.filter((s) => s.kind === 'gen') as Extract<Source, { kind: 'gen' }>[];
   const cq = shuffle(r, curated).map((s) => ({ s, q: finalizeId(fromCur(s, mulberry32(1))), d: s.set.items[s.i][3] ?? 2 }));
-  const freshCur = cq.filter((c) => !isSeen(c.q) && !taken(c.q)).map((c) => ({ ...c, score: Math.abs(c.d - target) * (o.level === 'Hard' ? 1.5 : 1) + r() * 1.2 })).sort((a, b) => a.score - b.score);
+  const hasOthers = gens.length > 0 || curated.some((s) => !isCaSet(s.set));
+  const freshCur0 = cq.filter((c) => !isSeen(c.q) && !taken(c.q)).map((c) => ({ ...c, score: Math.abs(c.d - target) * (o.level === 'Hard' ? 1.5 : 1) + r() * 1.2 - (isCaSet(c.s.set) ? CA_BOOST : 0) })).sort((a, b) => a.score - b.score);
+  const freshCur = capCa(freshCur0, n, (x) => x.s.set, hasOthers);
   const age = (q: Q) => Math.min(o.order?.get(q.id) ?? Infinity, o.order?.get(fp(q)) ?? Infinity);
   const oldCur = cq.filter((c) => isSeen(c.q)).sort((a, b) => age(a.q) - age(b.q));
   let ci = 0, guard = 0, stale = 0;

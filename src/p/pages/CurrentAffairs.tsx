@@ -1,28 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Newspaper, RefreshCw, ExternalLink, Play, CheckCircle2, XCircle, Info, Globe2, Calendar, Search, Bookmark, BookmarkCheck, Target, Lightbulb, History, RotateCcw } from 'lucide-react';
+import { Newspaper, ExternalLink, Play, Timer, Landmark, FileText, CheckCircle2, XCircle, Info, Globe2, Calendar, Search, Bookmark, BookmarkCheck, Target, Lightbulb, History, RotateCcw } from 'lucide-react';
 import { useApp } from '../ctx';
 import { addSkill } from '../store';
-import { Note, Spinner } from '../ui/kit';
+import { Note } from '../ui/kit';
 import { mulberry32, shuffle, hashStr } from '../core';
 import { CA, CA_CATS, CA_EXAMS, CA_MONTHS, CA_COMPILED, type CaItem, type CaExam } from '../data/currentAffairs';
 import { LockBadge, requireAccount, useSignedIn } from '../ui/Gate';
-
-/* ---------------- live headlines (RSS) — kept as a secondary tab ---------------- */
-interface Item { title: string; link: string; date: string; source: string; desc?: string }
-const FEEDS = [
-  { name: 'The Hindu · National', url: 'https://www.thehindu.com/news/national/feeder/default.rss' },
-  { name: 'Indian Express · India', url: 'https://indianexpress.com/section/india/feed/' },
-  { name: 'NDTV · India', url: 'https://feeds.feedburner.com/ndtvnews-india-news' },
-  { name: 'The Hindu · Business', url: 'https://www.thehindu.com/business/feeder/default.rss' },
-  { name: 'The Hindu · Sci-Tech', url: 'https://www.thehindu.com/sci-tech/feeder/default.rss' },
-];
-const CK = 'lp.ca.cache';
-const strip = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
-async function fetchFeed(f: (typeof FEEDS)[number]): Promise<Item[]> {
-  const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url)); if (!r.ok) throw new Error(String(r.status));
-  const j = await r.json(); if (j.status !== 'ok') throw new Error(j.message || 'feed error');
-  return (j.items || []).map((x: { title: string; link: string; pubDate: string; description?: string }) => ({ title: strip(x.title), link: x.link, date: x.pubDate, source: f.name, desc: strip(x.description || '').slice(0, 220) })).filter((x: Item) => x.title && x.date);
-}
+import TodaysBrief from './CaBrief';
+import MonthlyCapsule from './CaCapsule';
 
 /* ---------------- helpers ---------------- */
 const BMK = 'lp.ca.saved';
@@ -32,7 +17,7 @@ const dayLabel = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en
 const CAT_COLOR: Record<string, string> = { 'Economy, RBI & Banking': '#0f766e', 'National, Polity & Schemes': '#4f46e5', 'Science, ISRO & Tech': '#2563eb', 'International & Summits': '#9333ea', Sports: '#ea580c', 'Awards, Books & Appointments': '#db2777', 'Defence & Security': '#b45309', 'Environment & Geography': '#16a34a' };
 const sorted = [...CA].sort((a, b) => (a.date < b.date ? 1 : -1));
 
-type Tab = 'digest' | 'quiz' | 'saved' | 'live';
+type Tab = 'digest' | 'capsule' | 'quiz' | 'saved' | 'brief';
 export default function CurrentAffairs() {
   const signed = useSignedIn();
   const [tab, setTab] = useState<Tab>('digest');
@@ -46,11 +31,11 @@ export default function CurrentAffairs() {
   const savedItems = sorted.filter((c) => saved.includes(c.id));
   const clearAll = () => { setCat(''); setExam(''); setMonth(''); setQ(''); };
   return (
-    <div className="stack ca-page">
+    <div className={'stack ca-page' + (tab === 'capsule' ? ' ca-printing' : '')}>
       <div className="page-head" style={{ marginBottom: 0 }}><div><h1>Current Affairs — Exam Digest</h1><p>{CA.length} verified exam-relevant updates across {CA_CATS.length} categories, with the exact facts MCQs test. Compiled {CA_COMPILED}.</p></div>
         <a className="btn btn-sm" href="#/pyq"><History size={15} />PYQ &amp; comparisons</a></div>
       <div className="tabs" role="tablist" aria-label="Current affairs views">
-        {([['digest', 'Exam Digest', <Newspaper size={15} key="a" />], ['quiz', 'CA Quiz', <Play size={15} key="b" />], ['saved', `Saved (${savedItems.length})`, <Bookmark size={15} key="c" />], ['live', 'Live Headlines', <Globe2 size={15} key="d" />]] as [Tab, string, JSX.Element][]).map(([k, l, ic]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)} data-ca-tab={k}>{ic}{l}</button>)}
+        {([['digest', 'Exam Digest', <Newspaper size={15} key="a" />], ['brief', "Today's Brief", <Globe2 size={15} key="d" />], ['capsule', 'Monthly Capsule', <FileText size={15} key="e" />], ['quiz', 'CA Quiz & Marathon', <Play size={15} key="b" />], ['saved', `Saved (${savedItems.length})`, <Bookmark size={15} key="c" />]] as [Tab, string, JSX.Element][]).map(([k, l, ic]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)} data-ca-tab={k}>{ic}{l}</button>)}
       </div>
 
       {(tab === 'digest') && <>
@@ -77,7 +62,8 @@ export default function CurrentAffairs() {
       {tab === 'saved' && (savedItems.length ? <div className="grid g2">{savedItems.map((c) => <CaCard key={c.id} c={c} saved onSave={() => toggle(c.id)} />)}</div> : <div className="card empty"><Bookmark size={28} className="muted" /><h4>Nothing saved yet</h4><p className="small muted">Tap “Save” on any update to build your revision list. Saved updates stay on this device.</p><button className="btn btn-sm mt12" onClick={() => setTab('digest')}>Browse the digest</button></div>)}
 
       {tab === 'quiz' && <QuizHub items={list.length ? list : sorted} filtered={list.length !== CA.length} />}
-      {tab === 'live' && <LiveHeadlines />}
+      {tab === 'brief' && <TodaysBrief />}
+      {tab === 'capsule' && <MonthlyCapsule />}
     </div>
   );
 }
@@ -96,6 +82,7 @@ function CaCard({ c, saved, onSave }: { c: CaItem; saved: boolean; onSave: () =>
       <div className="small bold row" style={{ gap: 6 }}><Target size={14} color="var(--primary)" />Exam key facts</div>
       <ul className="small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.5 }}>{c.facts.map((f, i) => <li key={i}>{f}</li>)}</ul>
       <div className="note" style={{ padding: '8px 10px' }}><Lightbulb size={15} /><div className="small"><b>Likely exam angle:</b> {c.angle}</div></div>
+      <details className="ca-static" data-ca-static open><summary><Landmark size={14} />Static GK &amp; Banking Link <span className="ca-static-anchor">· {c.staticLink.anchor}</span></summary><div className="sl">{c.staticLink.facts.map((f, i) => <div key={i} className="sl-row"><span className="sl-dot" aria-hidden="true">▸</span><span>{f}</span></div>)}</div></details>
       <div className="row wrap" style={{ gap: 6 }}>{c.exams.map((x) => <span key={x} className="badge" style={{ fontSize: 11 }}>{x}</span>)}</div>
       <div className="tiny muted">{c.src.url ? <a href={c.src.url} target="_blank" rel="noopener noreferrer">Source: {c.src.label} <ExternalLink size={11} /></a> : <>Source: {c.src.label}</>}</div>
     </article>
@@ -109,13 +96,25 @@ function buildQuiz(items: CaItem[], n: number, seedKey: string): QQ[] {
   const pool = shuffle(r, items);
   return pool.slice(0, n).map((c) => { const right = c.q.o[c.q.a]; const opts = shuffle(r, [...c.q.o]); return { item: c, q: c.q.q, opts, ans: opts.indexOf(right), exp: c.q.e }; });
 }
+const MARATHON_SEC_PER_Q = 45;
+const fmtClock = (s: number) => { const m = Math.floor(Math.max(0, s) / 60); return String(m).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); };
 
 function QuizHub({ items, filtered }: { items: CaItem[]; filtered: boolean }) {
   const signed = useSignedIn();
   const [mode, setMode] = useState<'' | 'preview' | 'daily' | 'full' | 'month'>('');
   const [month, setMonth] = useState(CA_MONTHS[0]);
+  const [mm, setMm] = useState(''); const [mc, setMc] = useState(''); const [me, setMe] = useState(''); const [msz, setMsz] = useState<'25' | 'full'>('25');
+  const [mar, setMar] = useState<{ qs: QQ[]; limit: number; title: string } | null>(null);
   const today = new Date().toISOString().slice(0, 10);
   const start = (m: 'daily' | 'full' | 'month') => { if (!requireAccount('The full Current Affairs quiz')) return; setMode(m); };
+  const mpool = useMemo(() => CA.filter((c) => (!mm || c.date.startsWith(mm)) && (!mc || c.cat === mc) && (!me || c.exams.includes(me as CaExam))), [mm, mc, me]);
+  const mN = Math.min(msz === 'full' ? 50 : 25, mpool.length);
+  const startMarathon = () => {
+    if (!requireAccount('The Monthly Revision Marathon')) return; if (mN < 5) return;
+    const qs = buildQuiz(mpool, mN, 'marathon' + mm + mc + me + Date.now());
+    setMar({ qs, limit: mN * MARATHON_SEC_PER_Q, title: 'Revision Marathon · ' + (mm ? monthLabel(mm) : 'All months') + (mc ? ' · ' + mc : '') + (me ? ' · ' + me : '') });
+  };
+  if (mar) return <QuizRunner qs={mar.qs} preview={false} title={mar.title} marathon limit={mar.limit} onClose={() => setMar(null)} />;
   if (mode) {
     const qs = mode === 'preview' ? buildQuiz(items, 1, 'preview' + items.map((x) => x.id).join()) : mode === 'daily' ? buildQuiz(CA, 5, 'daily' + today) : mode === 'month' ? buildQuiz(CA.filter((c) => c.date.startsWith(month)).length >= 4 ? CA.filter((c) => c.date.startsWith(month)) : CA, 10, 'm' + month + Date.now()) : buildQuiz(items, Math.min(10, items.length), 'full' + Date.now());
     return <QuizRunner qs={qs} preview={mode === 'preview'} title={mode === 'preview' ? 'Free preview question' : mode === 'daily' ? 'Daily CA quiz' : mode === 'month' ? monthLabel(month) + ' quiz' : 'Practice quiz'} onClose={() => setMode('')} />;
@@ -127,50 +126,56 @@ function QuizHub({ items, filtered }: { items: CaItem[]; filtered: boolean }) {
         <div className="card"><div className="row"><Play size={20} color="#d946ef" /><h3>Practice quiz</h3></div><p className="small muted mt8">Up to 10 questions {filtered ? 'from your current filters' : 'from the whole digest'}</p><button className="btn btn-sm mt12" data-ca-quiz="full" onClick={() => start('full')}><Play size={14} />Start<LockBadge text="" className="btn-lock" /></button></div>
         <div className="card"><div className="row"><Calendar size={20} color="#10b981" /><h3>Monthly quiz</h3></div><div className="mt8"><select className="select" aria-label="Quiz month" value={month} onChange={(e) => setMonth(e.target.value)}>{CA_MONTHS.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}</select></div><button className="btn btn-sm mt12" data-ca-quiz="month" onClick={() => start('month')}><Play size={14} />Start<LockBadge text="" className="btn-lock" /></button></div>
       </div>
-      {!signed && <Note>Guests can try <b>1 free preview question</b> below. Sign up free to take the full daily, practice and monthly quizzes and save scores.</Note>}
+      <div className="card" data-ca-marathon style={{ borderTop: '3px solid #ea580c' }}>
+        <div className="row"><Timer size={20} color="#ea580c" /><h3>Monthly Revision Marathon</h3><span className="badge" style={{ marginLeft: 8 }}>Timed</span></div>
+        <p className="small muted mt8">A timed {MARATHON_SEC_PER_Q}-second-per-question revision run across your chosen month, category and exam. At the end you get an accuracy breakdown by category plus full explanations.</p>
+        <div className="row wrap mt8" style={{ gap: 8 }}>
+          <select className="select" style={{ width: 'auto' }} aria-label="Marathon month" value={mm} onChange={(e) => setMm(e.target.value)} data-ca-mar-month><option value="">All months</option>{CA_MONTHS.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}</select>
+          <select className="select" style={{ width: 'auto' }} aria-label="Marathon category" value={mc} onChange={(e) => setMc(e.target.value)} data-ca-mar-cat><option value="">All categories</option>{CA_CATS.map((c) => <option key={c} value={c}>{c}</option>)}</select>
+          <select className="select" style={{ width: 'auto' }} aria-label="Marathon exam" value={me} onChange={(e) => setMe(e.target.value)} data-ca-mar-exam><option value="">All exams</option>{CA_EXAMS.map((x) => <option key={x} value={x}>{x}</option>)}</select>
+          <div className="seg" role="group" aria-label="Marathon size"><button className={msz === '25' ? 'on' : ''} onClick={() => setMsz('25')} data-ca-mar-size="25">25 Qs</button><button className={msz === 'full' ? 'on' : ''} onClick={() => setMsz('full')} data-ca-mar-size="full">Full (50)</button></div>
+        </div>
+        <div className="row between wrap mt12"><span className="small muted" data-ca-mar-info>{mN < 5 ? 'Only ' + mpool.length + ' question' + (mpool.length === 1 ? '' : 's') + ' match — widen the filters (need at least 5).' : mN + ' questions · ' + fmtClock(mN * MARATHON_SEC_PER_Q) + ' minutes' + (mpool.length < (msz === 'full' ? 50 : 25) ? ' (all ' + mpool.length + ' matching)' : '')}</span>
+          <button className="btn btn-primary btn-sm" data-ca-quiz="marathon" disabled={signed && mN < 5} onClick={startMarathon}><Play size={14} />Start Marathon<LockBadge text="" className="btn-lock" /></button></div>
+      </div>
+      {!signed && <Note>Guests can try <b>1 free preview question</b> below. Sign up free to take the full daily, practice, monthly and Marathon quizzes and save scores.</Note>}
       <div><button className="btn btn-outline btn-sm" data-ca-quiz="preview" onClick={() => setMode('preview')}><Play size={14} />Try a free preview question</button></div>
     </div>
   );
 }
 
-function QuizRunner({ qs, title, preview, onClose }: { qs: QQ[]; title: string; preview: boolean; onClose: () => void }) {
+function QuizRunner({ qs, title, preview, onClose, marathon, limit }: { qs: QQ[]; title: string; preview: boolean; onClose: () => void; marathon?: boolean; limit?: number }) {
   const { user, toast } = useApp();
   const [ans, setAns] = useState<(number | null)[]>(() => Array(qs.length).fill(null)); const [done, setDone] = useState(false);
+  const [left, setLeft] = useState(limit ?? 0); const [usedSec, setUsedSec] = useState(0);
   const score = qs.filter((q, i) => ans[i] === q.ans).length;
   const answered = ans.filter((a) => a !== null).length;
+  const finish = () => {
+    if (done) return; setDone(true); if (limit) setUsedSec(limit - Math.max(0, left));
+    if (!preview) { addSkill(user.id, 'ca', { at: new Date().toISOString(), score: Math.round((score / qs.length) * 100), detail: { kind: marathon ? 'Marathon' : title } }); toast(`Saved: ${score}/${qs.length}`); }
+  };
+  useEffect(() => { if (!limit || done) return; const id = setInterval(() => setLeft((l) => l - 1), 1000); return () => clearInterval(id); }, [limit, done]);
+  useEffect(() => { if (limit && left <= 0 && !done) finish(); }, [left]); // eslint-disable-line
+  const breakdown = useMemo(() => {
+    if (!marathon || !done) return [];
+    return CA_CATS.map((c) => { const idx = qs.map((q, i) => (q.item.cat === c ? i : -1)).filter((i) => i >= 0); const ok = idx.filter((i) => ans[i] === qs[i].ans).length; const skip = idx.filter((i) => ans[i] === null).length; return { cat: c, n: idx.length, ok, skip, pct: idx.length ? Math.round((ok / idx.length) * 100) : 0 }; }).filter((x) => x.n);
+  }, [done]); // eslint-disable-line
+  const weakest = breakdown.filter((b) => b.n >= 2).sort((a, b) => a.pct - b.pct)[0];
   return (
     <div className="card fade" data-ca-runner>
-      <div className="card-head"><h3>{title} · {qs.length} question{qs.length > 1 ? 's' : ''}</h3><button className="btn btn-ghost btn-sm" onClick={onClose}>Close</button></div>
+      <div className="card-head"><h3>{title} · {qs.length} question{qs.length > 1 ? 's' : ''}</h3><div className="row" style={{ gap: 8 }}>{limit ? <span className={'badge' + (!done && left <= 60 ? ' bad' : '')} data-ca-timer style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700 }}><Timer size={13} />{done ? 'Time used ' + fmtClock(usedSec) : fmtClock(left)}</span> : null}<button className="btn btn-ghost btn-sm" onClick={onClose}>Close</button></div></div>
+      {marathon && !done && <p className="tiny muted" style={{ margin: '0 0 8px' }}>{answered}/{qs.length} answered · the Marathon auto-submits when time runs out. Unanswered questions score 0 (no negative marking).</p>}
       {qs.map((q, i) => <div key={i} className="qcard"><div className="bold small">{i + 1}. {q.q}</div><div className="opts" style={{ marginTop: 10 }}>{q.opts.map((o, j) => { let c = 'opt'; if (done) { if (j === q.ans) c += ' right'; else if (ans[i] === j) c += ' wrong'; } else if (ans[i] === j) c += ' sel'; return <button key={j} className={c} disabled={done} style={{ padding: '8px 12px', textAlign: 'left' }} onClick={() => setAns((a) => a.map((x, k) => (k === i ? j : x)))} data-ca-opt><span className="k">{'ABCD'[j]}</span>{o}{done && j === q.ans && <CheckCircle2 size={16} color="var(--ok)" style={{ marginLeft: 'auto' }} />}{done && ans[i] === j && j !== q.ans && <XCircle size={16} color="var(--bad)" style={{ marginLeft: 'auto' }} />}</button>; })}</div>
         {done && <div className="note mt8" data-ca-exp><Info size={15} /><div className="small"><b>Explanation:</b> {q.exp} <span className="muted">({q.item.title} · {dayLabel(q.item.date)})</span></div></div>}</div>)}
-      {!done ? <button className="btn btn-primary mt16" disabled={answered < qs.length} data-ca-submit onClick={() => { setDone(true); if (!preview) { addSkill(user.id, 'ca', { at: new Date().toISOString(), score: Math.round((score / qs.length) * 100), detail: { kind: title } }); toast(`Saved: ${score}/${qs.length}`); } }}>Submit{answered < qs.length ? ` (${answered}/${qs.length})` : ''}</button>
+      {!done ? <button className="btn btn-primary mt16" disabled={!marathon && answered < qs.length} data-ca-submit onClick={finish}>{marathon ? 'Submit Marathon' : 'Submit'}{answered < qs.length ? `(${answered}/${qs.length})` : ''}</button>
         : <div className="note ok mt16" data-ca-score><b>Score: {score}/{qs.length}</b> — {score === qs.length ? 'Perfect! 🎉' : score >= qs.length * 0.6 ? 'Good going. Revise the explanations above.' : 'Revise the key facts and try again.'}</div>}
+      {done && marathon && (
+        <div className="card mt16" data-ca-breakdown style={{ background: 'var(--surface-2, var(--surface))' }}>
+          <div className="card-head"><h3>Accuracy by category</h3><span className="tiny muted">{qs.length - answered} skipped</span></div>
+          <div className="col" style={{ gap: 10 }}>{breakdown.map((b) => <div key={b.cat} data-ca-bd-row><div className="row between small"><span className="bold">{b.cat}</span><span>{b.ok}/{b.n} · {b.pct}%{b.skip ? ' · ' + b.skip + ' skipped' : ''}</span></div><div style={{ height: 8, borderRadius: 6, background: 'var(--surface-3)', overflow: 'hidden', marginTop: 4 }}><div style={{ width: b.pct + '%', height: '100%', background: CAT_COLOR[b.cat] || 'var(--primary)' }} /></div></div>)}</div>
+          {weakest && weakest.pct < 100 && <div className="note mt12"><Lightbulb size={15} /><div className="small"><b>Revise first:</b> {weakest.cat} ({weakest.pct}%). Open the Monthly Capsule for a one-line recap.</div></div>}
+        </div>)}
       {done && preview && <div className="mt12"><button className="btn btn-primary btn-sm" data-ca-unlock onClick={() => requireAccount('The full Current Affairs quiz')}>Unlock full quizzes<LockBadge text="" className="btn-lock" /></button></div>}
-    </div>
-  );
-}
-
-/* ---------------- live headlines ---------------- */
-function LiveHeadlines() {
-  const [items, setItems] = useState<Item[]>(() => { try { return JSON.parse(localStorage.getItem(CK) || '[]'); } catch { return []; } });
-  const [busy, setBusy] = useState(false); const [errs, setErrs] = useState<string[]>([]); const [src, setSrc] = useState(''); const [loaded, setLoaded] = useState(false);
-  async function load() {
-    setBusy(true); setErrs([]); const res = await Promise.allSettled(FEEDS.map(fetchFeed)); const got: Item[] = []; const bad: string[] = [];
-    res.forEach((r, i) => (r.status === 'fulfilled' ? got.push(...r.value) : bad.push(FEEDS[i].name)));
-    const map = new Map<string, Item>(); [...got, ...items].forEach((x) => map.set(x.title, x));
-    const all = Array.from(map.values()).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 600);
-    setItems(all); try { localStorage.setItem(CK, JSON.stringify(all)); } catch { /* ignore */ } setErrs(bad); setBusy(false); setLoaded(true);
-  }
-  useEffect(() => { if (!loaded) load(); }, []); // eslint-disable-line
-  const fmt = (s: string) => { const d = new Date(s.replace(' ', 'T') + (/(Z|[+-]\d\d:?\d\d)$/.test(s) ? '' : 'Z')); return isNaN(+d) ? s : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' IST'; };
-  const list = items.filter((x) => !src || x.source === src);
-  return (
-    <div className="card">
-      <div className="card-head"><h3><Newspaper size={18} />Live headlines</h3><div className="row" style={{ gap: 8 }}><select className="select" style={{ width: 'auto' }} value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Source"><option value="">All sources ({items.length})</option>{FEEDS.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}</select><button className="btn btn-sm" onClick={load} disabled={busy}><RefreshCw size={14} />{busy ? 'Refreshing…' : 'Refresh'}</button></div></div>
-      <Note>Raw news headlines for awareness. For exam revision, use the <b>Exam Digest</b> — it lists verified, exam-relevant facts.</Note>
-      {errs.length > 0 && <div className="mt8"><Note kind="warn">Couldn't load: {errs.join(', ')}. The free feed service may be rate-limited; try again later.</Note></div>}
-      {busy && !items.length ? <Spinner label="Fetching news…" /> : !list.length ? <p className="small muted mt8">No headlines loaded.</p> : <div className="col mt8" style={{ gap: 2 }}>{list.slice(0, 60).map((x) => <a key={x.link + x.title} href={x.link} target="_blank" rel="noopener noreferrer" className="row" style={{ padding: '10px 6px', borderBottom: '1px solid var(--border)', color: 'inherit', alignItems: 'flex-start' }}><div className="flex1"><div className="bold small" style={{ lineHeight: 1.4 }}>{x.title}</div><div className="tiny muted mt8">{x.source} · {fmt(x.date)}</div></div><ExternalLink size={14} className="muted" /></a>)}</div>}
-      <p className="tiny muted mt12 row"><Info size={12} />Headlines © their publishers, shown via RSS with links to the original articles.</p>
     </div>
   );
 }
