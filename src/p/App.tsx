@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
-import { Bookmark, LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route, Camera, Layers3, Cloud } from 'lucide-react';
+import { Bookmark, TrendingUp, LayoutDashboard, Library, SlidersHorizontal, BookOpenCheck, Sparkles, BarChart2, Mic, FileText, Settings as Cog, LogOut, Sun, Moon, Menu, Search, Layers, Keyboard, Newspaper, History, GraduationCap, Home, ChevronDown, FilePlus, FolderOpen, Swords, UserRound, MessagesSquare, BookOpen, PenLine, Wand2, Route, Camera, Layers3, Cloud } from 'lucide-react';
 import { AppCtx, APP_NAME } from './ctx';
 import { auth, GUEST, loadSettings, saveSettings, type Paper, type Settings, type User } from './store';
 import { Spinner } from './ui/kit';
@@ -34,6 +34,7 @@ const Typing = lazy(() => import('./pages/Typing'));
 const Reading = lazy(() => import('./pages/Reading'));
 const Writing = lazy(() => import('./pages/Writing'));
 const CurrentAffairs = lazy(() => import('./pages/CurrentAffairs'));
+const PYQHub = lazy(() => import('./pages/PYQHub'));
 const Communication = lazy(() => import('./pages/Communication'));
 const Challenges = lazy(() => import('./pages/Challenges'));
 const ChallengeOpen = lazy(() => import('./pages/Challenges').then((m) => ({ default: m.ChallengeOpen })));
@@ -73,6 +74,7 @@ const NAV: { to: string; label: string; icon: ReactNode; group: string; tag?: st
   { to: 'tutor', label: 'AI English Tutor', icon: <Mic size={18} />, group: 'Skills', tag: 'AI' },
   { to: 'skills/typing', label: 'Typing Test', icon: <Keyboard size={18} />, group: 'Skills' },
   { to: 'skills/current-affairs', label: 'Current Affairs', icon: <Newspaper size={18} />, group: 'Skills' },
+  { to: 'pyq', label: 'PYQ & Year Comparison', icon: <TrendingUp size={18} />, group: 'Prepare' },
   { to: 'resume', label: 'Resume & ATS', icon: <FileText size={18} />, group: 'Career', tag: 'AI' },
   ];
 
@@ -120,6 +122,7 @@ export default function App() {
     case 'exams': page = <Catalog cat={q.get('cat') || ''} query={q.get('q') || ''} />; break;
     case 'exam': page = <ExamPage id={path[1]} />; break;
     case 'build': page = <Builder examId={q.get('exam') || ''} preset={q} />; break;
+    case 'pyq': page = <PYQHub exam={q.get('exam') || ''} />; break;
     case 'report': page = <Report id={path[1]} />; break;
     case 'analytics': page = !isSignedIn() ? <GatePage reason="Full analytics and live rank" /> : <Analytics tab={q.get('tab') || 'overview'} />; break;
     case 'learn': page = <Learn subject={path[1] || ''} />; break;

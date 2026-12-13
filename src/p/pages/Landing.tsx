@@ -71,7 +71,7 @@ const FEATURES: { tag: string; color: string; icon: ReactNode; title: string; li
   { tag: 'AI English tutor', color: '#10b981', icon: <Mic size={16} />, title: 'Speak English with confidence', line: 'Talk by voice or text. Get corrections.', ticks: ['Bank & job interview role-plays', 'GD and daily-life practice', 'Instant grammar feedback'], img: 'd-tutor', to: '#/tutor' },
   { tag: 'Create your own exam', color: '#f59e0b', icon: <FilePlus size={16} />, title: 'Any exam. Your pattern.', line: 'Placement, state or college test — you set it up.', ticks: ['Sections, marking & timing', 'Bank topics or AI topics', 'Add your own questions (CSV)'], img: 'd-create', to: '#/create' },
   { tag: 'Challenge a friend', color: '#ef4444', icon: <Swords size={16} />, title: 'Same test. Who wins?', line: 'Share a link on WhatsApp or Telegram.', ticks: ['Identical questions, same order', 'Head-to-head result', 'No sign-up for your friend'], img: 'd-h2h', to: '#/exams' },
-  { tag: 'Previous year papers', color: '#14b8a6', icon: <History size={16} />, title: 'Official papers + pattern mocks', line: 'Links to official sources, practice in the same pattern.', ticks: ['NTA, UPSC, SSC, GATE & more', 'Year-wise pattern mocks', 'Our own fresh questions'], img: 'd-pyq', to: '#/exam/ssc-cgl-t1' },
+  { tag: 'Previous year papers', color: '#14b8a6', icon: <History size={16} />, title: 'Official papers + pattern mocks', line: 'Links to official sources, practice in the same pattern.', ticks: ['NTA, UPSC, SSC, GATE & more', 'Year-wise pattern mocks', 'Our own fresh questions'], img: 'd-pyq', to: '#/pyq' },
 ];
 
 const COMPARE: [string, ReactNode, string][] = [
