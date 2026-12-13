@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Search, Brain, Camera, Trophy, Layers, Languages, Calculator, Check, Sparkles, ChevronRight } from 'lucide-react';
+import { isSignedIn } from '../ui/Gate';
+import { Lock, ArrowRight, Search, Brain, Camera, Trophy, Layers, Languages, Calculator, Check, Sparkles, ChevronRight } from 'lucide-react';
 import { EXAMS, totalQs } from '../exams';
 import { uiThemeOf, themeBadge, THEMES, type UiTheme } from '../uiTheme';
 
@@ -41,7 +42,7 @@ export function HeroSwitcher({ open, onSearch }: { open: Open; onSearch: (q: str
     <div className="lp-switch" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)}>
       <div className="lp-switch-tabs" role="tablist" aria-label="Real exam interfaces">{ORDER.map((k, j) => <button key={k} role="tab" aria-selected={i === j} className={i === j ? 'on' : ''} onClick={() => { setI(j); setHold(true); }}>{NAMES[k]}</button>)}</div>
       <div className="lp-switch-stage"><MiniUI t={t} live key={t} /></div>
-      <div className="lp-switch-foot"><div><b>{THEMES[t].org}</b><span>{n} exams · {FOR[t]}</span></div><button className="lp-btn lp-btn-sm lp-btn-grad" onClick={() => open('#/exam/' + TRY[t][0])}>Try {TRY[t][1]} <ArrowRight size={15} /></button></div>
+      <div className="lp-switch-foot"><div><b>{THEMES[t].org}</b><span>{n} exams · {FOR[t]}</span></div><button className="lp-btn lp-btn-sm lp-btn-grad" onClick={() => open('#/exam/' + TRY[t][0])}>{!isSignedIn() && <Lock size={13} />}Try {TRY[t][1]} <ArrowRight size={15} /></button></div>
       <form className="lp-launch" onSubmit={(e) => { e.preventDefault(); onSearch(q); }}><Search size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type any exam — Police Constable, RRB NTPC, GATE…" aria-label="Find an exam" /><button>Go</button></form>
     </div>
   );
@@ -59,7 +60,7 @@ export function HallSection({ open }: { open: Open }) {
       <div className="lp-head rv"><span className="lp-eyebrow">Real exam interfaces</span><h2 id="hall-h">Feels like the actual exam hall</h2><p>Every exam opens in the screen you will really write it on — so test day holds no surprises.</p></div>
       <div className="lp-hall">{ORDER.map((t, k) => <article key={t} className="lp-hall-card rv" style={{ transitionDelay: k * 60 + 'ms' }}>
         <MiniUI t={t} /><div className="lp-hall-txt"><h3>{NAMES[t]}</h3><div className="lp-hall-for">{FOR[t]}</div><ul>{info[t].map((x) => <li key={x}><Check size={13} />{x}</li>)}</ul>
-          <button className="lp-link" onClick={() => open('#/exam/' + TRY[t][0])}>Take a {TRY[t][1]} mock <ArrowRight size={14} /></button></div></article>)}</div>
+          <button className="lp-link" onClick={() => open('#/exam/' + TRY[t][0])}>{!isSignedIn() && <Lock size={13} />}Take a {TRY[t][1]} mock <ArrowRight size={14} /></button></div></article>)}</div>
     </section>
   );
 }

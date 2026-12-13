@@ -12,15 +12,19 @@ export function useSignedIn() {
   useEffect(() => { const f = () => setOn(isSignedIn()); addEventListener('lp-gate-close', f); addEventListener('lp-cloud', f); return () => { removeEventListener('lp-gate-close', f); removeEventListener('lp-cloud', f); }; }, []);
   return on;
 }
-const PERKS = ['Full mock tests and practice sets for every exam', 'Real peer rankings and live percentile', 'Cloud sync — continue on any phone or laptop', '20 free AI explanations a day: AI Tutor in English, Telugu or Hindi, Mistake Coach, Doubt Solver and Daily Flashcards'];
+/** Small inline lock shown on gated buttons / nav items while the visitor is a guest. */
+export function LockBadge({ text = 'Free account', className = '' }: { text?: string; className?: string }) {
+  if (isSignedIn()) return null;
+  return <span className={'lock-badge ' + className} title="Sign up free to unlock" aria-label="Locked — sign up free to unlock"><Lock size={12} />{text && <span>{text}</span>}</span>;
+}
+export const locked = () => !isSignedIn();
+const PERKS = ['All 189 real-interface mock tests and practice sets (TCS iON, NTA, OMR, GATE)', 'Real peer rankings and live percentile', 'Cloud sync — continue on any phone or laptop', '20 free AI explanations a day: AI Tutor in English, Telugu or Hindi, Mistake Coach, Doubt Solver and Daily Flashcards'];
 export function GateCard({ reason }: { reason?: string }) {
-  const [mode, setMode] = useState<'register' | 'login'>('register');
   return (
     <div className="stack" style={{ gap: 12 }}>
-      <div className="row" style={{ gap: 10 }}><div className="icon-tile" style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}><Lock size={20} /></div><div><h2 style={{ margin: 0, fontSize: 21 }}>Create a free account or log in</h2><div className="small muted">{reason || 'This feature'} needs a free PrepNova account.</div></div></div>
+      <div className="row" style={{ gap: 10 }}><div className="icon-tile" style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}><Lock size={20} /></div><div><h2 style={{ margin: 0, fontSize: 21 }}>Create a free account or log in</h2><div className="small muted">{reason || 'This feature'} needs a free PrepNova account. Create one in about 10 seconds to unlock all 189 real-interface mocks, AI Tutor in English, Telugu and Hindi, Live Rank and Mistake Coach.</div></div></div>
       <ul className="list-clean small stack" style={{ gap: 6 }}>{PERKS.map((p) => <li key={p} className="row" style={{ gap: 8, alignItems: 'flex-start' }}><CheckCircle2 size={16} color="var(--ok)" style={{ flex: 'none', marginTop: 2 }} />{p}</li>)}</ul>
-      <div className="row" style={{ gap: 8 }}><button type="button" className={'btn btn-sm ' + (mode === 'register' ? 'btn-primary' : '')} onClick={() => setMode('register')}>Create Free Account</button><button type="button" className={'btn btn-sm ' + (mode === 'login' ? 'btn-primary' : '')} onClick={() => setMode('login')}>Log In</button></div>
-      <CloudAuth key={mode} initial={mode} onDone={() => dispatchEvent(new Event('lp-gate-close'))} />
+      <CloudAuth initial="register" onDone={() => dispatchEvent(new Event('lp-gate-close'))} />
     </div>
   );
 }

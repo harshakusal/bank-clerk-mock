@@ -3,6 +3,7 @@ import { useApp } from './ctx';
 import { makePaper } from './makePaper';
 import type { BuildSpec, SpecSection } from './paper';
 import { loadSeen } from './store';
+import { requireAccount } from './ui/Gate';
 import type { Exam } from './exams';
 import type { Level } from './core';
 import type { Filter } from './bank';
@@ -19,7 +20,9 @@ export function quickSpec(title: string, from: Filter[], n: number, level: Level
 export function useLaunch() {
   const { user, startPaper, toast } = useApp(); const [busy, setBusy] = useState(false);
   async function launch(spec: Omit<BuildSpec, 'seen' | 'seed'> & { seed?: number; seen?: string[] }) {
-    if (busy) return; setBusy(true);
+    if (busy) return;
+    if (!requireAccount('Starting a mock or practice test')) return; // ask for a free account immediately, before the paper is generated
+    setBusy(true);
     try {
       const p = await makePaper({ ...spec, seed: spec.seed ?? newSeed(), seen: spec.seen ?? Array.from(loadSeen(user.id)).slice(-2500) });
       if (!p.questions.length) { toast('No questions available for that selection. Try other topics.'); return; }

@@ -44,7 +44,8 @@ const Account = lazy(() => import('./pages/Account'));
 const Flashcards = lazy(() => import('./pages/Flashcards'));
 const Doubt = lazy(() => import('./pages/Doubt'));
 import CloudBadge from './ui/CloudBadge';
-import { GateHost, GatePage, isSignedIn, requireAccount } from './ui/Gate';
+import { GateHost, GatePage, isSignedIn, requireAccount, LockBadge } from './ui/Gate';
+import GuestBanner from './ui/GuestBanner';
 import { session as cloudSession, cloudLogout, syncAll as cloudSyncAll } from './cloud';
 import { loadSummaries } from './store';
 
@@ -82,6 +83,7 @@ export default function App() {
   const [paper, setPaper] = useState<Paper | null>(null);
   const [toastMsg, setToast] = useState(''); const [tick, setTick] = useState(0); const [open, setOpen] = useState(false); 
   useEffect(() => { const f = () => { setRoute(parse()); setOpen(false); scrollTo({ top: 0 }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  useEffect(() => { if (!user) return; const p = sessionStorage.getItem('lp.gate.pending'); if (p) { sessionStorage.removeItem('lp.gate.pending'); setTimeout(() => requireAccount(p), 350); } }, [user?.id]); // eslint-disable-line
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.style.fontSize = `${settings.fontScale * 100}%`; }, [settings]);
   useEffect(() => {
     const LABEL: Record<string, string> = { revision: 'Revision list', home: 'Dashboard', '': 'Dashboard', exams: 'Exam catalog', exam: 'Exam page', build: 'Custom test builder', report: 'Test report', analytics: 'My analytics', learn: 'Learn', topic: 'Topic lesson', ai: 'AI Studio', settings: 'Settings', skills: 'Skills', tutor: 'Speaking tutor', journey: 'Learning journey', journeys: 'Learning journeys', solve: 'Solve my problem', resume: 'Resume', contact: 'About', challenge: 'Challenge', challenges: 'Challenges', create: 'Create exam', 'my-exams': 'My exams' };
@@ -108,6 +110,7 @@ export default function App() {
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
   if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
   if ((!user || !ctx) && (p0 === 'challenge' || p0 === 'create' || p0 === 'solve')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; }
+  if ((!user || !ctx) && p0 === 'gate') { const next = q.get('next') || 'exams'; setTimeout(() => { localStorage.setItem('lp.guest', '1'); sessionStorage.setItem('lp.gate.pending', q.get('reason') || 'Starting a mock test'); setUser(GUEST); nav(next); }, 0); return null; }
   if (!user || !ctx) { if (p0 && p0 !== 'about') { setTimeout(() => nav('login?next=' + encodeURIComponent(path.join('/') + (q.toString() ? '?' + q : ''))), 0); return null; } return <Landing onGuest={() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); nav('home'); }} />; }
   if (p0 === '' ) { setTimeout(() => nav('home'), 0); }
   if (p0 === 'about') return <AppCtx.Provider value={ctx}><Landing onGuest={() => nav('home')} loggedIn /></AppCtx.Provider>;
@@ -143,6 +146,7 @@ export default function App() {
   const cur = path.join('/');
   const isActive = (to: string) => (to === 'home' ? p0 === 'home' || p0 === '' : to === 'skills' ? cur === 'skills' || (p0 === 'skills' && !['typing', 'current-affairs'].includes(path[1])) : cur === to || (to === 'exams' && p0 === 'exam') || (to === 'learn' && p0 === 'topic') || (to !== 'skills' && to.indexOf('/') < 0 && cur.startsWith(to + '/')));
   const groups = Array.from(new Set(NAV.map((n) => n.group)));
+  const GATED = new Set(['build', 'revision', 'my-exams', 'challenges', 'learn', 'doubt', 'flashcards', 'solve', 'ai', 'analytics', 'tutor', 'resume', 'skills/communication', 'skills/reading', 'skills/writing']);
   const onSearch = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const v = new FormData(e.currentTarget).get('q'); nav('exams?q=' + encodeURIComponent(String(v || ''))); };
   const PRIMARY = ['home', 'exams', 'learn', 'build', 'ai', 'analytics'];
   const SHORT: Record<string, string> = { home: 'Dashboard', exams: 'Exams', learn: 'Learn', build: 'Custom test', ai: 'AI Studio', analytics: 'Analytics' };
@@ -156,7 +160,7 @@ export default function App() {
         <aside className={'side' + (open ? ' open' : '')} aria-label="Menu" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}>
           <a className="brand" href="#/home"><span className="brand-mark"><GraduationCap size={20} color="#fff" /></span><span>{APP_NAME}<small>Learn · Practice · Conquer</small></span></a>
           <nav className="nav">
-            {groups.map((g) => <div key={g}><div className="nav-label">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag">AI</span>}</a>)}</div>)}
+            {groups.map((g) => <div key={g}><div className="nav-label">{g}</div>{NAV.filter((n) => n.group === g).map((n) => <a key={n.to} href={'#/' + n.to} className={isActive(n.to) ? 'active' : ''}>{n.icon}{n.label}{n.tag && <span className="tag">AI</span>}{GATED.has(n.to) && <LockBadge text="" className="nav-lock" />}</a>)}</div>)}
             <div className="nav-label">Account</div>
             <a href="#/account" className={p0 === 'account' ? 'active' : ''}><Cloud size={18} />Account & sync</a>
             <a href="#/settings" className={p0 === 'settings' ? 'active' : ''}><Cog size={18} />Settings</a>
@@ -179,10 +183,11 @@ export default function App() {
               </details>
             </div>
           </header>
+          <GuestBanner />
           <main className="content fade" key={cur + tick}>{p0 !== 'contact' && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<div className="sk-page" aria-busy="true" aria-label="Loading"><div className="skeleton sk-title" /><div className="skeleton sk-line" style={{ width: '72%' }} /><div className="skeleton sk-card" /><div className="skeleton sk-card" /></div>}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
         </div>
         <nav className="bottom-nav">
-          {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}</a>)}
+          {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}{GATED.has(to as string) && <LockBadge text="" className="bn-lock" />}</a>)}
         </nav>
       </div>
       <AskAI uid={user.id} goal={user.goal} hideFab={!!paper} />

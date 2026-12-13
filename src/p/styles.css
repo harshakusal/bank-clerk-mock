@@ -812,7 +812,7 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
   .fc-front { font-size: 16.5px; } .fc-card { padding: 18px 14px; min-height: 170px; }
   .sol-actions { width: 100%; } .sol-actions .btn { flex: 1 1 auto; }
 }
-.gate-modal .tabs, .gate-page .tabs { display: none; }
+.gate-modal .tabs, .gate-page .tabs { display: inline-flex; align-self: flex-start; }
 
 /* ================= Exam-specific interface themes (Dec 2026) ================= */
 .cbt-brand { display: flex; flex-direction: column; justify-content: center; line-height: 1.05; padding: 4px 10px; border-radius: 6px; min-width: 58px; flex: none; }
@@ -879,3 +879,15 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
 .inst.theme-nta-cbt .inst-top { background: #0b2a5b; color: #fff; border-bottom: 4px solid #ff9933; } .inst.theme-upsc-omr { --bg: #f7f1e1; } .inst.theme-upsc-omr .inst-top { background: #fbf7ec; color: #3d1a0a; border-bottom: 3px double #7a2e12; font-family: Georgia, serif; } .inst.theme-gate-cbt .inst-top { background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #fff; border-bottom: 3px solid #38bdf8; }
 .cbt.theme-upsc-omr.real .cbt-secs { background: #f3ead5; border-bottom: 1px solid #d9cba5; } .cbt.theme-upsc-omr.real .cbt-secs button { background: #fffdf6; border-color: #c9b98f; color: #4a3d26; border-radius: 3px; font-family: Georgia, serif; } .cbt.theme-upsc-omr.real .cbt-secs button.on { background: #7a2e12; border-color: #7a2e12; color: #fff; }
 .cbt.theme-nta-cbt.real .cbt-secs button.on .cnt { background: #0b2a5b; color: #fff; }
+/* ---- guest locks & banner ---- */
+.lock-badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 11px; font-weight: 800; line-height: 1.3; vertical-align: middle; flex: none; }
+.lock-badge.btn-lock { padding: 2px 5px; }
+.lock-badge.nav-lock { margin-left: auto; padding: 2px 5px; background: #fff7e0; }
+.lock-badge.bn-lock { position: absolute; top: 2px; right: calc(50% - 22px); margin: 0; padding: 2px 4px; }
+.bottom-nav a { position: relative; }
+.series-lock { position: absolute; top: 6px; right: 6px; color: #b45309; } .series-item { position: relative; }
+.guest-hint { display: flex; gap: 8px; align-items: center; padding: 9px 12px; border-radius: 10px; background: #fffbeb; border: 1px dashed #f59e0b; color: #78350f; font-size: 13px; cursor: pointer; }
+.guest-bar { display: flex; align-items: center; gap: 10px; padding: 8px 28px; background: linear-gradient(90deg, #fff7e0, #ffedd5); border-bottom: 1px solid #fcd9a0; color: #78350f; font-size: 13.5px; }
+.guest-bar .gb-lock { flex: none; } .guest-bar .gb-text { flex: 1; min-width: 0; } .guest-bar .gb-short { display: none; }
+.guest-bar .gb-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-weight: 750; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+@media (max-width: 640px) { .guest-bar { padding: 7px 12px; font-size: 12.5px; gap: 7px; } .guest-bar .gb-long { display: none; } .guest-bar .gb-short { display: inline; } .guest-bar .gb-btn { padding: 6px 11px; } }

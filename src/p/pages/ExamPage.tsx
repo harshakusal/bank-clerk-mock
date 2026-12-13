@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight } from 'lucide-react';
+import { Lock, Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight } from 'lucide-react';
 import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
 import { subjectName } from '../bank';
 import { LEVELS, LEVEL_NOTE, hashStr, fmtMark, type Level } from '../core';
 import { Tile, Note, Spinner, accBadge } from '../ui/kit';
 import { useApp } from '../ctx';
+import { LockBadge, locked, requireAccount } from '../ui/Gate';
 import { uiThemeOf, THEMES, themeBadge } from '../uiTheme';
 import { useLaunch, specFromExam } from '../launch';
 import { loadSummaries } from '../store';
@@ -56,21 +57,22 @@ export default function ExamPage({ id }: { id: string }) {
           <div className="seg seg-grid" style={{ width: '100%' }}>{LEVELS.map((l) => <button key={l} className={'flex1' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>{l}</button>)}</div>
           <p className="tiny muted mt8">{LEVEL_NOTE[level]}</p>
           <div className="col mt16">
-            <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs</button>
-            <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs</button>
-            <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)</button>
-            <button className="btn btn-soft" onClick={() => nav('build?exam=' + e.id)}><SlidersHorizontal size={16} />Customise this exam</button>
+            {locked() && <div className="guest-hint" role="button" tabIndex={0} onClick={() => requireAccount('Starting a mock or practice test')}><Lock size={14} /><span>Mocks are locked for guests — <b>sign up free</b> to unlock all 189 real-interface mocks.</span></div>}
+            <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs<LockBadge text="" className="btn-lock" /></button>
+            <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs<LockBadge text="" className="btn-lock" /></button>
+            <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)<LockBadge text="" className="btn-lock" /></button>
+            <button className="btn btn-soft" onClick={() => nav('build?exam=' + e.id)}><SlidersHorizontal size={16} />Customise this exam<LockBadge text="" className="btn-lock" /></button>
             <ChallengeButton make={() => openChallenge(e.name + ' (mini)', { ...specFromExam(e, level, { scale: 0.25 }), seed: newSeed() })} label="Challenge a friend (mini mock)" />
           </div>
         </div>
       </div>
       <div className="start-spacer" aria-hidden="true" />
-      <div className="start-bar"><button className="btn btn-primary" disabled={busy} onClick={() => launch(specFromExam(e, level))}><Play size={16} />Start full test</button><button className="btn" disabled={busy} onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={15} />Short test</button></div>
+      <div className="start-bar"><button className="btn btn-primary" disabled={busy} onClick={() => launch(specFromExam(e, level))}><Play size={16} />Start full test<LockBadge text="" className="btn-lock" /></button><button className="btn" disabled={busy} onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={15} />Short test<LockBadge text="" className="btn-lock" /></button></div>
       <div className="card" id="series">
         <div className="card-head"><h3><ListChecks size={18} />Test series · {SERIES_N} fixed mocks</h3><span className="small muted">Exam-level · same paper every time you open it</span></div>
         <div className="series-grid">{Array.from({ length: SERIES_N }, (_, i) => { const n = i + 1; const key = `exam:${id}:m${n}`; const tries = past.filter((p) => p.key === key); const top = tries.length ? tries.reduce((a, b) => (b.score > a.score ? b : a)) : null;
           return <button key={n} className={'series-item' + (top ? ' done' : '')} disabled={busy} onClick={() => launch({ ...specFromExam(e, 'Exam-level'), title: `${e.name} · Mock ${n}`, key, seed: (hashStr(id + '#' + n) >>> 0), seen: [] })}>
-            <span className="series-n">Mock {n}</span><span className="series-s">{top ? `Best ${top.score}/${top.max} · ${tries.length}×` : 'Not attempted'}</span></button>; })}</div>
+            {locked() && <Lock size={12} className="series-lock" aria-label="Locked" />}<span className="series-n">Mock {n}</span><span className="series-s">{top ? `Best ${top.score}/${top.max} · ${tries.length}×` : 'Not attempted'}</span></button>; })}</div>
         <p className="tiny muted mt12">Mocks are generated from our own question bank in the exam's pattern, so you can compare your own attempts over time. They are not official papers.</p>
       </div>
       <div className="grid g2">
@@ -80,7 +82,7 @@ export default function ExamPage({ id }: { id: string }) {
       <div className="card" id="pyq">
         <div className="card-head"><h3><History size={18} />Previous year papers</h3></div>
         {links.length ? <div className="col" style={{ gap: 8 }}>{links.map((l) => <a key={l.url} className="btn btn-outline" style={{ justifyContent: 'flex-start' }} href={l.url} target="_blank" rel="noopener"><FileText size={16} /><span className="flex1" style={{ textAlign: 'left' }}>{l.label}</span><ExternalLink size={14} /></a>)}<p className="tiny muted m0">Official sources. Papers and keys open on the conducting body’s site.</p></div> : <p className="small muted m0">{noLinkNote(e)}</p>}
-        {pats.length > 0 && <><div className="small bold mt16 mb8">Pattern mocks</div><div className="col" style={{ gap: 8 }}>{pats.map((p) => { const pe = examForPattern(e, p); return <button key={p.year} className="btn" style={{ justifyContent: 'space-between' }} onClick={() => launch({ ...specFromExam(pe, level, { pattern: `Based on the ${p.year} pattern (sections, timing and marking). Questions are our own, not the actual paper.` }), key: 'pyq:' + e.id + ':' + p.year })}><span className="row" style={{ gap: 8 }}><Play size={15} />Based on the {p.year} pattern</span><span className="tiny muted">{totalQs(pe)} Qs · {p.minutes} min</span></button>; })}</div><p className="tiny muted mt8 m0">Same sections, timing and marking as that year. Fresh questions from our bank — not the actual paper.</p></>}
+        {pats.length > 0 && <><div className="small bold mt16 mb8">Pattern mocks</div><div className="col" style={{ gap: 8 }}>{pats.map((p) => { const pe = examForPattern(e, p); return <button key={p.year} className="btn" style={{ justifyContent: 'space-between' }} onClick={() => launch({ ...specFromExam(pe, level, { pattern: `Based on the ${p.year} pattern (sections, timing and marking). Questions are our own, not the actual paper.` }), key: 'pyq:' + e.id + ':' + p.year })}><span className="row" style={{ gap: 8 }}><Play size={15} />Based on the {p.year} pattern</span><LockBadge text="" className="btn-lock" /><span className="tiny muted">{totalQs(pe)} Qs · {p.minutes} min</span></button>; })}</div><p className="tiny muted mt8 m0">Same sections, timing and marking as that year. Fresh questions from our bank — not the actual paper.</p></>}
       </div>
     </div>
   );
