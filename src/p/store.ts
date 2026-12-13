@@ -1,4 +1,5 @@
 import type { Q, Level } from './core';
+import { recordSeen } from './seen';
 
 // ---------------- local accounts ----------------
 // Accounts live only on this device (localStorage). Passwords are hashed with PBKDF2-SHA256 + per-user salt.
@@ -49,7 +50,7 @@ export type Kind = 'exam' | 'custom' | 'practice' | 'conquer' | 'ai' | 'daily';
 export interface Summary { id: string; at: string; dateKey: string; kind: Kind; title: string; examId?: string; key: string; level: Level; total: number; attempted: number; correct: number; wrong: number; skipped: number; score: number; max: number; accuracy: number; timeSec: number; sections: SectionStat[]; topics: TopicStat[]; passed?: boolean }
 export interface PaperSection { name: string; start: number; end: number; time?: number; pos: number; neg: number }
 /** Real-exam metadata shown on the instruction screen and in the CBT header. */
-export interface PaperMeta { examName?: string; body?: string; optCount?: 4 | 5; calc?: boolean; notes?: string[]; custom?: string; pattern?: string; challenge?: string; spec?: unknown; seenUsed?: string[]; aiNote?: string }
+export interface PaperMeta { examName?: string; body?: string; optCount?: 4 | 5; calc?: boolean; notes?: string[]; custom?: string; pattern?: string; challenge?: string; spec?: unknown; seenUsed?: string[]; aiNote?: string; freshness?: { total: number; fresh: number; repeated: number; cycled: number; history: boolean }; seenAll?: string[] }
 export interface Paper { id: string; title: string; kind: Kind; examId?: string; key: string; level: Level; sections: PaperSection[]; questions: Q[]; minutes: number; sectional: boolean; practice: boolean; createdAt: string; topicKey?: string; meta?: PaperMeta }
 export interface Attempt { summary: Summary; paper: Paper; answers: (number | null)[]; times: number[]; marked: boolean[] }
 
@@ -67,7 +68,7 @@ export async function saveAttempt(uid: string, a: Attempt) {
   const s = loadSummaries(uid).filter((x) => x.id !== a.summary.id); s.push(a.summary); saveSummaries(uid, s);
   await idbPut(`${uid}:${a.summary.id}`, a);
   void import('./cloud').then((m) => m.pushAttempt(a)).catch(() => undefined); // cloud sync (guest or account), silent offline
-  const seen = new Set(get<string[]>(uk(uid, 'seen'), [])); a.paper.questions.forEach((q) => seen.add(q.id)); set(uk(uid, 'seen'), Array.from(seen).slice(-4000));
+  recordSeen(uid, a.paper.questions);
   if (a.summary.kind === 'conquer' && a.paper.topicKey) { const m = loadMastery(uid); const cur = m[a.paper.topicKey] || { conquered: false, best: 0 }; cur.best = Math.max(cur.best, a.summary.accuracy); if (a.summary.passed) { cur.conquered = true; cur.at = a.summary.at; } m[a.paper.topicKey] = cur; set(uk(uid, 'mastery'), m); }
 }
 /** Guest → account on this device: copy local summaries, progress and full attempts (IndexedDB) to the new profile. */

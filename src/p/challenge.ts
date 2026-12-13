@@ -18,7 +18,7 @@ export function resultOf(a: Attempt, name: string): Result {
 /** Build a challenge from a finished attempt (returns null for papers that cannot be rebuilt, e.g. older attempts). */
 export function challengeFrom(a: Attempt, name: string, prevChain: Result[] = []): Challenge | null {
   const spec = a.paper.meta?.spec as Omit<BuildSpec, 'seen'> | undefined; if (!spec) return null;
-  return { v: 1, title: a.paper.title, spec, seen: a.paper.meta?.seenUsed ?? [], chain: [...prevChain, resultOf(a, name)].slice(-6) };
+  return { v: 1, title: a.paper.title, spec, seen: (a.paper.meta?.spec as { fresh?: boolean } | undefined)?.fresh ? (a.paper.meta?.seenAll ?? a.paper.meta?.seenUsed ?? []) : (a.paper.meta?.seenUsed ?? []), chain: [...prevChain, resultOf(a, name)].slice(-6) };
 }
 /** A challenge without a score yet (from an exam or topic page): "Take this exact test". */
 export function openChallenge(title: string, spec: Omit<BuildSpec, 'seen'>): Challenge { return { v: 1, title, spec, seen: [], chain: [] }; }

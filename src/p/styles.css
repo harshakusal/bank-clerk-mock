@@ -891,3 +891,6 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
 .guest-bar .gb-lock { flex: none; } .guest-bar .gb-text { flex: 1; min-width: 0; } .guest-bar .gb-short { display: none; }
 .guest-bar .gb-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-weight: 750; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 @media (max-width: 640px) { .guest-bar { padding: 7px 12px; font-size: 12.5px; gap: 7px; } .guest-bar .gb-long { display: none; } .guest-bar .gb-short { display: inline; } .guest-bar .gb-btn { padding: 6px 11px; } }
+.st-btn.quiet { border-color: transparent; background: transparent; opacity: .75; font-weight: 500; }
+.st-btn.quiet:hover { opacity: 1; border-color: var(--border); }
+.fresh-pill { display: inline-flex; align-items: center; gap: 6px; }

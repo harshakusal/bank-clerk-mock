@@ -22,6 +22,7 @@ export default function Instructions({ paper, user, onStart, onCancel, askName }
         <div className="inst-main">
           {page === 0 ? <>
             <h2>General instructions</h2>
+            {m.freshness && !m.challenge && <div className="note small mb8 fresh-pill" data-freshness role="note">{m.freshness.repeated === 0 ? <><b>100% Fresh · No Repeats</b> — none of these {m.freshness.total} questions has appeared in your earlier tests.</> : <>Pool cycled for <b>{m.freshness.repeated}</b> static question{m.freshness.repeated === 1 ? '' : 's'} — all others 100% fresh. (Those topics have no unseen questions left, so the ones you saw longest ago are reused.)</>}</div>}
             <ol>
               <li>Total duration: <b>{paper.minutes} minutes</b>. The countdown timer at the top shows the time left. When it reaches zero, the test is submitted automatically.</li>
               <li>The question palette shows the status of each question:

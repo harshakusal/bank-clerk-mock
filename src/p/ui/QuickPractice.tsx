@@ -17,7 +17,7 @@ export default function QuickPractice({ tick }: { tick: number }) {
     for (const s of sums.slice(-8)) for (const t of weakAreas(s)) { const k = t.subject + '|' + t.topic; const x = m.get(k) || { subject: t.subject, topic: t.topic, w: 0 }; x.w += 100 - t.acc + 1; m.set(k, x); }
     return Array.from(m.values()).sort((a, b) => b.w - a.w).slice(0, 6);
   }, [sums]);
-  const daily = () => launch({ ...quickSpec('Quiz of the day', [{ subject: 'quant' }, { subject: 'reasoning' }, { subject: 'english' }, { subject: 'gk' }], 10, 'Exam-level', 10, { key: 'daily' }), seed: hashStr('daily' + day) >>> 0, seen: [] });
+  const daily = () => launch({ ...quickSpec('Quiz of the day', [{ subject: 'quant' }, { subject: 'reasoning' }, { subject: 'english' }, { subject: 'gk' }], 10, 'Exam-level', 10, { key: 'daily' }), seed: hashStr('daily' + day) >>> 0 });
   const fix = () => launch(quickSpec('Weak-topic practice', weak.map((w) => ({ subject: w.subject, topics: [w.topic] })), 15, 'Moderate', 0, { practice: true, kind: 'practice', key: 'weak:mine' }));
   return (
     <div className="qp-grid">

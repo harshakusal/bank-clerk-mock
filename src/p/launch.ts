@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useApp } from './ctx';
 import { makePaper } from './makePaper';
 import type { BuildSpec, SpecSection } from './paper';
-import { loadSeen } from './store';
+import { registryKeys, recordSeen, loadSeriesPaper, saveSeriesPaper } from './seen';
+import type { Paper } from './store';
 import { requireAccount } from './ui/Gate';
 import type { Exam } from './exams';
 import type { Level } from './core';
@@ -19,13 +20,20 @@ export function quickSpec(title: string, from: Filter[], n: number, level: Level
 }
 export function useLaunch() {
   const { user, startPaper, toast } = useApp(); const [busy, setBusy] = useState(false);
-  async function launch(spec: Omit<BuildSpec, 'seen' | 'seed'> & { seed?: number; seen?: string[] }) {
+  async function launch(spec: Omit<BuildSpec, 'seen' | 'seed'> & { seed?: number; seen?: string[]; seriesKey?: string }) {
     if (busy) return;
     if (!requireAccount('Starting a mock or practice test')) return; // ask for a free account immediately, before the paper is generated
     setBusy(true);
     try {
-      const p = await makePaper({ ...spec, seed: spec.seed ?? newSeed(), seen: spec.seen ?? Array.from(loadSeen(user.id)).slice(-2500) });
+      if (spec.seriesKey) { const c = loadSeriesPaper<Paper>(user.id, spec.seriesKey); if (c?.questions?.length) { startPaper(c); return; } }
+      const challenge = !!spec.meta?.challenge;
+      // Challenges must rebuild the challenger's exact paper, so they keep the seen list stored in the link (older links: original algorithm).
+      const fresh = challenge ? !!spec.fresh : true;
+      const seen = challenge || spec.seen !== undefined ? spec.seen : registryKeys(user.id);
+      const p = await makePaper({ ...spec, fresh, seed: spec.seed ?? newSeed(), seen: seen ?? [] });
       if (!p.questions.length) { toast('No questions available for that selection. Try other topics.'); return; }
+      if (spec.seriesKey) saveSeriesPaper(user.id, spec.seriesKey, p);
+      recordSeen(user.id, p.questions); // served questions count as seen even if the test is abandoned
       startPaper(p);
     } catch (e) { toast('Could not build the test: ' + (e as Error).message); } finally { setBusy(false); }
   }

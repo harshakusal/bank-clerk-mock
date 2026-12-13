@@ -16,6 +16,7 @@ import { CUR_DEEP2 } from './cur-deep2';
 import { CUR_DEEP3 } from './cur-deep3';
 import { CUR_DEEP4 } from './cur-deep4';
 import { CUR_POLICE } from './cur-police';
+import { qfp } from '../seen';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
 export interface SubjectInfo { id: string; name: string; icon: string; color: string; blurb: string }
@@ -123,24 +124,40 @@ function engineQs(seed: number, level: Level): Q[] {
 /** Full engine paper (used by the IBPS RRB Clerk preset). */
 export function rrbPaper(seed: number, level: Level): Q[] { return engineQs(seed, level).map((q) => ({ ...q })); }
 
-/** Take n questions from engine pool for a filter, keeping passage groups intact. */
-function fromEngine(f: Filter, n: number, level: Level, seed: number, used: Set<string>): Q[] {
+/** Take n questions from engine pool for a filter, keeping passage groups intact.
+ *  strict: skip questions (or whole groups) whose id/fingerprint is in `seen`; if still short, cycle the oldest-seen ones (LRU). */
+function fromEngine(f: Filter, n: number, level: Level, seed: number, used: Set<string>, seen?: Set<string>, strict?: PickOpts): Q[] {
   const out: Q[] = []; let k = 0;
-  while (out.length < n && k < 4) {
-    const pool = engineQs(seed + k * 7919, level).filter((q) => q.subject === f.subject && (!f.topics?.length || f.topics.includes(q.topic)) && !used.has(q.id));
+  const isSeen = (q: Q) => !!seen && (seen.has(q.id) || seen.has(qfp(q)));
+  const deferred: Q[][] = [];
+  const maxK = strict?.strict ? 3 : 4; // tight cap: at most 3 engine papers per draw
+  const mark = (q: Q) => { used.add(q.id); if (strict?.strict) used.add(qfp(q)); };
+  const taken = (q: Q) => used.has(q.id) || (!!strict?.strict && used.has(qfp(q)));
+  while (out.length < n && k < maxK) {
+    const pool = engineQs(seed + k * 7919, level).filter((q) => q.subject === f.subject && (!f.topics?.length || f.topics.includes(q.topic)) && !taken(q));
     // groups first, then singles
     const groups: Record<string, Q[]> = {}; const singles: Q[] = [];
     for (const q of pool) { const g = (q as Q & { group?: string }).group; if (g) (groups[g] ||= []).push(q); else singles.push(q); }
-    for (const g of Object.values(groups)) if (out.length + g.length <= n) { g.forEach((q) => { used.add(q.id); out.push(q); }); }
-    for (const q of singles) { if (out.length >= n) break; used.add(q.id); out.push(q); }
+    for (const g of Object.values(groups)) {
+      if (strict?.strict && g.some(isSeen)) { deferred.push(g); continue; }
+      if (out.length + g.length <= n) { g.forEach((q) => { mark(q); out.push(q); }); }
+    }
+    for (const q of singles) { if (out.length >= n) break; if (strict?.strict && isSeen(q)) { deferred.push([q]); continue; } mark(q); out.push(q); }
     k++;
+  }
+  if (strict?.strict && !strict.noCycle && out.length < n && deferred.length) {
+    // LRU fallback: oldest-seen first
+    const age = (g: Q[]) => Math.min(...g.map((q) => strict.order?.get(q.id) ?? strict.order?.get(qfp(q)) ?? 0));
+    deferred.sort((a, b) => age(a) - age(b));
+    for (const g of deferred) { if (out.length >= n) break; if (g.some(taken)) continue; if (g.length > 1 && out.length + g.length > n) continue; for (const q of g) { if (out.length >= n) break; mark(q); out.push(q); if (strict.cyc) strict.cyc.n++; } }
   }
   return out;
 }
 
-export interface PickOpts { level: Level; seed: number; seen?: Set<string>; used?: Set<string>; graded?: boolean }
+export interface PickOpts { level: Level; seed: number; seen?: Set<string>; used?: Set<string>; graded?: boolean; /** strict cross-mock no-repeat */ strict?: boolean; /** key -> LRU rank (0 = oldest) */ order?: Map<string, number>; /** shared out-counter: previously seen questions reused because a pool was exhausted */ cyc?: { n: number }; /** difficulty slice: return only unseen questions (the section fills gaps, then cycles LRU once at the end) */ noCycle?: boolean }
 /** Draw n unique questions matching any of the filters. */
 export function drawQuestions(filters: Filter[], n: number, o: PickOpts): Q[] {
+  if (o.strict) return drawStrict(filters, n, o);
   const r = mulberry32(o.seed); const used = o.used ?? new Set<string>(); const out: Q[] = [];
   const engineF = filters.filter((f) => f.subject === 'bankr' || f.subject === 'bankq');
   const normalF = filters.filter((f) => !(f.subject === 'bankr' || f.subject === 'bankq'));
@@ -162,6 +179,69 @@ export function drawQuestions(filters: Filter[], n: number, o: PickOpts): Q[] {
     else break;
     if (!q || used.has(q.id) || q.ans < 0 || q.opts.length < 2) continue;
     used.add(q.id); out.push(q);
+  }
+  if (o.graded) out.sort((a, b) => a.d - b.d);
+  return out;
+}
+
+/** Strict no-repeat draw: previously seen questions (by id or content fingerprint) are excluded first;
+ *  generators are re-rolled; only when the unseen pool cannot fill the section are the oldest-seen questions cycled back (LRU). */
+function drawStrict(filters: Filter[], n: number, o: PickOpts): Q[] {
+  const r = mulberry32(o.seed); const used = o.used ?? new Set<string>(); const out: Q[] = []; const seen = o.seen ?? new Set<string>();
+  const fpOf = new Map<Q, string>(); const fp = (q: Q) => { let f = fpOf.get(q); if (!f) { f = qfp(q); fpOf.set(q, f); } return f; };
+  const isSeen = (q: Q) => seen.has(q.id) || seen.has(fp(q));
+  const taken = (q: Q) => used.has(q.id) || used.has(fp(q));
+  const take = (q: Q, cycled = false) => { used.add(q.id); used.add(fp(q)); out.push(q); if (cycled && o.cyc) o.cyc.n++; };
+  const engineF = filters.filter((f) => f.subject === 'bankr' || f.subject === 'bankq');
+  const normalF = filters.filter((f) => !(f.subject === 'bankr' || f.subject === 'bankq'));
+  const srcs = SOURCES.filter((s) => normalF.some((f) => matches(s, f)));
+  const engineShare = engineF.length ? (srcs.length ? Math.round((n * engineF.length) / filters.length) : n) : 0;
+  if (engineShare) for (const f of engineF) { const t = Math.ceil(engineShare / engineF.length); if (out.length < n) out.push(...fromEngine(f, Math.min(t, n - out.length), o.level, o.seed, used, seen, o)); }
+  const target = lvlNum(o.level);
+  const curated = srcs.filter((s) => s.kind === 'cur') as Extract<Source, { kind: 'cur' }>[];
+  const gens = srcs.filter((s) => s.kind === 'gen') as Extract<Source, { kind: 'gen' }>[];
+  const cq = shuffle(r, curated).map((s) => ({ s, q: finalizeId(fromCur(s, mulberry32(1))), d: s.set.items[s.i][3] ?? 2 }));
+  const freshCur = cq.filter((c) => !isSeen(c.q) && !taken(c.q)).map((c) => ({ ...c, score: Math.abs(c.d - target) * (o.level === 'Hard' ? 1.5 : 1) + r() * 1.2 })).sort((a, b) => a.score - b.score);
+  const age = (q: Q) => Math.min(o.order?.get(q.id) ?? Infinity, o.order?.get(fp(q)) ?? Infinity);
+  const oldCur = cq.filter((c) => isSeen(c.q)).sort((a, b) => age(a.q) - age(b.q));
+  let ci = 0, guard = 0, stale = 0;
+  const wantGenFrac = gens.length ? Math.min(0.85, gens.length / (gens.length + curated.length / 6)) : 0;
+  const genSeen: Q[] = []; const genSeenKeys = new Set<string>();
+  const maxRolls = Math.min(n * 12 + 40, 400); // tight cap on generator re-rolls
+  while (out.length < n && guard++ < maxRolls) {
+    const useGen = gens.length && (ci >= freshCur.length || r() < wantGenFrac);
+    if (useGen) {
+      const g = pick(r, gens); const d = o.graded ? (([1, 1, 2, 2, 3] as const)[Math.min(4, Math.floor((out.length / Math.max(1, n)) * 5))]) : genD(r, o.level);
+      let q: Q | null = null; try { q = finalizeId(g.g.gen(r, d)); } catch { q = null; } if (q && q.sub !== g.sub) q.sub = g.sub;
+      if (!q || q.ans < 0 || q.opts.length < 2 || taken(q)) { stale++; }
+      else if (isSeen(q)) { stale++; if (!genSeenKeys.has(fp(q))) { genSeenKeys.add(fp(q)); genSeen.push(q); } }
+      else { take(q); stale = 0; continue; }
+      // generators keep producing seen/duplicate questions: their unseen space is exhausted for now → use fresh curated, else stop
+      if (stale > 10) { if (ci < freshCur.length) { const c = freshCur[ci++]; if (!taken(c.q)) take(c.q); stale = 0; } else break; }
+      continue;
+    }
+    if (ci < freshCur.length) { const c = freshCur[ci++]; if (!taken(c.q)) take(c.q); continue; }
+    break;
+  }
+  // unseen engine share came up short → top up from fresh curated/generated of the engine filters is not possible; try the normal pool once more
+  if (out.length < n && engineShare && (freshCur.length > ci || gens.length)) {
+    let g2 = 0;
+    while (out.length < n && g2++ < Math.min(n * 10, 200)) {
+      if (ci < freshCur.length) { const c = freshCur[ci++]; if (!taken(c.q)) take(c.q); continue; }
+      if (!gens.length) break;
+      const g = pick(r, gens); let q: Q | null = null; try { q = finalizeId(g.g.gen(r, genD(r, o.level))); } catch { q = null; }
+      if (q && !taken(q) && !isSeen(q) && q.ans >= 0 && q.opts.length >= 2) take(q);
+    }
+  }
+  // LRU fallback: oldest-seen curated first, then oldest-seen generated
+  if (out.length < n && !o.noCycle) {
+    for (const c of oldCur) { if (out.length >= n) break; if (!taken(c.q)) take(c.q, true); }
+    genSeen.sort((a, b) => age(a) - age(b));
+    for (const q of genSeen) { if (out.length >= n) break; if (!taken(q)) take(q, true); }
+  }
+  // still short (e.g. engine-only section exhausted): allow seen engine questions via LRU
+  if (out.length < n && !o.noCycle && engineShare && !srcs.length) {
+    for (const f of engineF) { if (out.length >= n) break; const more = fromEngine(f, n - out.length, o.level, o.seed + 104729, used, new Set(), { ...o, strict: false }); more.forEach((q) => { used.add(q.id); out.push(q); if (isSeen(q) && o.cyc) o.cyc.n++; }); }
   }
   if (o.graded) out.sort((a, b) => a.d - b.d);
   return out;

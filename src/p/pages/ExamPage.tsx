@@ -71,7 +71,7 @@ export default function ExamPage({ id }: { id: string }) {
       <div className="card" id="series">
         <div className="card-head"><h3><ListChecks size={18} />Test series · {SERIES_N} fixed mocks</h3><span className="small muted">Exam-level · same paper every time you open it</span></div>
         <div className="series-grid">{Array.from({ length: SERIES_N }, (_, i) => { const n = i + 1; const key = `exam:${id}:m${n}`; const tries = past.filter((p) => p.key === key); const top = tries.length ? tries.reduce((a, b) => (b.score > a.score ? b : a)) : null;
-          return <button key={n} className={'series-item' + (top ? ' done' : '')} disabled={busy} onClick={() => launch({ ...specFromExam(e, 'Exam-level'), title: `${e.name} · Mock ${n}`, key, seed: (hashStr(id + '#' + n) >>> 0), seen: [] })}>
+          return <button key={n} className={'series-item' + (top ? ' done' : '')} disabled={busy} onClick={() => launch({ ...specFromExam(e, 'Exam-level'), title: `${e.name} · Mock ${n}`, key, seed: (hashStr(id + '#' + n) >>> 0), seriesKey: key })}>
             {locked() && <Lock size={12} className="series-lock" aria-label="Locked" />}<span className="series-n">Mock {n}</span><span className="series-s">{top ? `Best ${top.score}/${top.max} · ${tries.length}×` : 'Not attempted'}</span></button>; })}</div>
         <p className="tiny muted mt12">Mocks are generated from our own question bank in the exam's pattern, so you can compare your own attempts over time. They are not official papers.</p>
       </div>

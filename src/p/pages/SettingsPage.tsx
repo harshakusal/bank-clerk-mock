@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { User, Palette, Sparkles, Database, Shield, Download, Upload, Trash2, CheckCircle2, Plug } from 'lucide-react';
 import { useApp } from '../ctx';
 import { auth, exportData, importData } from '../store';
+import { seenCount, resetRegistry } from '../seen';
 import { CATEGORIES } from '../exams';
 import { chat, providerLabel } from '../ai';
 import { Note } from '../ui/kit';
@@ -10,6 +11,7 @@ export default function SettingsPage() {
   const { user, isGuest, settings, setSettings, toast, setUser, logout } = useApp();
   const [name, setName] = useState(user.name); const [goal, setGoal] = useState(user.goal || 'Banking'); const [daily, setDaily] = useState(user.dailyGoal || 10);
   const [prov, setProv] = useState(settings.aiProvider); const [key, setKey] = useState(settings.aiKey || ''); const [model, setModel] = useState(settings.aiModel || '');
+  const [seenN, setSeenN] = useState(() => seenCount(user.id));
   const [test, setTest] = useState(''); const [testing, setTesting] = useState(false);
   const saveProfile = () => { if (isGuest) { toast('Create an account to save a profile.'); return; } const u = auth.update({ name: name.trim() || user.name, goal, dailyGoal: Math.max(1, daily) }); if (u) { setUser(u); toast('Profile saved'); } };
   const saveAI = () => { setSettings({ ...settings, aiProvider: prov, aiKey: prov === 'pollinations' ? undefined : key.trim() || undefined, aiModel: model.trim() || undefined }); toast('AI settings saved on this device'); };
@@ -40,6 +42,10 @@ export default function SettingsPage() {
         <p className="small muted">Everything — tests, reports, mastery, skills — is stored in this browser. Export a backup to move it to another device.</p>
         <div className="row wrap mt12"><button className="btn btn-sm" onClick={doExport}><Download size={14} />Export backup</button><label className="btn btn-sm"><Upload size={14} />Import backup<input type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} /></label>
           {!isGuest && <button className="btn btn-sm btn-danger" onClick={() => { if (confirm('Delete this account and all its data from this device? This cannot be undone.')) { auth.remove(user.id); logout(); } }}><Trash2 size={14} />Delete account</button>}</div>
+      </div>
+      <div className="card" data-seen-settings><div className="card-head"><h3><Shield size={18} />No-repeat question history</h3><span className="badge b-ok">100% Fresh · No Repeats</span></div>
+        <p className="small muted">Every new mock, mini mock and practice test skips questions you have already been served. <b>{seenN.toLocaleString('en-IN')}</b> unique questions seen so far on this device.</p>
+        <button className="btn btn-sm mt8" onClick={() => { if (confirm('Reset your seen-question history? Earlier questions may appear again in future mocks.')) { resetRegistry(user.id); setSeenN(0); toast('Seen-question history reset'); } }}>Reset seen history</button>
       </div>
       <div className="card"><div className="card-head"><h3><Shield size={18} />Privacy & honesty</h3></div><ul className="ticks small"><li>Accounts are local to this device; passwords are hashed with PBKDF2 (120,000 rounds). There is no server.</li><li>Text is sent to the AI provider only when you press an AI button (coach, tutor, AI quiz, essay feedback, resume “AI analyze”).</li><li>Built-in question answers are checked by an automated verifier before release. AI-generated questions are labelled.</li><li>This is an independent practice platform, not affiliated with any exam conducting body.</li></ul></div>
     </div>

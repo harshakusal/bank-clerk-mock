@@ -1,5 +1,6 @@
 import { LockBadge } from '../ui/Gate';
 import { useMemo } from 'react';
+import { loadSavedTypes, seenCount } from '../seen';
 import { Flame, Target, Trophy, Zap, ArrowRight, Play, BookOpenCheck, Sparkles, Mic, Keyboard, FileText, Clock, TrendingUp, ChevronRight, Lightbulb, RotateCcw, Layers } from 'lucide-react';
 import { useApp } from '../ctx';
 import { loadSummaries, streak, topicProgress, todayKey, loadSkills } from '../store';
@@ -112,6 +113,7 @@ export default function Dashboard() {
           <a key={to as string} href={'#/' + to} className="card hover row" style={{ color: 'inherit' }}><div className="icon-tile" style={{ background: `color-mix(in srgb, ${c} 14%, transparent)`, color: c as string }}>{ic}</div><div className="flex1"><div className="bold">{t}</div><div className="small muted">{d}</div></div><ChevronRight size={18} className="muted" /></a>
         ))}
       </div>
+      <div className="card row between wrap" data-dash-types style={{ gap: 10 }}><div className="row"><Tile icon="Layers" color="#8b5cf6" /><div><div className="bold">Saved question types · {loadSavedTypes(user.id).length}</div><div className="small muted">{seenCount(user.id).toLocaleString('en-IN')} unique questions seen so far · every new mock skips questions you have already seen.</div></div></div><a className="btn btn-sm" href="#/revision">Open saved types<ArrowRight size={14} /></a></div>
     </div>
   );
 }

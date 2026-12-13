@@ -1,10 +1,11 @@
 import { type Q, type Level, EXAM_MIX, hashStr, mulberry32, shuffle } from './core';
 import { drawQuestions, rrbPaper, curatedIds, type Filter } from './bank';
 import type { Paper, Kind, PaperMeta } from './store';
+import { qfp } from './seen';
 
 /** mix = share of Easy / Moderate / Hard questions (any scale, e.g. [30, 50, 20]). extra = own or AI questions used first. */
 export interface SpecSection { name: string; count: number; from: Filter[]; time?: number; pos: number; neg: number; extra?: Q[] }
-export interface BuildSpec { title: string; kind: Kind; examId?: string; key: string; level: Level; seed: number; sections: SpecSection[]; minutes: number; sectional: boolean; practice: boolean; seen?: string[]; graded?: boolean; engine?: boolean; topicKey?: string; mix?: [number, number, number]; optCount?: 4 | 5; meta?: PaperMeta }
+export interface BuildSpec { title: string; kind: Kind; examId?: string; key: string; level: Level; seed: number; sections: SpecSection[]; minutes: number; sectional: boolean; practice: boolean; seen?: string[]; graded?: boolean; engine?: boolean; topicKey?: string; mix?: [number, number, number]; optCount?: 4 | 5; meta?: PaperMeta; /** strict cross-mock no-repeat (new papers); absent on older challenge links, which rebuild with the original algorithm */ fresh?: boolean }
 
 const LV: Level[] = ['Easy', 'Moderate', 'Hard'];
 /** Split n into Easy/Moderate/Hard counts by the given weights (largest remainder). */
@@ -26,7 +27,7 @@ export function padTo5(q: Q): Q {
   return { ...q, opts: [...q.opts, cands[0]] };
 }
 
-export function buildPaper(spec: BuildSpec): Paper {
+function legacyBuild(spec: BuildSpec): Paper {
   const seen = new Set(spec.seen ?? []); const used = new Set<string>(); const qs: Q[] = []; const sections: Paper['sections'] = [];
   if (spec.engine) {
     const all = rrbPaper(spec.seed, spec.level);
@@ -53,3 +54,74 @@ export function buildPaper(spec: BuildSpec): Paper {
   const { seen: _drop, ...rest } = spec; void _drop;
   return { id: (hashStr(spec.key + spec.seed + Date.now()) >>> 0).toString(36), title: spec.title, kind: spec.kind, examId: spec.examId, key: spec.key, level: spec.level, sections: sections.filter((s) => s.end > s.start), questions, minutes: spec.minutes, sectional: spec.sectional, practice: spec.practice, createdAt: new Date().toISOString(), topicKey: spec.topicKey, meta: { ...(spec.meta || {}), optCount: spec.optCount ?? spec.meta?.optCount, spec: { ...rest, meta: rest.meta ? { ...rest.meta, spec: undefined, seenUsed: undefined, challenge: undefined } : undefined }, seenUsed } };
 }
+
+/** Strict no-repeat build: excludes every question in spec.seen (ids + content fingerprints, oldest first) and reports freshness. */
+function freshBuild(spec: BuildSpec): Paper {
+  const keys = spec.seen ?? []; const seen = new Set(keys); const order = new Map<string, number>(); keys.forEach((k, i) => { if (!order.has(k)) order.set(k, i); });
+  const used = new Set<string>(); const qs: Q[] = []; const sections: Paper['sections'] = []; let cycled = 0;
+  const wasSeen = (q: Q) => seen.has(q.id) || seen.has(qfp(q));
+  if (spec.engine) {
+    const subj = ['bankr', 'bankq'];
+    // group engine questions into passage/DI sets so a set is never split
+    const unitsOf = (all: Q[], subject: string) => { const m = new Map<string, Q[]>(); all.forEach((q, i) => { if (q.subject !== subject) return; const g = q.group ? 'g:' + q.group : 's:' + i; m.set(g, [...(m.get(g) || []), q]); }); return Array.from(m.values()); };
+    // Engine papers are expensive to build, so build ONE paper and keep its unseen questions/sets;
+    // slots left by previously seen questions are refilled from at most 2 more engine papers, then (LRU) from the oldest-seen ones.
+    const papers: Q[][] = [rrbPaper(spec.seed >>> 0, spec.level)];
+    const age = (u: Q[]) => Math.min(...u.map((q) => Math.min(order.get(q.id) ?? Infinity, order.get(qfp(q)) ?? Infinity)));
+    const dup = (q: Q) => used.has(q.id) || used.has(qfp(q));
+    const parts = spec.sections.map((s, i) => {
+      const out: Q[] = []; const later: Q[][] = [];
+      for (const u of unitsOf(papers[0], subj[i] ?? '')) {
+        if (out.length >= s.count) break;
+        if (u.some(wasSeen) || u.some(dup)) { later.push(u); continue; }
+        if (out.length + u.length <= s.count) { out.push(...u); u.forEach((q) => { used.add(q.id); used.add(qfp(q)); }); }
+      }
+      for (let t = 1; t < 3 && out.length < s.count; t++) {
+        if (!papers[t]) papers[t] = rrbPaper((spec.seed + t * 7919) >>> 0, spec.level);
+        for (const u of unitsOf(papers[t], subj[i] ?? '')) {
+          if (out.length >= s.count) break;
+          if (u.some(wasSeen) || u.some(dup)) { if (u.some(wasSeen) && !u.some(dup)) later.push(u); continue; }
+          if (out.length + u.length <= s.count) { out.push(...u); u.forEach((q) => { used.add(q.id); used.add(qfp(q)); }); }
+        }
+      }
+      let rep = 0;
+      later.sort((a, b) => age(a) - age(b));
+      for (const u of later) { if (out.length >= s.count) break; if (u.some(dup)) continue; if (u.length > 1 && out.length + u.length > s.count) continue; for (const q of u) { if (out.length >= s.count) break; out.push(q); used.add(q.id); used.add(qfp(q)); rep++; } }
+      // last resort: fill any hole with remaining units even if it means a seen question
+      for (const src of papers) { if (out.length >= s.count) break; for (const q of src) { if (out.length >= s.count) break; if (q.subject !== (subj[i] ?? '') || dup(q)) continue; out.push(q); used.add(q.id); used.add(qfp(q)); if (wasSeen(q)) rep++; } }
+      return { out, rep };
+    });
+    cycled += parts.reduce((a, p) => a + p.rep, 0);
+    spec.sections.forEach((s, i) => { const part = parts[i]?.out ?? []; sections.push({ name: s.name, start: qs.length, end: qs.length + part.length, time: s.time, pos: s.pos, neg: s.neg }); qs.push(...part); });
+  } else {
+    spec.sections.forEach((s, i) => {
+      const seed = spec.seed + i * 104729; const r = mulberry32(seed ^ 0x5bd1e995);
+      const own = (s.extra ?? []).filter((q) => q && q.opts?.length >= 2 && q.ans >= 0 && q.ans < q.opts.length).slice(0, s.count);
+      own.forEach((q) => { used.add(q.id); used.add(qfp(q)); });
+      const need = s.count - own.length; let drawn: Q[] = [];
+      const o = { seen, used, strict: true, order, cyc: { n: 0 } };
+      if (need > 0 && s.from.length) {
+        const mix = spec.mix ?? (spec.level === 'Exam-level' && !spec.graded ? EXAM_MIX : undefined);
+        // difficulty slices take UNSEEN questions only; gaps are filled with unseen questions of any difficulty,
+        // and only if the section's unseen pool is truly exhausted are the oldest-seen questions cycled back (LRU).
+        if (mix) { const parts = splitMix(need, mix); parts.forEach((k, li) => { if (k > 0) drawn.push(...drawQuestions(s.from, k, { ...o, noCycle: true, level: LV[li], seed: seed + li * 7919 })); }); if (drawn.length < need) drawn.push(...drawQuestions(s.from, need - drawn.length, { ...o, noCycle: true, level: spec.level, seed: seed + 31 }));
+          for (let t = 0; drawn.length < need && t < 3; t++) { const before = drawn.length; drawn.push(...drawQuestions(s.from, need - drawn.length, { ...o, noCycle: true, level: spec.level, seed: seed + 977 + t * 7901 })); if (drawn.length === before) break; }
+          if (drawn.length < need) drawn.push(...drawQuestions(s.from, need - drawn.length, { ...o, level: spec.level, seed: seed + 31 }));
+          drawn = shuffle(r, drawn); }
+        else drawn = drawQuestions(s.from, need, { ...o, level: spec.level, seed, graded: spec.graded });
+      }
+      cycled += o.cyc.n;
+      const part = [...own, ...drawn].slice(0, s.count);
+      sections.push({ name: s.name, start: qs.length, end: qs.length + part.length, time: s.time, pos: s.pos, neg: s.neg }); qs.push(...part);
+    });
+  }
+  const questions = spec.optCount === 5 ? qs.map(padTo5) : qs;
+  // count repeats against history by content (honest freshness report)
+  const repeated = qs.filter(wasSeen).length;
+  const { seen: seenList, ...rest } = spec;
+  const pool = curatedIds(spec.sections.flatMap((x) => x.from));
+  return { id: (hashStr(spec.key + spec.seed + Date.now()) >>> 0).toString(36), title: spec.title, kind: spec.kind, examId: spec.examId, key: spec.key, level: spec.level, sections: sections.filter((s) => s.end > s.start), questions, minutes: spec.minutes, sectional: spec.sectional, practice: spec.practice, createdAt: new Date().toISOString(), topicKey: spec.topicKey,
+    meta: { ...(spec.meta || {}), optCount: spec.optCount ?? spec.meta?.optCount, spec: { ...rest, meta: rest.meta ? { ...rest.meta, spec: undefined, seenUsed: undefined, challenge: undefined, freshness: undefined } : undefined }, seenUsed: (seenList ?? []).filter((id) => pool.has(id)), seenAll: seenList ?? [], freshness: { total: questions.length, repeated, fresh: questions.length - repeated, cycled, history: keys.length > 0 } } };
+}
+
+export function buildPaper(spec: BuildSpec): Paper { return spec.fresh ? freshBuild(spec) : legacyBuild(spec); }
