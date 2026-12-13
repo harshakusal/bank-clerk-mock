@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, Calculator as CalcIcon, Lock, User as UserIc
 import type { Paper, User } from '../store';
 import { hashStr } from '../core';
 import Md from './Md';
+import { uiThemeOf, THEMES } from '../uiTheme';
+import { examById } from '../exams';
 
 export const rollNo = (u: User) => '2026' + String(hashStr(u.id + u.email) % 100000000).padStart(8, '0');
 const fmtMin = (sec: number) => `${Math.round(sec / 60)} min`;
@@ -10,11 +12,12 @@ const fmtMin = (sec: number) => `${Math.round(sec / 60)} min`;
 /** Real-CBT style two-page instruction screen shown before a timed test starts. */
 export default function Instructions({ paper, user, onStart, onCancel, askName }: { paper: Paper; user: User; onStart: (name?: string) => void; onCancel: () => void; askName?: boolean }) {
   const [page, setPage] = useState(0); const [agree, setAgree] = useState(false); const [name, setName] = useState(askName ? '' : user.name);
+  const ex0 = paper.examId ? examById(paper.examId) : undefined; const th = THEMES[ex0 ? uiThemeOf(ex0) : 'tcs-ion'];
   const m = paper.meta || {}; const n = paper.questions.length; const opts = m.optCount ?? Math.max(...paper.questions.map((q) => q.opts.length));
   const maxMarks = Math.round(paper.sections.reduce((a, s) => a + (s.end - s.start) * s.pos, 0) * 100) / 100;
   return (
-    <div className="inst">
-      <header className="inst-top"><b style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.examName || paper.title}</b><span className="es-tag" title="Layout modelled on computer-based tests. Not affiliated with IBPS, SBI, SSC, TCS or any exam body.">Exam-style interface</span></header>
+    <div className={'inst theme-' + th.id}>
+      <header className="inst-top"><b style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.examName || paper.title}</b><span className="es-tag" title="Layout modelled on computer-based tests. Not affiliated with IBPS, SBI, SSC, TCS or any exam body.">{th.badge} · exam-style</span></header>
       <div className="inst-body">
         <div className="inst-main">
           {page === 0 ? <>

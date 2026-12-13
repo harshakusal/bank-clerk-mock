@@ -5,6 +5,7 @@ import { stats } from '../bank';
 import { EXAMS, CATEGORIES } from '../exams';
 import { Icon } from '../ui/kit';
 import { CREATOR, CreatorAvatar } from './Creator';
+import { HeroSwitcher, HallSection, CatalogExplorer, AiBento } from './LandingShowcase';
 import '../landing.css';
 
 const go = (hash: string) => { if (!localStorage.getItem('lp.session')) localStorage.setItem('lp.guest', '1'); location.hash = hash; location.reload(); };
@@ -80,14 +81,14 @@ const COMPARE: [string, ReactNode, string][] = [
   ['Challenge a friend, no sign-up', <Check key="3" size={18} />, 'Rare'],
   ['AI quiz, doubt solver & English tutor', 'Free', 'Often a paid add-on'],
   ['Start without an account', <Check key="4" size={18} />, 'Sign-up required'],
-  ['Where your data lives', 'On your device', 'On their servers'],
+  ['Real exam interface (iON / NTA / OMR / GATE)', <Check key="5" size={18} />, 'One generic screen'],
 ];
 
 const FAQ: [string, string][] = [
   ['Is it really free?', 'Yes. Every mock, report and AI tool is free. There is no paid plan.'],
   ['Are these official question papers?', 'No. Questions are our own, built in the official pattern. Previous-year papers are linked from official websites.'],
-  ['Do I need an account?', 'No. Try as a guest. An account just keeps your progress under your name on this device.'],
-  ['Where is my data stored?', 'In your browser, on your device. Nothing is uploaded unless you use an AI feature.'],
+  ['Do I need an account?', 'You can browse the catalog and preview PrepNova as a guest. A free account unlocks full mocks, AI tools, analytics, live peer rank and cloud sync across devices.'],
+  ['Where is my data stored?', 'Your attempts are saved on your device and, once you sign in, synced to your free PrepNova account so you can continue anywhere.'],
   ['Does it work on mobile?', 'Yes. It is built mobile-first and can be installed like an app.'],
   ['Which exams are covered?', `${EXAMS.length} exam papers: banking, SSC, railways, UPSC & defence, state PSC, teaching, police, JEE, NEET, all GATE papers, ESE, JE/AE and PSU branch papers, polytechnic & ECET, ICET/LAWCET/EdCET/PGECET, UGC NET, CAT, CLAT, CUET, pharmacy, nursing, agriculture, placements and school boards. Some are marked “Approx.” where the official pattern varies or our bank is still small. Not listed? Build it with AI.`],
   ['How does the AI work?', 'It uses a free AI service by default. You can add your own OpenAI or Gemini key in Settings.'],
@@ -105,34 +106,26 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
   const start = loggedIn ? <a className="lp-btn lp-btn-white" href="#/home">Go to dashboard <ArrowRight size={18} /></a> : <a className="lp-btn lp-btn-white" href="#/register">Start free <ArrowRight size={18} /></a>;
   return (
     <div className="lp">
-      <header className={'lp-nav' + (solid ? ' solid' : '')}><div className="lp-nav-in">
+      <header aria-label="Site header" className={'lp-nav' + (solid ? ' solid' : '')}><div className="lp-nav-in">
         <a className="lp-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
-        <nav className="lp-links">{[['exams', 'Exams'], ['features', 'Features'], ['why', 'Why free'], ['about', 'About'], ['faq', 'FAQ']].map(([id, l]) => <button key={id} onClick={() => scrollToId(id)}>{l}</button>)}</nav>
+        <nav className="lp-links">{[['interfaces', 'Real interfaces'], ['exams', 'Exams'], ['ai', 'AI engine'], ['features', 'Features'], ['why', 'Why free'], ['about', 'About'], ['faq', 'FAQ']].map(([id, l]) => <button key={id} onClick={() => scrollToId(id)}>{l}</button>)}</nav>
         <div className="flex1" />
         {loggedIn ? <a className="lp-btn lp-btn-sm lp-btn-grad" href="#/home">Dashboard</a> : <><a className="lp-login" href="#/login">Log in</a><a className="lp-btn lp-btn-sm lp-btn-grad" href="#/register">Sign up free</a></>}
       </div></header>
 
-      <section className="lp-hero">
+      <main>
+      <section className="lp-hero" aria-labelledby="hero-h">
         <div className="lp-blob b1" /><div className="lp-blob b2" /><div className="lp-grid-bg" />
         <div className="lp-hero-in">
           <div className="lp-hero-copy">
-            <span className="lp-pill"><Gift size={14} />100% free · no paywall</span>
-            <h1>Crack your exam with <span className="lp-hl">real-pattern</span> mock tests</h1>
-            <p className="lp-sub">Mocks, reports and AI help for {EXAMS.length} exam papers.</p>
-            <form className="lp-search" onSubmit={(e) => { e.preventDefault(); open('#/exams?q=' + encodeURIComponent(q)); }}>
-              <Search size={20} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search SSC CGL, IBPS PO, NEET…" aria-label="Search exams" /><button className="lp-btn lp-btn-grad">Search</button>
-            </form>
-            <div className="lp-chips">{['Banking', 'SSC', 'Railways', 'UPSC & Defence', 'Engineering Entrance', 'Medical Entrance'].map((c) => <button key={c} onClick={() => open('#/exams?cat=' + encodeURIComponent(c))}>{c}</button>)}</div>
-            <div className="lp-ctas">{start}{!loggedIn && <button className="lp-btn lp-btn-glass" onClick={onGuest}><Play size={16} />Try as guest</button>}</div>
-            <div className="lp-trust"><span><ShieldCheck size={15} />No card needed</span><span><Lock size={15} />Data stays on your device</span><span><Smartphone size={15} />Works on mobile</span></div>
+            <span className="lp-pill"><Gift size={14} />100% free · TCS iON · NTA · OMR · GATE interfaces</span>
+            <h1 id="hero-h">Practise on the <span className="lp-hl">exact screen</span> you'll write your exam on</h1>
+            <p className="lp-sub">India's real-interface mock test platform — {EXAMS.length}+ exams from Banking and SSC to Police, UPSC, JEE, NEET and GATE, with AI that fixes your weak spots.</p>
+            <div className="lp-ctas"><a className="lp-btn lp-btn-white" href={loggedIn ? '#/exams' : '#/register'} onClick={(e) => { if (loggedIn) return; e.preventDefault(); location.hash = '#/register'; }}>Start a Real Exam Mock <ArrowRight size={18} /></a>{!loggedIn ? <button className="lp-btn lp-btn-glass" onClick={onGuest}><Play size={16} />Explore as guest</button> : <a className="lp-btn lp-btn-glass" href="#/home">Go to dashboard</a>}</div>
+            <div className="lp-chips" aria-label="Popular categories">{['Police Constable', 'Banking', 'SSC', 'Railways', 'UPSC & Defence', 'GATE', 'NEET'].map((c) => <button key={c} onClick={() => open('#/exams?q=' + encodeURIComponent(c))}>{c}</button>)}</div>
+            <div className="lp-trust"><span><ShieldCheck size={15} />No card needed</span><span><Lock size={15} />Free account, synced anywhere</span><span><Smartphone size={15} />Works on mobile</span></div>
           </div>
-          <div className="lp-hero-art" aria-label="App screenshots">
-            <div className="lp-laptop"><Browser src={IMG('d-dashboard')} alt="PrepNova dashboard" eager /></div>
-            <Phone src={IMG('m-cbt')} alt="Mock test on a phone" eager className="lp-hero-phone" />
-            <div className="lp-float f1"><span className="lp-fi" style={{ background: '#10b981' }}><Check size={14} /></span><div><b>16 correct</b><small>Sample report</small></div></div>
-            <div className="lp-float f2"><span className="lp-fi" style={{ background: '#6366f1' }}><Timer size={14} /></span><div><b>Sectional timer</b><small>Real exam rules</small></div></div>
-            <div className="lp-float f3"><span className="lp-fi" style={{ background: '#ec4899' }}><Zap size={14} /></span><div><b>Fresh paper</b><small>Every attempt</small></div></div>
-          </div>
+          <HeroSwitcher open={open} onSearch={(qq) => open('#/exams?q=' + encodeURIComponent(qq))} />
         </div>
       </section>
 
@@ -141,11 +134,9 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         <div className="lp-marquee-track"><div className="lp-marquee-row">{strip.concat(strip).map((e, i) => { const c = CATEGORIES.find((x) => x.id === e.cat)!; return <button key={i} className="lp-mchip" tabIndex={i < strip.length ? 0 : -1} aria-hidden={i >= strip.length} onClick={() => open('#/exam/' + e.id)}><span style={{ background: c.color }}><Icon name={c.icon} size={13} color="#fff" /></span>{e.short}</button>; })}</div></div>
       </section>
 
-      <section className="lp-sec" id="exams">
-        <div className="lp-head rv"><span className="lp-eyebrow">Exam categories</span><h2>Pick your goal</h2></div>
-        <div className="lp-cats">{cats.map((c, i) => <button key={c.id} className="lp-cat rv" style={{ transitionDelay: `${(i % 4) * 60}ms` }} onClick={() => open('#/exams?cat=' + encodeURIComponent(c.id))}><CatArt icon={c.icon} color={c.color} i={i} /><div className="lp-cat-txt"><b>{c.id}</b><span>{EXAMS.filter((e) => e.cat === c.id).length} exams <ArrowRight size={13} /></span></div></button>)}</div>
-        <div className="lp-center rv"><button className="lp-btn lp-btn-outline" onClick={() => open('#/exams')}>All {CATEGORIES.length} categories <ArrowRight size={16} /></button></div>
-      </section>
+      <HallSection open={open} />
+      <CatalogExplorer open={open} />
+      <AiBento open={open} />
 
       <section className="lp-band rv">
         <div className="lp-band-in">{[[EXAMS.length, '+', 'Exams'], [st.topics, '', 'Topics'], [st.subs, '', 'Subtopics'], [st.generators, '', 'Question generators'], [st.curated, '', 'Hand-checked questions']].map(([v, s, l]) => <div key={l as string}><div className="lp-num"><Count to={v as number} suffix={s as string} /></div><div className="lp-numl">{l}</div></div>)}</div>
@@ -219,6 +210,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
 
       <section className="lp-final rv"><div className="lp-final-in"><Star size={22} /><h2>Your next mock is one tap away</h2><div className="lp-ctas center">{start}{!loggedIn && <button className="lp-btn lp-btn-glass" onClick={onGuest}>Try as guest</button>}</div></div></section>
 
+      </main>
       <footer className="lp-foot"><div className="lp-foot-in">
         <div className="lp-foot-brand"><a className="lp-brand light" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><p>Free mock tests, reports and AI help for Indian exams.</p><p className="lp-fine left"><ShieldCheck size={13} /> Independent practice platform. Not affiliated with any exam body.</p></div>
         <div><h4>Exams</h4>{['Banking', 'SSC', 'Railways', 'UPSC & Defence', 'Engineering Entrance', 'Medical Entrance'].map((c) => <button key={c} onClick={() => open('#/exams?cat=' + encodeURIComponent(c))}>{c}</button>)}</div>

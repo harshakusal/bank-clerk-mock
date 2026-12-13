@@ -22,7 +22,7 @@ with sync_playwright() as p:
     ok(pg.locator('.seg button.on:has-text("Exam-level")').count() == 1, 'Exam-level is the default difficulty')
     ok(nover(pg, 390), 'exam page (4 difficulty buttons) no overflow at 390')
     pg.click('button:has-text("Full mock")'); pg.wait_for_selector('.inst', timeout=90000)
-    ok(pg.locator('.inst .es-tag:has-text("Exam-style interface")').count() == 1, 'instructions labelled Exam-style interface')
+    ok(pg.locator('.inst .es-tag:has-text("exam-style")').count() == 1, 'instructions labelled Exam-style interface')
     pg.screenshot(path=OUT + '01-instructions.png')
     pg.click('.inst-foot button:has-text("Next")'); pg.wait_for_timeout(300)
     ok(nover(pg, 390), 'instructions no overflow')

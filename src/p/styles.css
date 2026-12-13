@@ -813,3 +813,69 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
   .sol-actions { width: 100%; } .sol-actions .btn { flex: 1 1 auto; }
 }
 .gate-modal .tabs, .gate-page .tabs { display: none; }
+
+/* ================= Exam-specific interface themes (Dec 2026) ================= */
+.cbt-brand { display: flex; flex-direction: column; justify-content: center; line-height: 1.05; padding: 4px 10px; border-radius: 6px; min-width: 58px; flex: none; }
+.cbt-brand b { font-size: 17px; letter-spacing: .02em; font-family: var(--display); } .cbt-brand span { font-size: 8.5px; text-transform: uppercase; letter-spacing: .04em; opacity: .85; }
+.ui-badge { font-weight: 800; letter-spacing: .01em; }
+.ui-badge.ui-tcs-ion { background: #e3eef8; color: #1f6fb2; } .ui-badge.ui-nta-cbt { background: #fff1e0; color: #b45309; border: 1px solid #ffd7a8; }
+.ui-badge.ui-upsc-omr { background: #f3ead5; color: #7a4a12; } .ui-badge.ui-gate-cbt { background: #e2e8f0; color: #1e3a8a; }
+/* TCS iON */
+.cbt.theme-tcs-ion.real .cbt-brand { background: #1f6fb2; color: #fff; }
+.cbt.theme-tcs-ion.real .cbt-top { border-bottom: 3px solid #1f6fb2; background: linear-gradient(#fbfcfe, #eef2f7); }
+.sec-info-wrap { position: relative; margin-left: auto; flex: none; } .sec-info { border: 1px solid #b9c9da; background: #fff; border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; color: #1f6fb2; cursor: pointer; }
+.sec-pop { position: absolute; right: 0; top: 36px; z-index: 40; width: 250px; background: #fff; border: 1px solid #b9c9da; border-radius: 8px; padding: 12px; box-shadow: 0 12px 30px rgba(16,24,64,.2); display: grid; gap: 6px; font-size: 13px; color: #1d2330; }
+.act-submit { background: #1f6fb2 !important; color: #fff !important; border-color: #1f6fb2 !important; }
+/* NTA */
+.cbt.theme-nta-cbt.real { --primary: #0b2a5b; }
+.cbt.theme-nta-cbt.real .cbt-top { background: #0b2a5b; color: #fff; border-bottom: 4px solid #ff9933; box-shadow: 0 4px 0 #138808; margin-bottom: 4px; }
+.cbt.theme-nta-cbt.real .cbt-top .title, .cbt.theme-nta-cbt.real .cbt-top .sub, .cbt.theme-nta-cbt.real .cbt-top .title * { color: #fff; }
+.cbt.theme-nta-cbt.real .cbt-brand { background: #fff; color: #0b2a5b; border-bottom: 3px solid #ff9933; } .cbt.theme-nta-cbt.real .cbt-brand b { font-size: 20px; }
+.cbt.theme-nta-cbt.real .es-tag { background: #ff9933; color: #1d2330; border-color: #ffb866; }
+.cbt.theme-nta-cbt.real .top-btn { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
+.cbt.theme-nta-cbt.real .cbt-top .timer, .cbt.theme-nta-cbt.real .viewin { display: none; } .cbt.theme-nta-cbt.real .pal-btn { background: #ff9933 !important; color: #1d2330 !important; }
+.nta-strip { display: grid; grid-template-columns: 1.3fr 1.3fr 1.2fr auto; gap: 1px; background: #c8d3e3; border-bottom: 1px solid #c8d3e3; }
+.nta-strip span { background: #f4f7fb; padding: 7px 14px; display: flex; flex-direction: column; min-width: 0; } .nta-strip i { font-style: normal; font-size: 10.5px; text-transform: uppercase; color: #5b6b86; letter-spacing: .04em; }
+.nta-strip b { font-size: 14px; color: #0b2a5b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nta-strip .nta-time b { background: #0b2a5b; color: #fff; border-radius: 999px; padding: 2px 14px; font-family: var(--mono, monospace); text-align: center; } .nta-strip .nta-time b.low { background: #c0392b; }
+.cbt.theme-nta-cbt.real .cbt-secs { background: #fff; border-bottom: 2px solid #e5e9f0; } .cbt.theme-nta-cbt.real .cbt-secs button { border-radius: 0; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #0b2a5b; font-weight: 700; }
+.cbt.theme-nta-cbt.real .cbt-secs button.on { background: #fff4e5; color: #0b2a5b; border-bottom-color: #ff9933; }
+.cbt.theme-nta-cbt.real .cbt-actions { background: #eef2f8; flex-wrap: wrap; } .cbt.theme-nta-cbt.real .act-save { background: #2e9b57 !important; border-color: #2e9b57 !important; color: #fff; }
+.cbt.theme-nta-cbt.real .act-clear { background: #fff; color: #1d2330; border: 1px solid #aeb6c1; } .cbt.theme-nta-cbt.real .act-smark { background: #f08a24; border-color: #f08a24; color: #fff; }
+.cbt.theme-nta-cbt.real .act-mark { background: #2f6fd0; border-color: #2f6fd0; color: #fff; } .cbt.theme-nta-cbt.real .act-submit { background: #0b2a5b !important; border-color: #0b2a5b !important; }
+.cbt.theme-nta-cbt.real .cbt-actions .btn { border-radius: 3px; text-transform: uppercase; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+.cbt.theme-nta-cbt.real .cbt-side { background: #eef2f8; border-left: 3px solid #ff9933; } .cbt.theme-nta-cbt.real .pal-head { background: #0b2a5b; }
+.cbt.theme-nta-cbt.real .pq { border-radius: 3px; } .cbt.theme-nta-cbt.real .pq.nv { background: #e3e6ea; border-color: #c9ced6; }
+.cbt.theme-nta-cbt.real .pq.na { background: #e74c3c; border-color: #e74c3c; border-radius: 3px 3px 14px 14px; } .cbt.theme-nta-cbt.real .pq.an { background: #27ae60; border-color: #27ae60; border-radius: 14px 14px 3px 3px; }
+.cbt.theme-nta-cbt.real .pq.mk, .cbt.theme-nta-cbt.real .pq.am { background: #7e57c2; border-color: #7e57c2; }
+/* OMR paper mode */
+.cbt.theme-upsc-omr.real { --bg: #f7f1e1; --surface: #fbf7ec; --surface-2: #f3ebd6; --surface-3: #ebe0c2; --border: #d9cba5; --border-2: #c9b98f; --text: #2a2113; --text-2: #4a3d26; --primary: #7a2e12; background: #f7f1e1; }
+.cbt.theme-upsc-omr.real .cbt-top { background: #fbf7ec; color: #2a2113; border-bottom: 3px double #7a2e12; font-family: Georgia, 'Times New Roman', serif; }
+.cbt.theme-upsc-omr.real .cbt-top .title { font-family: Georgia, 'Times New Roman', serif; color: #3d1a0a; font-size: 16px; text-transform: uppercase; letter-spacing: .03em; } .cbt.theme-upsc-omr.real .cbt-top .viewin, .cbt.theme-upsc-omr.real .cbt-top .btn.hide-sm { display: none; }
+.cbt.theme-upsc-omr.real .cbt-brand { background: #fff; border: 2px solid #7a2e12; color: #7a2e12; align-items: center; } .cbt.theme-upsc-omr.real .cbt-brand b { font-family: Georgia, serif; font-size: 26px; } .cbt.theme-upsc-omr.real .cbt-brand span { font-size: 7px; }
+.cbt.theme-upsc-omr.real .es-tag { background: #f3ead5; color: #7a2e12; border-color: #d9cba5; } .cbt.theme-upsc-omr.real .timer { background: #fff; border-color: #7a2e12; color: #3d1a0a; } .cbt.theme-upsc-omr.real .pal-btn { background: #7a2e12 !important; }
+.omr-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding: 7px 18px; background: #f3ead5; border-bottom: 1px solid #d9cba5; font-size: 12.5px; color: #4a3d26; font-family: Georgia, serif; } .omr-neg { display: inline-flex; gap: 6px; align-items: center; } .omr-neg svg { fill: #1b1b1b; }
+.omr-jump { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; } .omr-jump input { width: 56px; padding: 3px 6px; border: 1px solid #b9a77a; border-radius: 3px; background: #fff; font: inherit; text-align: center; }
+.cbt.theme-upsc-omr.real .cbt-q { background: #fffdf6; font-family: Georgia, 'Times New Roman', serif; font-size: 17px; margin: 14px 0 0 14px; border: 1px solid #d9cba5; border-radius: 3px; box-shadow: 0 1px 0 #fff inset, 0 8px 24px -14px rgba(60,40,10,.35); background-image: repeating-linear-gradient(transparent 0 31px, rgba(122,46,18,.04) 31px 32px); }
+.cbt.theme-upsc-omr.real .qno { font-family: Georgia, serif; color: #3d1a0a; } .cbt.theme-upsc-omr.real .cbt-q .qhead { border-bottom: 1px solid #c9b98f; }
+.cbt.theme-upsc-omr.real .opt { border: 0; border-radius: 3px; background: transparent; padding: 8px 10px; font-family: Georgia, serif; font-size: 16.5px; } .cbt.theme-upsc-omr.real .opt:hover { background: #f7efd9; }
+.omr-lbl { font-weight: 700; min-width: 26px; color: #3d1a0a; } .cbt.theme-upsc-omr.real .opt.omr-opt.filled { background: #efe3c0; box-shadow: inset 3px 0 0 #7a2e12; }
+.cbt.theme-upsc-omr.real .cbt-actions { background: #f3ead5; border-top: 1px solid #d9cba5; margin-left: 14px; } .cbt.theme-upsc-omr.real .act-mark.on { background: #7a2e12; color: #fff; } .cbt.theme-upsc-omr.real .act-save { background: #7a2e12 !important; border-color: #7a2e12 !important; color: #fff; }
+.cbt.theme-upsc-omr.real .cbt-side { background: #f3ead5; border-left: 3px double #7a2e12; overflow: hidden; } .cbt.theme-upsc-omr.real .cbt-side .who { background: #fbf7ec; } .cbt.theme-upsc-omr.real .submit-btn { background: #7a2e12; border-color: #7a2e12; }
+.omr-sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; } .omr-title { padding: 8px 14px; background: #7a2e12; color: #fff; font-weight: 800; letter-spacing: .08em; font-size: 12px; display: flex; justify-content: space-between; align-items: center; } .omr-title span { font-weight: 600; letter-spacing: 0; opacity: .9; font-size: 11px; }
+.omr-grid { overflow-y: auto; padding: 8px 10px 16px; flex: 1; background: repeating-linear-gradient(#fbf7ec 0 34px, #f6eed8 34px 68px); }
+.omr-row { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 4px; } .omr-row.cur { background: rgba(122,46,18,.12); outline: 2px solid #7a2e12; } .omr-row.dbt .omr-no::after { content: '★'; color: #c2410c; margin-left: 2px; font-size: 10px; } .omr-row.lock { opacity: .4; }
+.omr-no { width: 34px; border: 0; background: transparent; font-weight: 800; font-size: 12.5px; color: #3d1a0a; text-align: right; cursor: pointer; font-family: Georgia, serif; }
+.bub { width: 27px; height: 27px; border-radius: 50%; border: 1.6px solid #7a2e12; background: #fffdf6; color: #7a2e12; font-size: 11px; font-weight: 700; display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .12s, transform .12s; flex: none; } .bub:hover { transform: scale(1.12); background: #f3ead5; }
+.bub.fill { background: #15110c; border-color: #15110c; color: transparent; box-shadow: inset 0 0 0 2px #3a332a; }
+/* GATE / IIM CBT */
+.cbt.theme-gate-cbt.real { --primary: #1d4ed8; } .cbt.theme-gate-cbt.real .cbt-top { background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #fff; border-bottom: 3px solid #38bdf8; }
+.cbt.theme-gate-cbt.real .cbt-top .title, .cbt.theme-gate-cbt.real .cbt-top .sub { color: #fff; } .cbt.theme-gate-cbt.real .cbt-brand { background: #38bdf8; color: #0f172a; } .cbt.theme-gate-cbt.real .es-tag { background: #1e40af; color: #bae6fd; border-color: #3b82f6; }
+.cbt.theme-gate-cbt.real .top-btn { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); } .cbt.theme-gate-cbt.real .calc-btn { background: #38bdf8; color: #0f172a; font-weight: 800; border-color: #38bdf8; }
+.cbt.theme-gate-cbt.real .cbt-secs { background: #e2e8f0; border-bottom: 1px solid #cbd5e1; } .cbt.theme-gate-cbt.real .cbt-secs button.on { background: #1d4ed8; border-color: #1d4ed8; } .cbt.theme-gate-cbt.real .cbt-side { background: #e2e8f0; } .cbt.theme-gate-cbt.real .pal-head { background: #1e3a8a; } .cbt.theme-gate-cbt.real .submit-btn, .cbt.theme-gate-cbt.real .act-submit { background: #1d4ed8 !important; border-color: #1d4ed8 !important; }
+.scratch { font-family: var(--mono, monospace); min-height: 220px; }
+@media (max-width: 900px) { .nta-strip { grid-template-columns: 1fr 1fr; } .omr-jump { margin-left: 0; } .cbt.theme-upsc-omr.real .cbt-q, .cbt.theme-upsc-omr.real .cbt-actions { margin-left: 0; border-left: 0; } .cbt-brand { display: none; } .sec-info-wrap { margin-left: 4px; } }
+@media (max-width: 640px) { .nta-strip span { padding: 5px 10px; } .nta-strip i { font-size: 9.5px; } .nta-strip b { font-size: 12.5px; } .omr-strip { padding: 6px 12px; font-size: 11.5px; } .bub { width: 30px; height: 30px; } .cbt.theme-nta-cbt.real .cbt-actions .btn { font-size: 11.5px; padding: 8px 6px; } .cbt.theme-nta-cbt.real .cbt-actions .btn-primary { grid-column: auto; } .cbt.theme-upsc-omr.real .cbt-q { font-size: 16px; } }
+.inst.theme-nta-cbt .inst-top { background: #0b2a5b; color: #fff; border-bottom: 4px solid #ff9933; } .inst.theme-upsc-omr { --bg: #f7f1e1; } .inst.theme-upsc-omr .inst-top { background: #fbf7ec; color: #3d1a0a; border-bottom: 3px double #7a2e12; font-family: Georgia, serif; } .inst.theme-gate-cbt .inst-top { background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #fff; border-bottom: 3px solid #38bdf8; }
+.cbt.theme-upsc-omr.real .cbt-secs { background: #f3ead5; border-bottom: 1px solid #d9cba5; } .cbt.theme-upsc-omr.real .cbt-secs button { background: #fffdf6; border-color: #c9b98f; color: #4a3d26; border-radius: 3px; font-family: Georgia, serif; } .cbt.theme-upsc-omr.real .cbt-secs button.on { background: #7a2e12; border-color: #7a2e12; color: #fff; }
+.cbt.theme-nta-cbt.real .cbt-secs button.on .cnt { background: #0b2a5b; color: #fff; }

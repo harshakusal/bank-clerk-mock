@@ -5,6 +5,7 @@ import { subjectName } from '../bank';
 import { LEVELS, LEVEL_NOTE, hashStr, fmtMark, type Level } from '../core';
 import { Tile, Note, Spinner, accBadge } from '../ui/kit';
 import { useApp } from '../ctx';
+import { uiThemeOf, THEMES, themeBadge } from '../uiTheme';
 import { useLaunch, specFromExam } from '../launch';
 import { loadSummaries } from '../store';
 import { ChallengeButton } from '../ui/ChallengeUI';
@@ -32,9 +33,9 @@ export default function ExamPage({ id }: { id: string }) {
         <div className="row wrap" style={{ gap: 16, alignItems: 'flex-start' }}>
           <Tile icon={cat.icon} color={cat.color} size={56} />
           <div className="flex1" style={{ minWidth: 240 }}>
-            <div className="row wrap"><span className="badge">{e.cat}</span><span className="badge">{e.body}</span>{e.approx && <span className="badge b-info">Approximate pattern</span>}</div>
+            <div className="row wrap"><span className="badge">{e.cat}</span><span className="badge">{e.body}</span><span className={'badge ui-badge ui-' + uiThemeOf(e)}>{themeBadge(e)}</span>{e.approx && <span className="badge b-info">Approximate pattern</span>}</div>
             <h1 className="mt8" style={{ fontSize: 28 }}>{e.name}</h1>
-            <p className="muted mt8">{e.desc}</p>
+            <p className="muted mt8">{e.desc}</p><p className="tiny muted mt8">Interface: <b>{THEMES[uiThemeOf(e)].label}</b> — {THEMES[uiThemeOf(e)].blurb}</p>
             <div className="row wrap mt12"><span className="badge"><ListChecks size={12} />{totalQs(e)} questions</span><span className="badge"><Clock size={12} />{e.minutes} minutes{e.sectional ? ' · sectional timing' : ''}</span><span className="badge">{totalMarks(e)} marks</span><span className="badge">{e.opts === 5 ? '5' : '4'} options</span></div>
           </div>
           {best != null && <div className="card" style={{ padding: 14, textAlign: 'center' }}><div className="tiny muted bold">YOUR BEST</div><div className="kpi" style={{ justifyContent: 'center' }}><div className="v">{best}</div></div><div className="tiny muted">{past.length} attempt{past.length > 1 ? 's' : ''}</div></div>}

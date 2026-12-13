@@ -3,6 +3,7 @@ import { Search, Star, Clock, ListChecks, ChevronRight, Info, Sparkles } from 'l
 import { EXAMS, CATEGORIES, totalQs, totalMarks } from '../exams';
 import { Tile } from '../ui/kit';
 import { useApp } from '../ctx';
+import { uiThemeOf, themeBadge } from '../uiTheme';
 
 const BRANCHES: [string, string][] = [['ce', 'Civil'], ['me', 'Mechanical'], ['ee', 'Electrical'], ['ec', 'Electronics'], ['cs', 'Computer Sci'], ['in', 'Instrumentation'], ['ch', 'Chemical'], ['pi', 'Production'], ['ae', 'Aerospace'], ['mt', 'Metallurgy'], ['bt', 'Biotech'], ['xe', 'Engg Sciences'], ['da', 'Data Sci & AI']];
 const BRANCH_WORDS: Record<string, string> = Object.fromEntries(BRANCHES.map(([id, l]) => [id, l.toLowerCase() + (id === 'ee' ? ' eee' : id === 'ec' ? ' ece e&t' : id === 'me' ? ' mech' : id === 'cs' ? ' cse it' : '')]));
@@ -39,7 +40,7 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
           <div className="grid gauto mt12">
             {items.map((e) => (
               <div key={e.id} className="card hover exam-card" onClick={() => nav('exam/' + e.id)}>
-                <div className="row between"><span className="badge b-pri">{e.body}</span>{e.popular && <span className="badge b-warn"><Star size={11} />Popular</span>}</div>
+                <div className="row between"><span className="row" style={{ gap: 6 }}><span className="badge b-pri">{e.body}</span><span className={'badge ui-badge ui-' + uiThemeOf(e)} title="The real exam interface this mock uses">{themeBadge(e)}</span></span>{e.popular && <span className="badge b-warn"><Star size={11} />Popular</span>}</div>
                 <h4>{e.name}</h4>
                 <div className="small muted">{e.desc}</div>
                 <div className="meta"><span className="badge"><ListChecks size={12} />{totalQs(e)} Qs</span><span className="badge"><Clock size={12} />{e.minutes} min</span><span className="badge">{totalMarks(e)} marks</span>{e.sections[0].neg > 0 ? <span className="badge">−{fmtNeg(e.sections[0].neg)} neg</span> : <span className="badge b-ok">No negative</span>}{e.approx && <span className="badge b-info" title={e.note}><Info size={11} />Approx. mock</span>}</div>

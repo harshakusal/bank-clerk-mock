@@ -213,7 +213,7 @@ const J: Journey[] = [
     DV,
   ] },
   { id: 'police', title: 'Police Constable / SI', note: 'Physical standards and stages differ by state and post. Always follow your recruitment board’s notice.', stages: [
-    { name: 'Preliminary written test', kind: 'mock', what: 'Objective screening test.', exams: ['police-ts-ap-pre', 'police-si-ts', 'delhi-police-const'] },
+    { name: 'Preliminary written test', kind: 'mock', what: 'Objective screening test.', exams: ['police-ts-ap-pre', 'police-si-ts', 'delhi-police-const', 'up-police-constable', 'bihar-police-constable', 'rajasthan-police-constable', 'maharashtra-police-bharti', 'state-police-constable-generic', 'rpf-constable', 'rpf-si'] },
     { name: 'Physical tests (PMT / PET)', kind: 'physical', what: 'Measurements plus running/jumping events.', physical: 'generic' },
     { name: 'Final written exam', kind: 'mock', what: 'Main written test (where applicable).', generic: true },
     { ...DV, name: 'Document verification & medical' },
@@ -306,7 +306,7 @@ const MAP: Record<string, string> = {
   'upsc-cse-gs1': 'upsc-cse', 'upsc-csat': 'upsc-cse', 'upsc-capf-p1': 'upsc-capf', 'cds-english': 'cds', 'cds-gk': 'cds', 'cds-maths': 'cds', 'nda-maths': 'nda', 'nda-gat': 'nda', afcat: 'afcat',
   'agniveer-vayu-sci': 'agniveer-vayu', 'agniveer-army-gd': 'agniveer-army', 'appsc-g2-pre': 'psc-g2', 'tspsc-g1-pre': 'psc-g1', 'tspsc-g4-p1': 'psc-g4', 'state-psc-generic': 'psc-g1',
   'ctet-p1': 'teaching', 'ctet-p2-ms': 'teaching', 'ctet-p2-sst': 'teaching', 'ts-tet-p1': 'teaching', 'kvs-prt': 'teaching', 'dsssb-prt': 'teaching',
-  'police-ts-ap-pre': 'police', 'police-si-ts': 'police', 'delhi-police-const': 'police', 'jee-main': 'jee', 'jee-adv-style': 'jee', 'ts-eapcet-e': 'eapcet', 'ap-eapcet-e': 'eapcet', 'eapcet-am': 'eapcet',
+  'police-ts-ap-pre': 'police', 'police-si-ts': 'police', 'delhi-police-const': 'police', 'up-police-constable': 'police', 'bihar-police-constable': 'police', 'rajasthan-police-constable': 'police', 'maharashtra-police-bharti': 'police', 'state-police-constable-generic': 'police', 'rpf-constable': 'police', 'rpf-si': 'police', 'ib-acio-t1': 'govt-jobs', 'rrb-technician-gr3': 'rrb-alp', 'cmat': 'cat', 'state-tet-generic': 'teaching', 'appsc-g4-p1': 'psc-g4', 'mht-cet-pcm': 'jee', 'ugc-net-cs-p2': 'pg-professional', 'jee-main': 'jee', 'jee-adv-style': 'jee', 'ts-eapcet-e': 'eapcet', 'ap-eapcet-e': 'eapcet', 'eapcet-am': 'eapcet',
   bitsat: 'bitsat', 'neet-ug': 'neet', cat: 'cat', mat: 'mat', 'clat-ug': 'clat', 'placement-aptitude': 'placement', 'btech-cs-core': 'placement', 'btech-eng-maths': 'gate', 'btech-core-eee': 'gate', 'btech-core-mech-civil': 'gate',
   'ssc-je-ce': 'ssc-je', 'ssc-je-me': 'ssc-je', 'ssc-je-ee': 'ssc-je', 'rrb-je-cbt2-ce': 'rrb-je', 'rrb-je-cbt2-me': 'rrb-je', 'rrb-je-cbt2-ee': 'rrb-je', 'rrb-je-cbt2-ec': 'rrb-je', 'appsc-g1-pre': 'psc-g1', 'state-psc-g1-generic': 'psc-g1', 'tspsc-g2-p1': 'psc-g2', 'state-psc-g2-generic': 'psc-g2', 'tspsc-g3-p1': 'psc-g4', 'tnpsc-g4': 'psc-g4', 'state-psc-g3-g4-generic': 'psc-g4', 'ibps-so-afo-mains': 'ibps-so',
 };
