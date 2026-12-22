@@ -14,6 +14,8 @@ import Instructions, { rollNo } from '../ui/Instructions';
 import Calculator from '../ui/Calculator';
 import BookmarkBtn from '../ui/Bookmark';
 import SaveTypeBtn from '../ui/SaveType';
+import { QLangToggle, useQLang } from '../ui/QLang';
+import { hasTelugu, teluguOf } from '../bank/ap-police-te';
 
 type St = 'nv' | 'na' | 'an' | 'mk' | 'am';
 interface Saved { paper: Paper; answers: (number | null)[]; marked: boolean[]; visited: boolean[]; times: number[]; remaining: number[]; sec: number; cur: number; checked: boolean[]; savedAt: string }
@@ -34,6 +36,9 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const [started, setStarted] = useState(!!restored || paper.practice); const [calc, setCalc] = useState(false); const startedRef = useRef(started); startedRef.current = started;
   const [cand, setCand] = useState(() => (paper.meta?.challenge && isGuest ? localStorage.getItem('lp.challenge.name') || '' : user.name));
   const q = paper.questions[cur]; const S = paper.sections[sec] ?? paper.sections[0];
+  const [qlang, setQLang] = useQLang();
+  const teAvailable = useMemo(() => (paper.examId || '').startsWith('ap-police-constable') || paper.questions.some(hasTelugu), [paper]);
+  const teQ = qlang === 'te' && teAvailable ? teluguOf(q) : null;
   const practice = paper.practice;
   const exam0 = paper.examId ? examById(paper.examId) : undefined;
   const theme: UiTheme = exam0 ? uiThemeOf(exam0) : 'tcs-ion'; const TH = THEMES[theme]; const omr = theme === 'upsc-omr' && !practice; const nta = theme === 'nta-cbt' && !practice; const gate = theme === 'gate-cbt' && !practice;
@@ -116,7 +121,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
           <div className="title" title={paper.title}><span className="hide-sm">{paper.title}</span><span className="show-sm">{shortName}{paper.title.includes('(mini)') ? ' (mini)' : ''}</span></div>
           <div className="tiny sub">{practice ? <>{paper.level} · {n} questions · Practice mode (instant feedback)</> : <><span className="es-tag" title="This screen copies the layout of the real exam interface. It is not affiliated with IBPS, SBI, SSC, TCS, NTA, UPSC, IITs or any exam body."><span className="hide-sm">{TH.badge} · exam-style</span><span className="show-sm">{TH.badge}</span></span><span className="hide-sm"> · {paper.level} · {n} questions</span></>}</div>
         </div>
-        {!practice && <label className="viewin hide-sm" title="Questions are available in English only">View in <select aria-label="Question language" value="en" onChange={() => {}}><option value="en">English</option></select></label>}
+        {teAvailable && <QLangToggle lang={qlang} onChange={setQLang} />}
         {practice ? <div className="timer"><CheckCircle2 size={16} />{practiceScore}/{checked.filter(Boolean).length} · {clock(elapsed)}</div> : <div className={'timer' + (left < 60 ? ' low' : '')} aria-live="polite"><Clock size={16} /><span className="hide-sm">Time Left:&nbsp;</span>{clock(left)}</div>}
         {(paper.meta?.calc || gate) && <button className="btn btn-sm top-btn calc-btn" onClick={() => setCalc((c) => !c)} aria-label="Calculator"><CalcIcon size={16} /><span className="hide-sm">Calculator</span></button>}
         {gate && <button className="btn btn-sm top-btn hide-sm" onClick={() => setPad((c) => !c)} aria-label="Scratchpad"><NotebookPen size={15} />Scratchpad</button>}
@@ -139,10 +144,11 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
                 : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{fmtMark(S.pos)}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{fmtMark(S.neg)}</b><span className="mono muted" style={{ marginLeft: 8 }}>{clock(times.current[cur] || 0)}</span></span>}
             </div>
             {paper.meta?.aiNote && cur === paper.sections[sec]?.start && <div className="note small mb8 ai-note" role="note">{paper.meta.aiNote}</div>}
-            <QBody q={q} />
+            <QBody q={teQ ? { ...q, q: teQ.q } : q} />
+            {qlang === 'te' && teAvailable && !teQ && <div className="tiny te-fallback" role="note">తెలుగు అనువాదం అందుబాటులో లేదు — ఈ ప్రశ్న ఇంగ్లీషులో చూపబడుతోంది · Telugu translation not available for this question — showing English.</div>}
             <div className="opts" role="radiogroup">
               {q.opts.map((o, i) => { let cls = 'opt'; if (isChecked) { if (i === q.ans) cls += ' right'; else if (i === answers[cur]) cls += ' wrong'; } else if (sel === i) cls += ' sel'; return (
-                <button key={i} className={cls + (omr ? ' omr-opt' + (answers[cur] === i ? ' filled' : '') : '')} onClick={() => choose(i)} disabled={isChecked} role="radio" aria-checked={omr ? answers[cur] === i : sel === i}>{practice ? <span className="k">{'ABCDE'[i]}</span> : omr ? <span className="omr-lbl">({'abcde'[i]})</span> : <span className="radio" aria-hidden="true" />}<span style={{ whiteSpace: 'pre-wrap' }}>{practice ? o : <>{o}</>}</span>{isChecked && i === q.ans && <CheckCircle2 size={18} color="var(--ok)" style={{ marginLeft: 'auto' }} />}{isChecked && i === answers[cur] && i !== q.ans && <XCircle size={18} color="var(--bad)" style={{ marginLeft: 'auto' }} />}</button>); })}
+                <button key={i} className={cls + (omr ? ' omr-opt' + (answers[cur] === i ? ' filled' : '') : '')} onClick={() => choose(i)} disabled={isChecked} role="radio" aria-checked={omr ? answers[cur] === i : sel === i}>{practice ? <span className="k">{'ABCDE'[i]}</span> : omr ? <span className="omr-lbl">({'abcde'[i]})</span> : <span className="radio" aria-hidden="true" />}<span style={{ whiteSpace: 'pre-wrap' }} lang={teQ ? 'te' : undefined}>{teQ ? teQ.opts[i] : o}</span>{isChecked && i === q.ans && <CheckCircle2 size={18} color="var(--ok)" style={{ marginLeft: 'auto' }} />}{isChecked && i === answers[cur] && i !== q.ans && <XCircle size={18} color="var(--bad)" style={{ marginLeft: 'auto' }} />}</button>); })}
             </div>
             {unsaved && !omr && sel != null && <p className="tiny unsaved mt12">Not saved yet — press <b>Save & Next</b> or <b>Mark for Review & Next</b>. As in the real exam, moving away without saving keeps your previous answer.</p>}
             {isChecked && <><div className={'note mt16 ' + (answers[cur] === q.ans ? 'ok' : 'bad')}><div className="bold">{answers[cur] === q.ans ? 'Correct! Well done.' : `Not quite — the answer is ${'ABCDE'[q.ans]}.`}</div></div><Solution q={q} user={answers[cur]} /></>}

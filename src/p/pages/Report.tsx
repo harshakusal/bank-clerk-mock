@@ -18,6 +18,10 @@ import MistakeCoach from '../ui/MistakeCoach';
 import { examKeyOf } from '../cloud';
 import { requireAccount, useSignedIn } from '../ui/Gate';
 import { waLink } from '../share';
+import { CutoffCard, ShareScore } from '../ui/CutoffShare';
+import { missedIndices, wrongPaper } from '../wrongq';
+import { QLangToggle, useQLang } from '../ui/QLang';
+import { hasTelugu, teluguOf } from '../bank/ap-police-te';
 import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
 
 type Tab = 'overview' | 'topics' | 'time' | 'compare' | 'plan' | 'solutions';
@@ -31,7 +35,9 @@ export default function Report({ id }: { id: string }) {
 
 function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab) => void }) {
   const signedIn = useSignedIn();
-  const { user, isGuest } = useApp(); const { launch, busy } = useLaunch(); const s = a.summary; const p = a.paper;
+  const { user, isGuest, startPaper } = useApp(); const { launch, busy } = useLaunch();
+  const missed = useMemo(() => missedIndices(a), [a]);
+  const reattempt = () => { if (!missed.length) return; startPaper(wrongPaper(missed.map((i) => p.questions[i]), 'Re-Attempt Wrong Questions · ' + p.title, p.examId)); }; const s = a.summary; const p = a.paper;
   const myName = (isGuest ? localStorage.getItem('lp.challenge.name') : user.name) || user.name;
   const ch = p.meta?.challenge ? findChallenge(p.meta.challenge) : undefined; const them = ch?.chain[ch.chain.length - 1]; const me = useMemo(() => resultOf(a, myName), [a, myName]);
   useEffect(() => { if (ch && !ch.mine) saveChallenge({ ...ch, mine: me }); }, []); // eslint-disable-line
@@ -67,6 +73,7 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
               <button className="btn btn-primary" onClick={() => setTab('plan')}><CalendarDays size={16} />Study plan</button>
               {weak.length > 0 && <button className="btn btn-soft" onClick={practiceWeak}><BookOpenCheck size={16} />Practise weak topics</button>}
               <button className="btn" onClick={retake}><RotateCcw size={15} />New paper, same setup</button>
+              {missed.length > 0 && <button className="btn btn-reattempt" onClick={reattempt} data-reattempt-wrong><RotateCcw size={15} />Re-Attempt Wrong Questions ({missed.length})</button>}
               {!p.practice && <ChallengeButton make={(nm) => challengeFrom(a, nm || myName, ch?.chain ?? [])} label={them ? 'Challenge back' : 'Challenge a friend'} />}
               <button className="btn btn-ghost" onClick={() => print()}><Printer size={15} />Print</button>
             </div>
@@ -77,6 +84,8 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
             <div key={i} className="kpi" style={{ padding: 12, borderRadius: 14, background: 'var(--surface-2)' }}><div style={{ color: c as string }}>{ic}</div><div><div className="v" style={{ fontSize: 21 }}>{v}</div><div className="l">{l}</div></div></div>))}
         </div>
       </div>
+      {s.max > 0 && <CutoffCard s={s} />}
+      {s.max > 0 && <ShareScore s={s} />}
       {signedIn && s.total > 0 && s.max > 0 && (s.kind === 'exam' || s.kind === 'custom' || s.kind === 'daily') && <LiveRank exam={examKeyOf(s)} pct={pct} level={s.level} />}
       {signedIn ? <MistakeCoach a={a} /> : <div className="card no-print row between wrap" style={{ gap: 10 }}><div className="small"><b>AI Mistake Coach, Live Rank and cloud sync</b> need a free account.</div><button className="btn btn-primary btn-sm" onClick={() => requireAccount('AI Mistake Coach and Live Rank')}>Create Free Account / Log In</button></div>}
       {them && <HeadToHead them={them} me={me} />}
@@ -204,15 +213,18 @@ function Solutions({ a }: { a: Attempt }) {
   const qs = a.paper.questions.map((q, i) => ({ q, i, ans: a.answers[i], t: a.times[i] || 0, m: a.marked[i] }));
   const list = qs.filter((x) => (f === 'all' || (f === 'wrong' && x.ans != null && x.ans !== x.q.ans) || (f === 'skipped' && x.ans == null) || (f === 'correct' && x.ans === x.q.ans) || (f === 'marked' && x.m)) && (!topic || x.q.topic === topic));
   const topics = Array.from(new Set(a.paper.questions.map((q) => q.topic)));
+  const [qlang, setQLang] = useQLang();
+  const teAvailable = (a.paper.examId || '').startsWith('ap-police-constable') || a.paper.questions.some(hasTelugu);
+  const te = qlang === 'te' && teAvailable;
   const shownPassages = new Set<string>();
   return (
     <div>
-      <div className="card row wrap" style={{ padding: 12 }}><FilterIcon size={16} className="muted" />{(['all', 'wrong', 'skipped', 'correct', 'marked'] as const).map((k) => <span key={k} className={'chip' + (f === k ? ' on' : '')} onClick={() => setF(k)}>{k[0].toUpperCase() + k.slice(1)} · {qs.filter((x) => k === 'all' || (k === 'wrong' && x.ans != null && x.ans !== x.q.ans) || (k === 'skipped' && x.ans == null) || (k === 'correct' && x.ans === x.q.ans) || (k === 'marked' && x.m)).length}</span>)}<select className="select" style={{ width: 'auto', marginLeft: 'auto' }} value={topic} onChange={(e) => setTopic(e.target.value)}><option value="">All topics</option>{topics.map((t) => <option key={t}>{t}</option>)}</select></div>
+      <div className="card row wrap" style={{ padding: 12 }}><FilterIcon size={16} className="muted" />{(['all', 'wrong', 'skipped', 'correct', 'marked'] as const).map((k) => <span key={k} className={'chip' + (f === k ? ' on' : '')} onClick={() => setF(k)}>{k[0].toUpperCase() + k.slice(1)} · {qs.filter((x) => k === 'all' || (k === 'wrong' && x.ans != null && x.ans !== x.q.ans) || (k === 'skipped' && x.ans == null) || (k === 'correct' && x.ans === x.q.ans) || (k === 'marked' && x.m)).length}</span>)}<select className="select" style={{ width: 'auto', marginLeft: 'auto' }} value={topic} onChange={(e) => setTopic(e.target.value)}><option value="">All topics</option>{topics.map((t) => <option key={t}>{t}</option>)}</select>{teAvailable && <QLangToggle lang={qlang} onChange={setQLang} className="qlang-light" />}</div>
       <div className="mt16">{list.map(({ q, i, ans, t }) => { const pk = q.passage || q.table?.title || ''; const showP = pk && !shownPassages.has(pk); if (pk) shownPassages.add(pk); return (
         <div key={i} className="qcard">
           <div className="row between wrap mb8"><div className="row wrap"><span className="bold">Q{i + 1}</span><BookmarkBtn q={q} /><SaveTypeBtn q={q} /><span className="badge b-pri">{q.topic}</span><span className="badge">{q.sub}</span><span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span>{q.src === 'rrb' && <span className="badge" title="Written in the style and pattern of recent bank-exam papers. It is not an actual past-year question.">Previous-year style</span>}{q.src === 'ai' && <span className="badge b-ai">AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}{ans == null ? <span className="badge">Skipped</span> : ans === q.ans ? <span className="badge b-ok"><CheckCircle2 size={12} />Correct</span> : <span className="badge b-bad"><XCircle size={12} />Wrong</span>}</div><span className="tiny muted mono">{clock(t)}</span></div>
-          {showP || !pk ? <QBody q={q} compact /> : <><div className="tiny muted mb8">(Uses the same passage/table as above)</div><div className="qtext">{q.q}</div></>}
-          <div className="opts" style={{ marginTop: 12 }}>{q.opts.map((o, k) => <div key={k} className={'opt' + (k === q.ans ? ' right' : k === ans ? ' wrong' : '')} style={{ cursor: 'default', padding: '9px 12px' }}><span className="k">{'ABCDE'[k]}</span>{o}{k === ans && <span className="badge" style={{ marginLeft: 'auto' }}>Your answer</span>}</div>)}</div>
+          {(() => { const t = te ? teluguOf(q) : null; return <>{showP || !pk ? <QBody q={t ? { ...q, q: t.q } : q} compact /> : <><div className="tiny muted mb8">(Uses the same passage/table as above)</div><div className="qtext" lang={t ? 'te' : undefined}>{t ? t.q : q.q}</div></>}{te && !t && <div className="tiny te-fallback mb8" role="note">Telugu translation not available for this question — showing English.</div>}</>; })()}
+          <div className="opts" style={{ marginTop: 12 }}>{q.opts.map((o, k) => <div key={k} className={'opt' + (k === q.ans ? ' right' : k === ans ? ' wrong' : '')} style={{ cursor: 'default', padding: '9px 12px' }}><span className="k">{'ABCDE'[k]}</span>{te ? (teluguOf(q)?.opts[k] ?? o) : o}{k === ans && <span className="badge" style={{ marginLeft: 'auto' }}>Your answer</span>}</div>)}</div>
           <Solution q={q} user={ans} />
           {ans != null && ans !== q.ans && q.trap && <div className="row small muted mt8"><AlertTriangle size={14} />Check whether you fell for the trap above.</div>}
         </div>); })}

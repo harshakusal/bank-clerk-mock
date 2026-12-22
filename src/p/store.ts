@@ -1,5 +1,6 @@
 import type { Q, Level } from './core';
 import { recordSeen } from './seen';
+import { recordWrong } from './wrongq';
 
 // ---------------- local accounts ----------------
 // Accounts live only on this device (localStorage). Passwords are hashed with PBKDF2-SHA256 + per-user salt.
@@ -69,6 +70,7 @@ export async function saveAttempt(uid: string, a: Attempt) {
   await idbPut(`${uid}:${a.summary.id}`, a);
   void import('./cloud').then((m) => m.pushAttempt(a)).catch(() => undefined); // cloud sync (guest or account), silent offline
   recordSeen(uid, a.paper.questions);
+  recordWrong(uid, a);
   if (a.summary.kind === 'conquer' && a.paper.topicKey) { const m = loadMastery(uid); const cur = m[a.paper.topicKey] || { conquered: false, best: 0 }; cur.best = Math.max(cur.best, a.summary.accuracy); if (a.summary.passed) { cur.conquered = true; cur.at = a.summary.at; } m[a.paper.topicKey] = cur; set(uk(uid, 'mastery'), m); }
 }
 /** Guest → account on this device: copy local summaries, progress and full attempts (IndexedDB) to the new profile. */

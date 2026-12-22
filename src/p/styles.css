@@ -938,3 +938,30 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
   .cap-static { font-size: 9.5px; }
   .capsule-foot { display: block !important; margin-top: 12px; padding-top: 6px; border-top: 1px solid #bbb; font-size: 9.5px; color: #555 !important; }
 }
+
+/* ---- Cutoff status, score share, wrong-question drill, Telugu toggle (Dec 2026) ---- */
+.cutoff-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+.cutoff-zone { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 4vw, 28px); line-height: 1.15; }
+.cutoff-score { text-align: right; font-size: 22px; font-weight: 800; }
+.cutoff-score .muted { font-weight: 600; font-size: 17px; }
+.cutoff-bar { position: relative; height: 12px; border-radius: 999px; background: rgba(15,23,42,.10); margin: 30px 0 6px; }
+.cutoff-fill { height: 100%; border-radius: 999px; transition: width .5s ease; }
+.cutoff-mark { position: absolute; top: -5px; width: 2px; height: 22px; background: #334155; transform: translateX(-1px); }
+.cutoff-mark span { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: #334155; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 6px; white-space: nowrap; }
+.cutoff-mark.safe { background: #047857; }
+.cutoff-mark.safe span { color: #047857; }
+.cutoff-card .tiny, .cutoff-card .small { overflow-wrap: anywhere; }
+.share-wa { background: #25d366 !important; border-color: #25d366 !important; color: #fff !important; }
+.share-tg { background: #229ed9 !important; border-color: #229ed9 !important; color: #fff !important; }
+.btn-reattempt { background: linear-gradient(135deg, #ef4444, #f97316) !important; border-color: transparent !important; color: #fff !important; font-weight: 700; }
+.qlang { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); flex: none; }
+.qlang span { color: rgba(255,255,255,.6); font-size: 12px; }
+.qlang button { border: 0; background: transparent; color: #fff; font: inherit; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.qlang button.on { background: #fff; color: #1e1b4b; }
+.qlang-light { margin-left: auto; background: var(--surface-2); border-color: var(--border); }
+.qlang-light span { color: var(--muted); }
+.qlang-light button { color: var(--text); }
+.qlang-light button.on { background: var(--primary); color: #fff; }
+.te-fallback { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; }
+[lang='te'] { line-height: 1.7; }
+@media (max-width: 560px) { .qlang button { padding: 4px 8px; font-size: 12px; } .cutoff-score { text-align: left; } .share-score .btn { flex: 1 1 auto; justify-content: center; } .wrong-nb .btn { flex: 1 1 auto; justify-content: center; } }

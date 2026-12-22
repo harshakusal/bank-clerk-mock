@@ -355,3 +355,6 @@
 }
 .lp-op-badge { display: inline-block; margin: 0 3px; padding: 3px 12px; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #6366f1, #a855f7 55%, #db2777); text-decoration: none; }
 .lp-op-badge:hover { filter: brightness(1.1); }
+.lp-links .lp-blog-link { color: rgba(255,255,255,.85); font-weight: 600; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.lp-links .lp-blog-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+.lp-nav.solid .lp-links .lp-blog-link { color: var(--text-2); }
