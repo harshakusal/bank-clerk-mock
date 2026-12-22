@@ -36,7 +36,7 @@ export function WelcomeCard({ name }: { name: string }) {
       <CreatorAvatar size={44} />
       <div className="flex1" style={{ minWidth: 0 }}>
         <div className="bold">Welcome, {name}!</div>
-        <div className="small muted">Built by {CREATOR.name}<span className="hide-sm"> · {CREATOR.oneLine}</span> <a href="#/contact" onClick={close}>Know more</a></div>
+        <div className="small muted">Operated by {CREATOR.name} &amp; Team<span className="hide-sm"> · {CREATOR.oneLine}</span> <a href="./about.html" onClick={close}>Meet the team</a></div>
       </div>
       <button className="btn btn-ghost btn-icon" aria-label="Close welcome" onClick={close}><X size={18} /></button>
     </div>
@@ -46,7 +46,7 @@ export function WelcomeCard({ name }: { name: string }) {
 export default function CreatorPage() {
   return (
     <div className="creator-page">
-      <div className="page-head"><div><h1>About & contact</h1><p>The person behind this platform.</p></div></div>
+      <div className="page-head"><div><h1>About & contact</h1><p>Operated by Harsha Vardhan Ramisetty &amp; Team.</p></div></div>
       <div className="card creator-hero">
         <CreatorAvatar size={96} />
         <div style={{ minWidth: 0 }}>
@@ -75,6 +75,7 @@ export default function CreatorPage() {
             <a className="btn btn-outline" href={CREATOR.linkedin} target="_blank" rel="noopener"><UserRound size={17} />LinkedIn</a>
             <a className="btn btn-outline" href={CREATOR.github} target="_blank" rel="noopener"><Code size={17} />GitHub</a>
           </div>
+          <p className="small mt16 m0"><a href="./about.html" style={{ display: 'inline-block', padding: '4px 12px', borderRadius: 999, fontWeight: 700, color: '#fff', background: 'linear-gradient(135deg, #6366f1, #a855f7 55%, #db2777)', textDecoration: 'none' }}>Operated by Harsha Vardhan Ramisetty &amp; Team →</a></p>
           <p className="small muted mt16 m0">Feedback, bugs or ideas — email anytime.</p>
           <p className="tiny muted mt8 m0">Privacy: PrepNova collects anonymous usage stats (no personal data). If you create an account, your name, email and test results are stored so the PrepNova admin can see progress; they are never shown publicly.</p>
         </div>

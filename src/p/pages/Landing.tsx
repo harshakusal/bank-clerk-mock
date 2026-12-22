@@ -232,7 +232,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         <div><h4>Exams</h4>{['Banking', 'SSC', 'Railways', 'UPSC & Defence', 'Engineering Entrance', 'Medical Entrance'].map((c) => <button key={c} onClick={() => open('#/exams?cat=' + encodeURIComponent(c))}>{c}</button>)}</div>
         <div><h4>Features</h4>{[['Custom test', '#/build'], ['AI Studio', '#/ai'], ['English tutor', '#/tutor'], ['Create your exam', '#/create'], ['Challenges', '#/challenges']].map(([l, h]) => <button key={l} onClick={() => open(h)}>{l}</button>)}</div>
         <div><h4>Company &amp; Legal</h4><a href="#/contact">About & contact</a><a href="./about.html">About &amp; Team</a><a href="./contact.html">Contact Us</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms &amp; Conditions</a><a href="./refund.html">Cancellation &amp; Refund Policy</a><a href="./shipping.html">Shipping &amp; Delivery Policy</a><a href={'mailto:' + CREATOR.email}><Mail size={13} /> Email</a><a href={CREATOR.github} target="_blank" rel="noopener">GitHub</a><a href="./classic.html">Classic RRB Clerk mock</a></div>
-      </div><div className="lp-foot-bot">© {new Date().getFullYear()} {APP_NAME} · Harsha Vardhan Ramisetty · Hyderabad, India</div></footer>
+      </div><div className="lp-foot-bot">© {new Date().getFullYear()} {APP_NAME} · <a className="lp-op-badge" href="./about.html">Operated by Harsha Vardhan Ramisetty &amp; Team</a> · Hyderabad, India</div></footer>
     </div>
   );
 }

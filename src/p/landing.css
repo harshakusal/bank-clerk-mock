@@ -353,3 +353,5 @@
   .lp-apspot-main { padding: 0 12px; }
   .lp-apspot-cta { padding: 0 12px 12px; }
 }
+.lp-op-badge { display: inline-block; margin: 0 3px; padding: 3px 12px; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #6366f1, #a855f7 55%, #db2777); text-decoration: none; }
+.lp-op-badge:hover { filter: brightness(1.1); }
