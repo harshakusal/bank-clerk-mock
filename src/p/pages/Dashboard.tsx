@@ -14,6 +14,9 @@ import { fmtTime } from '../analysis';
 import QuickPractice from '../ui/QuickPractice';
 import Coach from '../ui/Coach';
 import WrongNotebook from '../ui/WrongNotebook';
+import QuickQuizzes from '../ui/QuickQuizzes';
+import SavedBookmarks from '../ui/SavedBookmarks';
+import StreakPill from '../ui/StreakPill';
 
 export default function Dashboard() {
   const { user, nav, tick, startPaper } = useApp(); const { launch, busy } = useLaunch();
@@ -39,6 +42,7 @@ export default function Dashboard() {
             <div className="small muted" style={{ fontWeight: 500 }}>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
             <h1 className="mt8">{greet}, {user.name.split(' ')[0]}</h1>
             <p className="muted mt8" style={{ maxWidth: 520 }}>{today >= goal ? 'Daily goal reached. Keep going!' : `${today} of ${goal} tests today`}</p>
+            <div className="mt12"><StreakPill uid={user.id} tick={tick} /></div>
             <div className="row wrap mt16">
               <button className="btn btn-white" onClick={() => launch(quickSpec('Quick 10 · Mixed aptitude', [{ subject: 'quant' }, { subject: 'reasoning' }, { subject: 'english' }], 10, 'Moderate', 10))}><Zap size={16} />Quick 10-Q test<LockBadge text="" className="btn-lock" /></button>
               <a className="btn" href="#/build"><Play size={16} />Custom test<LockBadge text="" className="btn-lock" /></a>
@@ -55,7 +59,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <WrongNotebook tick={tick} />
+      <QuickQuizzes />
+      <div className="grid g2 nb-grid"><WrongNotebook tick={tick} /><SavedBookmarks tick={tick} /></div>
       <QuickPractice tick={tick} />
       <Coach uid={user.id} goal={user.goal} tick={tick} />
       {inprog?.paper && <div className="card row between wrap" style={{ borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' }}><div className="row"><Tile icon="Library" color="#6366f1" /><div><div className="bold">Unfinished test: {inprog.paper.title}</div><div className="small muted">{inprog.answers.filter((a: number | null) => a != null).length} of {inprog.paper.questions.length} answered · saved {new Date(inprog.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div></div><div className="row"><button className="btn btn-ghost btn-sm" onClick={() => { localStorage.removeItem(`lp.u.${user.id}.inprogress`); nav('home?x=' + Date.now()); }}>Discard</button><button className="btn btn-primary btn-sm" onClick={() => startPaper(inprog.paper)}><RotateCcw size={14} />Resume</button></div></div>}

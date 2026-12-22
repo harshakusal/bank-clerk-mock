@@ -361,3 +361,20 @@
 .lp-links .lp-blog-link { color: rgba(255,255,255,.85); font-weight: 600; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .lp-links .lp-blog-link:hover { background: rgba(255,255,255,.12); color: #fff; }
 .lp-nav.solid .lp-links .lp-blog-link { color: var(--text-2); }
+
+/* 10-Min Quick Quizzes strip on the landing page */
+.lp-quick { padding: 22px 20px 6px; }
+.lp-quick-in { max-width: 1200px; margin: 0 auto; border-radius: 20px; padding: 18px 20px; background: linear-gradient(135deg, rgba(79,70,229,.08), rgba(217,70,239,.08)); border: 1px solid rgba(79,70,229,.18); }
+.lp-quick-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lp-quick-head h2 { margin: 0; font-size: 20px; }
+.lp-quick-head p { margin: 2px 0 0; font-size: 14px; opacity: .8; }
+.lp-quick-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #4f46e5, #d946ef); }
+.lp-quick-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.lp-quick-chip { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface, #fff); border: 1px solid rgba(127,127,127,.18); color: var(--text); text-decoration: none; min-width: 0; transition: transform .15s, box-shadow .15s; }
+.lp-quick-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,70,229,.16); }
+.lp-quick-chip > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lp-quick-chip b { font-size: 13.5px; line-height: 1.25; }
+.lp-quick-chip small { font-size: 11.5px; opacity: .7; }
+.lp-quick-dot { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; }
+@media (max-width: 1024px) { .lp-quick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lp-quick { padding: 16px 14px 4px; } .lp-quick-in { padding: 14px; } .lp-quick-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-quick-chip:last-child { grid-column: 1 / -1; } }

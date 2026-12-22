@@ -7,6 +7,8 @@ import { Icon } from '../ui/kit';
 import { CREATOR, CreatorAvatar } from './Creator';
 import { HeroSwitcher, HallSection, CatalogExplorer, AiBento } from './LandingShowcase';
 import '../landing.css';
+import { SPRINTS } from '../quickquiz';
+import { isSignedIn } from '../ui/Gate';
 
 const go = (hash: string) => { if (!localStorage.getItem('lp.session')) localStorage.setItem('lp.guest', '1'); location.hash = hash; location.reload(); };
 const IMG = (n: string) => `./shots/${n}.webp`;
@@ -141,6 +143,13 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
             <div className="lp-trust"><span><ShieldCheck size={15} />No card needed</span><span><Lock size={15} />Free account, synced anywhere</span><span><Smartphone size={15} />Works on mobile</span></div>
           </div>
           <HeroSwitcher open={open} onSearch={(qq) => open('#/exams?q=' + encodeURIComponent(qq))} />
+        </div>
+      </section>
+
+      <section className="lp-quick" aria-labelledby="lp-quick-h" data-landing-quick>
+        <div className="lp-quick-in">
+          <div className="lp-quick-head"><span className="lp-quick-ic" aria-hidden="true"><Timer size={20} color="#fff" /></span><div><h2 id="lp-quick-h">10-Min Quick Quizzes</h2><p>Only 10 minutes? Take a 15-question sprint — fresh questions every time, instant score &amp; solutions.</p></div></div>
+          <div className="lp-quick-row">{SPRINTS.map((s) => <a key={s.id} className="lp-quick-chip" data-sprint={s.id} href={loggedIn || isSignedIn() ? '#/quick/' + s.id : '#/gate?next=' + encodeURIComponent('quick/' + s.id) + '&reason=' + encodeURIComponent('Starting the ' + s.title)}><span className="lp-quick-dot" style={{ background: s.color }}><Icon name={s.icon} size={14} color="#fff" /></span><span><b>{s.short}</b><small>15 Qs · 10 min{s.telugu ? ' · తెలుగు' : ''}</small></span><Play size={14} /></a>)}</div>
         </div>
       </section>
 

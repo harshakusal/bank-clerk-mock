@@ -6,6 +6,8 @@ import { Spinner } from './ui/kit';
 import Landing from './pages/Landing';
 import AuthPage from './pages/Auth';
 import Dashboard from './pages/Dashboard';
+import QuickStart from './pages/QuickStart';
+import InstallApp from './ui/InstallApp';
 import CBT from './pages/CBT';
 import CreatorPage, { WelcomeCard } from './pages/Creator';
 
@@ -141,6 +143,7 @@ export default function App() {
     case 'create': page = <CreateExam cfg={q.get('cfg') || ''} edit={q.get('edit') || ''} />; break;
     case 'my-exams': page = <MyExams />; break;
     case 'revision': page = <Revision />; break;
+    case 'quick': page = <QuickStart id={path[1] || ''} />; break;
     case 'account': page = <Account />; break;
     case 'flashcards': page = isSignedIn() ? <Flashcards /> : <GatePage reason="Daily flashcards" />; break;
     case 'doubt': page = isSignedIn() ? <Doubt /> : <GatePage reason="The Snap & ask a doubt solver" />; break;
@@ -180,6 +183,7 @@ export default function App() {
               <form className="tn-search" onSubmit={onSearch}><Search size={16} /><input className="input" name="q" placeholder="Search exams" defaultValue={q.get('q') || ''} key={cur} aria-label="Search exams" /></form>
               <div className="flex1" />
               <CloudBadge />
+              <InstallApp />
               <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
               <details className="tn-user"><summary aria-label="Account"><div className="avatar" style={{ background: user.color }}>{user.name[0]?.toUpperCase()}</div></summary>
                 <div className="tn-menu" onClick={closeDetails}><div className="lbl">{user.name}{ctx.isGuest ? ' · Guest' : ''}</div><a href="#/account"><Cloud size={17} />Account & sync</a><a href="#/settings"><Cog size={17} />Settings</a><a href="#/contact"><UserRound size={17} />About & contact</a><a href="#/challenges"><Swords size={17} />My challenges</a><a href="#/" onClick={(e) => { e.preventDefault(); logout(); }}><LogOut size={17} />Log out</a></div>
