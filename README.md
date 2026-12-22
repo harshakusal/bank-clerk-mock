@@ -1,6 +1,6 @@
 # IBPS RRB Clerk Prelims Mock Exam (Office Assistant – Multipurpose)
 
-Live: https://harshakusal.github.io/bank-clerk-mock/
+Live: https://getrighthire.in/ (also served at https://harshakusal.github.io/bank-clerk-mock/ during the domain move)
 
 A fast static web app that recreates the **IBPS RRB Clerk Preliminary CBT**:
 

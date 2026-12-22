@@ -21,7 +21,7 @@ export default function PYQHub({ exam }: { exam?: string }) {
     <div className="stack pyq-hub">
       <div className="card" style={{ padding: 22, background: 'var(--grad-soft), var(--surface)' }}>
         <div className="row wrap" style={{ gap: 10 }}><History size={26} color="var(--primary)" /><h1 style={{ margin: 0, fontSize: 26 }}>Previous Year Papers &amp; Year-on-Year Comparison</h1></div>
-        <p className="muted mt8" style={{ maxWidth: 820 }}>Free official PYQ portals, verified cut-off trends, topic-wise weightage and difficulty shifts for 10 top exams — plus free year-pattern practice mocks. Free to browse.</p>
+        <p className="muted mt8" style={{ maxWidth: 820 }}>Free official PYQ portals, verified cut-off trends, topic-wise weightage and difficulty shifts for 11 top exams — plus free year-pattern practice mocks. Free to browse.</p>
         <div className="row wrap mt8" style={{ gap: 8 }}><a className="btn btn-sm" href="#/skills/current-affairs"><Newspaper size={14} />Current Affairs digest</a><a className="btn btn-sm" href="#/exams">Exam catalog<ChevronRight size={14} /></a></div>
       </div>
 

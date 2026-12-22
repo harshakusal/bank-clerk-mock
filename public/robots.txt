@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harshakusal.github.io/bank-clerk-mock/sitemap.xml
+Sitemap: https://getrighthire.in/sitemap.xml

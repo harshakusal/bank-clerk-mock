@@ -44,7 +44,7 @@ export default function MonthlyCapsule() {
             ))}</ul>
           </section>
         )) : <div className="empty"><h4>No items for this month/exam combination</h4><p className="small muted">Try “All months” or a different exam.</p></div>}
-        <div className="capsule-foot">prepnova — free mock tests &amp; current affairs · harshakusal.github.io/bank-clerk-mock · Facts compiled from official releases and major news; always re-check dates before the exam.</div>
+        <div className="capsule-foot">prepnova — free mock tests &amp; current affairs · getrighthire.in · Facts compiled from official releases and major news; always re-check dates before the exam.</div>
       </div>
     </div>
   );

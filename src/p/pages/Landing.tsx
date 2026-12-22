@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { GraduationCap, ArrowRight, Search, Timer, BarChart2, Sparkles, Mic, FilePlus, Swords, History, SlidersHorizontal, ShieldCheck, Zap, Check, X, ChevronDown, Download, Smartphone, Gift, Mail, Code, UserRound, Lock, WifiOff, Star, Play, Route } from 'lucide-react';
+import { GraduationCap, ArrowRight, Shield, Search, Timer, BarChart2, Sparkles, Mic, FilePlus, Swords, History, SlidersHorizontal, ShieldCheck, Zap, Check, X, ChevronDown, Download, Smartphone, Gift, Mail, Code, UserRound, Lock, WifiOff, Star, Play, Route } from 'lucide-react';
 import { APP_NAME } from '../ctx';
 import { stats } from '../bank';
 import { EXAMS, CATEGORIES } from '../exams';
@@ -33,7 +33,7 @@ function Count({ to, suffix = '' }: { to: number; suffix?: string }) {
 }
 
 function Browser({ src, alt, eager }: { src: string; alt: string; eager?: boolean }) {
-  return <div className="lp-browser"><div className="lp-bar"><i /><i /><i /><span>harshakusal.github.io/bank-clerk-mock</span></div><img src={src} alt={alt} width={1200} height={750} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>;
+  return <div className="lp-browser"><div className="lp-bar"><i /><i /><i /><span>getrighthire.in</span></div><img src={src} alt={alt} width={1200} height={750} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>;
 }
 function Phone({ src, alt, eager, className = '' }: { src: string; alt: string; eager?: boolean; className?: string }) {
   return <div className={'lp-phone ' + className}><i className="lp-notch" /><img src={src} alt={alt} width={520} height={1126} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>;
@@ -119,6 +119,17 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         <div className="lp-hero-in">
           <div className="lp-hero-copy">
             <span className="lp-pill"><Gift size={14} />100% free · TCS iON · NTA · OMR · GATE interfaces</span>
+            <div className="lp-apspot" role="region" aria-label="AP Police Constable 2026 exams">
+              <div className="lp-apspot-top"><span className="lp-apspot-live"><i aria-hidden="true" />AP Police Constable 2026 · Recruitment live</span><span className="lp-apspot-date">Prelims: 28 Feb 2027</span></div>
+              <div className="lp-apspot-main">
+                <span className="lp-apspot-ic" aria-hidden="true"><Shield size={22} color="#fff" /></span>
+                <div className="lp-apspot-txt"><b>AP Police Constable (APSLPRB) mock test</b><span>200 questions · 200 marks · 3 hours · OMR · no negative marking · with Andhra Pradesh GK</span></div>
+              </div>
+              <div className="lp-apspot-cta">
+                <a className="lp-btn lp-btn-ap" href={loggedIn ? '#/exam/ap-police-constable-pre' : '#/gate?next=exam%2Fap-police-constable-pre&reason=' + encodeURIComponent('AP Police Constable mock test')}>Start free AP Constable mock <ArrowRight size={17} /></a>
+                <a className="lp-apspot-link" href={loggedIn ? '#/pyq?exam=ap-police-constable' : '#/gate?next=pyq%3Fexam%3Dap-police-constable&reason=' + encodeURIComponent('AP Police Constable pattern, cut-offs & syllabus')}>Pattern, syllabus &amp; cut-offs</a>
+              </div>
+            </div>
             <h1 id="hero-h">Practise on the <span className="lp-hl">exact screen</span> you'll write your exam on</h1>
             <p className="lp-sub">India's real-interface mock test platform — {EXAMS.length}+ exams from Banking and SSC to Police, UPSC, JEE, NEET and GATE, with AI that fixes your weak spots.</p>
             <div className="lp-ctas"><a className="lp-btn lp-btn-white" href={loggedIn ? '#/exams' : '#/register'} onClick={(e) => { if (loggedIn) return; e.preventDefault(); location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test'); }}>{!loggedIn && <Lock size={16} />}Start a Real Exam Mock <ArrowRight size={18} /></a>{!loggedIn ? <button className="lp-btn lp-btn-glass" onClick={onGuest}><Play size={16} />Explore as guest</button> : <a className="lp-btn lp-btn-glass" href="#/home">Go to dashboard</a>}</div>
@@ -216,7 +227,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         <div className="lp-foot-brand"><a className="lp-brand light" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><p>Free mock tests, reports and AI help for Indian exams.</p><p className="lp-fine left"><ShieldCheck size={13} /> Independent practice platform. Not affiliated with any exam body.</p></div>
         <div><h4>Exams</h4>{['Banking', 'SSC', 'Railways', 'UPSC & Defence', 'Engineering Entrance', 'Medical Entrance'].map((c) => <button key={c} onClick={() => open('#/exams?cat=' + encodeURIComponent(c))}>{c}</button>)}</div>
         <div><h4>Features</h4>{[['Custom test', '#/build'], ['AI Studio', '#/ai'], ['English tutor', '#/tutor'], ['Create your exam', '#/create'], ['Challenges', '#/challenges']].map(([l, h]) => <button key={l} onClick={() => open(h)}>{l}</button>)}</div>
-        <div><h4>Company &amp; Legal</h4><a href="#/contact">About & contact</a><a href="./contact.html">Contact Us</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms &amp; Conditions</a><a href="./refund.html">Cancellation &amp; Refund Policy</a><a href="./shipping.html">Shipping &amp; Delivery Policy</a><a href={'mailto:' + CREATOR.email}><Mail size={13} /> Email</a><a href={CREATOR.github} target="_blank" rel="noopener">GitHub</a><a href="./classic.html">Classic RRB Clerk mock</a></div>
+        <div><h4>Company &amp; Legal</h4><a href="#/contact">About & contact</a><a href="./about.html">About &amp; Team</a><a href="./contact.html">Contact Us</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms &amp; Conditions</a><a href="./refund.html">Cancellation &amp; Refund Policy</a><a href="./shipping.html">Shipping &amp; Delivery Policy</a><a href={'mailto:' + CREATOR.email}><Mail size={13} /> Email</a><a href={CREATOR.github} target="_blank" rel="noopener">GitHub</a><a href="./classic.html">Classic RRB Clerk mock</a></div>
       </div><div className="lp-foot-bot">© {new Date().getFullYear()} {APP_NAME} · Harsha Vardhan Ramisetty · Hyderabad, India</div></footer>
     </div>
   );
