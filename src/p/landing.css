@@ -334,3 +334,22 @@
   .lp-apspot-link { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-apspot-live i { animation: none; } }
+
+/* AP Police Constable banner image inside the hero spotlight */
+.lp-apspot { padding: 0; overflow: hidden; }
+.lp-apspot-media { position: relative; aspect-ratio: 24 / 9; overflow: hidden; background: #1e1b4b; }
+.lp-apspot-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.lp-apspot-media::after { content: ''; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(180deg, rgba(30,27,75,0), rgba(30,27,75,.82)); pointer-events: none; }
+.lp-apspot-cap { position: absolute; left: 16px; right: 16px; bottom: 10px; z-index: 1; color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .01em; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.lp-apspot-top { padding: 12px 16px 0; }
+.lp-apspot-main { padding: 0 16px; }
+.lp-apspot-cta { padding: 0 16px 14px; }
+@media (max-width: 600px) {
+  .lp-apspot { padding: 0; }
+  .lp-apspot-media { aspect-ratio: 2 / 1; }
+  .lp-apspot-media img { object-position: 42% 32%; }
+  .lp-apspot-cap { left: 12px; right: 12px; bottom: 8px; font-size: 12.5px; }
+  .lp-apspot-top { padding: 10px 12px 0; }
+  .lp-apspot-main { padding: 0 12px; }
+  .lp-apspot-cta { padding: 0 12px 12px; }
+}

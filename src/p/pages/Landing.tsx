@@ -120,6 +120,10 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           <div className="lp-hero-copy">
             <span className="lp-pill"><Gift size={14} />100% free · TCS iON · NTA · OMR · GATE interfaces</span>
             <div className="lp-apspot" role="region" aria-label="AP Police Constable 2026 exams">
+              <div className="lp-apspot-media">
+                <img src="./ap-police-banner.webp" alt="Two AP Police Constable aspirants in khaki uniform beside the Indian flag and a glowing digital mock-test dashboard" width={1280} height={720} loading="eager" decoding="async" fetchPriority="high" />
+                <span className="lp-apspot-cap">AP Police Constable 2026 · Free mocks + AP GK</span>
+              </div>
               <div className="lp-apspot-top"><span className="lp-apspot-live"><i aria-hidden="true" />AP Police Constable 2026 · Recruitment live</span><span className="lp-apspot-date">Prelims: 28 Feb 2027</span></div>
               <div className="lp-apspot-main">
                 <span className="lp-apspot-ic" aria-hidden="true"><Shield size={22} color="#fff" /></span>
