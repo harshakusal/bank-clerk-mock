@@ -211,8 +211,11 @@
 [data-theme='dark'] .lp-compare td.us { color: #34d399; }
 
 /* responsive */
-@media (max-width: 1080px) {
+/* Nav links collapse up to 1120px: with the Blog / Guides link the full nav overflows the right edge between 1081px and ~1110px. */
+@media (max-width: 1120px) {
   .lp-links { display: none; }
+}
+@media (max-width: 1080px) {
   .lp-hero-in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .lp-hero-art { max-width: 760px; }
   .lp-cats { grid-template-columns: repeat(2, 1fr); }
