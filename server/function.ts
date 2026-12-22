@@ -62,7 +62,8 @@ function rateLimit(limit: number) {
   };
 }
 
-const ALLOWED = [/^https:\/\/harshakusal\.github\.io$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
+// PrepNova's own domain (getrighthire.in) plus the old GitHub Pages origin and localhost, kept during the domain move.
+const ALLOWED = [/^https:\/\/(www\.)?getrighthire\.in$/, /^https:\/\/harshakusal\.github\.io$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
 const board = (rows: any[]) => rows.map((r) => ({ name: r.name, score: Number(r.score), max: Number(r.max), accuracy: Number(r.accuracy), time: Number(r.time_sec), sections: r.sections, owner: !!r.is_owner, at: new Date(r.created_at).toISOString() }))
   .sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || a.time - b.time)
   .map((r, i) => ({ rank: i + 1, ...r }));

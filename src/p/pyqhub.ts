@@ -143,5 +143,18 @@ export const HUB_EXAMS: HubExam[] = [
   changed: ['Discrete Mathematics fell from 11 marks (2023) to about 4.5 (2025–26).', 'Algorithms rose to 10 marks in both 2026 sessions; Programming & Data Structures stayed high (~11).'],
   strategy: ['Secure General Aptitude (15 marks) and Engineering Mathematics.', 'Focus on PDS, COA, OS, CN and Algorithms; practise MSQ/NAT question types.'],
 },
+{
+  key: 'ap-police-constable', examId: 'ap-police-constable-pre', name: 'AP Police Constable (APSLPRB)', group: 'Police',
+  links: [{ label: 'SLPRB Andhra Pradesh — Official site (notifications, results & keys)', url: 'https://slprb.ap.gov.in/' }, { label: 'SLPRB AP — SCT Police Constable notification 2026 (pattern & syllabus, PDF)', url: 'https://slprb.ap.gov.in/2026_PDFS/SLPRB_AP_PC_Notification_2026.pdf' }],
+  linkNote: 'SLPRB AP publishes notifications, hall tickets, results and keys on its site.',
+  cutoffs: [{ title: 'Final written exam cut-off — 2022 recruitment cycle, SCT PC (Civil), unit-wise range (out of 200)', tag: 'Reported', cols: ['OC', 'OC Women', 'BC-A', 'BC-B', 'BC-D', 'SC', 'ST'], rows: [{ year: '2022 cycle (revised cut-off 2025)', v: ['138–155', '134–141', '120–149', '110–144', '123–154', 'about 117–138', 'about 112–121'] }], note: 'Ranges across district units as compiled by Pareeksha from the SLPRB "Revised CutOff - Civil" document (08-08-2025) for the Rc.161/2022 cycle. The 2026 notification sets minimum qualifying marks of 40% for OC (incl. EWS), 35% for BC and 30% for SC/ST; qualifying marks and selection cut-offs are different things.', src: { label: 'Pareeksha — AP Police Constable previous papers & cut-off trend', url: 'https://pareeksha.in/blog/ap-constable-previous-papers-cutoff-trend' } }],
+  topics: [{ title: 'Section-wise question counts in previous AP Constable papers (out of 200)', unit: 'questions', years: ['2016 Pre', '2018 Pre', '2018 Mains', 'Booklet A', '2025 Mains'], rows: [
+    { t: 'English', v: [30, 30, 30, 30, 30] }, { t: 'Arithmetic', v: [20, 27, 25, 20, 24] }, { t: 'Reasoning / Mental Ability', v: [25, 18, 20, 25, 21] }, { t: 'General Science', v: [32, 30, 30, 30, 31] },
+    { t: 'History (Indian, Culture, National Movement)', v: [27, 35, 31, 34, 35] }, { t: 'Geography', v: [12, 12, 13, 10, 10] }, { t: 'Polity', v: [14, 13, 17, 15, 15] }, { t: 'Economy', v: [9, 9, 9, 10, 9] }, { t: 'Current Affairs', v: [4, 25, 25, 25, 24] }, { t: 'Other / Static GK', v: [27, 1, 0, 1, 1] },
+  ], note: 'Approx. Coaching Analysis: counts from digitised previous papers compiled by Pareeksha. The 2026 notification lists seven syllabus headings but does not fix how many questions each carries.' }],
+  difficulty: [], diffNote: 'No reliable difficulty rating was found for recent AP Constable papers.',
+  changed: ['2026 notification (Rc.No.91/SLPRB/Rect.2/2026, 16-09-2026): SCT PC (Civil) 542, SCT PC (AR) 285, Firemen 158, Warder (Men) 150, Warder (Women) 21 — 1,156 provisional vacancies.', 'Prelims and final written exam: one paper, 200 questions, 200 marks, 3 hours, OMR; questions in English, Telugu and Urdu (English section always in English).', 'No negative-marking clause in the 2026 notification.', 'The Preliminary Written Test for police constable was rescheduled to 28 February 2027 (reported by The Hindu, 21 Dec 2026).'],
+  strategy: ['English is a steady 30 questions — do not skip it, even if you write in Telugu.', 'History and General Science together carry about 60 questions; revise them well.', 'With no negative marking, attempt every question.', 'For PC Civil, final selection depends on the final written exam marks, so aim well above the qualifying 40%.'],
+},
 ];
 export const hubExamByKey = (k: string) => HUB_EXAMS.find((e) => e.key === k);

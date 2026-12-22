@@ -8,7 +8,7 @@ export function setSeo(title: string, desc: string, hash = '') {
   document.title = title;
   meta('meta[name="description"]', 'content', desc); meta('meta[property="og:title"]', 'content', title); meta('meta[property="og:description"]', 'content', desc);
   meta('meta[name="twitter:title"]', 'content', title); meta('meta[name="twitter:description"]', 'content', desc);
-  const base = 'https://harshakusal.github.io/bank-clerk-mock/'; const url = base + hash;
+  const base = 'https://getrighthire.in/'; const url = base + hash;
   document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', url); meta('meta[property="og:url"]', 'content', url);
 }
 /** Title + description for the current hash route (exam pages and catalog categories get their own). */

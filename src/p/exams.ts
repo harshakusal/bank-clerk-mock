@@ -79,6 +79,17 @@ const STATE_NOTE = 'Approximate pattern — it differs by state and notification
 const S = (name: string, count: number, from: Filter[], pos: number, neg: number, time?: number): Section => ({ name, count, from, pos, neg, time: time ? time * 60 : undefined });
 const BANK_NOTE = 'Pattern based on recent public notifications; the official pattern can change.';
 
+const AP_GK_AP = [F('gk', 'Andhra Pradesh GK', 'Telangana & Andhra Pradesh')];
+const AP_PC_NOTE = 'Based on SLPRB AP notification Rc.No.91/SLPRB/Rect.2/2026 (16-09-2026): 200 questions, 200 marks, 3 hours, OMR, in English/Telugu/Urdu. There is no negative-marking clause in the notification. Qualifying marks: 40% OC/EWS, 35% BC, 30% SC/ST. Section sizes are not fixed by the notification and follow recent papers.';
+const AP_PC_SECTIONS: Section[] = [
+  S('English', 30, EN, 1, 0),
+  S('Arithmetic (SSC standard)', 25, QA, 1, 0),
+  S('Reasoning / Mental Ability', 20, LR, 1, 0),
+  S('General Science', 30, GSCI, 1, 0),
+  S('History of India, Indian Culture & National Movement', 35, [F('gk', 'Indian History', 'Art & Culture')].concat(AP_GK_AP), 1, 0),
+  S('Indian Geography, Polity & Economy', 35, [F('gk', 'Geography', 'Indian Polity', 'Indian Economy', 'Police & Criminal Law')].concat(AP_GK_AP), 1, 0),
+  S('Current Events & Andhra Pradesh GK', 25, [F('gk', 'Current Affairs')].concat(AP_GK_AP), 1, 0),
+];
 export const EXAMS: Exam[] = [
   // ================= Banking =================
   { id: 'ibps-rrb-clerk-pre', name: 'IBPS RRB Clerk (Office Assistant) Prelims', short: 'RRB Clerk Pre', cat: 'Banking', body: 'IBPS', desc: '80 Qs · 45 min · puzzles, DI, sectional timers', minutes: 45, sectional: true, opts: 5, engine: true, popular: true, sections: [S('Reasoning Ability', 40, BR, 1, 0.25, 25), S('Numerical Ability', 40, BQ, 1, 0.25, 20)] },
@@ -144,6 +155,11 @@ export const EXAMS: Exam[] = [
   { id: 'dsssb-prt', name: 'DSSSB PRT Tier I (practice)', short: 'DSSSB PRT', cat: 'Teaching', body: 'DSSSB', desc: '180 Qs · 120 min · −0.25', minutes: 120, approx: true, note: 'Hindi section not included.', sections: [S('General Awareness', 20, GA, 1, 0.25), S('Reasoning', 20, LR, 1, 0.25), S('Arithmetic', 20, QA, 1, 0.25), S('English', 20, EN, 1, 0.25), S('Teaching Methodology & Subject', 100, CDP.concat(MATH_PRIMARY, EVS), 1, 0.25)] },
   // ================= Police =================
   { id: 'police-ts-ap-pre', name: 'Police Constable Prelims (TS/AP style)', short: 'Constable (TS/AP)', cat: 'Police', body: 'TSLPRB / APSLPRB', desc: '200 Qs · 180 min', minutes: 180, approx: true, popular: true, sections: [S('General Studies', 100, GA.concat(GSCI), 1, 0.2), S('Arithmetic', 50, QA, 1, 0.2), S('Reasoning & Mental Ability', 50, LR, 1, 0.2)] },
+  // AP Police Constable (APSLPRB) — pattern from SLPRB AP notification Rc.No.91/SLPRB/Rect.2/2026 (16-09-2026):
+  // one paper, 200 questions, 200 marks, 3 hours, OMR; no negative-marking clause. The notification does not fix section sizes,
+  // so sections follow the syllabus headings with sizes close to recent papers (English 30 is constant since 2016).
+  { id: 'ap-police-constable-pre', name: 'AP Police Constable (APSLPRB) — Preliminary Written Test', short: 'AP Police Constable', cat: 'Police', body: 'APSLPRB', desc: '200 Qs · 200 marks · 180 min · no negative marking', minutes: 180, popular: true, note: AP_PC_NOTE, sections: AP_PC_SECTIONS },
+  { id: 'ap-police-constable-final', name: 'AP Police Constable (APSLPRB) — Final Written Examination', short: 'AP Constable Final', cat: 'Police', body: 'APSLPRB', desc: '200 Qs · 200 marks · 180 min · no negative marking', minutes: 180, note: AP_PC_NOTE + ' For SCT PC (AR) the final written exam is graded out of 100; Civil, Firemen and Warder papers are out of 200.', sections: AP_PC_SECTIONS },
   { id: 'police-si-ts', name: 'Police SI Prelims (TS/AP style)', short: 'Police SI', cat: 'Police', body: 'TSLPRB / APSLPRB', desc: '200 Qs · 180 min', minutes: 180, approx: true, sections: [S('Arithmetic', 50, QA, 1, 0.2), S('Reasoning & Mental Ability', 50, LR, 1, 0.2), S('General Studies', 100, GA.concat(GSCI), 1, 0.2)] },
   { id: 'delhi-police-const', name: 'Delhi Police Constable (Executive)', short: 'Delhi Police', cat: 'Police', body: 'SSC', desc: '100 Qs · 90 min', minutes: 90, sections: [S('General Knowledge / Current Affairs', 50, GA, 1, 0.25), S('Reasoning', 25, LR, 1, 0.25), S('Numerical Ability', 15, QA, 1, 0.25), S('Computer Fundamentals', 10, CA, 1, 0.25)] },
   // ================= Engineering Entrance =================
