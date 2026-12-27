@@ -3234,3 +3234,9 @@
     white-space: nowrap;
   }
 }
+
+.cd-date-hint {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #92400e;
+}

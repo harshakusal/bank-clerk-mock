@@ -31,26 +31,36 @@ export default function ExamCountdown({
   const [examId, setExamId] = useState(plan?.examId || defaultPreset.id);
   const [customName, setCustomName] = useState(plan?.examName || defaultPreset.name);
   const [targetDate, setTargetDate] = useState(plan?.targetDate || defaultPreset.defaultDate);
+  const [dateError, setDateError] = useState('');
   const [dailyTarget, setDailyTarget] = useState(plan?.dailyTarget || 30);
 
   const solvedToday = useMemo(() => solvedQuestionsToday(uid), [uid, tick, plan]);
 
   const handlePresetChange = (id: string) => {
     setExamId(id);
+    setDateError('');
     const p = presetFor(id);
     if (p) {
       setCustomName(p.name);
+      // Blank when the exam body has not announced a date yet.
       setTargetDate(p.defaultDate);
+    } else if (id === 'custom') {
+      setTargetDate('');
     }
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = customName.trim() || defaultPreset.name;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
+      setDateError('Please pick your target exam date.');
+      return;
+    }
+    setDateError('');
     const saved = saveStudyPlan({
       examId,
       examName: cleanName,
-      targetDate: targetDate || defaultPreset.defaultDate,
+      targetDate,
       dailyTarget,
     });
     setPlan(saved);
@@ -59,7 +69,10 @@ export default function ExamCountdown({
   };
 
   const isDash = variant === 'dashboard';
-  const days = plan ? daysUntil(plan.targetDate) : 0;
+  const hasDate = !!plan && /^\d{4}-\d{2}-\d{2}$/.test(plan.targetDate);
+  const days = plan && hasDate ? daysUntil(plan.targetDate) : 0;
+  const selectedPreset = presetFor(examId);
+  const needsOwnDate = examId === 'custom' || (!!selectedPreset && !selectedPreset.defaultDate);
   const pct = plan ? Math.min(100, Math.round((solvedToday / Math.max(1, plan.dailyTarget)) * 100)) : 0;
   const remaining = plan ? Math.max(0, plan.dailyTarget - solvedToday) : 0;
 
@@ -135,9 +148,22 @@ export default function ExamCountdown({
                 id={isDash ? 'cd-date-d' : 'cd-date-l'}
                 type="date"
                 value={targetDate}
-                onChange={(e) => setTargetDate(e.target.value)}
+                onChange={(e) => {
+                  setTargetDate(e.target.value);
+                  setDateError('');
+                }}
                 required
+                aria-describedby={needsOwnDate || dateError ? (isDash ? 'cd-date-hint-d' : 'cd-date-hint-l') : undefined}
+                aria-invalid={dateError ? true : undefined}
               />
+              {(needsOwnDate || dateError) && (
+                <small id={isDash ? 'cd-date-hint-d' : 'cd-date-hint-l'} className="cd-date-hint" role={dateError ? 'alert' : undefined}>
+                  {dateError ||
+                    (examId === 'custom'
+                      ? 'Pick your target exam date.'
+                      : 'Exam date not announced officially yet. Pick your own target date.')}
+                </small>
+              )}
             </div>
 
             <div className="cd-field">
@@ -180,9 +206,11 @@ export default function ExamCountdown({
         <div className={isDash ? 'cd-body' : 'lp-cd-body'}>
           <div className={isDash ? 'cd-stats' : 'lp-cd-stats'}>
             <div className="cd-days">
-              <strong>{days > 0 ? days : days === 0 ? 'Today' : 'Done'}</strong>
+              <strong>{!hasDate ? '—' : days > 0 ? days : days === 0 ? 'Today' : 'Done'}</strong>
               <span>
-                {days > 0
+                {!hasDate
+                  ? 'No exam date set — tap Edit to pick your target date'
+                  : days > 0
                   ? `day${days === 1 ? '' : 's'} left · ${new Date(plan.targetDate + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
                   : days === 0
                     ? 'Exam day — best of luck!'

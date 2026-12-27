@@ -51,7 +51,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'A price increases by 20% and then decreases by 10%. Find the net % change.',
     exampleFast: '20 + (−10) + (20 × −10)/100 = 10 − 2 = +8% increase (no need to assume 100).',
-    timeSaved: '~10 sec vs 45 sec',
+    timeSaved: 'Saves time',
     keywords: ['percentage', 'percent', 'successive', 'discount', 'increase', 'decrease', 'net change', 'population'],
   },
   {
@@ -69,7 +69,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'Petrol price rises by 25%. By what % must usage be reduced to keep spend unchanged?',
     exampleFast: '25% = +1/4 → reduce by 1/(4 + 1) = 1/5 = 20%.',
-    timeSaved: '~8 sec vs 50 sec',
+    timeSaved: 'Saves time',
     keywords: ['price', 'consumption', 'expenditure', 'sugar', 'petrol', 'fraction', 'percent', 'percentage'],
   },
   {
@@ -79,14 +79,14 @@ export const SHORTCUTS: ShortcutItem[] = [
     category: 'Quant',
     title: 'Combine A:B and B:C (N-Method) & Alligation Cross',
     whenToUse: 'Merging two ratios with a common term, or mixing two quantities to hit a mean price/concentration.',
-    formula: 'A:B = a:b, B:C = c:d → A:B:C = (a×c) : (b×c) : (b×d)   |   Alligation: (Dearer − Mean) : (Mean − Cheaper)',
+    formula: 'A:B = a:b, B:C = c:d → A:B:C = (a×c) : (b×c) : (b×d)   |   Alligation: Cheaper qty : Dearer qty = (Dearer − Mean) : (Mean − Cheaper)',
     steps: [
       'For A:B:C, trace an inverted N: multiply left column, diagonal, then right column.',
-      'For mixtures/alligation, place cheaper on left, dearer on right, mean in center, and subtract diagonally.',
+      'For mixtures/alligation, place cheaper on left, dearer on right, mean in center, and subtract diagonally: the left difference (dearer − mean) is the cheaper quantity, the right difference (mean − cheaper) is the dearer quantity.',
     ],
     exampleQ: 'If A:B = 2:3 and B:C = 4:5, find A:B:C. Also: mix ₹40/kg & ₹65/kg rice to get ₹50/kg.',
-    exampleFast: 'A:B:C = (2×4) : (3×4) : (3×5) = 8 : 12 : 15.  |  Mixture ratio = (65 − 50) : (50 − 40) = 15 : 10 = 3 : 2.',
-    timeSaved: '~12 sec vs 55 sec',
+    exampleFast: 'A:B:C = (2×4) : (3×4) : (3×5) = 8 : 12 : 15.  |  ₹40 rice : ₹65 rice = (65 − 50) : (50 − 40) = 15 : 10 = 3 : 2.',
+    timeSaved: 'Saves time',
     keywords: ['ratio', 'proportion', 'combine', 'mixture', 'alligation', 'milk', 'water', 'mean price'],
   },
   {
@@ -99,12 +99,12 @@ export const SHORTCUTS: ShortcutItem[] = [
     formula: 'Avg Speed = 2xy / (x + y)   |   km/h × (5/18) = m/s   |   Time = (L_train + L_platform) / Speed',
     steps: [
       'Never average two speeds as (x+y)/2 for equal distances — always use 2xy / (x + y).',
-      'For trains: add train + platform length; convert m/s to km/h by multiplying by 18/5.',
+      'For trains: total distance = train length + platform length (only the train length when crossing a pole or a person); convert m/s to km/h by multiplying by 18/5.',
       'For early/late arrival: Distance = (s1 × s2 / |s1 − s2|) × time difference (in hours).',
     ],
     exampleQ: 'A train 180 m long crosses a 220 m platform in 20 s. Find its speed in km/h.',
     exampleFast: 'Total distance = 180 + 220 = 400 m → Speed = 400 / 20 = 20 m/s → 20 × (18/5) = 72 km/h.',
-    timeSaved: '~15 sec vs 60 sec',
+    timeSaved: 'Saves time',
     keywords: ['speed', 'distance', 'time', 'train', 'platform', 'average speed', 'km/h', 'm/s', 'early', 'late', 'boat', 'stream'],
   },
   {
@@ -122,7 +122,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'A finishes a job in 12 days and B in 15 days. How many days together?',
     exampleFast: 'LCM(12, 15) = 60 units. A = 5 u/day, B = 4 u/day → Together = 9 u/day → 60 / 9 = 6⅔ days.',
-    timeSaved: '~15 sec vs 65 sec',
+    timeSaved: 'Saves time',
     keywords: ['time and work', 'work', 'days', 'pipes', 'cistern', 'tank', 'efficiency', 'workers', 'men', 'lcm'],
   },
   {
@@ -139,7 +139,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'Find CI on ₹8,000 at 10% p.a. for 3 years (and 2-year CI − SI on ₹10,000 at 10%).',
     exampleFast: '10% steps: 800 → 80 → 8. Apply 3:3:1 → 3(800) + 3(80) + 1(8) = ₹2,648.  |  2-yr diff = 10,000 × 0.01 = ₹100.',
-    timeSaved: '~20 sec vs 90 sec',
+    timeSaved: 'Saves time',
     keywords: ['interest', 'compound', 'simple', 'ci', 'si', 'difference', 'principal', 'rate', 'amount', 'years'],
   },
   {
@@ -149,15 +149,15 @@ export const SHORTCUTS: ShortcutItem[] = [
     category: 'Quant',
     title: 'CP:MP Direct Ratio, Same-SP Loss & False Weight',
     whenToUse: 'Marked price + discount problems, two items sold at same SP, or dishonest dealer.',
-    formula: 'CP : MP = (100 − d%) : (100 + p%)   |   Same SP (+x%, −x%) = Loss of x²/100 %   |   False wt = (saved / given) × 100%',
+    formula: 'CP : MP = (100 − d%) : (100 + p%)   |   Same SP (+x%, −x%) = Loss of x²/100 %   |   False weight gain % = (Error / True weight given) × 100%',
     steps: [
       'Whenever discount d% and profit p% are both given, write CP:MP = (100 − d) : (100 + p) directly.',
       'If two items have the same SP with +x% profit and −x% loss, the net result is always a loss of x²/100 %.',
-      'For a dishonest dealer using less weight, divide the cheated weight by the weight actually given.',
+      'For a dishonest dealer using less weight: gain % = (short weight / actual weight given to the customer) × 100. E.g. gives 900 g for 1 kg → gain = 100/900 × 100 = 11.1%.',
     ],
     exampleQ: 'A shopkeeper gives 20% discount and still earns 20% profit. How much % above CP is MP?',
     exampleFast: 'CP : MP = (100 − 20) : (100 + 20) = 80 : 120 = 2 : 3 → MP is 1/2 = 50% above CP.',
-    timeSaved: '~12 sec vs 60 sec',
+    timeSaved: 'Saves time',
     keywords: ['profit', 'loss', 'discount', 'marked price', 'mp', 'cp', 'sp', 'cost price', 'selling price', 'dishonest', 'weight'],
   },
   {
@@ -175,7 +175,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'Average weight of 8 people rises by 2.5 kg when a 50 kg person is replaced. Find the new person’s weight.',
     exampleFast: 'New = 50 + (8 × 2.5) = 50 + 20 = 70 kg (zero total-sum multiplication).',
-    timeSaved: '~10 sec vs 45 sec',
+    timeSaved: 'Saves time',
     keywords: ['average', 'averages', 'mean', 'replaced', 'replacement', 'weight', 'age', 'consecutive', 'innings', 'runs'],
   },
   {
@@ -187,13 +187,13 @@ export const SHORTCUTS: ShortcutItem[] = [
     whenToUse: 'Missing number or wrong-number series in Banking, SSC, Railways & Police exams.',
     formula: 'Step 1: Check 1st & 2nd differences → Step 2: If jumps > 2×, test ×a ± b → Step 3: Check n² ± 1, n³ ± n, or alternate terms',
     steps: [
-      'Write differences between adjacent terms right below the series — 60% of exam series crack at 1st or 2nd difference.',
+      'Write differences between adjacent terms right below the series — most exam series follow a pattern in the 1st or 2nd differences.',
       'If numbers grow rapidly, divide consecutive terms mentally to spot ×2±1, ×3±2, or ×1.5, ×2, ×2.5.',
       'If numbers bounce up and down, split odd positions and even positions into two separate series.',
     ],
     exampleQ: 'Find the next number: 2, 6, 12, 20, 30, ?',
     exampleFast: '1st differences: +4, +6, +8, +10 → next difference is +12 → 30 + 12 = 42.',
-    timeSaved: '~15 sec vs 60 sec',
+    timeSaved: 'Saves time',
     keywords: ['number series', 'series', 'missing number', 'wrong number', 'sequence', 'pattern', 'next number'],
   },
   {
@@ -211,7 +211,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'Statements: All pens are books. All books are bags. Conclusions: (I) All pens are bags. (II) All bags are pens.',
     exampleFast: 'Books = 50 & 100 (connects!). Pens=100, Bags=50 → (I) spends 100,50 (True). (II) needs Bags=100 from 50 (False).',
-    timeSaved: '~18 sec vs 70 sec',
+    timeSaved: 'Saves time',
     keywords: ['syllogism', 'syllogisms', 'all', 'some', 'no', 'conclusion', 'statement', 'venn', 'either or'],
   },
   {
@@ -223,13 +223,13 @@ export const SHORTCUTS: ShortcutItem[] = [
     whenToUse: 'Letter-shift, number-coding, or reverse-alphabet coding questions.',
     formula: 'E=5, J=10, O=15, T=20, Y=25   |   Opposite letter position = 27 − pos (A↔Z, B↔Y, M↔N)',
     steps: [
-      'Use EJOTY to grab any letter’s rank in 1 second instead of counting from A.',
+      'Use EJOTY to find any letter’s rank quickly instead of counting from A.',
       'Test the first and last letters first: check constant shift (+2, −3), alternating shift, or sum = 27 (opposite pair).',
       'Eliminate options using just the 1st and last coded letters — no need to decode the middle.',
     ],
     exampleQ: 'If CAT is coded as XZG, how is DOG coded?',
     exampleFast: 'C(3)+X(24)=27, A(1)+Z(26)=27, T(20)+G(7)=27 (opposites). So D(4)→23(W), O(15)→12(L), G(7)→20(T) = WLT.',
-    timeSaved: '~12 sec vs 50 sec',
+    timeSaved: 'Saves time',
     keywords: ['coding', 'decoding', 'ejoty', 'alphabet', 'letter', 'opposite', 'code', 'shift'],
   },
   {
@@ -247,7 +247,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'Pointing to a boy, Ravi said, "He is the son of my mother’s only brother." How is the boy related to Ravi?',
     exampleFast: 'Start at "my" (Ravi) → mother → mother’s only brother (maternal uncle) → his son = Cousin.',
-    timeSaved: '~12 sec vs 55 sec',
+    timeSaved: 'Saves time',
     keywords: ['blood', 'relation', 'relations', 'pointing', 'family', 'mother', 'father', 'brother', 'sister', 'uncle', 'cousin'],
   },
   {
@@ -264,8 +264,8 @@ export const SHORTCUTS: ShortcutItem[] = [
       'Park negative clues ("A is not next to B") as short side notes until the final elimination step.',
     ],
     exampleQ: 'Six friends sit around a circle facing center. A is 2nd to the left of B.',
-    exampleFast: 'Put B at 6 o’clock. Facing center → left is clockwise → count 2 steps clockwise → A sits at 10 o’clock.',
-    timeSaved: '~40 sec vs 2.5 min',
+    exampleFast: 'Put B at 6 o’clock. Facing center → left is clockwise → count 2 seats clockwise (6 → 7 → 8) → A sits at 8 o’clock.',
+    timeSaved: 'Saves time',
     keywords: ['seating', 'arrangement', 'circle', 'circular', 'linear', 'row', 'facing center', 'puzzle', 'left', 'right'],
   },
   {
@@ -283,7 +283,7 @@ export const SHORTCUTS: ShortcutItem[] = [
     ],
     exampleQ: 'Spot the correct verb: "Neither the manager nor the clerks (was / were) present."',
     exampleFast: 'Nearest subject to the verb is "clerks" (plural) → use "were".',
-    timeSaved: '~8 sec vs 35 sec',
+    timeSaved: 'Saves time',
     keywords: ['grammar', 'english', 'error', 'spotting', 'subject', 'verb', 'neither', 'nor', 'either', 'no sooner', 'hardly', 'tense', 'conditional'],
   },
 ];

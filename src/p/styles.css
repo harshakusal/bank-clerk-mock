@@ -1221,3 +1221,9 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
     grid-template-columns: 1fr;
   }
 }
+
+.cd-date-hint {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #92400e;
+}

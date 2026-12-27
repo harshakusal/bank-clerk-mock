@@ -12,19 +12,23 @@ export interface StudyPlan {
 export interface ExamDatePreset {
   id: string;
   name: string;
-  defaultDate: string;
+  defaultDate: string; // YYYY-MM-DD, or '' when no official date is announced
   sprintId: string;
   note: string;
 }
 
 export const EXAM_PRESETS: ExamDatePreset[] = [
+  // defaultDate is filled only when the exam body has officially announced the date.
+  // Leave it blank otherwise: the student is asked to pick their own target date.
   { id: 'ap-police-constable-pre', name: 'AP Police Constable (APSLPRB)', defaultDate: '2027-02-28', sprintId: 'apgk', note: 'Prelims: 28 Feb 2027' },
-  { id: 'ibps-po-pre', name: 'IBPS PO Prelims', defaultDate: '2027-10-15', sprintId: 'quant', note: 'Banking CBT' },
-  { id: 'ssc-cgl-t1', name: 'SSC CGL Tier 1', defaultDate: '2027-09-10', sprintId: 'reasoning', note: 'TCS iON CBT' },
-  { id: 'rrb-ntpc-cbt1', name: 'RRB NTPC CBT 1', defaultDate: '2027-06-20', sprintId: 'ga', note: 'Railways CBT' },
-  { id: 'upsc-cse-pre', name: 'UPSC CSE Prelims', defaultDate: '2027-05-24', sprintId: 'ga', note: 'OMR Booklet' },
-  { id: 'gate-cs', name: 'GATE 2027', defaultDate: '2027-02-07', sprintId: 'quant', note: 'GATE CBT' },
-  { id: 'neet-ug', name: 'NEET UG 2027', defaultDate: '2027-05-02', sprintId: 'ga', note: 'NTA Pattern' },
+  { id: 'ibps-po-pre', name: 'IBPS PO Prelims', defaultDate: '', sprintId: 'quant', note: 'Banking CBT' },
+  { id: 'ssc-cgl-t1', name: 'SSC CGL Tier 1', defaultDate: '', sprintId: 'reasoning', note: 'TCS iON CBT' },
+  { id: 'rrb-ntpc-cbt1', name: 'RRB NTPC CBT 1', defaultDate: '', sprintId: 'ga', note: 'Railways CBT' },
+  // UPSC annual calendar 2027: Civil Services (Preliminary) Examination on 23.05.2027.
+  { id: 'upsc-cse-pre', name: 'UPSC CSE Prelims', defaultDate: '2027-05-23', sprintId: 'ga', note: 'Prelims: 23 May 2027' },
+  { id: 'gate-cs', name: 'GATE 2027', defaultDate: '', sprintId: 'quant', note: 'GATE CBT' },
+  // NTA NEET (UG) page lists "First Sunday of May 2027" as the examination day = 2 May 2027.
+  { id: 'neet-ug', name: 'NEET UG 2027', defaultDate: '2027-05-02', sprintId: 'ga', note: 'NTA: first Sunday of May 2027' },
 ];
 
 export const DAILY_TARGETS = [15, 30, 50, 100];
