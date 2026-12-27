@@ -131,4 +131,69 @@ export const CUR_NATIONAL: CSet[] = [
       2,
     ],
   ] },
+  // =========================================================================
+  // 1b. NATIONAL CURRENT AFFAIRS 2026 (batch 2: 10 items)
+  // =========================================================================
+  { subject: 'gk', topic: 'Current Affairs', sub: 'National & international events (2026)', items: [
+    [
+      'In February 2026, ISRO selected which region near the Moon\'s south pole as the landing site for the Chandrayaan-4 mission?',
+      ['Mons Mouton-4', 'Shiv Shakti Point', 'Tycho crater', 'Mare Tranquillitatis'],
+      'ISRO chose the Mons Mouton-4 region near the lunar south pole as the landing site for Chandrayaan-4 in February 2026. Chandrayaan-4 is planned as a lunar sample-return mission, while Shiv Shakti Point is where Chandrayaan-3 landed in August 2023.',
+      2,
+    ],
+    [
+      'India\'s first Petroglyph Conservation Park, for which the foundation stone was laid in April 2026, is located at:',
+      ['Sindhu Ghat, Leh', 'Bhimbetka, Madhya Pradesh', 'Edakkal, Kerala', 'Unakoti, Tripura'],
+      'The foundation stone for India\'s first Petroglyph Conservation Park was laid at Sindhu Ghat in Leh, Ladakh, on World Heritage Day in April 2026. Petroglyphs are images carved or engraved on rock surfaces.',
+      2,
+    ],
+    [
+      'The India–Oman Comprehensive Economic Partnership Agreement (CEPA) came into force on which date?',
+      ['1 June 2026', '1 January 2026', '1 April 2026', '1 September 2026'],
+      'The India–Oman CEPA came into force on 1 June 2026. Under the agreement, about 99% of India\'s exports to Oman get duty-free access.',
+      2,
+    ],
+    [
+      'What was the title of the Grand International Exposition of the sacred Piprahwa relics of the Buddha, inaugurated in New Delhi in January 2026?',
+      ['The Light and the Lotus', 'The Path of Dharma', 'Relics of Kapilavastu', 'Awakening of India'],
+      'Prime Minister Narendra Modi inaugurated the exposition "The Light and the Lotus: Relics of the Awakened One" in New Delhi on 3 January 2026. The Piprahwa relics, discovered in 1898, were displayed together after about 127 years.',
+      2,
+    ],
+    [
+      'In March 2026, which statutory body was constituted to replace the Dental Council of India?',
+      ['National Dental Commission', 'National Medical Commission', 'National Health Authority', 'Dental Education Board of India'],
+      'The National Dental Commission was constituted in March 2026 under the National Dental Commission Act, 2023, replacing the Dental Council of India. Dr Sanjay Tewari became its first chairperson.',
+      2,
+    ],
+    [
+      'The 213-km six-lane economic corridor inaugurated by the Prime Minister in April 2026 connects Delhi with which city?',
+      ['Dehradun', 'Jaipur', 'Chandigarh', 'Agra'],
+      'Prime Minister Narendra Modi inaugurated the 213-km Delhi–Dehradun Economic Corridor in April 2026. The corridor was built at a cost of about ₹12,000 crore and cuts travel time between the two cities.',
+      1,
+    ],
+    [
+      'Union Home Minister Amit Shah launched Vibrant Villages Programme-II in February 2026 from which state?',
+      ['Assam', 'Arunachal Pradesh', 'Uttarakhand', 'Sikkim'],
+      'Vibrant Villages Programme-II was launched from Nathanpur in Assam in February 2026. The programme has an outlay of about ₹6,839 crore and covers 1,954 villages along India\'s borders.',
+      2,
+    ],
+    [
+      'What does "SOAR", the programme launched by President Droupadi Murmu on 1 January 2026, stand for?',
+      ['Skilling for AI Readiness', 'Skill Outreach and Rural development', 'Students Online Aptitude Record', 'Science Outreach and Research'],
+      'SOAR stands for Skilling for AI Readiness, a programme of the Ministry of Skill Development and Entrepreneurship. President Droupadi Murmu launched it on 1 January 2026 along with the #SkillTheNation Challenge.',
+      2,
+    ],
+    [
+      'Parliament passed a Bill to curb paper leaks in public examinations, following the NEET-UG 2026 controversy, in which month of 2026?',
+      ['July 2026', 'May 2026', 'September 2026', 'November 2026'],
+      'Parliament passed the Bill against paper leaks in public examinations on 30 July 2026. It followed the cancellation of NEET-UG 2026 in May 2026 over a paper leak.',
+      2,
+    ],
+    [
+      'What share of the divisible pool of central taxes did the 16th Finance Commission recommend for devolution to the states for 2026–31?',
+      ['41%', '42%', '32%', '50%'],
+      'The 16th Finance Commission, chaired by Dr Arvind Panagariya, recommended keeping the states\' share of central taxes at 41% for 2026–31. Its report was tabled in Parliament with the Union Budget in February 2026.',
+      2,
+    ],
+  ] },
 ];
