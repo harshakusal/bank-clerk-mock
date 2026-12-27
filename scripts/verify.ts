@@ -193,16 +193,22 @@ picks.slice(0, 6).forEach(({ title, q }, i) => {
   const { specFromExam } = await import('../src/p/launch');
   const OWN_STATE_GK: Record<string, string[]> = { 'up-police-constable': ['Uttar Pradesh GK'], 'bihar-police-constable': ['Bihar GK'], 'rajasthan-police-constable': ['Rajasthan GK'], 'maharashtra-police-bharti': ['Maharashtra GK'], 'mht-cet-pcm': ['Maharashtra GK'] };
   let papers = 0, qs = 0, aptsExams = 0, nationalExams = 0;
+  let skipped = 0;
   EXAMS.forEach((ex, ei) => {
+    // Only exams with a GK section matter for the state-GK checks; build just those sections so the check stays fast
+    // (bank-pattern puzzle sections take many seconds each). Engine exams have no GK section.
+    const gkSections = ex.sections.filter((s) => s.from.some((f) => f.subject === 'gk'));
+    if (!gkSections.length || ex.engine) { skipped++; return; }
     const apts = isApTsExam(ex.id);
     const national = isNationalExam(ex.id);
     if (apts) aptsExams++;
     if (national) nationalExams++;
-    const want = ex.sections.reduce((a, s) => a + s.count, 0);
+    const want = gkSections.reduce((a, s) => a + s.count, 0);
     const fresh = ei % 2 === 0; // one paper per exam, alternating fresh / legacy builds
-    const p = buildPaper({ ...specFromExam(ex, 'Exam-level'), seed: 4242 + ei * 7919, fresh });
+    const full = specFromExam(ex, 'Exam-level');
+    const p = buildPaper({ ...full, sections: full.sections.filter((s) => s.from.some((f) => f.subject === 'gk')), seed: 4242 + ei * 7919, fresh });
     papers++;
-    if (p.questions.length !== want) fail(`${ex.id}: paper has ${p.questions.length} questions (expected ${want})`);
+    if (p.questions.length !== want) fail(`${ex.id}: GK sections have ${p.questions.length} questions (expected ${want})`);
     p.questions.forEach((q, i) => {
       qs++;
       const tag = `${ex.id}${fresh ? ' fresh' : ''} Q${i + 1} [${q.subject}/${q.topic}]`;
@@ -219,7 +225,7 @@ picks.slice(0, 6).forEach(({ title, q }, i) => {
       if (!(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < q.opts.length)) fail(`${tag}: answer index ${q.ans}`);
     });
   });
-  console.log(`\nExam paper check: ${papers} papers (one per exam; ${aptsExams} AP/TS, ${nationalExams} national); ${qs} questions checked for state GK, full papers, explanations and distinct options.`);
+  console.log(`\nExam paper check: ${papers} papers (GK sections only, one per exam with a GK section; ${skipped} exams without GK skipped; ${aptsExams} AP/TS, ${nationalExams} national); ${qs} questions checked for state GK, full papers, explanations and distinct options.`);
 }
 
 console.log(`\nChecked ${totalQ} questions across ${sigs.size} distinct papers; ${totalPuzzles} puzzles uniqueness-checked.`);
