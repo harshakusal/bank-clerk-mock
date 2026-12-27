@@ -96,6 +96,29 @@ for (const ex of EXAMS) {
     }
   }
   // padding keeps the key
+  // smart numeric padTo5 synthesises a real 5th numeric distractor and preserves the key
+  const tn = { id: 'tn', subject: 'quant', topic: 'x', sub: 'x', d: 2 as const, q: 'q', opts: ['20%', '25%', '30%', '35%'], ans: 1, exp: [] };
+  const tn5 = padTo5(tn);
+  if (tn5.opts.length !== 5 || tn5.opts[tn5.ans] !== '25%' || tn5.opts.includes('None of these') || new Set(tn5.opts).size !== 5) bad('padTo5 numeric 5th distractor failed');
+  // answer-index balance & full-fill across 5 consecutive fresh mocks on high-traffic exams
+  {
+    const { keysOf } = await import('../src/p/seen');
+    for (const id of ['ap-police-constable-pre', 'ssc-cgl-t2', 'ibps-po-mains', 'sbi-po-mains']) {
+      const ex = EXAMS.find((e) => e.id === id)!;
+      const want = ex.sections.reduce((a, s) => a + s.count, 0);
+      const reg: string[] = [];
+      for (let m = 1; m <= 5; m++) {
+        const p = buildPaper({ ...specFromExam(ex, 'Exam-level'), seed: m * 104729 + 17, seen: [...reg], fresh: true });
+        if (p.questions.length !== want) bad(`${id} fresh mock ${m}: got ${p.questions.length}/${want} Qs`);
+        if (m === 1) {
+          const curCounts = [0, 0, 0, 0, 0]; let curN = 0;
+          for (const q of p.questions) if (q.src === 'bank') { curCounts[q.ans]++; curN++; }
+          if (curN >= 40 && Math.max(...curCounts) / curN > 0.45) bad(`${id}: curated answer-index bias ${JSON.stringify(curCounts)}`);
+        }
+        p.questions.forEach((q) => keysOf(q).forEach((k) => reg.push(k)));
+      }
+    }
+  }
   const t = { id: 't', subject: 'quant', topic: 'x', sub: 'x', d: 2 as const, q: 'q', opts: ['1', '2', '3', 'None of these'], ans: 3, exp: [] };
   const t5 = padTo5(t); if (t5.ans !== 3 || t5.opts[t5.ans] !== 'None of these' || t5.opts.length !== 5 || t5.opts[4] === 'None of these') bad('padTo5 broke a key');
   for (const n of [1, 7, 33, 100]) for (const m of [[30, 50, 20], [0, 0, 100], [1, 1, 1]] as [number, number, number][]) { const s = splitMix(n, m); if (s[0] + s[1] + s[2] !== n) bad(`splitMix ${n} ${m}`); }
