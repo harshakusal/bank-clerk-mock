@@ -102,7 +102,7 @@ export default function App() {
     if (cs && user.id !== 'guest' && user.email && cs.user.email.toLowerCase() !== user.email.toLowerCase()) { cloudLogout(); return; }
     const t = setTimeout(() => { void cloudSyncAll(loadSummaries(user.id)).catch(() => undefined); }, 4000); return () => clearTimeout(t);
   }, [user?.id]); // eslint-disable-line
-  const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); }, []);
+  const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); setRoute(parse()); }, []);
   const setSettings = (s: Settings) => { saveSettings(s); setSettingsS(s); };
   const logout = () => { auth.logout(); cloudLogout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
   const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { if (!requireAccount('Starting a mock or practice test')) return; track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
