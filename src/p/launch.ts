@@ -8,6 +8,7 @@ import { requireAccount } from './ui/Gate';
 import type { Exam } from './exams';
 import type { Level } from './core';
 import type { Filter } from './bank';
+import { withStateGk } from './stateGk';
 
 export const newSeed = () => (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
 export function specFromExam(e: Exam, level: Level, opts: { practice?: boolean; sectional?: boolean; scale?: number; pattern?: string } = {}): Omit<BuildSpec, 'seen' | 'seed'> {
@@ -30,7 +31,7 @@ export function useLaunch() {
       // Challenges must rebuild the challenger's exact paper, so they keep the seen list stored in the link (older links: original algorithm).
       const fresh = challenge ? !!spec.fresh : true;
       const seen = challenge || spec.seen !== undefined ? spec.seen : registryKeys(user.id);
-      const p = await makePaper({ ...spec, fresh, seed: spec.seed ?? newSeed(), seen: seen ?? [] });
+      const p = await makePaper(withStateGk({ ...spec, fresh, seed: spec.seed ?? newSeed(), seen: seen ?? [] }));
       if (!p.questions.length) { toast('No questions available for that selection. Try other topics.'); return; }
       if (spec.seriesKey) saveSeriesPaper(user.id, spec.seriesKey, p);
       recordSeen(user.id, p.questions); // served questions count as seen even if the test is abandoned

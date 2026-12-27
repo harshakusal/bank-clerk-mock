@@ -22,6 +22,8 @@ import ExamCountdown from '../ui/ExamCountdown';
 import ContinueCard from '../ui/ContinueCard';
 import ShortcutFinder from '../ui/ShortcutFinder';
 import { sprintById, sprintSpec } from '../quickquiz';
+import StatePicker from '../ui/StatePicker';
+import { ALL_INDIA, sortForState, examScope, stateName, useStateChoice } from '../states';
 
 export default function Dashboard() {
   const { user, nav, tick, startPaper } = useApp(); const { launch, busy } = useLaunch();
@@ -35,7 +37,9 @@ export default function Dashboard() {
   const mastered = prog.filter((p) => p.conquered).length;
   const weak = prog.filter((p) => p.attempted >= 3 && !p.conquered).sort((a, b) => a.accuracy - b.accuracy).slice(0, 5);
   const goalCat = user.goal && CATEGORIES.some((c) => c.id === user.goal) ? user.goal : 'Banking';
-  const recs = EXAMS.filter((e) => e.cat === goalCat).slice(0, 4);
+  const [stateSel] = useStateChoice(); const byState = !!stateSel && stateSel !== ALL_INDIA;
+  // With a state chosen: that state's exams first, then national exams; otherwise the goal category as before.
+  const recs = byState ? sortForState(EXAMS.filter((e) => examScope(e, stateSel) !== 'other'), stateSel).slice(0, 6) : EXAMS.filter((e) => e.cat === goalCat).slice(0, 4);
   const w = VOCAB[hashStr(todayKey()) % VOCAB.length];
   const hr = new Date().getHours(); const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const inprog = (() => { try { return JSON.parse(localStorage.getItem(`lp.u.${user.id}.inprogress`) || 'null'); } catch { return null; } })();
@@ -111,7 +115,8 @@ export default function Dashboard() {
 
       <div className="grid g3">
         <div className="card span2">
-          <div className="card-head"><h3>Recommended for {goalCat}</h3><a className="small bold row" style={{ gap: 4 }} href={`#/exams?cat=${encodeURIComponent(goalCat)}`}>All exams <ChevronRight size={15} /></a></div>
+          <div className="card-head"><h3>{byState ? 'Recommended for ' + stateName(stateSel) : 'Recommended for ' + goalCat}</h3><a className="small bold row" style={{ gap: 4 }} href={byState ? '#/exams' : '#/exams?cat=' + encodeURIComponent(goalCat)}>All exams <ChevronRight size={15} /></a></div>
+          <div style={{ marginBottom: 12 }}><StatePicker /></div>
           <div className="grid g2">
             {recs.map((e) => { const cat = CATEGORIES.find((c) => c.id === e.cat)!; return (
               <div key={e.id} className="card hover" style={{ padding: 16, boxShadow: 'none' }} onClick={() => nav('exam/' + e.id)}>

@@ -6,6 +6,8 @@ import { seenCount, resetRegistry } from '../seen';
 import { CATEGORIES } from '../exams';
 import { chat, providerLabel } from '../ai';
 import { Note } from '../ui/kit';
+import StatePicker from '../ui/StatePicker';
+import { MapPin } from 'lucide-react';
 
 export default function SettingsPage() {
   const { user, isGuest, settings, setSettings, toast, setUser, logout } = useApp();
@@ -26,6 +28,10 @@ export default function SettingsPage() {
         <div className="grid g3"><label className="field">Name<input className="input" value={name} onChange={(e) => setName(e.target.value)} disabled={isGuest} /></label><label className="field">Preparing for<select className="select" value={goal} onChange={(e) => setGoal(e.target.value)} disabled={isGuest}>{CATEGORIES.map((c) => <option key={c.id}>{c.id}</option>)}</select></label><label className="field">Daily test goal<input className="input" type="number" min={1} max={100} value={daily} onChange={(e) => setDaily(+e.target.value || 10)} disabled={isGuest} /></label></div>
         <p className="tiny muted mt8">There is no daily limit — the goal only drives your dashboard ring and streak.</p>
         <button className="btn btn-primary btn-sm mt12" onClick={saveProfile}>Save profile</button>
+      </div>
+      <div className="card" data-state-settings><div className="card-head"><h3><MapPin size={18} />Your state</h3></div>
+        <p className="small muted" style={{ marginBottom: 12 }}>Choose your state to see its exams first in the catalog, dashboard and exam explorer. Saved on this device.</p>
+        <StatePicker />
       </div>
       <div className="card"><div className="card-head"><h3><Palette size={18} />Appearance</h3></div>
         <div className="row wrap" style={{ gap: 20 }}><div><div className="small bold mb8">Theme</div><div className="seg"><button className={settings.theme === 'light' ? 'on' : ''} onClick={() => setSettings({ ...settings, theme: 'light' })}>Light</button><button className={settings.theme === 'dark' ? 'on' : ''} onClick={() => setSettings({ ...settings, theme: 'dark' })}>Dark</button></div></div>
