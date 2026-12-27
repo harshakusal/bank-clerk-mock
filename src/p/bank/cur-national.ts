@@ -196,4 +196,226 @@ export const CUR_NATIONAL: CSet[] = [
       2,
     ],
   ] },
+  // =========================================================================
+  // 2. STATIC GK (batch 3: 20 items — polity, history, geography, economy, science)
+  // =========================================================================
+  { subject: 'gk', topic: 'Indian Polity', sub: 'Constitution basics', items: [
+    [
+      'What is the minimum age required to be elected as the President of India?',
+      ['35 years', '30 years', '25 years', '21 years'],
+      'A person must be at least 35 years old to be eligible for election as President of India. The minimum age is 30 years for the Rajya Sabha and 25 years for the Lok Sabha.',
+      1,
+    ],
+    [
+      'Who elects the Vice-President of India?',
+      ['Members of both Houses of Parliament', 'Elected members of both Houses of Parliament and State Legislative Assemblies', 'Elected members of the Lok Sabha only', 'Members of the Rajya Sabha only'],
+      'The Vice-President is elected by an electoral college made up of the members of both Houses of Parliament, including nominated members. The President, in contrast, is elected by the elected members of Parliament and of the State Legislative Assemblies.',
+      2,
+    ],
+    [
+      'The minimum age to contest an election to the Lok Sabha is:',
+      ['25 years', '21 years', '30 years', '35 years'],
+      'A candidate must be at least 25 years old to contest a Lok Sabha election. For the Rajya Sabha, the minimum age is 30 years.',
+      1,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian Polity', sub: 'Articles, schedules & amendments', items: [
+    [
+      'The Right to Property was removed from the list of Fundamental Rights by which Constitutional Amendment?',
+      ['44th Amendment Act, 1978', '42nd Amendment Act, 1976', '24th Amendment Act, 1971', '86th Amendment Act, 2002'],
+      'The 44th Amendment Act, 1978 removed the Right to Property from the Fundamental Rights. It is now a constitutional legal right under Article 300A.',
+      2,
+    ],
+    [
+      'The Sixth Schedule of the Constitution deals with the administration of tribal areas in which states?',
+      ['Assam, Meghalaya, Tripura and Mizoram', 'Nagaland, Manipur, Sikkim and Arunachal Pradesh', 'Jharkhand, Chhattisgarh, Odisha and Madhya Pradesh', 'All states having Scheduled Areas'],
+      'The Sixth Schedule provides for Autonomous District Councils in the tribal areas of Assam, Meghalaya, Tripura and Mizoram. The Fifth Schedule deals with the administration of Scheduled Areas in other states.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian History', sub: 'Ancient & medieval', items: [
+    [
+      'Gautama Buddha attained enlightenment while meditating under the Bodhi tree at:',
+      ['Bodh Gaya', 'Sarnath', 'Lumbini', 'Kushinagar'],
+      'Siddhartha Gautama attained enlightenment at Bodh Gaya in present-day Bihar. He gave his first sermon at Sarnath, was born at Lumbini and attained Mahaparinirvana at Kushinagar.',
+      1,
+    ],
+    [
+      'Alexander of Macedon defeated the Indian ruler Porus in 326 BCE on the banks of which river?',
+      ['Hydaspes (Jhelum)', 'Indus', 'Beas', 'Chenab'],
+      'Alexander defeated Porus at the Battle of the Hydaspes, fought on the banks of the river Jhelum in 326 BCE. Impressed by Porus\'s bravery, Alexander restored his kingdom to him.',
+      2,
+    ],
+    [
+      'The market control and price regulation measures of the Delhi Sultanate are associated with which ruler?',
+      ['Alauddin Khalji', 'Balban', 'Iltutmish', 'Firoz Shah Tughlaq'],
+      'Alauddin Khalji fixed the prices of essential goods and set up separate markets for grain, cloth and other items. He did this mainly to maintain a large army at low cost.',
+      2,
+    ],
+    [
+      'The Sanchi Stupa in Madhya Pradesh, famous for its carved gateways, was originally built during the reign of:',
+      ['Ashoka', 'Chandragupta II', 'Harsha', 'Kanishka'],
+      'The Great Stupa at Sanchi was originally built by the Mauryan emperor Ashoka in the 3rd century BCE. Its famous carved gateways (toranas) were added later, during the Satavahana period.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian History', sub: 'Modern India', items: [
+    [
+      'The Subsidiary Alliance system in India was introduced by:',
+      ['Lord Wellesley', 'Lord Dalhousie', 'Lord Cornwallis', 'Lord Hastings'],
+      'Lord Wellesley introduced the Subsidiary Alliance in 1798 to bring Indian princely states under British control. Lord Dalhousie later used the Doctrine of Lapse to annex states.',
+      2,
+    ],
+    [
+      'The Home Rule Leagues in India (1916) were founded by Bal Gangadhar Tilak and:',
+      ['Annie Besant', 'Sarojini Naidu', 'Bipin Chandra Pal', 'Lala Lajpat Rai'],
+      'Bal Gangadhar Tilak started the Indian Home Rule League in April 1916, and Annie Besant started her own Home Rule League in September 1916. Both demanded self-government for India within the British Empire.',
+      2,
+    ],
+    [
+      'Who was the first Viceroy of India, appointed after the British Crown took over the government of India in 1858?',
+      ['Lord Canning', 'Lord Dalhousie', 'Lord Curzon', 'Lord Ripon'],
+      'After the Government of India Act 1858, Lord Canning became the first Viceroy of India. Before 1858 he had served as the last Governor-General of the East India Company.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Geography', sub: 'Indian & world geography', items: [
+    [
+      'The Brahmaputra river is known as the Tsangpo in which region?',
+      ['Tibet', 'Bangladesh', 'Arunachal Pradesh', 'Assam'],
+      'The Brahmaputra rises near Lake Mansarovar in Tibet, where it is called the Tsangpo. It enters India through Arunachal Pradesh, where it is called the Siang or Dihang.',
+      2,
+    ],
+    [
+      'Jog Falls (Gerosoppa Falls), one of the highest waterfalls in India, is formed by which river?',
+      ['Sharavathi', 'Kaveri', 'Narmada', 'Krishna'],
+      'Jog Falls in Karnataka is formed by the Sharavathi river as it drops from the Western Ghats. The Kaveri river forms the Shivanasamudra Falls.',
+      2,
+    ],
+    [
+      'Gir National Park in Gujarat is the only natural habitat in the world of the:',
+      ['Asiatic lion', 'Bengal tiger', 'One-horned rhinoceros', 'Snow leopard'],
+      'Gir National Park is the only place in the world where the Asiatic lion lives in the wild. The one-horned rhinoceros is mainly found in Kaziranga National Park, Assam.',
+      1,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Geography', sub: 'Indian physical geography', items: [
+    [
+      'Which is the most widespread type of soil in India, covering the northern plains and river valleys?',
+      ['Alluvial soil', 'Black soil', 'Red soil', 'Laterite soil'],
+      'Alluvial soil is the most widespread soil in India and covers the Indo-Gangetic plains and coastal deltas. It is very fertile and well suited to crops such as wheat, rice and sugarcane.',
+      1,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian Economy', sub: 'Concepts', items: [
+    [
+      'Gross National Product (GNP) is equal to Gross Domestic Product (GDP) plus:',
+      ['Net factor income from abroad', 'Depreciation', 'Indirect taxes minus subsidies', 'Net exports'],
+      'GNP equals GDP plus net factor income from abroad, which is income earned by residents from abroad minus income earned by foreigners within the country. Net National Product (NNP) is GNP minus depreciation.',
+      2,
+    ],
+    [
+      'The First Five-Year Plan of India was launched in which year?',
+      ['1951', '1947', '1956', '1961'],
+      'The First Five-Year Plan ran from 1951 to 1956 and was based on the Harrod–Domar model. It gave priority to agriculture, irrigation and power.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Science & Technology', sub: 'General science', items: [
+    [
+      'Deficiency of vitamin A in the diet mainly causes:',
+      ['Night blindness', 'Scurvy', 'Rickets', 'Beriberi'],
+      'Vitamin A deficiency causes night blindness and can lead to xerophthalmia. Scurvy is caused by lack of vitamin C, rickets by lack of vitamin D, and beriberi by lack of vitamin B1.',
+      1,
+    ],
+    [
+      'Who discovered penicillin, the first antibiotic, in 1928?',
+      ['Alexander Fleming', 'Louis Pasteur', 'Robert Koch', 'Edward Jenner'],
+      'Alexander Fleming discovered penicillin in 1928 from the mould Penicillium notatum. Edward Jenner developed the smallpox vaccine, and Louis Pasteur developed vaccines for rabies and anthrax.',
+      1,
+    ],
+    [
+      'The Richter scale is used to measure the:',
+      ['Magnitude of earthquakes', 'Intensity of sound', 'Speed of wind', 'Hardness of minerals'],
+      'The Richter scale measures the magnitude of an earthquake, that is, the energy released at its source. The hardness of minerals is measured on the Mohs scale.',
+      1,
+    ],
+  ] },
+  // =========================================================================
+  // 2b. STATIC GK (batch 4: 10 items)
+  // =========================================================================
+  { subject: 'gk', topic: 'Indian Polity', sub: 'Constitution basics', items: [
+    [
+      'Which Article of the Constitution guarantees the Right to Freedom of Religion (Articles 25 to 28)?',
+      ['Articles 25–28', 'Articles 14–18', 'Articles 19–22', 'Articles 29–30'],
+      'Articles 25 to 28 guarantee the Right to Freedom of Religion, including freedom of conscience and the right to practise and propagate religion. Articles 14–18 deal with the Right to Equality, and Articles 29–30 protect cultural and educational rights.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian History', sub: 'Ancient & medieval', items: [
+    [
+      'The Chinese pilgrim Xuanzang (Hiuen Tsang) visited India during the reign of which ruler?',
+      ['Harshavardhana', 'Chandragupta II', 'Ashoka', 'Samudragupta'],
+      'Xuanzang visited India in the 7th century CE during the reign of Harshavardhana and studied at Nalanda. The earlier Chinese pilgrim Fa-Hien visited India during the reign of Chandragupta II.',
+      2,
+    ],
+    [
+      'The Mansabdari system, which organised the nobles and officials of the empire, was introduced by:',
+      ['Akbar', 'Babur', 'Shah Jahan', 'Aurangzeb'],
+      'Akbar introduced the Mansabdari system, in which every officer was given a rank (mansab) that fixed his status, salary and the number of troops he had to maintain. It was the backbone of Mughal civil and military administration.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian History', sub: 'Modern India', items: [
+    [
+      'The Indian Councils Act of 1909 is also known as the:',
+      ['Morley–Minto Reforms', 'Montagu–Chelmsford Reforms', 'Ilbert Bill', 'Pitt\'s India Act'],
+      'The Indian Councils Act 1909 is called the Morley–Minto Reforms, after the Secretary of State Lord Morley and the Viceroy Lord Minto. It introduced separate electorates for Muslims, while the Montagu–Chelmsford Reforms came later, in 1919.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Geography', sub: 'Indian physical geography', items: [
+    [
+      'The Kharif crops in India are sown with the onset of the monsoon and harvested in:',
+      ['September–October', 'March–April', 'December–January', 'January–February'],
+      'Kharif crops such as rice, maize and cotton are sown at the beginning of the south-west monsoon in June–July and harvested in September–October. Rabi crops such as wheat are sown in winter and harvested in spring.',
+      1,
+    ],
+    [
+      'Which pass connects Srinagar in the Kashmir Valley with Leh in Ladakh?',
+      ['Zoji La', 'Nathu La', 'Rohtang Pass', 'Shipki La'],
+      'The Zoji La pass on the Srinagar–Leh highway connects the Kashmir Valley with Ladakh. Nathu La connects Sikkim with Tibet, and Shipki La connects Himachal Pradesh with Tibet.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Geography', sub: 'Rivers, dams & protected areas', items: [
+    [
+      'The Damodar river, once called the "Sorrow of Bengal", is a tributary of the:',
+      ['Hooghly', 'Ganga (main stream)', 'Brahmaputra', 'Mahanadi'],
+      'The Damodar rises in the Chota Nagpur Plateau and joins the Hooghly, a distributary of the Ganga, in West Bengal. Frequent floods earned it the name "Sorrow of Bengal", and the Damodar Valley Corporation was set up to control them.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Indian Economy', sub: 'Money, banking & planning', items: [
+    [
+      'The Planning Commission of India was set up in which year?',
+      ['1950', '1947', '1951', '1955'],
+      'The Planning Commission was set up in March 1950 by a resolution of the Government of India, with the Prime Minister as its chairperson. It was replaced by NITI Aayog in January 2015.',
+      2,
+    ],
+  ] },
+  { subject: 'gk', topic: 'Science & Technology', sub: 'General science', items: [
+    [
+      'Which instrument is used to measure atmospheric pressure?',
+      ['Barometer', 'Hygrometer', 'Lactometer', 'Anemometer'],
+      'A barometer measures atmospheric pressure. A hygrometer measures humidity, a lactometer measures the purity of milk, and an anemometer measures wind speed.',
+      1,
+    ],
+    [
+      'The ABO blood group system in humans was discovered by:',
+      ['Karl Landsteiner', 'William Harvey', 'Louis Pasteur', 'Gregor Mendel'],
+      'Karl Landsteiner discovered the ABO blood groups in 1901. William Harvey is known for describing the circulation of blood.',
+      2,
+    ],
+  ] },
 ];
