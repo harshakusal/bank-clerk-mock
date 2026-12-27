@@ -184,6 +184,36 @@ picks.slice(0, 6).forEach(({ title, q }, i) => {
   console.log('Explanation: ' + q.explanation.join(' '));
 });
 
+// ---- AP / Telangana papers: no other states' GK, every question explained, distinct options ----
+{
+  const { EXAMS } = await import('../src/p/exams');
+  const { buildPaper, isApTsExam, OTHER_STATE_GK_TOPICS, APTS_CA_TOPIC } = await import('../src/p/paper');
+  const { specFromExam } = await import('../src/p/launch');
+  let papers = 0, qs = 0, aptsExams = 0;
+  for (const ex of EXAMS) {
+    const apts = isApTsExam(ex.id);
+    if (apts) aptsExams++;
+    const want = ex.sections.reduce((a, s) => a + s.count, 0);
+    for (let m = 0; m < 3; m++) for (const fresh of [true, false]) {
+      const p = buildPaper({ ...specFromExam(ex, 'Exam-level'), seed: 4242 + m * 7919, fresh });
+      papers++;
+      if (apts && p.questions.length !== want) fail(`${ex.id}: paper has ${p.questions.length} questions (expected ${want})`);
+      p.questions.forEach((q, i) => {
+        qs++;
+        const tag = `${ex.id} m${m}${fresh ? ' fresh' : ''} Q${i + 1} [${q.subject}/${q.topic}]`;
+        if (apts && q.subject === 'gk' && OTHER_STATE_GK_TOPICS.includes(q.topic)) fail(`${tag}: other-state GK in an AP/TS paper: ${q.q.slice(0, 90)}`);
+        if (!apts && q.topic === APTS_CA_TOPIC) fail(`${tag}: AP/TS current affairs in a non-AP/TS paper`);
+        if (!q.exp || !q.exp.some((e) => String(e ?? '').trim())) fail(`${tag}: missing explanation: ${q.q.slice(0, 90)}`);
+        const opts = q.opts.map((o) => String(o ?? '').trim()); // case-sensitive: 'D' and 'd' are different symbols
+        if (opts.some((o) => !o)) fail(`${tag}: empty option ${JSON.stringify(q.opts)}`);
+        if (new Set(opts).size !== opts.length) fail(`${tag}: duplicate options ${JSON.stringify(q.opts)}`);
+        if (!(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < q.opts.length)) fail(`${tag}: answer index ${q.ans}`);
+      });
+    }
+  }
+  console.log(`\nAP/TS paper check: ${aptsExams} AP/TS exams; ${qs} questions across ${papers} papers checked for explanations and distinct options.`);
+}
+
 console.log(`\nChecked ${totalQ} questions across ${sigs.size} distinct papers; ${totalPuzzles} puzzles uniqueness-checked.`);
 if (failures) { console.error(`\nFAILED: ${failures} problem(s)`); process.exit(1); }
 console.log('ALL CHECKS PASSED');
