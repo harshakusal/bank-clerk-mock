@@ -2,7 +2,7 @@ import { EXAMS, CATEGORIES, totalQs } from './exams';
 import { themeBadge } from './uiTheme';
 
 const BASE_TITLE = 'PrepNova — Free Mock Tests on the Real Exam Interface | IBPS, SSC, Police, UPSC, NEET, GATE';
-const BASE_DESC = 'Practise 189+ Indian exams on the exact screen you will write: TCS iON CBT, NTA CBT, OMR sheet and GATE calculator. IBPS, SBI, SSC, Police Constable, RRB, UPSC, JEE, NEET. Free, with AI tutor.';
+const BASE_DESC = 'Practise 191+ Indian exams on the exact screen you will write: TCS iON CBT, NTA CBT, OMR sheet and GATE calculator. IBPS, SBI, SSC, Police Constable, RRB, UPSC, JEE, NEET. Free, with AI tutor.';
 function meta(sel: string, attr: string, val: string) { const el = document.head.querySelector<HTMLMetaElement>(sel); if (el) el.setAttribute(attr, val); }
 export function setSeo(title: string, desc: string, hash = '') {
   document.title = title;

@@ -57,7 +57,7 @@ export default function ExamPage({ id }: { id: string }) {
           <div className="seg seg-grid" style={{ width: '100%' }}>{LEVELS.map((l) => <button key={l} className={'flex1' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>{l}</button>)}</div>
           <p className="tiny muted mt8">{LEVEL_NOTE[level]}</p>
           <div className="col mt16">
-            {locked() && <div className="guest-hint" role="button" tabIndex={0} onClick={() => requireAccount('Starting a mock or practice test')}><Lock size={14} /><span>Mocks are locked for guests — <b>sign up free</b> to unlock all 189 real-interface mocks.</span></div>}
+            {locked() && <div className="guest-hint" role="button" tabIndex={0} onClick={() => requireAccount('Starting a mock or practice test')}><Lock size={14} /><span>Mocks are locked for guests — <b>sign up free</b> to unlock all 191 real-interface mocks.</span></div>}
             <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs<LockBadge text="" className="btn-lock" /></button>
             <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs<LockBadge text="" className="btn-lock" /></button>
             <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)<LockBadge text="" className="btn-lock" /></button>
