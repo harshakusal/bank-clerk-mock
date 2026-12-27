@@ -22,6 +22,7 @@ import ExamCountdown from '../ui/ExamCountdown';
 import ContinueCard from '../ui/ContinueCard';
 import ShortcutFinder from '../ui/ShortcutFinder';
 import { sprintById, sprintSpec } from '../quickquiz';
+import DailyPractice from '../ui/DailyPractice';
 
 export default function Dashboard() {
   const { user, nav, tick, startPaper } = useApp(); const { launch, busy } = useLaunch();
@@ -64,6 +65,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <DailyPractice tick={tick} />
 
       {!inprog?.paper && (
         <ContinueCard
