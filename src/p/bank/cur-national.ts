@@ -115,7 +115,7 @@ export const CUR_NATIONAL: CSet[] = [
     [
       'Who assumed charge as the 29th Chief of the Air Staff of the Indian Air Force on 1 November 2026?',
       ['Air Chief Marshal Ashutosh Dixit', 'Air Chief Marshal A. P. Singh', 'Air Chief Marshal V. R. Chaudhari', 'Air Chief Marshal R. K. S. Bhadauria'],
-      'Air Chief Marshal Ashutosh Dixit took charge as the 29th Chief of the Air Staff on 1 November 2026.',
+      'Air Chief Marshal Ashutosh Dixit took charge as the 29th Chief of the Air Staff on 1 November 2026. He succeeded Air Chief Marshal Amar Preet Singh in the post.',
       2,
     ],
     [
