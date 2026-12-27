@@ -553,4 +553,131 @@ export const CUR_NATIONAL: CSet[] = [
       2,
     ],
   ] },
+  // =========================================================================
+  // 4. BANKING & FINANCIAL AWARENESS (batch 6: 20 items)
+  // =========================================================================
+  { subject: 'banking', topic: 'Banking Awareness', sub: 'RBI, monetary policy & regulation', items: [
+    [
+      'The Statutory Liquidity Ratio (SLR) is the share of a bank\'s deposits that it must maintain in the form of:',
+      ['Liquid assets such as cash, gold and approved government securities', 'Cash balances with the RBI only', 'Loans to the priority sector only', 'Foreign currency reserves'],
+      'SLR is the percentage of a bank\'s net demand and time liabilities that it must keep in liquid assets such as cash, gold and unencumbered government securities. The Cash Reserve Ratio (CRR), in contrast, must be kept as cash balances with the RBI.',
+      2,
+    ],
+    [
+      'In the context of the RBI\'s monetary policy, the Bank Rate is:',
+      ['The rate at which the RBI lends to banks for the long term without collateral, aligned with the MSF rate', 'The rate at which banks lend to their best customers', 'The rate at which the government borrows from the public', 'The interest rate paid on savings accounts'],
+      'The Bank Rate is the rate at which the RBI is willing to buy or rediscount bills of exchange or other commercial papers, and it is used for long-term lending to banks. It is aligned with the Marginal Standing Facility (MSF) rate and acts as a penal rate.',
+      2,
+    ],
+    [
+      'The reverse repo rate is the rate at which the:',
+      ['RBI borrows money from commercial banks', 'RBI lends money to commercial banks', 'Commercial banks lend to their customers', 'Government borrows from the RBI'],
+      'The reverse repo rate is the interest rate at which the RBI borrows funds from commercial banks, absorbing liquidity from the system. The repo rate is the rate at which the RBI lends to banks against government securities.',
+      2,
+    ],
+    [
+      'Where is the headquarters of the Reserve Bank of India located?',
+      ['Mumbai', 'New Delhi', 'Kolkata', 'Chennai'],
+      'The Reserve Bank of India has its central office (headquarters) in Mumbai. It was originally set up in Kolkata in 1935 and moved permanently to Mumbai in 1937.',
+      1,
+    ],
+  ] },
+  { subject: 'banking', topic: 'Banking Awareness', sub: 'Banking concepts, instruments & institutions', items: [
+    [
+      'What does "NEFT", a popular electronic fund transfer system in India, stand for?',
+      ['National Electronic Funds Transfer', 'National Exchange of Financial Transactions', 'New Electronic Fund Transfer', 'National E-payment and Funds Technology'],
+      'NEFT stands for National Electronic Funds Transfer, a system run by the RBI that settles fund transfers in batches. It is available 24×7 and has no minimum or maximum limit set by the RBI for customer transactions.',
+      1,
+    ],
+    [
+      'What does "IMPS", an instant interbank electronic fund transfer service, stand for?',
+      ['Immediate Payment Service', 'Indian Money Payment System', 'Instant Mobile Payment Scheme', 'Interbank Money Processing Service'],
+      'IMPS stands for Immediate Payment Service, which allows instant fund transfers between banks, including on bank holidays. It is operated by the National Payments Corporation of India (NPCI).',
+      1,
+    ],
+    [
+      'What does the 11-character "IFSC" code printed on a cheque leaf and used for electronic transfers stand for?',
+      ['Indian Financial System Code', 'International Financial Services Code', 'Indian Fund Settlement Code', 'Interbank Financial Security Code'],
+      'IFSC stands for Indian Financial System Code, a unique 11-character code that identifies each bank branch taking part in electronic transfers such as NEFT, RTGS and IMPS. The first four characters represent the bank.',
+      1,
+    ],
+    [
+      'What does "KYC", which banks must complete before opening an account, stand for?',
+      ['Know Your Customer', 'Keep Your Cash', 'Know Your Credit', 'Key Yield Calculation'],
+      'KYC stands for Know Your Customer, the process by which banks verify the identity and address of their customers. It helps prevent fraud, money laundering and the opening of accounts in false names.',
+      1,
+    ],
+    [
+      'The magnetic ink characters printed at the bottom of a cheque, which help machines process it, are called the:',
+      ['MICR code', 'IFSC code', 'PIN code', 'SWIFT code'],
+      'MICR stands for Magnetic Ink Character Recognition. The MICR code at the bottom of a cheque contains the cheque number, the city, bank and branch codes, and the transaction code.',
+      2,
+    ],
+    [
+      'A bank instrument that is issued by a bank on behalf of a customer and is always payable to the named person through a bank account is a:',
+      ['Demand draft', 'Bearer cheque', 'Promissory note', 'Traveller\'s cheque'],
+      'A demand draft is issued by a bank directing another branch or bank to pay a fixed sum to the person named in it. Unlike a bearer cheque, a demand draft cannot be made payable to the bearer.',
+      2,
+    ],
+    [
+      'When a borrower gives movable property such as gold ornaments to a bank as security and hands over possession of it to the bank, the charge is called:',
+      ['Pledge', 'Hypothecation', 'Mortgage', 'Lien'],
+      'In a pledge, the borrower (pledgor) delivers possession of movable goods to the lender (pledgee) as security. In hypothecation, the borrower keeps possession of the goods, while a mortgage is used for immovable property.',
+      2,
+    ],
+    [
+      'Pradhan Mantri Jan Dhan Yojana (PMJDY), launched in August 2014, is a national mission mainly aimed at:',
+      ['Financial inclusion by giving every household access to a bank account', 'Providing crop insurance to farmers', 'Giving loans to large industries', 'Regulating the stock market'],
+      'PMJDY was launched on 28 August 2014 to provide universal access to banking facilities, especially a basic savings bank deposit account for every household. It also offers a RuPay debit card and access to insurance and pension schemes.',
+      1,
+    ],
+    [
+      'The Pradhan Mantri MUDRA Yojana provides loans mainly to:',
+      ['Micro and small non-farm enterprises', 'Large manufacturing companies', 'State governments for infrastructure', 'Exporters of software services'],
+      'The Pradhan Mantri MUDRA Yojana, launched in 2015, provides loans to micro and small non-corporate, non-farm enterprises. Its loans are grouped as Shishu, Kishore and Tarun based on the loan amount.',
+      2,
+    ],
+    [
+      'Which financial institution is the principal development bank for the Micro, Small and Medium Enterprises (MSME) sector in India?',
+      ['SIDBI', 'NABARD', 'EXIM Bank', 'NHB'],
+      'SIDBI (Small Industries Development Bank of India) is the principal financial institution for the promotion, financing and development of the MSME sector. NABARD looks after agriculture and rural development, and NHB regulates housing finance.',
+      2,
+    ],
+    [
+      'Regional Rural Banks (RRBs) in India were first set up in which year?',
+      ['1975', '1969', '1982', '1991'],
+      'Regional Rural Banks were set up in 1975 under the Regional Rural Banks Ordinance, on the recommendation of the Narasimham Working Group. They were created to provide credit to small farmers, artisans and rural people.',
+      2,
+    ],
+    [
+      'What does "SWIFT", used by banks for secure international financial messaging, stand for?',
+      ['Society for Worldwide Interbank Financial Telecommunication', 'Secure Worldwide International Funds Transfer', 'Society for World Investment and Finance Trade', 'System for Worldwide Instant Fund Transfer'],
+      'SWIFT stands for the Society for Worldwide Interbank Financial Telecommunication, a global messaging network used by banks to send payment instructions securely. Each bank is identified on the network by a SWIFT code.',
+      2,
+    ],
+    [
+      'The Net Asset Value (NAV) of a mutual fund scheme is:',
+      ['The per-unit market value of the scheme\'s assets minus its liabilities', 'The total amount invested by all investors', 'The fee charged by the fund manager', 'The dividend paid to investors each year'],
+      'NAV is the market value of a mutual fund scheme\'s assets minus its liabilities, divided by the number of units. It is calculated at the end of each business day and is the price at which units are bought and sold.',
+      2,
+    ],
+    [
+      'A demat account is used to:',
+      ['Hold shares and securities in electronic form', 'Deposit cash in a savings account', 'Apply for a bank loan online', 'Pay income tax to the government'],
+      'A demat (dematerialised) account holds shares, bonds and other securities in electronic form instead of physical certificates. In India, demat accounts are maintained through depositories such as NSDL and CDSL.',
+      1,
+    ],
+    [
+      'The Digital Rupee (e₹), launched by the RBI as a pilot, is an example of a:',
+      ['Central Bank Digital Currency (CBDC)', 'Cryptocurrency issued by private companies', 'Prepaid wallet of a payments bank', 'Foreign currency deposit'],
+      'The Digital Rupee is India\'s Central Bank Digital Currency, issued by the RBI in electronic form. It is legal tender, just like physical currency notes, and is different from private cryptocurrencies.',
+      2,
+    ],
+    [
+      'In India, the currency notes issued by the RBI carry the promise of the Governor to pay the bearer the stated sum. Such notes are called:',
+      ['Legal tender', 'Fiat deposits', 'Promissory deposits', 'Negotiable deposits only'],
+      'Currency notes issued by the RBI are legal tender, which means they must be accepted for payment of debts up to their face value. Every note except the one rupee note carries the Governor\'s promise to pay the bearer.',
+      2,
+    ],
+  ] },
 ];
