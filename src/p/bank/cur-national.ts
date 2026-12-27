@@ -418,4 +418,139 @@ export const CUR_NATIONAL: CSet[] = [
       2,
     ],
   ] },
+  // =========================================================================
+  // 3. ENGLISH (batch 5: 20 items — grammar, vocabulary, sentence correction, comprehension)
+  // =========================================================================
+  { subject: 'english', topic: 'Grammar', sub: 'Fill in the blanks', items: [
+    [
+      'Fill in the blank: "She has been living in this town _____ 2015."',
+      ['since', 'for', 'from', 'by'],
+      '"Since" is used with a point of time, such as a year, date or day, in the present perfect tense. "For" is used with a period of time, as in "for five years".',
+      1,
+    ],
+    [
+      'Fill in the blank: "The children were playing _____ the garden when it started to rain."',
+      ['in', 'on', 'at', 'into'],
+      '"In" is used for an enclosed or bounded area such as a garden, room or park. "On" is used for surfaces, and "at" is used for a specific point or place.',
+      1,
+    ],
+    [
+      'Fill in the blank: "He is afraid _____ dogs, so he never walks near them."',
+      ['of', 'from', 'with', 'about'],
+      'The adjective "afraid" is followed by the preposition "of". So the correct phrase is "afraid of dogs".',
+      1,
+    ],
+    [
+      'Fill in the blank: "If I _____ rich, I would travel around the world."',
+      ['were', 'was', 'am', 'will be'],
+      'In the second conditional, which describes an imaginary or unreal situation, "were" is used for all subjects, including "I". "Was" is not accepted in this formal conditional structure.',
+      2,
+    ],
+    [
+      'Fill in the blank: "The manager, as well as the employees, _____ invited to the function."',
+      ['was', 'were', 'are', 'have been'],
+      'When two subjects are joined by "as well as", the verb agrees with the first subject. Here the first subject is "the manager" (singular), so the verb is "was".',
+      2,
+    ],
+  ] },
+  { subject: 'english', topic: 'Grammar', sub: 'Error spotting', items: [
+    [
+      'Find the part with an error: "He don\'t like (A) / to eat (B) / spicy food (C) / at night. (D)"',
+      ['A', 'B', 'C', 'D'],
+      'The subject "He" is third person singular, so it takes "doesn\'t", not "don\'t". The correct sentence is "He doesn\'t like to eat spicy food at night."',
+      1,
+    ],
+    [
+      'Find the part with an error: "She is (A) / the most tallest (B) / girl (C) / in our class. (D)"',
+      ['B', 'A', 'C', 'D'],
+      '"Tallest" is already the superlative form, so adding "most" makes a double superlative, which is wrong. The correct phrase is "the tallest girl".',
+      1,
+    ],
+    [
+      'Find the part with an error: "My brother (A) / is married (B) / with a doctor (C) / who works in Delhi. (D)"',
+      ['C', 'A', 'B', 'D'],
+      'In English, a person is "married to" someone, not "married with" someone. So part C should be "to a doctor".',
+      2,
+    ],
+  ] },
+  { subject: 'english', topic: 'Grammar', sub: 'Sentence improvement', items: [
+    [
+      'Choose the correct improvement for the underlined part: "He insisted <u>to go</u> there alone."',
+      ['on going', 'for going', 'to going', 'No improvement'],
+      'The verb "insist" is followed by "on" plus the gerund (-ing form). So the correct sentence is "He insisted on going there alone."',
+      2,
+    ],
+    [
+      'Choose the correct improvement for the underlined part: "The teacher asked the students <u>that they should submit</u> their homework."',
+      ['to submit', 'for submitting', 'submit', 'No improvement'],
+      'When "ask" is used to give an instruction, it is followed by an object and a "to"-infinitive. So the correct sentence is "The teacher asked the students to submit their homework."',
+      2,
+    ],
+  ] },
+  { subject: 'english', topic: 'Grammar', sub: 'Voice & narration', items: [
+    [
+      'Change to passive voice: "The police arrested the thief."',
+      ['The thief was arrested by the police.', 'The thief is arrested by the police.', 'The thief had been arrested by the police.', 'The thief was being arrested by the police.'],
+      'The sentence is in the simple past tense, so the passive form is "was/were + past participle". The object "the thief" becomes the subject, giving "The thief was arrested by the police."',
+      1,
+    ],
+    [
+      'Change to indirect speech: Ravi said, "I will come tomorrow."',
+      ['Ravi said that he would come the next day.', 'Ravi said that he will come tomorrow.', 'Ravi said that he would come tomorrow.', 'Ravi said that I would come the next day.'],
+      'In indirect speech, "will" changes to "would" and "tomorrow" changes to "the next day". The pronoun "I" changes to "he" to refer to Ravi.',
+      2,
+    ],
+  ] },
+  { subject: 'english', topic: 'Vocabulary', sub: 'Advanced vocabulary, idioms & phrasal verbs', items: [
+    [
+      'Choose the synonym of "CANDID":',
+      ['Frank', 'Secretive', 'Rude', 'Clever'],
+      '"Candid" means truthful and straightforward, so its synonym is "frank". "Secretive" is closer to its opposite.',
+      1,
+    ],
+    [
+      'Choose the antonym of "BENEVOLENT":',
+      ['Malevolent', 'Kind', 'Generous', 'Charitable'],
+      '"Benevolent" means kind and wishing to do good to others. Its antonym is "malevolent", which means wishing harm to others.',
+      2,
+    ],
+    [
+      'Choose the meaning of the idiom "a piece of cake":',
+      ['Something very easy to do', 'Something very sweet', 'A small share of profit', 'A difficult task'],
+      'The idiom "a piece of cake" describes a task that is very easy to do. For example, "The exam was a piece of cake" means the exam was very easy.',
+      1,
+    ],
+    [
+      'Choose the correct one-word substitution: "A person who can speak two languages"',
+      ['Bilingual', 'Linguist', 'Polyglot', 'Biped'],
+      'A "bilingual" person can speak two languages. A "polyglot" speaks many languages, and a "linguist" is a person who studies languages.',
+      1,
+    ],
+    [
+      'Choose the meaning of the phrasal verb "look after":',
+      ['Take care of', 'Search for', 'Resemble', 'Investigate'],
+      '"Look after" means to take care of someone or something, as in "She looks after her grandmother." "Look for" means to search, and "look into" means to investigate.',
+      1,
+    ],
+  ] },
+  { subject: 'english', topic: 'Reading Comprehension', sub: 'Passage inference & main idea', items: [
+    [
+      'Passage: "Honey bees do far more than make honey. As they move from flower to flower collecting nectar, they carry pollen with them and help plants produce seeds and fruit. Many of the fruits, vegetables and nuts that people eat depend on such pollinators. In recent years, however, bee populations in several parts of the world have declined because of pesticide use, loss of wild flowers and disease. Farmers and scientists are therefore encouraging people to plant flowering plants and to use fewer chemicals in gardens and fields."\n\nWhat is the main idea of the passage?',
+      ['Bees are important pollinators whose decline needs action.', 'Honey is the most valuable product made by bees.', 'Pesticides are the only cause of the decline of bees.', 'Farmers should stop growing fruits and vegetables.'],
+      'The passage explains that bees help plants produce seeds and fruit, notes their decline, and describes steps to protect them. The other options are either too narrow or not stated in the passage.',
+      2,
+    ],
+    [
+      'Passage: "Honey bees do far more than make honey. As they move from flower to flower collecting nectar, they carry pollen with them and help plants produce seeds and fruit. Many of the fruits, vegetables and nuts that people eat depend on such pollinators. In recent years, however, bee populations in several parts of the world have declined because of pesticide use, loss of wild flowers and disease. Farmers and scientists are therefore encouraging people to plant flowering plants and to use fewer chemicals in gardens and fields."\n\nAccording to the passage, which of the following is NOT mentioned as a reason for the decline of bee populations?',
+      ['Increase in honey consumption', 'Use of pesticides', 'Loss of wild flowers', 'Disease'],
+      'The passage lists pesticide use, loss of wild flowers and disease as reasons for the decline of bees. It does not mention honey consumption as a cause.',
+      2,
+    ],
+    [
+      'Passage: "Honey bees do far more than make honey. As they move from flower to flower collecting nectar, they carry pollen with them and help plants produce seeds and fruit. Many of the fruits, vegetables and nuts that people eat depend on such pollinators. In recent years, however, bee populations in several parts of the world have declined because of pesticide use, loss of wild flowers and disease. Farmers and scientists are therefore encouraging people to plant flowering plants and to use fewer chemicals in gardens and fields."\n\nWhat does the word "pollinators" in the passage most nearly mean?',
+      ['Creatures that carry pollen between flowers', 'Insects that produce honey', 'Plants that grow without seeds', 'Chemicals used to protect crops'],
+      'The passage says bees carry pollen from flower to flower and help plants produce seeds and fruit, so "pollinators" are creatures that transfer pollen between flowers. Bees are one example of pollinators, but the word is not limited to honey producers.',
+      2,
+    ],
+  ] },
 ];
