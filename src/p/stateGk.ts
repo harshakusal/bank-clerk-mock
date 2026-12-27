@@ -1,5 +1,5 @@
 import { drawQuestions, topicTree, type Filter } from './bank';
-import type { BuildSpec } from './paper';
+import { APTS_CA_TOPIC, type BuildSpec } from './paper';
 import { GENERIC_GK_EXAMS, getState, stateById, STATES, ALL_INDIA } from './states';
 
 /** Every state-specific GK topic in the bank (e.g. "Bihar GK", "Andhra Pradesh GK"). */
@@ -23,7 +23,8 @@ function withoutOtherStateGk(from: Filter[], own: Set<string>, keepApPolice: boo
   for (const f of from) {
     if (f.subject !== 'gk') { out.push(f); continue; }
     let topics = f.topics?.length ? f.topics : undefined;
-    if (!topics && others.size) { topics = allGk.filter((t) => !others.has(t)); changed = true; }
+    // An all-GK filter becomes an explicit topic list; that list would pick up 'AP & TS Current Affairs', which only AP / Telangana may draw.
+    if (!topics && others.size) { topics = allGk.filter((t) => !others.has(t) && (keepApPolice || t !== APTS_CA_TOPIC)); changed = true; }
     else if (topics && topics.some((t) => others.has(t))) { topics = topics.filter((t) => !others.has(t)); changed = true; }
     let subs = f.subs;
     if (!keepApPolice && (!topics || topics.includes('Police & Criminal Law'))) {
@@ -74,4 +75,15 @@ export function withStateGk<T extends Omit<BuildSpec, 'seed'> & { seed?: number 
     return next;
   });
   return changed ? { ...spec, sections } : spec;
+}
+
+/**
+ * Filters of a generic state-level mock after the chosen state's GK scoping (other states' GK left out),
+ * for features that pick questions directly. Unchanged when no state is chosen or the exam is not a generic GK mock.
+ */
+export function genericStateFilters(examId: string | undefined, from: Filter[]): Filter[] {
+  const st = getState();
+  if (!st || st === ALL_INDIA || !examId || !GENERIC_GK_EXAMS.has(examId)) return from;
+  const own = new Set(stateById(st)?.gk ?? []);
+  return withoutOtherStateGk(from, own, AP_TS.has(st)).from;
 }
