@@ -5,7 +5,7 @@ import { lessonFor } from './lessons';
 
 export function scoreAttempt(paper: Paper, answers: (number | null)[], times: number[], kind = paper.kind): Summary {
   const sections: SectionStat[] = paper.sections.map((s) => {
-    const st: SectionStat = { name: s.name, total: s.end - s.start, attempted: 0, correct: 0, wrong: 0, score: 0, max: (s.end - s.start) * s.pos, timeSec: 0 };
+    const st: SectionStat = { name: s.name, total: s.end - s.start, attempted: 0, correct: 0, wrong: 0, score: 0, max: Math.round((s.end - s.start) * s.pos * 100) / 100, timeSec: 0 };
     for (let i = s.start; i < s.end; i++) { const a = answers[i]; st.timeSec += times[i] || 0; if (a == null) continue; st.attempted++; if (a === paper.questions[i].ans) { st.correct++; st.score += s.pos; } else { st.wrong++; st.score -= s.neg; } }
     st.score = Math.round(st.score * 100) / 100; return st;
   });
