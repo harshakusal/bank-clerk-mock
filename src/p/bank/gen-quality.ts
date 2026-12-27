@@ -22,12 +22,13 @@ export const GEN_QUALITY: GenDef[] = [
           { expr: `parseInt("${bin}", 2)`, tip: 'Add 2^k for every 1-bit from right (k = 0).' }
         ), n, [n + 1, n - 1, n + 2, n ^ 1], String, 2);
       }
-      const w1 = (n ^ 1).toString(2), w2 = (n ^ 2).toString(2), w3 = (n + 2).toString(2);
+      // Nearby wrong values; the spare candidates guarantee three distinct distractors (otherwise mcq pads with "None of these").
+      const wrongBin = [n ^ 1, n ^ 2, n + 2, n + 1, n - 1, n + 3, n ^ 4].filter((v, i, a) => v > 0 && v !== n && a.indexOf(v) === i).map((v) => v.toString(2));
       return mcq(r, DC('Number system conversions', d,
         `Convert the decimal number ${n} into binary (base-2):`,
         [`Repeatedly divide ${n} by 2 and read remainders from bottom to top.`, `${n}₁₀ = (${bin})₂.`],
         { tip: 'Check parity: odd decimal numbers always end in 1 in binary.' }
-      ), bin, [w1, w2, w3, (n + 1).toString(2)]);
+      ), bin, wrongBin);
     }
     if (d === 2) {
       const n = ri(r, 32, 255);
@@ -115,7 +116,7 @@ export const GEN_QUALITY: GenDef[] = [
   { subject: 'english', topic: 'Grammar', sub: 'Subject-verb, conditionals & modifiers', gen: (r, d) => {
     const names = ['Arjun', 'Meera', 'Kavya', 'Rohan', 'Priya', 'Vikram', 'Neha', 'Suresh', 'Ananya', 'Karthik'];
     const roles = ['the director', 'the auditor', 'the inspector', 'the engineer', 'the captain', 'the coordinator', 'the manager', 'the analyst'];
-    const groups = ['his assistants', 'her colleagues', 'the junior officers', 'the technicians', 'the committee members', 'the trainees'];
+    const groups = ['the assistants', 'the colleagues', 'the junior officers', 'the technicians', 'the committee members', 'the trainees'];
     const places = ['the branch office', 'the regional depot', 'the district headquarters', 'the central lab', 'the training centre'];
     const n1 = pick(r, names), role = pick(r, roles), grp = pick(r, groups), place = pick(r, places);
 
@@ -148,19 +149,20 @@ export const GEN_QUALITY: GenDef[] = [
         ]);
       }
       if (mode === 1) {
-        const verbs: [string, string, string][] = [
-          ['accused', 'of', 'with'],
-          ['abstained', 'from', 'of'],
-          ['complied', 'with', 'to'],
-          ['insisted', 'on', 'for'],
-          ['congratulated', 'on', 'for'],
-          ['deprived', 'of', 'from'],
+        // [verb, correct preposition, object phrase, three clearly wrong prepositions]
+        const verbs: [string, string, string, string[]][] = [
+          ['was accused', 'of', 'leaking confidential files', ['with', 'for', 'by']],
+          ['abstained', 'from', 'voting on the resolution', ['of', 'in', 'to']],
+          ['complied', 'with', 'the official procedure', ['to', 'for', 'by']],
+          ['insisted', 'on', 'a written explanation', ['for', 'at', 'to']],
+          ['was congratulated', 'on', 'completing the audit ahead of schedule', ['at', 'with', 'by']],
+          ['was deprived', 'of', 'access to the case files', ['from', 'off', 'with']],
         ];
-        const [v, prep, badPrep] = pick(r, verbs);
+        const [v, prep, obj, bad] = pick(r, verbs);
         return mcq(r, DE('Grammar', 'Subject-verb, conditionals & modifiers', d,
-          `Choose the correct preposition: "During the inquiry at ${place}, ${n1} ${v} _____ the official procedure."`,
-          [`The fixed prepositional collocation in standard English is "${v} ${prep}".`, `Other prepositions such as "${badPrep}" are unidiomatic here.`]
-        ), prep, [badPrep, prep === 'by' ? 'at' : 'by', prep === 'into' ? 'upon' : 'into']);
+          `Choose the correct preposition: "During the inquiry at ${place}, ${n1} ${v} _____ ${obj}."`,
+          [`The fixed prepositional collocation in standard English is "${v.replace(/^was /, '')} ${prep}".`, `Other prepositions such as "${bad[0]}" are unidiomatic here.`]
+        ), prep, bad);
       }
       const nCount = ri(r, 12, 45);
       return mcq(r, DE('Grammar', 'Subject-verb, conditionals & modifiers', d,
