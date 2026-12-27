@@ -200,7 +200,7 @@ const COMPARE: [string, ReactNode, string][] = [
 
 const FAQ: [string, string][] = [
   ['Is PrepNova really free?', 'Yes — ₹0 forever. Every mock, detailed report, AI doubt solver, and English tutor is included with no card required and no locked tests.'],
-  ['Do I need an account to try it?', 'You can answer the Question of the Day, set your exam countdown, and browse as a guest immediately. Creating a free account unlocks full mocks, AI tools, and sync across devices.'],
+  ['Do I need an account to try it?', 'You can answer the Question of the Day, set your exam countdown, and browse as a guest immediately. Your first full mock test is free, with no sign-up. Creating a free account unlocks more mocks, AI tools, and sync across devices.'],
   ['Will I get the same questions again?', 'No. PrepNova tracks seen questions per account and generates fresh papers each time, while keeping a Re-Attempt Wrong Questions notebook for revision.'],
   ['Does it work on mobile phones?', 'Yes. Every screen — mocks, OMR sheet, reports, and quick quizzes — works on Android and iPhone browsers and can be installed to your home screen.'],
   ['Which exams are included?', '191+ Indian exams across AP Police Constable, Banking (IBPS, SBI, RBI), SSC, Railways, UPSC, Defence, State PSC, GATE, JEE, NEET, and MBA.'],
@@ -252,7 +252,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
       href="#/register"
       onClick={(e) => {
         e.preventDefault();
-        location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test');
+        go('#/exams'); // browse the catalog as a guest and take one free mock without signing up
       }}
     >
       Start a mock <ArrowRight size={17} />
@@ -385,7 +385,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                       href="#/register"
                       onClick={(e) => {
                         e.preventDefault();
-                        location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test');
+                        go('#/exams');
                       }}
                     >
                       Start a mock <ArrowRight size={15} />
@@ -511,11 +511,9 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                   <a
                     className="lp-btn lp-btn-primary"
                     href={
-                      loggedIn
-                        ? '#/exam/ap-police-constable-pre'
-                        : '#/gate?next=exam%2Fap-police-constable-pre&reason=' + encodeURIComponent('AP Police Constable mock test')
+                      '#/exam/ap-police-constable-pre'
                     }
-                    onClick={() => recordVisit('AP Police Constable (APSLPRB)', '#/exam/ap-police-constable-pre', '200 Qs · OMR Sheet')}
+                    onClick={(e) => { recordVisit('AP Police Constable (APSLPRB)', '#/exam/ap-police-constable-pre', '200 Qs · OMR Sheet'); if (!loggedIn) { e.preventDefault(); go('#/exam/ap-police-constable-pre'); } }}
                   >
                     Start AP Constable mock <ArrowRight size={16} />
                   </a>

@@ -102,7 +102,7 @@ for (const e of EXAMS) {
 <p><b>Conducting body:</b> ${esc(e.body)} · <b>Category:</b> ${esc(e.cat)}</p>
 ${e.note ? '<div class="note">' + esc(e.note) + '</div>' : ''}
 <h2>How to use this mock</h2>
-<ol><li>Open the mock and start it. Sign-up is free.</li><li>Answer under the real timer, using the question palette to mark questions for review.</li><li>Submit and read the report: score, accuracy, time per section and explanations.</li><li>Re-attempt the questions you got wrong, and try again with a fresh paper.</li></ol>
+<ol><li>Open the mock and start it. Your first full mock needs no sign-up.</li><li>Answer under the real timer, using the question palette to mark questions for review.</li><li>Submit and read the report: score, accuracy, time per section and explanations.</li><li>Re-attempt the questions you got wrong, and try again with a fresh paper.</li></ol>
 ${blogs.length ? '<h2>Guides and updates for this exam</h2><ul class="related">' + blogs.map((p) => '<li><a href="../blog/' + p.slug + '.html">' + esc(p.title) + '</a></li>').join('') + '</ul>' : ''}
 <h2>Frequently asked questions</h2>
 ${faqs.map(([a, b]) => '<h3>' + esc(a) + '</h3><p>' + esc(b) + '</p>').join('\n')}

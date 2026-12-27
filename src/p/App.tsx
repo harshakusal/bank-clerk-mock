@@ -49,6 +49,7 @@ const Doubt = lazy(() => import('./pages/Doubt'));
 import CloudBadge from './ui/CloudBadge';
 import { GateHost, GatePage, isSignedIn, requireAccount, LockBadge } from './ui/Gate';
 import GuestBanner from './ui/GuestBanner';
+import { guestMayStart, noteGuestMockStarted, isFullCatalogMock, freeMockUsed, FREE_MOCK_USED_REASON } from './guestMock';
 import { session as cloudSession, cloudLogout, syncAll as cloudSyncAll } from './cloud';
 import { loadSummaries } from './store';
 
@@ -105,7 +106,7 @@ export default function App() {
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); setRoute(parse()); }, []);
   const setSettings = (s: Settings) => { saveSettings(s); setSettingsS(s); };
   const logout = () => { auth.logout(); cloudLogout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
-  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { if (!requireAccount('Starting a mock or practice test')) return; track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
+  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { if (!guestMayStart(p)) { requireAccount(isFullCatalogMock(p) && freeMockUsed() ? FREE_MOCK_USED_REASON : 'Starting a mock or practice test'); return; } noteGuestMockStarted(p); track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
 
   const { path, q } = route; const p0 = path[0] || '';
   const toastEl = toastMsg && <div className="toast" role="status">{toastMsg}</div>;
@@ -113,6 +114,7 @@ export default function App() {
   if (p0 === 'admin') return <Suspense fallback={null}><Admin path={path} /></Suspense>;
   if (p0 === 'login' || p0 === 'register') return <>{<AuthPage mode={p0} onDone={onAuth} />}{toastEl}</>;
   if ((!user || !ctx) && p0 === 'contact') return <div className="public-page"><header className="topnav"><div className="tn-inner"><a className="tn-brand" href="#/"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a><div className="flex1" /><a className="btn btn-outline" href="#/login">Log in</a></div></header><main className="content"><CreatorPage /></main></div>;
+  if ((!user || !ctx) && (p0 === 'exams' || p0 === 'exam' || p0 === 'report')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; } // catalog, exam pages (landing / SEO links) and a guest's own report open in guest mode
   if ((!user || !ctx) && (p0 === 'challenge' || p0 === 'create' || p0 === 'solve')) { setTimeout(() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); }, 0); return null; }
   if ((!user || !ctx) && p0 === 'gate') { const next = q.get('next') || 'exams'; setTimeout(() => { localStorage.setItem('lp.guest', '1'); sessionStorage.setItem('lp.gate.pending', q.get('reason') || 'Starting a mock test'); setUser(GUEST); nav(next); }, 0); return null; }
   if (!user || !ctx) { if (p0 && p0 !== 'about') { setTimeout(() => nav('login?next=' + encodeURIComponent(path.join('/') + (q.toString() ? '?' + q : ''))), 0); return null; } return <Landing onGuest={() => { localStorage.setItem('lp.guest', '1'); setUser(GUEST); nav('home'); }} />; }

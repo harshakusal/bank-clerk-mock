@@ -1304,3 +1304,20 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
   .sum-card-grid dt { font-size: 12.5px; color: var(--text-2); line-height: 1.3; overflow-wrap: normal; word-break: normal; hyphens: none; }
   .sum-card-grid dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 }
+
+
+/* ---- State selector (catalog, dashboard, landing explorer, settings) ---- */
+.state-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.state-pick-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--text); white-space: nowrap; }
+.state-pick-label svg { color: var(--primary); }
+.state-pick-select { width: auto; min-width: 200px; max-width: 100%; padding: 8px 12px; font-weight: 600; }
+.state-pick.chosen .state-pick-select { border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); }
+.state-pick-hint { flex: 1 1 220px; min-width: 0; }
+.state-pick-landing { justify-content: center; max-width: 760px; margin: 0 auto 18px; text-align: left; }
+.state-sec-note { font-size: 13px; color: var(--muted); }
+.scope-badge { font-size: 11px; }
+@media (max-width: 600px) {
+  .state-pick { padding: 10px 12px; }
+  .state-pick-select { flex: 1 1 160px; min-width: 0; width: auto; }
+  .state-pick-hint { flex-basis: 100%; }
+}

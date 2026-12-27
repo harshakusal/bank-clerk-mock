@@ -4,10 +4,12 @@ import { makePaper } from './makePaper';
 import type { BuildSpec, SpecSection } from './paper';
 import { registryKeys, recordSeen, loadSeriesPaper, saveSeriesPaper } from './seen';
 import type { Paper } from './store';
-import { requireAccount } from './ui/Gate';
+import { isSignedIn, requireAccount } from './ui/Gate';
+import { isFullCatalogMock, freeMockUsed, freeMockState, FREE_MOCK_USED_REASON } from './guestMock';
 import type { Exam } from './exams';
 import type { Level } from './core';
 import type { Filter } from './bank';
+import { withStateGk } from './stateGk';
 
 export const newSeed = () => (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
 export function specFromExam(e: Exam, level: Level, opts: { practice?: boolean; sectional?: boolean; scale?: number; pattern?: string } = {}): Omit<BuildSpec, 'seen' | 'seed'> {
@@ -22,7 +24,12 @@ export function useLaunch() {
   const { user, startPaper, toast } = useApp(); const [busy, setBusy] = useState(false);
   async function launch(spec: Omit<BuildSpec, 'seen' | 'seed'> & { seed?: number; seen?: string[]; seriesKey?: string }) {
     if (busy) return;
-    if (!requireAccount('Starting a mock or practice test')) return; // ask for a free account immediately, before the paper is generated
+    if (!isSignedIn()) { // guests: one full catalog mock is free; everything else asks for a free account before the paper is generated
+      const full = isFullCatalogMock(spec);
+      if (!full || freeMockUsed()) { requireAccount(full ? FREE_MOCK_USED_REASON : 'Starting a mock or practice test'); return; }
+      const st = freeMockState();
+      if (st.paperId) { let ip: string | null = null; try { ip = JSON.parse(localStorage.getItem('lp.u.guest.inprogress') || 'null')?.paper?.id ?? null; } catch { ip = null; } if (ip === st.paperId) { toast('Your free mock is still unfinished. Resume it from the Dashboard, or discard it there to start a different mock.'); return; } }
+    }
     setBusy(true);
     try {
       if (spec.seriesKey) { const c = loadSeriesPaper<Paper>(user.id, spec.seriesKey); if (c?.questions?.length) { startPaper(c); return; } }
@@ -30,7 +37,7 @@ export function useLaunch() {
       // Challenges must rebuild the challenger's exact paper, so they keep the seen list stored in the link (older links: original algorithm).
       const fresh = challenge ? !!spec.fresh : true;
       const seen = challenge || spec.seen !== undefined ? spec.seen : registryKeys(user.id);
-      const p = await makePaper({ ...spec, fresh, seed: spec.seed ?? newSeed(), seen: seen ?? [] });
+      const p = await makePaper(withStateGk({ ...spec, fresh, seed: spec.seed ?? newSeed(), seen: seen ?? [] }));
       if (!p.questions.length) { toast('No questions available for that selection. Try other topics.'); return; }
       if (spec.seriesKey) saveSeriesPaper(user.id, spec.seriesKey, p);
       recordSeen(user.id, p.questions); // served questions count as seen even if the test is abandoned

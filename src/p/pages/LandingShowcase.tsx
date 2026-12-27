@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { isSignedIn } from '../ui/Gate';
 import {
-  Lock,
+
   ArrowRight,
   Calculator,
   Check,
   ChevronRight,
 } from 'lucide-react';
 import { EXAMS, totalQs } from '../exams';
+import StatePicker from '../ui/StatePicker';
+import { sortForState, useStateChoice } from '../states';
 import { uiThemeOf, themeBadge, THEMES, type UiTheme } from '../uiTheme';
 import { recordVisit } from '../recent';
 
@@ -275,7 +277,7 @@ export function HeroSwitcher({ open }: { open: Open }) {
             open('#/exam/' + TRY[t][0]);
           }}
         >
-          {!isSignedIn() && <Lock size={13} />}
+          
           Try {TRY[t][1]} <ArrowRight size={14} />
         </button>
       </div>
@@ -342,7 +344,7 @@ export function HallSection({ open }: { open: Open }) {
                     open('#/exam/' + TRY[t][0]);
                   }}
                 >
-                  {!isSignedIn() && <Lock size={13} />}
+                  
                   Try {TRY[t][1]} <ArrowRight size={14} />
                 </button>
               </article>
@@ -366,7 +368,8 @@ const GROUPS: { id: string; label: string; match: (e: (typeof EXAMS)[number]) =>
 export function CatalogExplorer({ open }: { open: Open }) {
   const [g, setG] = useState('police');
   const cur = GROUPS.find((x) => x.id === g) || GROUPS[0];
-  const all = useMemo(() => EXAMS.filter(cur.match), [cur]);
+  const [st] = useStateChoice();
+  const all = useMemo(() => sortForState(EXAMS.filter(cur.match), st), [cur, st]);
   const list = all.slice(0, 8);
 
   return (
@@ -377,6 +380,8 @@ export function CatalogExplorer({ open }: { open: Open }) {
           <h2 id="cat-h">{EXAMS.length}+ Indian exams, ready to practise</h2>
           <p>Fresh papers generated to each exam&apos;s real pattern, negative marking, and screen layout.</p>
         </div>
+
+        <div className="rv"><StatePicker variant="landing" /></div>
 
         <div className="lp-cat-tabs" role="tablist" aria-label="Exam categories">
           {GROUPS.map((x) => (

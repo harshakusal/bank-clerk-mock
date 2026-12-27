@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { Clock, Flag, ChevronLeft, ChevronRight, Eraser, Send, LayoutGrid, X, Pause, Play, CheckCircle2, XCircle, Maximize, Minimize, Calculator as CalcIcon, User as UserIcon, FileText, Info, PanelRightClose, PanelRightOpen, NotebookPen, Star, Circle } from 'lucide-react';
 import { useApp } from '../ctx';
 import { saveAttempt, type Paper } from '../store';
+import { noteGuestMockFinished } from '../guestMock';
 import { syncAttempt } from '../sync';
 import { scoreAttempt, clock } from '../analysis';
 import { subjectName } from '../bank';
@@ -55,6 +56,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
     if (done.current) return; flushTime(); done.current = true; runningRef.current = false;
     const summary = scoreAttempt(paper, answers, times.current);
     await saveAttempt(user.id, { summary, paper, answers, times: times.current, marked });
+    noteGuestMockFinished(user.id, paper); // a guest's one free full mock counts as used once it is submitted
     syncAttempt(user.id, summary, paper);
     localStorage.removeItem(SK); onExit(); refresh(); nav('report/' + paper.id + (auto ? '?auto=1' : ''));
   }, [answers, marked, paper]); // eslint-disable-line
