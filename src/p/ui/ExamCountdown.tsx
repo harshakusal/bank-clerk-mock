@@ -115,6 +115,7 @@ export default function ExamCountdown({
             <label htmlFor={isDash ? 'cd-exam-d' : 'cd-exam-l'}>Target exam</label>
             <select
               id={isDash ? 'cd-exam-d' : 'cd-exam-l'}
+              className="cd-exam-select"
               value={examId}
               onChange={(e) => handlePresetChange(e.target.value)}
             >

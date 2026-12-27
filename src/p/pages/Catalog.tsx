@@ -18,7 +18,7 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
     <div>
       <div className="page-head"><div><h1>Exam catalog</h1><p>{EXAMS.length} exam papers · {CATEGORIES.length} categories · {approxN} marked “Approx.” where the official pattern varies or our bank is still small</p></div><a className="btn btn-primary" href="#/create">Create your own exam</a></div>
       <div className="card" style={{ padding: 14 }}>
-        <div style={{ position: 'relative' }}><Search size={18} style={{ position: 'absolute', left: 14, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ padding: '12px 14px 12px 42px' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search exams: CGL, NEET, TSPSC, CTET, GATE CS, Class 10…" /></div>
+        <div style={{ position: 'relative' }}><Search size={18} style={{ position: 'absolute', left: 14, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ padding: '12px 14px 12px 42px' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search exams" aria-label="Search exams: CGL, NEET, TSPSC, CTET, GATE CS, Class 10" /></div>
         <div className="row wrap mt12 chip-scroll" style={{ gap: 8 }}>
           <span className={'chip' + (!c ? ' on' : '')} onClick={() => setC('')}>All · {EXAMS.length}</span>
           {CATEGORIES.map((k) => <span key={k.id} className={'chip' + (c === k.id ? ' on' : '')} onClick={() => setC(c === k.id ? '' : k.id)}>{k.id} · {EXAMS.filter((e) => e.cat === k.id).length}</span>)}
