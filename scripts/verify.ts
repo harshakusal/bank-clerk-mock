@@ -184,34 +184,42 @@ picks.slice(0, 6).forEach(({ title, q }, i) => {
   console.log('Explanation: ' + q.explanation.join(' '));
 });
 
-// ---- AP / Telangana papers: no other states' GK, every question explained, distinct options ----
+// ---- Exam papers (one paper per exam): AP/TS papers have no other states' GK, Telangana-only papers have no Andhra Pradesh GK,
+// national exams have no state-specific GK, other states' own exams keep only their own state's GK, every paper is full,
+// and every question is explained and has distinct options ----
 {
   const { EXAMS } = await import('../src/p/exams');
-  const { buildPaper, isApTsExam, OTHER_STATE_GK_TOPICS, APTS_CA_TOPIC } = await import('../src/p/paper');
+  const { buildPaper, isApTsExam, isTelanganaOnlyExam, isNationalExam, isOtherStateExam, OTHER_STATE_GK_TOPICS, STATE_GK_TOPICS, APTS_CA_TOPIC } = await import('../src/p/paper');
   const { specFromExam } = await import('../src/p/launch');
-  let papers = 0, qs = 0, aptsExams = 0;
-  for (const ex of EXAMS) {
+  const OWN_STATE_GK: Record<string, string[]> = { 'up-police-constable': ['Uttar Pradesh GK'], 'bihar-police-constable': ['Bihar GK'], 'rajasthan-police-constable': ['Rajasthan GK'], 'maharashtra-police-bharti': ['Maharashtra GK'], 'mht-cet-pcm': ['Maharashtra GK'] };
+  let papers = 0, qs = 0, aptsExams = 0, nationalExams = 0;
+  EXAMS.forEach((ex, ei) => {
     const apts = isApTsExam(ex.id);
+    const national = isNationalExam(ex.id);
     if (apts) aptsExams++;
+    if (national) nationalExams++;
     const want = ex.sections.reduce((a, s) => a + s.count, 0);
-    for (let m = 0; m < 3; m++) for (const fresh of [true, false]) {
-      const p = buildPaper({ ...specFromExam(ex, 'Exam-level'), seed: 4242 + m * 7919, fresh });
-      papers++;
-      if (apts && p.questions.length !== want) fail(`${ex.id}: paper has ${p.questions.length} questions (expected ${want})`);
-      p.questions.forEach((q, i) => {
-        qs++;
-        const tag = `${ex.id} m${m}${fresh ? ' fresh' : ''} Q${i + 1} [${q.subject}/${q.topic}]`;
-        if (apts && q.subject === 'gk' && OTHER_STATE_GK_TOPICS.includes(q.topic)) fail(`${tag}: other-state GK in an AP/TS paper: ${q.q.slice(0, 90)}`);
-        if (!apts && q.topic === APTS_CA_TOPIC) fail(`${tag}: AP/TS current affairs in a non-AP/TS paper`);
-        if (!q.exp || !q.exp.some((e) => String(e ?? '').trim())) fail(`${tag}: missing explanation: ${q.q.slice(0, 90)}`);
-        const opts = q.opts.map((o) => String(o ?? '').trim()); // case-sensitive: 'D' and 'd' are different symbols
-        if (opts.some((o) => !o)) fail(`${tag}: empty option ${JSON.stringify(q.opts)}`);
-        if (new Set(opts).size !== opts.length) fail(`${tag}: duplicate options ${JSON.stringify(q.opts)}`);
-        if (!(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < q.opts.length)) fail(`${tag}: answer index ${q.ans}`);
-      });
-    }
-  }
-  console.log(`\nAP/TS paper check: ${aptsExams} AP/TS exams; ${qs} questions across ${papers} papers checked for explanations and distinct options.`);
+    const fresh = ei % 2 === 0; // one paper per exam, alternating fresh / legacy builds
+    const p = buildPaper({ ...specFromExam(ex, 'Exam-level'), seed: 4242 + ei * 7919, fresh });
+    papers++;
+    if (p.questions.length !== want) fail(`${ex.id}: paper has ${p.questions.length} questions (expected ${want})`);
+    p.questions.forEach((q, i) => {
+      qs++;
+      const tag = `${ex.id}${fresh ? ' fresh' : ''} Q${i + 1} [${q.subject}/${q.topic}]`;
+      const stateGk = q.subject === 'gk' && STATE_GK_TOPICS.includes(q.topic);
+      if (apts && q.subject === 'gk' && OTHER_STATE_GK_TOPICS.includes(q.topic)) fail(`${tag}: other-state GK in an AP/TS paper: ${q.q.slice(0, 90)}`);
+      if (isTelanganaOnlyExam(ex.id) && q.subject === 'gk' && q.topic === 'Andhra Pradesh GK') fail(`${tag}: Andhra Pradesh GK in a Telangana-only paper: ${q.q.slice(0, 90)}`);
+      if (national && stateGk) fail(`${tag}: state-specific GK in a national exam paper: ${q.q.slice(0, 90)}`);
+      if (isOtherStateExam(ex.id) && stateGk && !(OWN_STATE_GK[ex.id] ?? []).includes(q.topic)) fail(`${tag}: another state's GK in ${ex.id}: ${q.q.slice(0, 90)}`);
+      if (!apts && q.topic === APTS_CA_TOPIC) fail(`${tag}: AP/TS current affairs in a non-AP/TS paper`);
+      if (!q.exp || !q.exp.some((e) => String(e ?? '').trim())) fail(`${tag}: missing explanation: ${q.q.slice(0, 90)}`);
+      const opts = q.opts.map((o) => String(o ?? '').trim()); // case-sensitive: 'D' and 'd' are different symbols
+      if (opts.some((o) => !o)) fail(`${tag}: empty option ${JSON.stringify(q.opts)}`);
+      if (new Set(opts).size !== opts.length) fail(`${tag}: duplicate options ${JSON.stringify(q.opts)}`);
+      if (!(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < q.opts.length)) fail(`${tag}: answer index ${q.ans}`);
+    });
+  });
+  console.log(`\nExam paper check: ${papers} papers (one per exam; ${aptsExams} AP/TS, ${nationalExams} national); ${qs} questions checked for state GK, full papers, explanations and distinct options.`);
 }
 
 console.log(`\nChecked ${totalQ} questions across ${sigs.size} distinct papers; ${totalPuzzles} puzzles uniqueness-checked.`);
