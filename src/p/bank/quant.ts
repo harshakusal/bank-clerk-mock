@@ -17,10 +17,20 @@ export const QUANT: GenDef[] = [
     return num(r, D('Percentages', 'Percentage of a number', d, `What is ${label}% of ${base}?`, [`${label}% = ${fr}.`, `${fr} × ${base} = ${fmt(exact)}.`], { expr: `${fr === '1/6' ? base + '/6' : fr === '1/3' ? base + '/3' : fr === '1/7' ? base + '/7' : `${p}*${base}/100`}`, tip: 'Memorise fraction equivalents: 12.5% = 1/8, 16⅔% = 1/6, 37.5% = 3/8, 62.5% = 5/8, 87.5% = 7/8.', alt: [M('Fraction shortcut', `${label}% is the fraction ${fr}.`, `So the answer is ${base} × ${fr} = ${fmt(exact)}.`), M('Split method', `Find 10% (${fmt(base / 10)}) and 1% (${fmt(base / 100)}), then build ${label}% from them.`)] }), exact, [exact * 1.1, exact * 0.9, base - exact]);
   } },
   { subject: S, topic: 'Percentages', sub: 'Successive change', gen: (r, d) => {
-    const a = pick(r, d === 1 ? [10, 20] : [10, 20, 25, 30]), b = pick(r, d === 1 ? [10, 20] : [10, 15, 20, 25]);
+    const item = pick(r, ['commodity price', 'town population', 'monthly salary', 'stock value', 'factory output', 'ticket fare']);
+    if (d === 3) {
+      // 3-step successive change or reverse original-value problem
+      const a = pick(r, [10, 15, 20, 25, 30]), b = pick(r, [10, 15, 20, 25]), c = pick(r, [5, 10, 20]);
+      const sb = pick(r, [1, -1]), sc = pick(r, [1, -1]);
+      const net = ((1 + a / 100) * (1 + (sb * b) / 100) * (1 + (sc * c) / 100) - 1) * 100;
+      const expr = `((1+${a}/100)*(1+${sb * b}/100)*(1+${sc * c}/100)-1)*100`;
+      return num(r, D('Percentages', 'Successive change', d, `A ${item} rises by ${a}%, then ${sb > 0 ? 'rises' : 'falls'} by ${b}%, and finally ${sc > 0 ? 'rises' : 'falls'} by ${c}%. What is the net percentage change? (+ = increase, − = decrease)`, [`Multiply the three growth factors: (1 + ${a}/100) × (1 ${sb > 0 ? '+' : '−'} ${b}/100) × (1 ${sc > 0 ? '+' : '−'} ${c}/100).`, `Net factor = ${fmt(1 + net / 100, 4)} → net change = ${fmt(net)}%.`], { expr, trap: 'Adding the three percentages linearly ignores compounding on intermediate values.', alt: [M('Take 100', `100 → ${fmt(100 * (1 + a / 100))} → ${fmt(100 * (1 + a / 100) * (1 + (sb * b) / 100))} → ${fmt(100 + net)}.`, `Net change = ${fmt(net)}%.`)] }), net, [a + sb * b + sc * c, a + sb * b - sc * c], (n) => (n > 0 ? '+' : '') + pc(n), 1);
+    }
+    const a = pick(r, d === 1 ? [5, 10, 15, 20, 25, 30, 40] : [8, 12, 15, 18, 20, 25, 30, 35, 40]);
+    const b = pick(r, d === 1 ? [5, 10, 15, 20, 25, 30] : [5, 10, 12, 15, 20, 25, 30]);
     const signB = d >= 2 ? pick(r, [1, -1]) : 1;
     const net = a + signB * b + (a * signB * b) / 100;
-    return num(r, D('Percentages', 'Successive change', d, `A price rises by ${a}% and then ${signB > 0 ? 'rises' : 'falls'} by ${b}%. What is the net percentage change? (+ = increase, − = decrease)`, [`Use the successive-change formula: a + b + ab/100.`, `Here a = ${a}, b = ${signB * b}: ${a} + (${signB * b}) + (${a}×${signB * b})/100 = ${fmt(net)}%.`], { expr: `(1+${a}/100)*(1+${signB * b}/100)*100-100`, trap: 'Simply adding the two percentages ignores the change on the changed value.', alt: [M('Take 100', `Start at 100. After +${a}% → ${100 + a}.`, `After ${signB > 0 ? '+' : '−'}${b}% → ${fmt((100 + a) * (1 + (signB * b) / 100))}.`, `Net change = ${fmt(net)}%.`)] }), net, [a + signB * b, a - signB * b], (n) => (n > 0 ? '+' : '') + pc(n), 1);
+    return num(r, D('Percentages', 'Successive change', d, `A ${item} rises by ${a}% and then ${signB > 0 ? 'rises' : 'falls'} by ${b}%. What is the net percentage change? (+ = increase, − = decrease)`, [`Use the successive-change formula: a + b + ab/100.`, `Here a = ${a}, b = ${signB * b}: ${a} + (${signB * b}) + (${a}×${signB * b})/100 = ${fmt(net)}%.`], { expr: `(1+${a}/100)*(1+${signB * b}/100)*100-100`, trap: 'Simply adding the two percentages ignores the change on the changed value.', alt: [M('Take 100', `Start at 100. After +${a}% → ${100 + a}.`, `After ${signB > 0 ? '+' : '−'}${b}% → ${fmt((100 + a) * (1 + (signB * b) / 100))}.`, `Net change = ${fmt(net)}%.`)] }), net, [a + signB * b, a - signB * b], (n) => (n > 0 ? '+' : '') + pc(n), 1);
   } },
   { subject: S, topic: 'Percentages', sub: 'Percentage increase/decrease', gen: (r, d) => {
     const old = ri(r, 4, 40) * (d === 1 ? 50 : 20); const p = pick(r, d === 1 ? [10, 20, 25, 50] : [5, 15, 35, 40, 12.5, 60]); const up = pick(r, [1, -1]);
@@ -40,7 +50,14 @@ export const QUANT: GenDef[] = [
     return num(r, D('Profit & Loss', 'Marked price & discount', d, `A shopkeeper marks goods ${mk}% above cost price and allows a discount of ${disc}%. Find his profit percentage.`, [`Let CP = 100. MP = ${100 + mk}.`, `SP = ${100 + mk} × ${(100 - disc) / 100} = ${fmt((100 + mk) * (1 - disc / 100))}.`, `Profit % = ${fmt(prof)}%.`], { expr: `(1+${mk}/100)*(1-${disc}/100)*100-100`, trap: `Subtracting ${disc} from ${mk} directly gives ${mk - disc}% — wrong because the discount is on the marked price.`, alt: [M('Successive % formula', `Net = ${mk} − ${disc} − (${mk}×${disc})/100 = ${fmt(prof)}%.`)] }), prof, [mk - disc], pc, 2);
   } },
   { subject: S, topic: 'Profit & Loss', sub: 'Successive discounts', gen: (r, d) => {
-    const a = pick(r, [10, 20, 25, 30]), b = pick(r, [5, 10, 15, 20]); const eq = a + b - (a * b) / 100;
+    if (d === 3) {
+      const a = pick(r, [10, 15, 20, 25, 30]), b = pick(r, [5, 10, 15, 20]), c = pick(r, [5, 10, 12, 15, 20]);
+      const eq = 100 - ((100 - a) * (100 - b) * (100 - c)) / 10000;
+      return num(r, D('Profit & Loss', 'Successive discounts', d, `Three successive discounts of ${a}%, ${b}% and ${c}% are equivalent to a single discount of:`, [`Remaining share = (1 − ${a}/100)(1 − ${b}/100)(1 − ${c}/100) × 100 = ${fmt(100 - eq)}%.`, `Single equivalent discount = 100 − ${fmt(100 - eq)} = ${fmt(eq)}%.`], { expr: `100-(100-${a})*(100-${b})*(100-${c})/10000`, trap: `Adding all three (${a + b + c}%) overstates the net discount.`, alt: [M('Take 100', `100 → ${100 - a} → ${fmt((100 - a) * (1 - b / 100))} → ${fmt(100 - eq)}. Total discount = ${fmt(eq)}%.`)] }), eq, [a + b + c, a + b + c - (a * b) / 100], pc, 1);
+    }
+    const a = pick(r, d === 1 ? [5, 10, 15, 20, 25, 30, 40] : [8, 12, 15, 18, 20, 25, 30, 35, 40]);
+    const b = pick(r, d === 1 ? [5, 10, 15, 20, 25] : [4, 5, 8, 10, 12, 15, 20, 25]);
+    const eq = a + b - (a * b) / 100;
     return num(r, D('Profit & Loss', 'Successive discounts', d, `Two successive discounts of ${a}% and ${b}% are equivalent to a single discount of:`, [`Single discount = a + b − ab/100.`, `= ${a} + ${b} − ${(a * b) / 100} = ${fmt(eq)}%.`], { expr: `100-(100-${a})*(100-${b})/100`, trap: `Adding them (${a + b}%) overstates the discount.`, alt: [M('Take 100', `100 → ${100 - a} → ${fmt((100 - a) * (1 - b / 100))}. Total discount = ${fmt(eq)}%.`)] }), eq, [a + b], pc, 1);
   } },
   // ---------- Simple & Compound Interest ----------
@@ -50,7 +67,19 @@ export const QUANT: GenDef[] = [
     return num(r, D('Simple & Compound Interest', 'Simple interest', d, `Find the simple interest on ${rsF(P)} at ${R}% per annum for ${T} years.`, [`SI = P × R × T / 100 = ${P} × ${R} × ${T} / 100 = ${fmt(si)}.`], { expr: `${P}*${R}*${T}/100`, alt: [M('Per-year method', `1 year interest = ${R}% of ${P} = ${fmt((P * R) / 100)}.`, `× ${T} years = ${fmt(si)}.`)] }), si, [P + si, (P * R) / 100], rsF, Math.max(10, Math.round(si * 0.1)));
   } },
   { subject: S, topic: 'Simple & Compound Interest', sub: 'Compound interest', gen: (r, d) => {
-    const P = pick(r, [1000, 2000, 5000, 8000, 10000, 16000]), R = pick(r, d === 1 ? [10, 20] : [5, 10, 15, 20]), T = d === 1 ? 2 : pick(r, [2, 3]);
+    if (d === 3 && pick(r, [0, 1]) === 1) {
+      // Half-yearly compounding
+      const P = pick(r, [4000, 5000, 8000, 10000, 12000, 16000, 20000, 25000]);
+      const R = pick(r, [8, 10, 12, 16, 20]);
+      const halfRate = R / 2;
+      const n = pick(r, [2, 3]); // 1 year or 1.5 years
+      const yrsLabel = n === 2 ? '1 year' : '1.5 years';
+      const A = P * (1 + halfRate / 100) ** n, ci = A - P;
+      return num(r, D('Simple & Compound Interest', 'Compound interest', d, `Find the compound interest on ${rsF(P)} at ${R}% per annum for ${yrsLabel}, compounded half-yearly.`, [`Half-yearly rate = ${R}/2 = ${halfRate}% per half-year; periods n = ${n}.`, `A = ${P} × (1 + ${halfRate}/100)^${n} = ${fmt(A)} → CI = A − P = ${fmt(ci)}.`], { expr: `${P}*Math.pow(1+${halfRate}/100,${n})-${P}`, trap: 'Using the annual rate without halving it or forgetting to double the number of periods.' }), ci, [(P * R * (n / 2)) / 100, A], rsF, Math.max(15, Math.round(ci * 0.07)));
+    }
+    const P = pick(r, [1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 16000, 20000, 25000]);
+    const R = pick(r, d === 1 ? [5, 10, 12, 15, 20] : [4, 5, 8, 10, 12, 15, 20, 25]);
+    const T = d === 1 ? 2 : pick(r, [2, 3]);
     const A = P * (1 + R / 100) ** T, ci = A - P;
     return num(r, D('Simple & Compound Interest', 'Compound interest', d, `Find the compound interest on ${rsF(P)} at ${R}% per annum for ${T} years, compounded annually.`, [`A = P(1 + R/100)^T = ${P} × (${1 + R / 100})^${T} = ${fmt(A)}.`, `CI = A − P = ${fmt(ci)}.`], { expr: `${P}*Math.pow(1+${R}/100,${T})-${P}`, trap: 'Giving the amount instead of the interest, or using simple interest.', alt: [M('Year-by-year', ...Array.from({ length: T }, (_, i) => `Year ${i + 1}: interest = ${R}% of ${fmt(P * (1 + R / 100) ** i)} = ${fmt(P * (1 + R / 100) ** i * R / 100)}.`), `Total CI = ${fmt(ci)}.`), M('Effective rate', `Effective % for ${T} years = ${fmt(((1 + R / 100) ** T - 1) * 100)}% of P = ${fmt(ci)}.`)] }), ci, [(P * R * T) / 100, A], rsF, Math.max(10, Math.round(ci * 0.07)));
   } },
@@ -78,19 +107,66 @@ export const QUANT: GenDef[] = [
   } },
   // ---------- Time & Work, Pipes ----------
   { subject: S, topic: 'Time & Work', sub: 'Working together', gen: (r, d) => {
-    const pairs = [[10, 15], [12, 24], [20, 30], [6, 12], [15, 10], [18, 9], [24, 40], [12, 36], [30, 45], [20, 60]]; const [a, b] = pick(r, pairs);
-    if (d === 3) { const c = pick(r, [20, 30, 60, 40]); const t = 1 / (1 / a + 1 / b + 1 / c);
-      return num(r, D('Time & Work', 'Working together', d, `A, B and C can finish a job alone in ${a}, ${b} and ${c} days. In how many days will they finish it working together?`, [`Rates: 1/${a} + 1/${b} + 1/${c} = ${fmt(1 / a + 1 / b + 1 / c, 4)} per day.`, `Time = 1 ÷ rate = ${fmt(t)} days.`], { expr: `1/(1/${a}+1/${b}+1/${c})`, alt: [M('LCM units', `Total work = LCM(${a}, ${b}, ${c}) = ${lcm(lcm(a, b), c)} units.`, `Per day: ${lcm(lcm(a, b), c) / a} + ${lcm(lcm(a, b), c) / b} + ${lcm(lcm(a, b), c) / c} = ${lcm(lcm(a, b), c) / a + lcm(lcm(a, b), c) / b + lcm(lcm(a, b), c) / c} units.`, `Days = ${fmt(t)}.`)] }), t, [(a + b + c) / 3], (x) => `${fmt(x)} days`, 1); }
+    const pairs: [number, number][] = [
+      [6, 12], [8, 24], [9, 18], [10, 15], [10, 40], [12, 18], [12, 24], [12, 36],
+      [14, 21], [15, 20], [15, 30], [16, 48], [18, 27], [18, 36], [20, 30], [20, 60],
+      [24, 36], [24, 40], [25, 50], [28, 42], [30, 45], [30, 60], [36, 45], [40, 60],
+    ];
+    const [a, b] = pick(r, pairs);
+    if (d === 3) {
+      if (pick(r, [0, 1]) === 0) {
+        const c = pick(r, [15, 20, 24, 30, 40, 45, 60]);
+        const t = 1 / (1 / a + 1 / b + 1 / c);
+        return num(r, D('Time & Work', 'Working together', d, `A, B and C can finish a job alone in ${a}, ${b} and ${c} days. In how many days will they finish it working together?`, [`Rates: 1/${a} + 1/${b} + 1/${c} = ${fmt(1 / a + 1 / b + 1 / c, 4)} per day.`, `Time = 1 ÷ rate = ${fmt(t)} days.`], { expr: `1/(1/${a}+1/${b}+1/${c})`, alt: [M('LCM units', `Total work = LCM(${a}, ${b}, ${c}) = ${lcm(lcm(a, b), c)} units.`, `Per day: ${lcm(lcm(a, b), c) / a} + ${lcm(lcm(a, b), c) / b} + ${lcm(lcm(a, b), c) / c} = ${lcm(lcm(a, b), c) / a + lcm(lcm(a, b), c) / b + lcm(lcm(a, b), c) / c} units.`, `Days = ${fmt(t)}.`)] }), t, [(a + b + c) / 3], (x) => `${fmt(x)} days`, 1);
+      }
+      // A & B work together for k days, then A leaves — how many more days for B to finish?
+      const k = ri(r, 2, Math.max(2, Math.floor((a * b) / (a + b)) - 1));
+      const rem = 1 - k * (1 / a + 1 / b);
+      const bDays = rem * b;
+      if (bDays > 0.5) {
+        return num(r, D('Time & Work', 'Working together', d, `A can finish a task in ${a} days and B in ${b} days. Both work together for ${k} days, after which A leaves. In how many more days will B finish the remaining work?`, [`Work done in ${k} days = ${k} × (1/${a} + 1/${b}) = ${fmt(k * (1 / a + 1 / b), 4)}.`, `Remaining work = ${fmt(rem, 4)}. B finishes it in ${fmt(rem, 4)} × ${b} = ${fmt(bDays)} days.`], { expr: `(1-${k}*(1/${a}+1/${b}))*${b}`, trap: 'Adding k to the remaining days when the question asks for "how many MORE days".' }), bDays, [bDays + k, rem * a], (x) => `${fmt(x)} days`, 1);
+      }
+    }
     const t = (a * b) / (a + b);
     return num(r, D('Time & Work', 'Working together', d, `A can do a piece of work in ${a} days and B in ${b} days. How long will they take working together?`, [`Together per day: 1/${a} + 1/${b} = ${a + b}/${a * b}.`, `Days = ${a * b}/${a + b} = ${fmt(t)}.`], { expr: `${a}*${b}/(${a}+${b})`, tip: 'Two workers: T = ab/(a+b).', trap: 'Averaging the days.', alt: [M('LCM units', `Work = LCM(${a}, ${b}) = ${lcm(a, b)} units. A does ${lcm(a, b) / a}/day, B does ${lcm(a, b) / b}/day.`, `Together ${lcm(a, b) / a + lcm(a, b) / b}/day → ${fmt(t)} days.`), M('Product over sum', `${a}×${b}/(${a}+${b}) = ${fmt(t)}.`)] }), t, [(a + b) / 2, a + b], (x) => `${fmt(x)} days`, 1);
   } },
   { subject: S, topic: 'Time & Work', sub: 'Pipes & cisterns', gen: (r, d) => {
-    const [a, b] = pick(r, [[10, 15], [12, 20], [6, 9], [20, 30], [8, 12], [15, 25]]); const net = (a * b) / (b - a);
+    const pairs: [number, number][] = [
+      [4, 6], [6, 9], [6, 10], [6, 12], [8, 12], [8, 16], [8, 24], [9, 12], [10, 15], [10, 20],
+      [10, 25], [12, 15], [12, 18], [12, 20], [12, 24], [14, 21], [15, 20], [15, 25], [15, 30],
+      [16, 24], [18, 27], [18, 36], [20, 25], [20, 30], [20, 40], [24, 36], [24, 40], [30, 45],
+    ];
+    if (d === 3) {
+      // Two inlet pipes + one outlet pipe
+      const a = pick(r, [8, 10, 12, 15, 18, 20, 24]);
+      const b = pick(r, [12, 15, 18, 20, 24, 30, 36]);
+      const c = pick(r, [20, 24, 30, 40, 45, 60]);
+      const rate = 1 / a + 1 / b - 1 / c;
+      if (rate > 0.01) {
+        const net3 = 1 / rate;
+        return num(r, D('Time & Work', 'Pipes & cisterns', d, `Inlet pipes A and B can fill a tank in ${a} hours and ${b} hours respectively, while outlet pipe C can empty the full tank in ${c} hours. If all three pipes are opened together, how long will it take to fill the empty tank?`, [`Net rate = 1/${a} + 1/${b} − 1/${c} = ${fmt(rate, 4)} tank/hour.`, `Time = 1 ÷ net rate = ${fmt(net3)} hours.`], { expr: `1/(1/${a}+1/${b}-1/${c})`, trap: 'Adding the outlet pipe rate instead of subtracting it.' }), net3, [1 / (1 / a + 1 / b + 1 / c), (a * b) / (a + b)], (x) => `${fmt(x)} hours`, 1);
+      }
+    }
+    const [a, b] = pick(r, pairs); const net = (a * b) / (b - a);
     return num(r, D('Time & Work', 'Pipes & cisterns', d, `Pipe A fills a tank in ${a} hours; pipe B empties it in ${b} hours. If both are opened together, how long to fill the empty tank?`, [`Net rate = 1/${a} − 1/${b} = ${b - a}/${a * b}.`, `Time = ${a * b}/${b - a} = ${fmt(net)} hours.`], { expr: `1/(1/${a}-1/${b})`, alt: [M('LCM units', `Tank = ${lcm(a, b)} units. A adds ${lcm(a, b) / a}/h, B removes ${lcm(a, b) / b}/h.`, `Net ${lcm(a, b) / a - lcm(a, b) / b}/h → ${fmt(net)} hours.`)] }), net, [(a * b) / (a + b), b - a], (x) => `${fmt(x)} hours`, 2);
   } },
   // ---------- Speed, Distance, Boats ----------
   { subject: S, topic: 'Speed, Time & Distance', sub: 'Average speed', gen: (r, d) => {
-    const [x, y] = pick(r, [[40, 60], [30, 60], [45, 30], [60, 90], [20, 30], [36, 54], [50, 75]]); const av = (2 * x * y) / (x + y);
+    if (d === 3) {
+      // Three equal stretches or unequal distance/speed legs
+      const v1 = pick(r, [20, 30, 40, 45, 50, 60]), v2 = pick(r, [30, 40, 50, 60, 75, 80, 90]);
+      const d1 = pick(r, [60, 90, 120, 150, 180, 240]), d2 = pick(r, [60, 80, 100, 120, 150, 180]);
+      const totalD = d1 + d2;
+      const totalT = d1 / v1 + d2 / v2;
+      const av = totalD / totalT;
+      return num(r, D('Speed, Time & Distance', 'Average speed', d, `A vehicle covers ${d1} km at ${v1} km/h and the next ${d2} km at ${v2} km/h. What is its average speed for the entire journey?`, [`Total distance = ${d1} + ${d2} = ${totalD} km.`, `Total time = ${d1}/${v1} + ${d2}/${v2} = ${fmt(totalT, 3)} hours → average speed = ${totalD} ÷ ${fmt(totalT, 3)} = ${fmt(av)} km/h.`], { expr: `(${d1}+${d2})/(${d1}/${v1}+${d2}/${v2})`, trap: 'Using 2xy/(x+y) only works when the two distances are equal.' }), av, [(v1 + v2) / 2, (2 * v1 * v2) / (v1 + v2)], (v) => `${fmt(v)} km/h`, 2);
+    }
+    const pairs: [number, number][] = [
+      [20, 30], [24, 40], [25, 50], [30, 45], [30, 60], [30, 70], [36, 54], [36, 72],
+      [40, 50], [40, 60], [40, 80], [42, 56], [45, 30], [45, 60], [45, 90], [48, 72],
+      [50, 75], [50, 100], [54, 72], [60, 80], [60, 90], [60, 120], [70, 105], [80, 120],
+    ];
+    const [x, y] = pick(r, pairs); const av = (2 * x * y) / (x + y);
     return num(r, D('Speed, Time & Distance', 'Average speed', d, `A car goes from P to Q at ${x} km/h and returns at ${y} km/h. What is the average speed for the whole journey?`, [`Equal distances: average speed = 2xy/(x + y).`, `= 2 × ${x} × ${y}/${x + y} = ${fmt(av)} km/h.`], { expr: `2*${x}*${y}/(${x}+${y})`, trap: `The simple mean (${(x + y) / 2}) is wrong because more time is spent at the slower speed.`, alt: [M('Assume distance', `Let one way = ${lcm(x, y)} km. Time = ${lcm(x, y) / x} + ${lcm(x, y) / y} = ${lcm(x, y) / x + lcm(x, y) / y} h.`, `Average = ${2 * lcm(x, y)}/${lcm(x, y) / x + lcm(x, y) / y} = ${fmt(av)} km/h.`)] }), av, [(x + y) / 2], (v) => `${fmt(v)} km/h`, 2);
   } },
   { subject: S, topic: 'Speed, Time & Distance', sub: 'Trains', gen: (r, d) => {

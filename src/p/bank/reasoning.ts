@@ -61,18 +61,46 @@ export const REASONING: GenDef[] = [
     return mcq(r, D('Direction Sense', 'Final direction & distance', d, `${narrative} In which direction is he now from the starting point?`, exp, { tip: 'Turning right = clockwise. Draw every step — never do it in your head.' }), dir, ['North', 'South', 'East', 'West', 'North-East', 'North-West', 'South-East', 'South-West'].filter((v) => v !== dir).sort(() => r() - 0.5));
   } },
   { subject: S, topic: 'Blood Relations', sub: 'Family tree', gen: (r, d) => {
-    const cases = [
-      { q: 'Pointing to a man, Neha says, "He is the son of my grandfather\'s only son." How is the man related to Neha?', a: 'Brother', w: ['Cousin', 'Uncle', 'Father'], e: ["Grandfather's only son = Neha's father.", "Father's son = Neha's brother."] },
-      { q: 'A is the brother of B. B is the daughter of C. D is the father of C. How is A related to D?', a: 'Grandson', w: ['Son', 'Nephew', 'Brother'], e: ['B is C\'s daughter, A is B\'s brother → A is C\'s son.', 'D is C\'s father → A is D\'s grandson.'] },
-      { q: 'Introducing a woman, Arun says, "Her mother is the only daughter of my mother." How is Arun related to the woman?', a: 'Maternal uncle', w: ['Father', 'Brother', 'Cousin'], e: ["Only daughter of Arun's mother = Arun's sister.", "The woman is his sister's daughter → Arun is her maternal uncle."] },
-      { q: 'P is the father of Q. R is the mother of P. S is the sister of R. How is S related to Q?', a: "Grandmother's sister", w: ['Aunt', 'Mother', 'Sister'], e: ['R is Q\'s grandmother.', 'S is R\'s sister → S is Q\'s grandmother\'s sister (great-aunt).'] },
-      { q: 'X is the husband of Y. Z is the only son of Y\'s father-in-law\'s only child. How is Z related to Y?', a: 'Son', w: ['Brother-in-law', 'Nephew', 'Husband'], e: ["Y's father-in-law's only child = X (Y's husband).", "X's only son = Y's son."] },
-      { q: 'Pointing to a photo, Meera says, "His father is my father\'s only son\'s father-in-law." If Meera has no brother other than Rohit, how is the man in the photo related to Rohit\'s wife?', a: 'Brother', w: ['Father', 'Husband', 'Uncle'], e: ["Meera's father's only son = Rohit.", "Rohit's father-in-law = father of Rohit's wife.", "The man is a son of that person → brother of Rohit's wife."] },
-      { q: 'If A + B means A is the mother of B and A × B means A is the father of B, what does P + Q × R mean?', a: 'P is the grandmother of R', w: ['P is the mother of R', 'P is the aunt of R', 'R is the grandmother of P'], e: ['P + Q: P is Q\'s mother.', 'Q × R: Q is R\'s father.', 'So P is R\'s paternal grandmother.'] },
-      { q: 'M is the sister of N. N is the son of O. O is the wife of P. How is M related to P?', a: 'Daughter', w: ['Sister', 'Niece', 'Wife'], e: ['N is the son of O and P (O is P\'s wife).', 'M is N\'s sister → M is P\'s daughter.'] },
+    const males = ['Arjun', 'Rohan', 'Kiran', 'Vikram', 'Suresh', 'Dev', 'Manoj', 'Prakash', 'Nikhil', 'Harish'];
+    const females = ['Meera', 'Kavya', 'Priya', 'Ananya', 'Neha', 'Sita', 'Divya', 'Lakshmi', 'Pooja', 'Rekha'];
+    const shM = shuffle(r, males), shF = shuffle(r, females);
+    const [m1, m2, m3] = shM, [f1, f2, f3] = shF;
+    if (d === 1) {
+      const cases = [
+        { q: `${m1} is the brother of ${f1}. ${f1} is the mother of ${m2}. How is ${m1} related to ${m2}?`, a: 'Maternal uncle', w: ['Father', 'Paternal uncle', 'Brother'], e: [`${f1} is ${m2}'s mother.`, `${m1} is ${f1}'s brother → ${m1} is ${m2}'s maternal uncle.`] },
+        { q: `${f1} is the sister of ${m1}. ${m1} is the father of ${f2}. How is ${f1} related to ${f2}?`, a: 'Paternal aunt', w: ['Mother', 'Maternal aunt', 'Sister'], e: [`${m1} is ${f2}'s father.`, `${f1} is ${m1}'s sister → ${f1} is ${f2}'s paternal aunt.`] },
+        { q: `${m1} is the father of ${m2}. ${m2} is the father of ${f1}. How is ${m1} related to ${f1}?`, a: 'Paternal grandfather', w: ['Father', 'Uncle', 'Maternal grandfather'], e: [`${m1} is the father of ${f1}'s father (${m2}).`, `Therefore ${m1} is ${f1}'s paternal grandfather.`] },
+        { q: `${f1} is the daughter of ${m1}. ${m1} is the husband of ${f2}. How is ${f2} related to ${f1}?`, a: 'Mother', w: ['Aunt', 'Sister', 'Grandmother'], e: [`${m1} and ${f2} are a married couple.`, `Since ${f1} is ${m1}'s daughter, ${f2} is ${f1}'s mother.`] },
+        { q: `${m1} is the son of ${f1}. ${f2} is the sister of ${m1}. How is ${f2} related to ${f1}?`, a: 'Daughter', w: ['Niece', 'Sister', 'Mother'], e: [`${m1} and ${f2} are siblings.`, `Since ${m1} is ${f1}'s son, ${f2} is ${f1}'s daughter.`] },
+        { q: `${m1} is the husband of ${f1}. ${m2} is the brother of ${f1}. How is ${m2} related to ${m1}?`, a: 'Brother-in-law', w: ['Brother', 'Cousin', 'Father-in-law'], e: [`${m2} is the brother of ${m1}'s wife (${f1}).`, `Wife's brother is brother-in-law.`] },
+      ];
+      const c = pick(r, cases);
+      return mcq(r, D('Blood Relations', 'Family tree', 1, c.q, c.e, { tip: 'Draw the tree: + for male, − for female, = for couples, vertical lines for generations.' }), c.a, c.w);
+    }
+    if (d === 2) {
+      const cases = [
+        { q: `Pointing to a photograph of ${m2}, ${f1} says, "He is the only son of my father's father." How is ${m2} related to ${f1}?`, a: 'Father', w: ['Uncle', 'Brother', 'Grandfather'], e: [`${f1}'s father's father is her paternal grandfather.`, `The only son of her grandfather is her father → ${m2} is ${f1}'s father.`] },
+        { q: `Pointing to ${f2}, ${m1} says, "She is the daughter of the only son of my grandfather." How is ${f2} related to ${m1}?`, a: 'Sister', w: ['Cousin', 'Niece', 'Aunt'], e: [`The only son of ${m1}'s grandfather is ${m1}'s father.`, `Daughter of ${m1}'s father is ${m1}'s sister.`] },
+        { q: `${m1} is the brother of ${m2}. ${f1} is the daughter of ${m2}. ${f2} is the mother of ${m1}. How is ${f2} related to ${f1}?`, a: 'Paternal grandmother', w: ['Mother', 'Aunt', 'Maternal grandmother'], e: [`${m1} and ${m2} are brothers, so ${f2} is also ${m2}'s mother.`, `Since ${f1} is ${m2}'s daughter, ${f2} is ${f1}'s paternal grandmother.`] },
+        { q: `${f1} is the wife of ${m1}. ${m2} is the brother of ${m1}. ${f2} is the daughter of ${m2}. How is ${f2} related to ${m1}?`, a: 'Niece', w: ['Daughter', 'Sister', 'Cousin'], e: [`${f2} is the daughter of ${m1}'s brother (${m2}).`, `Brother's daughter is niece.`] },
+        { q: `${m1} and ${f1} are married. ${m2} is the son of ${m1}. ${f2} is the wife of ${m2}. How is ${f2} related to ${f1}?`, a: 'Daughter-in-law', w: ['Daughter', 'Sister-in-law', 'Niece'], e: [`${m2} is the son of ${m1} and ${f1}.`, `${f2} is ${m2}'s wife → ${f2} is ${f1}'s daughter-in-law.`] },
+        { q: `${m1} is the son of ${m2}. ${f1} is the sister of ${m2}. ${m3} is the son of ${f1}. How is ${m3} related to ${m1}?`, a: 'Cousin', w: ['Brother', 'Nephew', 'Uncle'], e: [`${m2} and ${f1} are siblings.`, `Their sons ${m1} and ${m3} are first cousins.`] },
+      ];
+      const c = pick(r, cases);
+      return mcq(r, D('Blood Relations', 'Family tree', 2, c.q, c.e, { tip: 'Trace step by step from "my" backwards when solving pointing-to-a-photo questions.' }), c.a, c.w);
+    }
+    // d === 3: Coded Blood Relations (IBPS/SBI PO & SSC CGL style)
+    const L5 = shuffle(r, ['P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W']).slice(0, 4);
+    const [A, B, C, E] = L5;
+    const legend = 'If X + Y means "X is the father of Y", X − Y means "X is the mother of Y", X × Y means "X is the brother of Y", and X ÷ Y means "X is the sister of Y"';
+    const coded = [
+      { expr: `${A} + ${B} × ${C} − ${E}`, ask: `how is ${A} related to ${E}?`, a: 'Maternal grandfather', w: ['Paternal grandfather', 'Father', 'Uncle'], e: [`${A} + ${B}: ${A} is father of ${B}; ${B} × ${C}: ${B} is brother of ${C} → ${A} is also father of ${C}.`, `${C} − ${E}: ${C} is mother of ${E} → ${A} is ${E}'s maternal grandfather.`] },
+      { expr: `${A} × ${B} − ${C} ÷ ${E}`, ask: `how is ${A} related to ${E}?`, a: 'Maternal uncle', w: ['Paternal uncle', 'Father', 'Brother'], e: [`${B} − ${C}: ${B} is mother of ${C}; ${C} ÷ ${E}: ${C} is sister of ${E} → ${B} is mother of ${E}.`, `${A} × ${B}: ${A} is brother of ${B} → ${A} is ${E}'s maternal uncle.`] },
+      { expr: `${A} ÷ ${B} + ${C} × ${E}`, ask: `how is ${A} related to ${E}?`, a: 'Paternal aunt', w: ['Maternal aunt', 'Mother', 'Sister'], e: [`${B} + ${C}: ${B} is father of ${C}; ${C} × ${E}: ${C} is brother of ${E} → ${B} is father of ${E}.`, `${A} ÷ ${B}: ${A} is sister of ${B} → ${A} is ${E}'s paternal aunt.`] },
+      { expr: `${A} − ${B} + ${C} ÷ ${E}`, ask: `how is ${A} related to ${E}?`, a: 'Paternal grandmother', w: ['Maternal grandmother', 'Mother', 'Aunt'], e: [`${B} + ${C} and ${C} ÷ ${E} make ${B} the father of ${E}.`, `${A} − ${B} makes ${A} the mother of ${B} → ${A} is ${E}'s paternal grandmother.`] },
     ];
-    const c = pick(r, d === 1 ? cases.slice(0, 3) : cases);
-    return mcq(r, D('Blood Relations', 'Family tree', Math.max(d, 1) as 1 | 2 | 3, c.q, c.e, { tip: 'Draw the tree: + for male, − for female, = for couples, vertical lines for generations.' }), c.a, c.w);
+    const c = pick(r, coded);
+    return mcq(r, D('Blood Relations', 'Family tree', 3, `${legend}, then in the expression "${c.expr}", ${c.ask}`, c.e, { tip: 'Decode from right to left (or draw generation levels) and mark gender at every step.' }), c.a, c.w);
   } },
   { subject: S, topic: 'Clock & Calendar', sub: 'Clock angle', gen: (r, d) => {
     const h = ri(r, 1, 12), m = d === 1 ? pick(r, [0, 30]) : pick(r, [10, 15, 20, 25, 35, 40, 45, 50]); let ang = Math.abs(30 * h - 5.5 * m) % 360; if (ang > 180) ang = 360 - ang;

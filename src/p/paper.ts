@@ -17,10 +17,67 @@ export function splitMix(n: number, mix: [number, number, number]): [number, num
 }
 
 const neg = (t: string) => t.toLowerCase();
+const NUM_OPT = /^([₹+−-]?|Rs\.?\s*)(\d[\d,]*(?:\.\d+)?)(\s*(?:%|°|km\/h|m\/s|days|day|hours|hour|hrs|hr|min|mins|s|sec|cm|mm|m|km|kg|g|L|mL|W|Hz|V|A|Ω|N|J|Pa)?)$/;
+function synthNumeric5th(q: Q): Q | null {
+  const parsed = q.opts.map((o) => o.trim().match(NUM_OPT));
+  if (parsed.some((m) => !m)) return null;
+  const parts = parsed.map((m) => {
+    const pre = m![1] || '';
+    const sign = pre.endsWith('-') || pre.endsWith('−') ? -1 : 1;
+    const rawNum = m![2];
+    const val = sign * parseFloat(rawNum.replace(/,/g, ''));
+    const dec = rawNum.includes('.') ? rawNum.split('.')[1].length : 0;
+    const hasComma = rawNum.includes(',');
+    const unitPre = pre.replace(/[+−-]$/, '');
+    const hasPlus = pre.endsWith('+');
+    return { val, dec, hasComma, unitPre, hasPlus, suf: m![3] || '' };
+  });
+  const unitPre = parts[0].unitPre;
+  const suf = parts[0].suf;
+  if (!parts.every((p) => p.unitPre === unitPre && p.suf === suf && Number.isFinite(p.val))) return null;
+  const vals = parts.map((p) => p.val);
+  const sorted = [...vals].sort((a, b) => a - b);
+  const diffs: number[] = [];
+  for (let i = 1; i < sorted.length; i++) { const d = sorted[i] - sorted[i - 1]; if (d > 1e-9) diffs.push(d); }
+  if (!diffs.length) return null;
+  diffs.sort((a, b) => a - b);
+  const maxDec = Math.max(...parts.map((p) => p.dec));
+  const pow = 10 ** maxDec;
+  const step = Math.max(1 / pow, Math.round(diffs[0] * pow) / pow);
+  const allPos = vals.every((v) => v > 0);
+  const allInt = maxDec === 0;
+  const anyComma = parts.some((p) => p.hasComma);
+  const anyPlus = parts.some((p) => p.hasPlus);
+  const haveNum = new Set(vals.map((v) => Math.round(v * pow)));
+  const r = mulberry32(hashStr(q.id + '|p5|' + q.q));
+  const cands = [
+    sorted[sorted.length - 1] + step,
+    sorted[0] - step,
+    sorted[sorted.length - 1] + 2 * step,
+    sorted[0] - 2 * step,
+    sorted[1] + step,
+    sorted[2] - step,
+  ].map((v) => Math.round(v * pow) / pow).filter((v) => Number.isFinite(v) && (!allPos || v > 0) && !haveNum.has(Math.round(v * pow)));
+  if (!cands.length) return null;
+  const pickVal = cands[Math.floor(r() * Math.min(2, cands.length))];
+  const absStr = allInt
+    ? (anyComma ? Math.round(Math.abs(pickVal)).toLocaleString('en-IN') : String(Math.round(Math.abs(pickVal))))
+    : Math.abs(pickVal).toFixed(maxDec).replace(/\.0+$/, '').replace(/(\.\d*?[1-9])0+$/, '$1');
+  const signStr = pickVal < 0 ? '−' : (anyPlus && pickVal > 0 ? '+' : '');
+  const fifth = `${unitPre}${signStr}${absStr}${suf}`;
+  if (q.opts.some((o) => neg(o) === neg(fifth))) return null;
+  const correct = q.opts[q.ans];
+  const opts = shuffle(r, [...q.opts, fifth]);
+  return { ...q, opts, ans: opts.indexOf(correct) };
+}
+
 /** Add a fifth option to a 4-option question without changing which option is correct.
- *  The added option is always false: exactly one of the four existing options is correct. */
+ *  Numeric questions receive a plausible nearby numeric distractor and re-shuffled options;
+ *  text questions fall back to a safe standard 5th option. */
 export function padTo5(q: Q): Q {
   if (q.opts.length !== 4) return q;
+  const numPadded = synthNumeric5th(q);
+  if (numPadded) return numPadded;
   const have = new Set(q.opts.map(neg)); const correct = neg(q.opts[q.ans]);
   const cands = ['None of these', 'All of the above', 'Cannot be determined'].filter((c) => !have.has(neg(c)) && !(c === 'None of these' && /\b(none|neither)\b/.test(correct)) && !(c === 'All of the above' && /\b(all|both)\b/.test(correct)) && !(c === 'Cannot be determined' && /(cannot|can't|insufficient|not possible|indeterminate)/.test(correct)) && !q.opts.some((o) => /(cannot be determined|data insufficient|insufficient)/i.test(o) && c === 'Cannot be determined'));
   if (!cands.length) return q;

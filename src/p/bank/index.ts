@@ -18,6 +18,8 @@ import { CUR_DEEP4 } from './cur-deep4';
 import { CUR_POLICE } from './cur-police';
 import { CUR_CA, CA_BANK_TOPIC, CA_BANK_TOPIC_BANKING } from './cur-affairs';
 import { CUR_AP_POLICE } from './cur-ap-police';
+import { CUR_QUALITY } from './cur-quality';
+import { GEN_QUALITY } from './gen-quality';
 import { qfp } from '../seen';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
 
@@ -55,8 +57,8 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
-const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE, ...HARD];
-const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4, ...CUR_POLICE, ...CUR_AP_POLICE, ...CUR_CA];
+const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE, ...HARD, ...GEN_QUALITY];
+const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4, ...CUR_POLICE, ...CUR_AP_POLICE, ...CUR_CA, ...CUR_QUALITY];
 /** Verified Current Affairs get a mild ordering boost so GA / banking-awareness sections reliably include fresh 2025–26 questions (still subject to the no-repeat registry). */
 const CA_BOOST = 0.9;
 /** …but never more than this share of a broad draw, so Current Affairs stay a realistic slice of GA (and the 50-question pool lasts across many mocks). Explicit 'Current Affairs'-only practice is uncapped. */
@@ -117,8 +119,8 @@ function genD(r: RNG, level: Level): 1 | 2 | 3 {
   const x = r();
   if (level === 'Easy') return x < 0.75 ? 1 : 2;
   if (level === 'Moderate') return x < 0.2 ? 1 : x < 0.8 ? 2 : 3;
-  if (level === 'Exam-level') return x < 0.15 ? 1 : x < 0.6 ? 2 : 3;
-  return x < 0.35 ? 2 : 3;
+  if (level === 'Exam-level') return x < 0.1 ? 1 : x < 0.45 ? 2 : 3;
+  return x < 0.15 ? 2 : 3;
 }
 
 export interface Filter { subject: string; topics?: string[]; subs?: string[] }
@@ -214,7 +216,7 @@ function drawStrict(filters: Filter[], n: number, o: PickOpts): Q[] {
   const target = lvlNum(o.level);
   const curated = srcs.filter((s) => s.kind === 'cur') as Extract<Source, { kind: 'cur' }>[];
   const gens = srcs.filter((s) => s.kind === 'gen') as Extract<Source, { kind: 'gen' }>[];
-  const cq = shuffle(r, curated).map((s) => ({ s, q: finalizeId(fromCur(s, mulberry32(1))), d: s.set.items[s.i][3] ?? 2 }));
+  const cq = shuffle(r, curated).map((s) => ({ s, q: finalizeId(fromCur(s, r)), d: s.set.items[s.i][3] ?? 2 }));
   const hasOthers = gens.length > 0 || curated.some((s) => !isCaSet(s.set));
   const freshCur0 = cq.filter((c) => !isSeen(c.q) && !taken(c.q)).map((c) => ({ ...c, score: Math.abs(c.d - target) * (o.level === 'Hard' ? 1.5 : 1) + r() * 1.2 - (isCaSet(c.s.set) ? CA_BOOST : 0) })).sort((a, b) => a.score - b.score);
   const freshCur = capCa(freshCur0, n, (x) => x.s.set, hasOthers);
