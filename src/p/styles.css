@@ -964,6 +964,7 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
 .qlang-light button.on { background: var(--primary); color: #fff; }
 .te-fallback { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; }
 [lang='te'] { line-height: 1.7; }
+[lang='hi'] { line-height: 1.6; }
 @media (max-width: 560px) { .qlang button { padding: 4px 8px; font-size: 12px; } .cutoff-score { text-align: left; } .share-score .btn { flex: 1 1 auto; justify-content: center; } .wrong-nb .btn { flex: 1 1 auto; justify-content: center; } }
 
 /* ---- 10-min quick quizzes, streak pill, saved bookmarks, install button ---- */
