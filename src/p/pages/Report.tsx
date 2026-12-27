@@ -84,6 +84,7 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
             <div key={i} className="kpi" style={{ padding: 12, borderRadius: 14, background: 'var(--surface-2)' }}><div style={{ color: c as string }}>{ic}</div><div><div className="v" style={{ fontSize: 21 }}>{v}</div><div className="l">{l}</div></div></div>))}
         </div>
       </div>
+      {!signedIn && isGuest && <div className="card no-print guest-save row between wrap" data-guest-save style={{ gap: 12, borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)' }}><div className="small"><b>Your result is saved on this device.</b> <span className="muted">Sign up free to save this result and keep practising — it moves into your account automatically.</span></div><button className="btn btn-soft btn-sm" onClick={() => requireAccount('Saving this result and keeping your practice history')}>Sign up free to save this result and keep practising</button></div>}
       {s.max > 0 && <CutoffCard s={s} />}
       {s.max > 0 && <ShareScore s={s} />}
       {signedIn && s.total > 0 && s.max > 0 && (s.kind === 'exam' || s.kind === 'custom' || s.kind === 'daily') && <LiveRank exam={examKeyOf(s)} pct={pct} level={s.level} />}
