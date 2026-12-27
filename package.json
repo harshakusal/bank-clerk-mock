@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "verify": "tsx scripts/verify.ts",
     "verify:platform": "tsx scripts/verify-platform.ts",
-    "verify:ca": "tsx scripts/verify-ca.ts"
+    "verify:ca": "tsx scripts/verify-ca.ts",
+    "blog:build": "node scripts/build-blog.mjs",
+    "seo:build": "node scripts/build-blog.mjs && tsx scripts/build-exam-pages.ts && tsx scripts/build-seo.ts"
   },
   "dependencies": {
     "chart.js": "^4.6.2",
