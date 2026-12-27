@@ -1,5 +1,5 @@
 import { LockBadge } from '../ui/Gate';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { loadSavedTypes, seenCount } from '../seen';
 import { Flame, Target, Trophy, Zap, ArrowRight, Play, BookOpenCheck, Sparkles, Mic, Keyboard, FileText, Clock, TrendingUp, ChevronRight, Lightbulb, RotateCcw, Layers } from 'lucide-react';
 import { useApp } from '../ctx';
@@ -17,9 +17,15 @@ import WrongNotebook from '../ui/WrongNotebook';
 import QuickQuizzes from '../ui/QuickQuizzes';
 import SavedBookmarks from '../ui/SavedBookmarks';
 import StreakPill from '../ui/StreakPill';
+import QuestionOfTheDay from '../ui/QuestionOfTheDay';
+import ExamCountdown from '../ui/ExamCountdown';
+import ContinueCard from '../ui/ContinueCard';
+import ShortcutFinder from '../ui/ShortcutFinder';
+import { sprintById, sprintSpec } from '../quickquiz';
 
 export default function Dashboard() {
   const { user, nav, tick, startPaper } = useApp(); const { launch, busy } = useLaunch();
+  const [localTick, setLocalTick] = useState(0);
   const sums = useMemo(() => loadSummaries(user.id).slice().reverse(), [user.id, tick]);
   const st = useMemo(() => streak(user.id), [user.id, tick]);
   const prog = useMemo(() => topicProgress(user.id), [user.id, tick]);
@@ -58,6 +64,38 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      {!inprog?.paper && (
+        <ContinueCard
+          variant="dashboard"
+          uid={user.id}
+          tick={tick + localTick}
+          onOpen={(hash) => nav(hash.replace(/^#\//, ''))}
+        />
+      )}
+
+      <div className="grid g2 dash-daily-grid">
+        <ExamCountdown
+          variant="dashboard"
+          uid={user.id}
+          tick={tick + localTick}
+          onSaved={() => setLocalTick((t) => t + 1)}
+          onStartExam={(examId, examName) => nav(examId ? 'exam/' + examId : 'exams?q=' + encodeURIComponent(examName))}
+        />
+        <QuestionOfTheDay
+          variant="dashboard"
+          onSolved={() => setLocalTick((t) => t + 1)}
+          onOpenSprint={(sid) => {
+            const sp = sprintById(sid);
+            if (sp) launch(sprintSpec(sp));
+          }}
+        />
+      </div>
+
+      <ShortcutFinder
+        variant="dashboard"
+        onAskAI={(query) => nav('doubt' + (query ? '?q=' + encodeURIComponent(query) : ''))}
+      />
 
       <QuickQuizzes />
       <div className="grid g2 nb-grid"><WrongNotebook tick={tick} /><SavedBookmarks tick={tick} /></div>

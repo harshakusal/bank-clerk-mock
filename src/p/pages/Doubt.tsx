@@ -6,7 +6,7 @@ import type { Q } from '../core';
 
 /** Snap / paste doubt solver: a photo of a textbook or previous-year question (Gemini vision) and/or typed text. */
 export default function Doubt() {
-  const [text, setText] = useState(''); const [img, setImg] = useState<string | null>(null); const [lang, setLang] = useState<Lang>(prefLang());
+  const [text, setText] = useState(() => { const q = location.hash.split('?')[1]; return q ? new URLSearchParams(q).get('q') || '' : ''; }); const [img, setImg] = useState<string | null>(null); const [lang, setLang] = useState<Lang>(prefLang());
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [out, setOut] = useState<D | null>(null);
   const cam = useRef<HTMLInputElement>(null); const gal = useRef<HTMLInputElement>(null);
   async function onFile(f?: File | null) { if (!f) return; if (!f.type.startsWith('image/')) { setErr('Please choose a photo (JPG or PNG).'); return; } try { setErr(''); setImg(await compressImage(f)); } catch (e) { setErr((e as Error).message); } }

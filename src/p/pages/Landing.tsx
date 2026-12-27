@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Shield,
   Search,
-  Timer,
   BarChart2,
   Sparkles,
   Mic,
@@ -18,24 +17,30 @@ import {
   X,
   ChevronDown,
   Download,
-  Smartphone,
   Mail,
   UserRound,
-  Lock,
   WifiOff,
   Play,
   Route,
   Menu,
+  Camera,
+  Layers,
+  Languages,
 } from 'lucide-react';
 import { APP_NAME } from '../ctx';
 import { stats } from '../bank';
 import { EXAMS } from '../exams';
 import { Icon } from '../ui/kit';
 import { CREATOR, CreatorAvatar } from './Creator';
-import { HeroSwitcher, HallSection, CatalogExplorer, AiBento } from './LandingShowcase';
+import { HeroSwitcher, HallSection, CatalogExplorer } from './LandingShowcase';
 import '../landing.css';
 import { SPRINTS } from '../quickquiz';
 import { isSignedIn } from '../ui/Gate';
+import { recordVisit } from '../recent';
+import QuestionOfTheDay from '../ui/QuestionOfTheDay';
+import ExamCountdown from '../ui/ExamCountdown';
+import ContinueCard from '../ui/ContinueCard';
+import ShortcutFinder from '../ui/ShortcutFinder';
 
 const go = (hash: string) => {
   if (!localStorage.getItem('lp.session')) localStorage.setItem('lp.guest', '1');
@@ -137,87 +142,83 @@ const SPOTLIGHT_FEATURES: {
     label: 'Detailed Reports',
     icon: <BarChart2 size={16} />,
     title: 'Know exactly where you lose marks',
-    desc: 'Every mock ends with score, accuracy, time per question, and a weak-topic study plan.',
+    desc: 'Every mock ends with score, accuracy, time per question, estimated cut-off band, and a weak-topic study plan.',
     ticks: ['Topic and subtopic accuracy breakdown', 'Time spent vs. ideal pace per question', 'Re-attempt wrong questions in one click'],
     img: 'd-report',
-    to: '#/exams',
+    to: '#/analytics',
   },
   {
-    id: 'ways',
+    id: 'methods',
     label: 'Fastest Methods',
     icon: <Zap size={16} />,
-    title: 'Learn every way to solve. Use the fastest.',
-    desc: 'Solutions show multiple approaches — formula, shortcut, and option elimination — with the quickest badged.',
-    ticks: ['Multiple solving methods per question', 'Fastest way badged with approximate time', 'Simple step-by-step explanations'],
-    img: 'd-ways',
-    to: 'learn',
+    title: 'See the quickest way to solve every question',
+    desc: 'Compare textbook steps against exam shortcuts side by side, with the fastest method marked.',
+    ticks: ['Multiple approaches per quant & reasoning problem', 'Built for 30-second exam-hall speed', 'Step-by-step explanations in plain language'],
+    img: 'd-learn',
+    to: '#/learn',
   },
   {
     id: 'journeys',
-    label: 'Full Exam Journeys',
+    label: 'Exam Journeys',
     icon: <Route size={16} />,
-    title: 'Prelims to interview — stage by stage',
-    desc: 'Structured preparation for Banking, SSC, Railways, Police, UPSC, JEE, NEET, and GATE.',
-    ticks: ['Mocks for every written stage', 'Descriptive writing with AI feedback', 'Interview Q&A, AI mock interview & guides'],
+    title: 'Every stage from Prelims to Interview',
+    desc: 'Follow a structured path for Banking, SSC, Railways, Police, UPSC, GATE, and NEET.',
+    ticks: ['Prelims → Mains → Descriptive → Interview', 'Previous-year trends and cut-offs built in', 'Tracks mastery across every subject'],
     img: 'd-journey',
-    to: 'journeys',
+    to: '#/journeys',
   },
   {
-    id: 'custom',
-    label: 'Custom & AI Tests',
-    icon: <SlidersHorizontal size={16} />,
-    title: 'Build a custom test in seconds',
-    desc: 'Pick exact subjects, subtopics, difficulty, and timer — or type any prompt in AI Studio.',
-    ticks: ['Choose topics & difficulty level', 'Prompt-to-test generator in AI Studio', 'Fresh paper generated every time'],
-    img: 'd-custom',
-    to: '#/build',
+    id: 'ai',
+    label: 'AI Study Tools',
+    icon: <Sparkles size={16} />,
+    title: 'Turn any notes or doubt into practice',
+    desc: 'Upload a PDF, paste a syllabus, or snap a question — generate a quiz or get instant step-by-step help.',
+    ticks: ['Photo & text doubt solver in English, తెలుగు & हिन्दी', 'Auto-generated quizzes from your own notes', 'AI Mistake Coach spots recurring error patterns'],
+    img: 'd-ai',
+    to: '#/ai',
   },
 ];
 
-const MORE_TOOLS: { icon: ReactNode; title: string; desc: string; to: string }[] = [
-  { icon: <Sparkles size={17} />, title: 'Solve My Problem', desc: 'Paste any question and see every way to solve it.', to: 'solve' },
-  { icon: <Mic size={17} />, title: 'AI English Tutor', desc: 'Voice & text practice for interviews, GD, and grammar.', to: '#/tutor' },
-  { icon: <FilePlus size={17} />, title: 'Create Your Exam', desc: 'Set sections, marking, and import questions via CSV.', to: '#/create' },
-  { icon: <Swords size={17} />, title: 'Challenge a Friend', desc: 'Share a WhatsApp link for a head-to-head same-paper match.', to: '#/exams' },
-  { icon: <History size={17} />, title: 'Previous Year Papers', desc: 'Official paper links plus fresh pattern-matched mocks.', to: '#/pyq' },
-  { icon: <Timer size={17} />, title: 'Exam-Day Interface', desc: 'Sectional locking, instructions & calculator only where allowed.', to: '#/exam/ssc-cgl-t1' },
+const MORE_TOOLS: { icon: ReactNode; title: string; desc: string; to: string; langs?: boolean }[] = [
+  { icon: <Camera size={18} />, title: 'Photo Doubt Solver', desc: 'Snap or paste any question for step-by-step methods in English, తెలుగు & हिन्दी.', to: '#/doubt', langs: true },
+  { icon: <Mic size={18} />, title: 'AI English Tutor', desc: 'Speak with an AI coach for interview & GD fluency.', to: '#/tutor' },
+  { icon: <Layers size={18} />, title: 'Smart Flashcards', desc: 'Wrong answers turn into spaced-repetition revision cards.', to: '#/flashcards' },
+  { icon: <SlidersHorizontal size={18} />, title: 'Custom Test Builder', desc: 'Pick topics, count, difficulty & negative marking.', to: '#/build' },
+  { icon: <History size={18} />, title: 'PYQ Archive', desc: 'Topic-wise past papers with cut-off trends.', to: '#/pyq' },
+  { icon: <Swords size={18} />, title: 'Peer Challenges', desc: 'Compete head-to-head on the exact same paper.', to: '#/challenges' },
+  { icon: <FilePlus size={18} />, title: 'Create Your Exam', desc: 'Upload a PDF or paste questions to share a mock.', to: '#/create' },
 ];
 
 const COMPARE: [string, ReactNode, string][] = [
-  ['Full-length mock tests', 'Free', 'Mostly behind a paid pass'],
-  ['Fresh paper on every attempt', <Check key="1" size={17} />, 'Usually a fixed set'],
-  ['Real exam interface (iON / NTA / OMR / GATE)', <Check key="5" size={17} />, 'One generic screen'],
-  ['AI quiz, doubt solver & English tutor', 'Free', 'Often a paid add-on'],
-  ['Create your own exam', <Check key="2" size={17} />, 'Rare'],
-  ['Challenge a friend, no sign-up', <Check key="3" size={17} />, 'Rare'],
-  ['Browse & preview without an account', <Check key="4" size={17} />, 'Sign-up required'],
+  ['Full-length real-interface mocks', <b key="a">₹0 forever</b>, '₹399–₹2,999 / yr'],
+  ['Fresh non-repeating papers', <Check key="b" size={16} />, 'Fixed sets'],
+  ['TCS iON, NTA, OMR & GATE screens', <Check key="c" size={16} />, 'Generic UI'],
+  ['Fastest-method solutions', <Check key="d" size={16} />, 'Single method'],
+  ['AI doubt solver & English tutor', <Check key="e" size={16} />, 'Paid add-on'],
+  ['Create & share custom exams', <Check key="f" size={16} />, 'Rare'],
 ];
 
 const FAQ: [string, string][] = [
-  ['Is it really free?', 'Yes. Every mock, report and AI tool is free. There is no paid plan.'],
-  ['Are these official question papers?', 'No. Questions are our own, built in the official pattern. Previous-year papers are linked from official websites.'],
-  ['Do I need an account?', 'You can browse the catalog and preview PrepNova as a guest. A free account unlocks full mocks, AI tools, analytics, live peer rank and cloud sync across devices.'],
-  ['Where is my data stored?', 'Your attempts are saved on your device and, once you sign in, synced to your free PrepNova account so you can continue anywhere.'],
-  ['Does it work on mobile?', 'Yes. It is built mobile-first and can be installed like an app on Android and iPhone.'],
-  [
-    'Which exams are covered?',
-    `${EXAMS.length} exam papers: banking, SSC, railways, UPSC & defence, state PSC, teaching, police, JEE, NEET, all GATE papers, ESE, JE/AE and PSU branch papers, polytechnic & ECET, ICET/LAWCET/EdCET/PGECET, UGC NET, CAT, CLAT, CUET, pharmacy, nursing, agriculture, placements and school boards. Some are marked “Approx.” where the official pattern varies or our bank is still small. Not listed? Build it with AI.`,
-  ],
-  ['How does the AI work?', 'It uses a free AI service by default. You can add your own OpenAI or Gemini key in Settings.'],
+  ['Is PrepNova really free?', 'Yes — ₹0 forever. Every mock, detailed report, AI doubt solver, and English tutor is included with no card required and no locked tests.'],
+  ['Do I need an account to try it?', 'You can answer the Question of the Day, set your exam countdown, and browse as a guest immediately. Creating a free account unlocks full mocks, AI tools, and sync across devices.'],
+  ['Will I get the same questions again?', 'No. PrepNova tracks seen questions per account and generates fresh papers each time, while keeping a Re-Attempt Wrong Questions notebook for revision.'],
+  ['Does it work on mobile phones?', 'Yes. Every screen — mocks, OMR sheet, reports, and quick quizzes — works on Android and iPhone browsers and can be installed to your home screen.'],
+  ['Which exams are included?', '191+ Indian exams across AP Police Constable, Banking (IBPS, SBI, RBI), SSC, Railways, UPSC, Defence, State PSC, GATE, JEE, NEET, and MBA.'],
+  ['Are you affiliated with IBPS, SSC, NTA, or APSLPRB?', 'No. PrepNova is an independent practice platform that simulates real exam interfaces to help aspirants prepare.'],
 ];
 
-export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; loggedIn?: boolean }) {
+export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: boolean; onGuest: () => void }) {
+  useReveal();
   const st = stats();
   const [q, setQ] = useState('');
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFeat, setActiveFeat] = useState(0);
+  const [dailyTick, setDailyTick] = useState(0);
   const [install, setInstall] = useState<{ prompt: () => Promise<void> } | null>(null);
   const [installHelp, setInstallHelp] = useState(false);
 
   const open = (hash: string) => (loggedIn ? (location.hash = hash) : go(hash));
-
-  useReveal();
 
   useEffect(() => {
     const f = () => setSolid(scrollY > 12);
@@ -254,7 +255,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test');
       }}
     >
-      Start a free mock <ArrowRight size={17} />
+      Start a mock <ArrowRight size={17} />
     </a>
   );
 
@@ -271,6 +272,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           </a>
 
           <nav className="lp-links" aria-label="Primary navigation">
+            <button type="button" onClick={() => navTo('shortcuts')}>Shortcuts</button>
             <button type="button" onClick={() => navTo('exams')}>Exams</button>
             <button type="button" onClick={() => navTo('interfaces')}>Interfaces</button>
             <button type="button" onClick={() => navTo('features')}>Features</button>
@@ -289,7 +291,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
                   Log in
                 </a>
                 <a className="lp-btn lp-btn-sm lp-btn-primary" href="#/register">
-                  Sign up free
+                  Sign up
                 </a>
               </>
             )}
@@ -307,6 +309,8 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
 
         {menuOpen && (
           <div className="lp-drawer" role="navigation" aria-label="Mobile navigation">
+            <button type="button" onClick={() => navTo('shortcuts')}>Shortcut Finder</button>
+            <button type="button" onClick={() => navTo('daily')}>Question of the Day</button>
             <button type="button" onClick={() => navTo('exams')}>Exams</button>
             <button type="button" onClick={() => navTo('interfaces')}>Real interfaces</button>
             <button type="button" onClick={() => navTo('features')}>Features</button>
@@ -317,7 +321,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
             {!loggedIn && (
               <div className="lp-drawer-auth">
                 <a className="lp-btn lp-btn-outline" href="#/login">Log in</a>
-                <a className="lp-btn lp-btn-primary" href="#/register">Sign up free</a>
+                <a className="lp-btn lp-btn-primary" href="#/register">Sign up</a>
               </div>
             )}
           </div>
@@ -325,81 +329,156 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
       </header>
 
       <main id="main-content">
-        {/* HERO */}
+        {/* HERO — ONE PRIMARY ACTION (SEARCH) + LIGHT SECONDARY LINKS */}
         <section className="lp-hero" aria-labelledby="hero-h">
           <div className="lp-wrap lp-hero-in">
             <div className="lp-hero-copy">
               <div className="lp-badge-pill">
                 <span className="lp-badge-dot" aria-hidden="true" />
-                100% Free forever · Real TCS iON, NTA, OMR & GATE screens
+                Free forever · Shortcut finder + 191+ exams
               </div>
 
               <h1 id="hero-h">
-                Practise on the <span className="lp-hl">exact screen</span> you&apos;ll write your exam on.
+                The <span className="lp-hl">shortcut finder</span> for any problem — on real exam screens.
               </h1>
 
               <p className="lp-sub">
-                Full-length mocks for {EXAMS.length}+ Indian exams, detailed score reports, and AI doubt solving — all free. Preview as a guest, or sign up free to unlock full mocks, AI tools, and sync across devices.
+                Get the fastest method for any quant, reasoning, or grammar problem, then practise full-length mocks for {EXAMS.length}+ Indian exams on real TCS iON, NTA, OMR & GATE screens.
               </p>
 
               <form
                 className="lp-hero-search"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  open('#/exams?q=' + encodeURIComponent(q.trim()));
+                  const term = q.trim();
+                  if (term) recordVisit(`Search: ${term}`, '#/exams?q=' + encodeURIComponent(term), 'Exam search');
+                  open('#/exams?q=' + encodeURIComponent(term));
                 }}
               >
                 <Search size={18} className="lp-search-ic" aria-hidden="true" />
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Search exam — AP Police Constable, IBPS PO, SSC CGL, GATE…"
-                  aria-label="Search for an exam"
+                  placeholder="Search your exam"
+                  aria-label="Search your exam"
                 />
                 <button type="submit" className="lp-btn lp-btn-primary lp-search-btn">
                   Find exam
                 </button>
               </form>
 
-              <div className="lp-ctas">
-                {primaryStart}
-                {!loggedIn ? (
-                  <button type="button" className="lp-btn lp-btn-outline" onClick={onGuest}>
-                    <Play size={15} /> Explore as guest
-                  </button>
+              <div className="lp-hero-links">
+                {loggedIn ? (
+                  <>
+                    <a className="lp-sec-link primary" href="#/home">
+                      Go to dashboard <ArrowRight size={15} />
+                    </a>
+                    <span className="lp-dot-sep" aria-hidden="true">·</span>
+                    <a className="lp-sec-link" href="#/exams">
+                      Browse all exams
+                    </a>
+                  </>
                 ) : (
-                  <a className="lp-btn lp-btn-outline" href="#/exams">
-                    Browse all exams
-                  </a>
+                  <>
+                    <a
+                      className="lp-sec-link primary"
+                      href="#/register"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test');
+                      }}
+                    >
+                      Start a mock <ArrowRight size={15} />
+                    </a>
+                    <span className="lp-dot-sep" aria-hidden="true">·</span>
+                    <button type="button" className="lp-sec-link" onClick={onGuest}>
+                      <Play size={14} /> Explore as guest
+                    </button>
+                  </>
                 )}
               </div>
 
               <div className="lp-chips" aria-label="Popular categories">
                 {['Police Constable', 'Banking', 'SSC', 'Railways', 'UPSC & Defence', 'GATE', 'NEET'].map((c) => (
-                  <button key={c} type="button" onClick={() => open('#/exams?q=' + encodeURIComponent(c))}>
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      recordVisit(c + ' exams', '#/exams?q=' + encodeURIComponent(c), 'Exam category');
+                      open('#/exams?q=' + encodeURIComponent(c));
+                    }}
+                  >
                     {c}
                   </button>
                 ))}
               </div>
 
-              <div className="lp-trust">
-                <span>
-                  <Check size={15} /> Full mocks &amp; reports free
-                </span>
-                <span>
-                  <Check size={15} /> AI tutor &amp; doubt solver free
-                </span>
-                <span>
-                  <ShieldCheck size={15} /> ₹0 forever · Free signup unlocks full access
-                </span>
-              </div>
+              <p className="lp-trust-line">
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>₹0 forever · No card required · Mocks, reports &amp; AI included</span>
+              </p>
             </div>
 
             <HeroSwitcher open={open} />
           </div>
         </section>
 
-        {/* AP POLICE CONSTABLE 2026 SPOTLIGHT — MOVED CLEANLY BELOW HERO */}
+        {/* CONTINUE WHERE YOU LEFT OFF (RETURNING VISITORS) */}
+        <div className="lp-wrap">
+          <ContinueCard variant="landing" tick={dailyTick} onOpen={open} />
+        </div>
+
+
+        {/* SHORTCUT FINDER — CORE POSITIONING, FREE WITHOUT SIGN-UP */}
+        <section className="lp-sf-sec" id="shortcuts" aria-label="Shortcut Finder">
+          <div className="lp-wrap">
+            <ShortcutFinder
+              variant="landing"
+              onAskAI={(query) => {
+                const h = '#/doubt' + (query ? '?q=' + encodeURIComponent(query) : '');
+                if (query) recordVisit('AI Doubt: ' + query.slice(0, 32), h, 'Shortcut Finder');
+                open(h);
+              }}
+            />
+          </div>
+        </section>
+
+        {/* DAILY PRACTICE: QUESTION OF THE DAY + EXAM COUNTDOWN */}
+        <section className="lp-daily-sec" id="daily" aria-labelledby="daily-h">
+          <div className="lp-wrap">
+            <div className="lp-daily-head">
+              <div>
+                <span className="lp-eyebrow">Try right now · No sign-up</span>
+                <h2 id="daily-h">Test yourself in 30 seconds &amp; plan your exam</h2>
+              </div>
+              <p>Solve today&apos;s curated question with instant explanation, and set your personal exam countdown.</p>
+            </div>
+            <div className="lp-daily-grid">
+              <QuestionOfTheDay
+                variant="landing"
+                onSolved={() => setDailyTick((t) => t + 1)}
+                onOpenSprint={(sid) => {
+                  const sp = SPRINTS.find((s) => s.id === sid);
+                  if (sp) recordVisit(sp.title, '#/quick/' + sp.id, '10-Min Quick Quiz');
+                  if (loggedIn || isSignedIn()) open('#/quick/' + sid);
+                  else location.hash = '#/gate?next=' + encodeURIComponent('quick/' + sid) + '&reason=' + encodeURIComponent('Starting a 10-minute quick quiz');
+                }}
+              />
+              <ExamCountdown
+                variant="landing"
+                tick={dailyTick}
+                onSaved={() => setDailyTick((t) => t + 1)}
+                onStartExam={(examId, examName) => {
+                  const h = examId ? '#/exam/' + examId : '#/exams?q=' + encodeURIComponent(examName);
+                  recordVisit(examName, h, 'Target exam');
+                  open(h);
+                }}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* AP POLICE CONSTABLE 2026 SPOTLIGHT */}
         <section className="lp-ap-sec" aria-label="AP Police Constable 2026 exams">
           <div className="lp-wrap">
             <div className="lp-apspot">
@@ -436,8 +515,9 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
                         ? '#/exam/ap-police-constable-pre'
                         : '#/gate?next=exam%2Fap-police-constable-pre&reason=' + encodeURIComponent('AP Police Constable mock test')
                     }
+                    onClick={() => recordVisit('AP Police Constable (APSLPRB)', '#/exam/ap-police-constable-pre', '200 Qs · OMR Sheet')}
                   >
-                    Start free AP Constable mock <ArrowRight size={16} />
+                    Start AP Constable mock <ArrowRight size={16} />
                   </a>
                   <a
                     className="lp-link"
@@ -456,7 +536,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           </div>
         </section>
 
-        {/* 10-MIN QUICK QUIZZES */}
+        {/* 10-MIN QUICK QUIZZES — FULL TITLES, ZERO TRUNCATION */}
         <section className="lp-quick" aria-labelledby="lp-quick-h" data-landing-quick>
           <div className="lp-wrap">
             <div className="lp-quick-head">
@@ -477,17 +557,19 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
                       ? '#/quick/' + s.id
                       : '#/gate?next=' + encodeURIComponent('quick/' + s.id) + '&reason=' + encodeURIComponent('Starting the ' + s.title)
                   }
+                  onClick={() => recordVisit(s.title, '#/quick/' + s.id, '15 Qs · 10 min')}
                 >
                   <span className="lp-quick-dot" style={{ background: s.color }}>
-                    <Icon name={s.icon} size={14} color="#fff" />
+                    <Icon name={s.icon} size={16} color="#fff" />
                   </span>
                   <span className="lp-quick-info">
-                    <b>{s.short}</b>
+                    <b>{s.title}</b>
+                    <span className="lp-quick-desc">{s.desc}</span>
                     <small>
                       15 Qs · 10 min{s.telugu ? ' · తెలుగు' : ''}
                     </small>
                   </span>
-                  <Play size={14} className="lp-quick-play" />
+                  <Play size={14} className="lp-quick-play" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -497,7 +579,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         {/* COMPLETE EXAM CATALOG */}
         <CatalogExplorer open={open} />
 
-        {/* REAL EXAM INTERFACES */}
+        {/* REAL EXAM INTERFACES — COMPACT 4-CARD SPEC STRIP */}
         <HallSection open={open} />
 
         {/* PLATFORM NUMBERS */}
@@ -520,39 +602,13 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           </div>
         </section>
 
-        {/* AI LEARNING ENGINE */}
-        <AiBento open={open} />
-
-        {/* HOW IT WORKS */}
-        <section className="lp-sec lp-sec-alt">
-          <div className="lp-wrap">
-            <div className="lp-head rv">
-              <span className="lp-eyebrow">How it works</span>
-              <h2>Three steps to a better score</h2>
-            </div>
-            <div className="lp-steps">
-              {[
-                ['Pick an exam', 'Search any of the 190+ Indian exams or choose a category.'],
-                ['Take a real mock', 'Timed, sectional, on the exact TCS iON, NTA, OMR or GATE screen.'],
-                ['Fix weak spots', 'Review topic accuracy, fastest methods, and AI-guided practice.'],
-              ].map(([t, d], i) => (
-                <div key={t} className="lp-step rv" style={{ transitionDelay: `${i * 70}ms` }}>
-                  <span className="lp-step-n">0{i + 1}</span>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURES — CLEAN INTERACTIVE SPOTLIGHT + COMPACT TOOL GRID */}
+        {/* UNIFIED FEATURES & AI ENGINE */}
         <section className="lp-sec" id="features" aria-labelledby="feat-h">
           <div className="lp-wrap">
             <div className="lp-head rv">
-              <span className="lp-eyebrow">Features</span>
+              <span className="lp-eyebrow">Features &amp; AI tools</span>
               <h2 id="feat-h">Everything you need in one place</h2>
-              <p>Reports, fastest solving methods, full exam journeys, custom tests, and AI tools.</p>
+              <p>Score analytics, fastest solving methods, full exam journeys, and AI study tools — all included.</p>
             </div>
 
             <div className="lp-ftabs" role="tablist" aria-label="Core features">
@@ -598,6 +654,11 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
                   <span className="lp-tool-ic">{tool.icon}</span>
                   <h4>{tool.title}</h4>
                   <p>{tool.desc}</p>
+                  {tool.langs && (
+                    <span className="lp-tool-langs">
+                      <Languages size={12} aria-hidden="true" /> English · తెలుగు · हिन्दी
+                    </span>
+                  )}
                   <span className="lp-tool-go">
                     Open <ArrowRight size={13} />
                   </span>
@@ -607,79 +668,73 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           </div>
         </section>
 
-        {/* WHY FREE & COMPARISON */}
-        <section className="lp-sec lp-sec-alt" id="why" aria-labelledby="why-h">
-          <div className="lp-wrap">
-            <div className="lp-head rv">
-              <span className="lp-eyebrow">Why PrepNova</span>
-              <h2 id="why-h">More for free</h2>
-              <p>General comparison with common paid test-series models.</p>
-            </div>
-            <div className="lp-compare rv">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Feature</th>
-                    <th className="us">{APP_NAME}</th>
-                    <th>Typical paid apps</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARE.map(([k, a, b]) => (
-                    <tr key={k}>
-                      <td>{k}</td>
-                      <td className="us">{a}</td>
-                      <td className="them">
-                        {b === 'Rare' ? (
-                          <span className="lp-rare">
-                            <X size={15} /> Rare
-                          </span>
-                        ) : (
-                          b
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* PRICING */}
-        <section className="lp-sec" id="pricing" aria-labelledby="pricing-h">
+        {/* MERGED PRICING & COMPARISON — ₹0 FOREVER */}
+        <section className="lp-sec lp-sec-alt" id="pricing" aria-labelledby="pricing-h">
           <div className="lp-wrap">
             <div className="lp-head rv">
               <span className="lp-eyebrow">Plans &amp; Pricing</span>
-              <h2 id="pricing-h">Simple pricing in Indian Rupees (INR)</h2>
-              <p>All prices are in ₹ (INR). No hidden charges or locked mocks.</p>
+              <h2 id="pricing-h">₹0 forever — compare what you get</h2>
+              <p>All prices are in ₹ (INR). No hidden charges, no trial traps, and no locked mocks.</p>
             </div>
-            <div className="lp-price rv">
-              <div className="lp-price-left">
+
+            <div className="lp-price-split rv">
+              <div className="lp-price-card">
                 <span className="lp-price-tag">Free Plan · Full access</span>
                 <div className="lp-price-big">
                   ₹0 <small>forever</small>
                 </div>
-                <p>No trial. No card. No locked mocks.</p>
-              </div>
-              <ul className="lp-price-list">
-                {['All mocks & detailed reports', 'AI Studio, doubt solver & English tutor', 'Create & share your own exams', 'Challenge friends head-to-head'].map(
-                  (t) => (
+                <p className="lp-price-sub">No trial. No card. No locked mocks.</p>
+                <ul className="lp-price-list">
+                  {[
+                    'All 191+ exams & detailed score reports',
+                    'AI Studio, doubt solver & English tutor',
+                    'Create & share your own exams',
+                    'Challenge friends head-to-head',
+                  ].map((t) => (
                     <li key={t}>
                       <Check size={16} />
                       <span>{t}</span>
                     </li>
-                  ),
-                )}
-              </ul>
-              <div className="lp-price-cta">{primaryStart}</div>
+                  ))}
+                </ul>
+                <div className="lp-price-cta">{primaryStart}</div>
+              </div>
+
+              <div className="lp-compare">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th className="us">{APP_NAME}</th>
+                      <th>Typical paid apps</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPARE.map(([k, a, b]) => (
+                      <tr key={k}>
+                        <td>{k}</td>
+                        <td className="us">{a}</td>
+                        <td className="them">
+                          {b === 'Rare' ? (
+                            <span className="lp-rare">
+                              <X size={15} /> Rare
+                            </span>
+                          ) : (
+                            b
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* INSTALL PWA */}
-        <section className="lp-sec lp-sec-alt">
-          <div className="lp-wrap">
+        {/* INSTALL PWA + ABOUT CREATOR (TIGHTENED) */}
+        <section className="lp-sec" id="about" aria-labelledby="about-h">
+          <div className="lp-wrap lp-duo-stack">
             <div className="lp-app rv">
               <div className="lp-app-txt">
                 <span className="lp-eyebrow">Install the app</span>
@@ -687,9 +742,9 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
                 <p>Built for Android &amp; iPhone browsers — install directly with zero app-store bloat.</p>
                 <ul>
                   {[
-                    [<Zap key="a" size={16} />, 'Opens instantly like a native app'],
-                    [<WifiOff key="b" size={16} />, 'Loads smoothly even on weak mobile data'],
-                    [<Download key="c" size={16} />, 'Tiny download, always up to date'],
+                    [<Zap key="a" size={15} />, 'Opens instantly like a native app'],
+                    [<WifiOff key="b" size={15} />, 'Loads smoothly on weak mobile data'],
+                    [<Download key="c" size={15} />, 'Tiny download, always up to date'],
                   ].map(([ic, t]) => (
                     <li key={t as string}>
                       <span>{ic}</span>
@@ -718,19 +773,13 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
                 )}
               </div>
               <div className="lp-app-art">
-                <Phone src={IMG('m-report')} alt="PrepNova report on a phone" className="back" />
                 <Phone src={IMG('m-dashboard')} alt="PrepNova dashboard on a phone" />
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* ABOUT THE CREATOR */}
-        <section className="lp-sec" id="about" aria-labelledby="about-h">
-          <div className="lp-wrap">
             <div className="lp-creator rv">
               <div className="lp-creator-photo">
-                <CreatorAvatar size={180} />
+                <CreatorAvatar size={150} />
               </div>
               <div className="lp-creator-txt">
                 <span className="lp-eyebrow">About the creator</span>
@@ -760,7 +809,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* FAQ — 2-COLUMN COMPACT GRID */}
         <section className="lp-sec lp-sec-alt" id="faq" aria-labelledby="faq-h">
           <div className="lp-wrap">
             <div className="lp-head rv">
@@ -785,7 +834,7 @@ export default function Landing({ onGuest, loggedIn }: { onGuest: () => void; lo
         <section className="lp-final rv">
           <div className="lp-wrap lp-final-in">
             <h2>Your next mock is one tap away.</h2>
-            <p>Start practising on the real exam interface — 100% free, no card required.</p>
+            <p>Start practising on the real exam interface — ₹0 forever, no card required.</p>
             <div className="lp-ctas center">
               {loggedIn ? (
                 <a className="lp-btn lp-btn-white" href="#/home">

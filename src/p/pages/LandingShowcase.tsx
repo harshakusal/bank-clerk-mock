@@ -3,18 +3,13 @@ import { isSignedIn } from '../ui/Gate';
 import {
   Lock,
   ArrowRight,
-  Brain,
-  Camera,
-  Trophy,
-  Layers,
-  Languages,
   Calculator,
   Check,
-  Sparkles,
   ChevronRight,
 } from 'lucide-react';
 import { EXAMS, totalQs } from '../exams';
 import { uiThemeOf, themeBadge, THEMES, type UiTheme } from '../uiTheme';
+import { recordVisit } from '../recent';
 
 type Open = (hash: string) => void;
 
@@ -43,6 +38,12 @@ const FOR: Record<UiTheme, string> = {
   'upsc-omr': 'UPSC · NDA · CDS · State PSC · Police',
   'gate-cbt': 'GATE · CAT',
 };
+const BADGE_STYLE: Record<UiTheme, { tag: string; bg: string; color: string }> = {
+  'tcs-ion': { tag: 'iON', bg: '#eff6ff', color: '#1d4ed8' },
+  'nta-cbt': { tag: 'NTA', bg: '#fff7ed', color: '#c2410c' },
+  'upsc-omr': { tag: 'OMR', bg: '#fefce8', color: '#854d0e' },
+  'gate-cbt': { tag: 'CBT', bg: '#f5f3ff', color: '#6d28d9' },
+};
 
 const SAMPLES: Record<UiTheme, { q: string; opts: string[]; defaultPick: number }> = {
   'tcs-ion': {
@@ -67,18 +68,18 @@ const SAMPLES: Record<UiTheme, { q: string; opts: string[]; defaultPick: number 
   },
 };
 
-/** Clean, realistic preview of each real exam screen — pure CSS & HTML, interactive when live. */
-export function MiniUI({ t, live, compact }: { t: UiTheme; live?: boolean; compact?: boolean }) {
+/** Interactive realistic preview of each real exam screen used in the Hero. */
+export function MiniUI({ t, live }: { t: UiTheme; live?: boolean }) {
   const sample = SAMPLES[t];
   const [pick, setPick] = useState(sample.defaultPick);
   const pal = Array.from(
-    { length: compact ? 15 : 20 },
+    { length: 20 },
     (_, i) => (['an', 'na', 'nv', 'mk', 'am'] as const)[[0, 1, 2, 0, 3, 4, 2, 1, 0, 2][i % 10]],
   );
   const letters = ['a', 'b', 'c', 'd'];
 
   return (
-    <div className={'mini mini-' + t + (compact ? ' mini-compact' : '')} aria-hidden={!live}>
+    <div className={'mini mini-' + t} aria-hidden={!live}>
       <div className="mini-head">
         {t === 'tcs-ion' && (
           <>
@@ -132,14 +133,7 @@ export function MiniUI({ t, live, compact }: { t: UiTheme; live?: boolean; compa
             <span>{t === 'upsc-omr' ? 'Q.14' : 'Question 14'}</span>
             <small>{t === 'upsc-omr' ? '+1 · No neg' : '+1 | −0.25'}</small>
           </div>
-          {compact ? (
-            <>
-              <div className="mini-line w90" />
-              <div className="mini-line w70" />
-            </>
-          ) : (
-            <p className="mini-qtext">{sample.q}</p>
-          )}
+          <p className="mini-qtext">{sample.q}</p>
           <div className="mini-opts">
             {letters.map((o, i) => (
               <button
@@ -150,14 +144,10 @@ export function MiniUI({ t, live, compact }: { t: UiTheme; live?: boolean; compa
                 onClick={() => live && setPick(i)}
               >
                 <i className="mo-r" />
-                {compact ? (
-                  <s className={'w' + (50 + i * 8)} />
-                ) : (
-                  <span className="mo-txt">
-                    {t === 'upsc-omr' ? `(${o}) ` : ''}
-                    {sample.opts[i]}
-                  </span>
-                )}
+                <span className="mo-txt">
+                  {t === 'upsc-omr' ? `(${o}) ` : ''}
+                  {sample.opts[i]}
+                </span>
               </button>
             ))}
           </div>
@@ -277,7 +267,14 @@ export function HeroSwitcher({ open }: { open: Open }) {
             {count} exams · {FOR[t]}
           </span>
         </div>
-        <button type="button" className="lp-preview-try" onClick={() => open('#/exam/' + TRY[t][0])}>
+        <button
+          type="button"
+          className="lp-preview-try"
+          onClick={() => {
+            recordVisit(TRY[t][1], '#/exam/' + TRY[t][0], FULL_NAMES[t]);
+            open('#/exam/' + TRY[t][0]);
+          }}
+        >
           {!isSignedIn() && <Lock size={13} />}
           Try {TRY[t][1]} <ArrowRight size={14} />
         </button>
@@ -286,27 +283,24 @@ export function HeroSwitcher({ open }: { open: Open }) {
   );
 }
 
+/** Clean, compact 4-interface spec strip (replaces the repetitive skeleton-line cards). */
 export function HallSection({ open }: { open: Open }) {
   const info: Record<UiTheme, string[]> = {
     'tcs-ion': [
-      'Blue iON header, section tabs & timer',
-      '5-state palette: answered, marked & unvisited',
+      'Blue iON header, section tabs & 5-state palette',
       'Question Paper & Instructions pop-ups',
     ],
     'nta-cbt': [
-      'Navy & saffron header with candidate strip',
       'Save & Next, Clear, Save & Mark controls',
-      'Palette with live status counters',
+      'Live status counters & candidate strip',
     ],
     'upsc-omr': [
       'Test-booklet series A–D on warm exam paper',
-      'Click an option — the OMR bubble fills live',
-      'Negative-marking notice & jump-to-question',
+      'Live OMR bubble filling & jump-to-question',
     ],
     'gate-cbt': [
       'Built-in scientific calculator + scratchpad',
-      'Clean IIT / IIM-style CBT layout',
-      'Section tabs and question navigator',
+      'IIT / IIM-style CBT layout & navigator',
     ],
   };
 
@@ -315,14 +309,21 @@ export function HallSection({ open }: { open: Open }) {
       <div className="lp-wrap">
         <div className="lp-head rv">
           <span className="lp-eyebrow">Real exam interfaces</span>
-          <h2 id="hall-h">Feels like the actual exam hall</h2>
-          <p>Every exam opens in the screen you will actually write it on — so test day holds no surprises.</p>
+          <h2 id="hall-h">Four authentic exam-hall screens</h2>
+          <p>Every exam opens in the exact layout you will write it on — try all four live in the preview above.</p>
         </div>
-        <div className="lp-hall">
-          {ORDER.map((t, k) => (
-            <article key={t} className="lp-hall-card rv" style={{ transitionDelay: k * 50 + 'ms' }}>
-              <MiniUI t={t} compact />
-              <div className="lp-hall-txt">
+        <div className="lp-hall-compact">
+          {ORDER.map((t, k) => {
+            const count = EXAMS.filter((e) => uiThemeOf(e) === t).length;
+            const bs = BADGE_STYLE[t];
+            return (
+              <article key={t} className="lp-hall-spec rv" style={{ transitionDelay: k * 45 + 'ms' }}>
+                <div className="lp-hall-spec-top">
+                  <span className="lp-hall-badge" style={{ background: bs.bg, color: bs.color }}>
+                    {bs.tag}
+                  </span>
+                  <span className="lp-hall-cnt">{count} exams</span>
+                </div>
                 <h3>{FULL_NAMES[t]}</h3>
                 <div className="lp-hall-for">{FOR[t]}</div>
                 <ul>
@@ -333,13 +334,20 @@ export function HallSection({ open }: { open: Open }) {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="lp-link" onClick={() => open('#/exam/' + TRY[t][0])}>
+                <button
+                  type="button"
+                  className="lp-link"
+                  onClick={() => {
+                    recordVisit(TRY[t][1], '#/exam/' + TRY[t][0], FULL_NAMES[t]);
+                    open('#/exam/' + TRY[t][0]);
+                  }}
+                >
                   {!isSignedIn() && <Lock size={13} />}
-                  Take a {TRY[t][1]} mock <ArrowRight size={14} />
+                  Try {TRY[t][1]} <ArrowRight size={14} />
                 </button>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -355,27 +363,22 @@ const GROUPS: { id: string; label: string; match: (e: (typeof EXAMS)[number]) =>
   { id: 'prof', label: 'JEE, NEET, GATE & MBA', match: (e) => ['Engineering Entrance', 'Medical Entrance', 'MBA & Law', 'GATE & Engineering'].includes(e.cat), cat: 'Engineering Entrance' },
 ];
 
-const negTxt = (n: number) => (n === 0 ? 'No negative' : Math.abs(n - 1 / 3) < 1e-6 ? '−1/3' : '−' + Math.round(n * 100) / 100);
-
 export function CatalogExplorer({ open }: { open: Open }) {
   const [g, setG] = useState('police');
-  const grp = GROUPS.find((x) => x.id === g)!;
-  const list = useMemo(() => {
-    const all = EXAMS.filter(grp.match);
-    const rank = (e: (typeof EXAMS)[number]) => (g === 'police' && e.cat === 'Police' ? 0 : 1) * 2 + (e.popular ? 0 : 1);
-    return all.sort((a, b) => rank(a) - rank(b));
-  }, [g, grp]);
+  const cur = GROUPS.find((x) => x.id === g) || GROUPS[0];
+  const all = useMemo(() => EXAMS.filter(cur.match), [cur]);
+  const list = all.slice(0, 8);
 
   return (
     <section className="lp-sec" id="exams" aria-labelledby="cat-h">
       <div className="lp-wrap">
         <div className="lp-head rv">
-          <span className="lp-eyebrow">{EXAMS.length} exam papers</span>
-          <h2 id="cat-h">Complete Indian exam catalog</h2>
-          <p>Pick a category to see each exam&apos;s real question count, duration, negative marking, and interface.</p>
+          <span className="lp-eyebrow">Exam catalog</span>
+          <h2 id="cat-h">{EXAMS.length}+ Indian exams, ready to practise</h2>
+          <p>Fresh papers generated to each exam&apos;s real pattern, negative marking, and screen layout.</p>
         </div>
 
-        <div className="lp-xtabs" role="tablist" aria-label="Exam categories">
+        <div className="lp-cat-tabs" role="tablist" aria-label="Exam categories">
           {GROUPS.map((x) => (
             <button
               key={x.id}
@@ -386,111 +389,50 @@ export function CatalogExplorer({ open }: { open: Open }) {
               onClick={() => setG(x.id)}
             >
               {x.label}
-              <small>{EXAMS.filter(x.match).length}</small>
+              <span>{EXAMS.filter(x.match).length}</span>
             </button>
           ))}
         </div>
 
-        <div className="lp-xgrid">
-          {list.slice(0, 9).map((e) => (
-            <article key={e.id} className="lp-xcard">
-              <button type="button" onClick={() => open('#/exam/' + e.id)}>
-                <div className="lp-xtop">
-                  <span className={'ui-badge badge ui-' + uiThemeOf(e)}>{themeBadge(e)}</span>
-                  {e.popular && <span className="lp-hot">Popular</span>}
+        <div className="lp-cat-grid">
+          {list.map((e) => {
+            const th = uiThemeOf(e); const bs = BADGE_STYLE[th]; const label = themeBadge(e);
+            return (
+              <button
+                key={e.id}
+                type="button"
+                className="lp-exam-card"
+                onClick={() => {
+                  recordVisit(e.name, '#/exam/' + e.id, `${totalQs(e)} Qs · ${e.minutes} min`);
+                  open('#/exam/' + e.id);
+                }}
+              >
+                <div className="lp-exam-top">
+                  <span className="lp-exam-ui" style={{ color: bs.color, background: bs.bg }}>
+                    {label}
+                  </span>
+                  <ChevronRight size={16} className="lp-exam-arr" />
                 </div>
-                <h3>{e.short}</h3>
-                <p>{e.name}</p>
-                <div className="lp-xmeta">
+                <h3>{e.name}</h3>
+                <div className="lp-exam-meta">
                   <span>{totalQs(e)} Qs</span>
+                  <span>·</span>
                   <span>{e.minutes} min</span>
-                  <span>{negTxt(e.sections[0].neg)}</span>
+                  <span>·</span>
+                  <span>{e.sections.length} {e.sections.length === 1 ? 'section' : 'sections'}</span>
                 </div>
               </button>
-            </article>
-          ))}
+            );
+          })}
         </div>
 
-        <div className="lp-center">
-          <button
-            type="button"
-            className="lp-btn lp-btn-outline"
-            onClick={() => open('#/exams?cat=' + encodeURIComponent(grp.cat))}
-          >
-            See all {list.length} in {grp.label} <ChevronRight size={16} />
+        <div className="lp-cat-foot">
+          <button type="button" className="lp-btn lp-btn-outline" onClick={() => open('#/exams?cat=' + encodeURIComponent(cur.cat))}>
+            Browse all {all.length} {cur.label} exams <ArrowRight size={15} />
           </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function AiBento({ open }: { open: Open }) {
-  const items: { icon: JSX.Element; title: string; text: string; to: string; big?: boolean }[] = [
-    {
-      icon: <Sparkles size={18} />,
-      title: 'Gemini AI Tutor',
-      text: 'Stuck on a question? Get clear step-by-step explanations in English, తెలుగు or हिन्दी.',
-      to: '#/tutor',
-      big: true,
-    },
-    {
-      icon: <Brain size={18} />,
-      title: 'Mistake Coach',
-      text: 'Finds the patterns behind your wrong answers and shows which topic to fix first.',
-      to: '#/analytics',
-    },
-    {
-      icon: <Camera size={18} />,
-      title: 'Photo Doubt Solver',
-      text: 'Snap or paste any question — see every solving method, with the fastest marked.',
-      to: '#/doubt',
-    },
-    {
-      icon: <Trophy size={18} />,
-      title: 'Live Peer Rank',
-      text: 'Compare your percentile and leaderboard score with aspirants taking the same exam.',
-      to: '#/challenges',
-    },
-    {
-      icon: <Layers size={18} />,
-      title: 'Spaced-Repetition Flashcards',
-      text: 'Your wrong answers become SM-2 flashcards, scheduled right before you forget.',
-      to: '#/flashcards',
-    },
-  ];
-
-  return (
-    <section className="lp-sec" id="ai" aria-labelledby="ai-h">
-      <div className="lp-wrap">
-        <div className="lp-head rv">
-          <span className="lp-eyebrow">AI learning engine</span>
-          <h2 id="ai-h">Practice that adapts to your weak spots</h2>
-          <p>Every mock feeds into AI diagnostics, doubt solving, and revision tools — included free.</p>
-        </div>
-        <div className="lp-bento">
-          {items.map((x, k) => (
-            <article
-              key={x.title}
-              className={'lp-bcard rv' + (x.big ? ' big' : '')}
-              style={{ transitionDelay: k * 45 + 'ms' }}
-            >
-              <span className="lp-bic">{x.icon}</span>
-              <h3>{x.title}</h3>
-              <p>{x.text}</p>
-              {x.big && (
-                <div className="lp-langs">
-                  <Languages size={14} />
-                  {['English', 'తెలుగు', 'हिन्दी'].map((l) => (
-                    <b key={l}>{l}</b>
-                  ))}
-                </div>
-              )}
-              <button type="button" className="lp-link" onClick={() => open(x.to)}>
-                Explore <ArrowRight size={14} />
-              </button>
-            </article>
-          ))}
+          <button type="button" className="lp-link" onClick={() => open('#/exams')}>
+            View full {EXAMS.length}-exam catalog <ArrowRight size={14} />
+          </button>
         </div>
       </div>
     </section>
