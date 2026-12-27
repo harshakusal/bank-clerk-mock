@@ -252,7 +252,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
       href="#/register"
       onClick={(e) => {
         e.preventDefault();
-        location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test');
+        go('#/exams'); // browse the catalog as a guest and take one free mock without signing up
       }}
     >
       Start a mock <ArrowRight size={17} />
@@ -385,7 +385,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                       href="#/register"
                       onClick={(e) => {
                         e.preventDefault();
-                        location.hash = '#/gate?next=exams&reason=' + encodeURIComponent('Starting a real-interface mock test');
+                        go('#/exams');
                       }}
                     >
                       Start a mock <ArrowRight size={15} />
@@ -511,11 +511,9 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                   <a
                     className="lp-btn lp-btn-primary"
                     href={
-                      loggedIn
-                        ? '#/exam/ap-police-constable-pre'
-                        : '#/gate?next=exam%2Fap-police-constable-pre&reason=' + encodeURIComponent('AP Police Constable mock test')
+                      '#/exam/ap-police-constable-pre'
                     }
-                    onClick={() => recordVisit('AP Police Constable (APSLPRB)', '#/exam/ap-police-constable-pre', '200 Qs · OMR Sheet')}
+                    onClick={(e) => { recordVisit('AP Police Constable (APSLPRB)', '#/exam/ap-police-constable-pre', '200 Qs · OMR Sheet'); if (!loggedIn) { e.preventDefault(); go('#/exam/ap-police-constable-pre'); } }}
                   >
                     Start AP Constable mock <ArrowRight size={16} />
                   </a>
