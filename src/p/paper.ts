@@ -2,6 +2,7 @@ import { type Q, type Level, EXAM_MIX, hashStr, mulberry32, shuffle } from './co
 import { drawQuestions, rrbPaper, curatedIds, type Filter } from './bank';
 import type { Paper, Kind, PaperMeta } from './store';
 import { qfp } from './seen';
+import { TABLES } from './bank/facts';
 
 /** mix = share of Easy / Moderate / Hard questions (any scale, e.g. [30, 50, 20]). extra = own or AI questions used first. */
 export interface SpecSection { name: string; count: number; from: Filter[]; time?: number; pos: number; neg: number; extra?: Q[] }
@@ -17,7 +18,7 @@ export function splitMix(n: number, mix: [number, number, number]): [number, num
 }
 
 const neg = (t: string) => t.toLowerCase();
-const NUM_OPT = /^([₹+−-]?|Rs\.?\s*)(\d[\d,]*(?:\.\d+)?)(\s*(?:%|°|km\/h|m\/s|days|day|hours|hour|hrs|hr|min|mins|s|sec|cm|mm|m|km|kg|g|L|mL|W|Hz|V|A|Ω|N|J|Pa)?)$/;
+const NUM_OPT = /^([₹+−-]?|Rs\.?\s*)(\d[\d,]*(?:\.\d+)?)(\s*(?:%|°|km\/h|m\/s|days|day|hours|hour|hrs|hr|min|mins|minutes|minute|years|year|s|sec|cm|mm|m|km|kg|g|L|mL|W|Hz|V|A|Ω|N|J|Pa)?)$/;
 function synthNumeric5th(q: Q): Q | null {
   const parsed = q.opts.map((o) => o.trim().match(NUM_OPT));
   if (parsed.some((m) => !m)) return null;
@@ -66,9 +67,149 @@ function synthNumeric5th(q: Q): Q | null {
   const signStr = pickVal < 0 ? '−' : (anyPlus && pickVal > 0 ? '+' : '');
   const fifth = `${unitPre}${signStr}${absStr}${suf}`;
   if (q.opts.some((o) => neg(o) === neg(fifth))) return null;
+  return withFifth(q, fifth, r);
+}
+
+
+/** Options (or explanations) that point at other options by letter or position must keep their original order. */
+const POS_REF = /\b(?:both|either|neither)\s+\(?[a-e1-5]\)?\s*(?:,|and|or|&)\s*\(?[a-e1-5]\)?\b|\boptions?\s*\(?[a-e]\)?\b|\([a-e]\)\s*(?:and|or|,)\s*\([a-e]\)|\b(?:all|none) of (?:the above|these|them)\b|\babove options\b|\b(?:first|second|third|fourth|fifth|last)\s+(?:option|choice)\b|\b[1-5]\s*(?:,|and|&)\s*[1-5]\s+only\b|\bonly\s+[1-5]\s*(?:,|and|&)\s*[1-5]\b|\b(?:statements?|conclusions?)\s+(?:I|II|III)\s+(?:and|or)\s+(?:I|II|III)\b/i;
+const EXP_REF = /\boptions?\s*\(?[a-e]\)?\b|\([a-e]\)\s*(?:and|or|,)\s*\([a-e]\)|\b(?:first|second|third|fourth|fifth|last)\s+(?:option|choice)\b/i;
+export function orderLocked(q: Q): boolean {
+  if (q.opts.every((o) => /^[A-E]$/.test(o.trim()))) return true; // letter-labelled options (error spotting) stay sorted
+  if (q.opts.some((o) => POS_REF.test(o))) return true;
+  return (q.exp || []).some((e) => EXP_REF.test(e));
+}
+function withFifth(q: Q, fifth: string, r: () => number): Q {
   const correct = q.opts[q.ans];
-  const opts = shuffle(r, [...q.opts, fifth]);
+  const opts = orderLocked(q) ? [...q.opts, fifth] : shuffle(r, [...q.opts, fifth]);
   return { ...q, opts, ans: opts.indexOf(correct) };
+}
+
+const gcd2 = (a: number, b: number): number => (b ? gcd2(b, a % b) : Math.abs(a));
+/** Ratios "a : b" (or three-part "a : b : c") and fractions "a/b"; integers allowed alongside fractions. */
+function synthRatioFraction5th(q: Q): Q | null {
+  const os = q.opts.map((o) => o.trim());
+  const ratioRe = /^(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)(?:\s*:\s*(\d+(?:\.\d+)?))?$/;
+  const fracRe = /^(\d+)\s*\/\s*(\d+)$/;
+  const intRe = /^\d+$/;
+  const r = mulberry32(hashStr(q.id + '|p5rf|' + q.q));
+  const have = new Set(os.map(neg));
+  if (os.every((o) => ratioRe.test(o))) {
+    const parts = os.map((o) => o.match(ratioRe)!);
+    const three = parts.map((m) => m[3] !== undefined);
+    if (!three.every((t) => t === three[0])) return null;
+    const spaced = os.some((o) => /\s:\s/.test(o));
+    const sep = spaced ? ' : ' : ':';
+    const nums = parts.map((m) => (three[0] ? [m[1], m[2], m[3]] : [m[1], m[2]]).map(Number));
+    if (nums.some((n) => n.some((v) => !Number.isFinite(v) || v <= 0))) return null;
+    const norm = (n: number[]) => { const g = n.reduce((a, b) => gcd2(a, b)); return n.map((v) => Math.round((v / g) * 1e6) / 1e6).join(':'); };
+    const seen = new Set(nums.map(norm));
+    const cands: number[][] = [];
+    const base = nums[q.ans] ?? nums[0];
+    for (const src of [base, ...nums]) {
+      for (let i = 0; i < src.length; i++) for (const dlt of [1, -1, 2]) {
+        const c = src.slice(); c[i] = c[i] + dlt;
+        if (c[i] > 0 && Number.isInteger(c[i]) && !seen.has(norm(c))) { seen.add(norm(c)); cands.push(c); }
+      }
+    }
+    if (!cands.length) return null;
+    const fifth = cands[Math.floor(r() * Math.min(3, cands.length))].join(sep);
+    if (have.has(neg(fifth))) return null;
+    return withFifth(q, fifth, r);
+  }
+  if (os.some((o) => fracRe.test(o)) && os.every((o) => fracRe.test(o) || intRe.test(o))) {
+    const val = (o: string) => { const m = o.match(fracRe); return m ? Number(m[1]) / Number(m[2]) : Number(o); };
+    const fr = (o: string): [number, number] => { const m = o.match(fracRe); return m ? [Number(m[1]), Number(m[2])] : [Number(o), 1]; };
+    if (os.some((o) => { const [, d] = fr(o); return d === 0; })) return null;
+    const vals = os.map(val);
+    const same = (v: number) => vals.some((x) => Math.abs(x - v) < 1e-9);
+    const cands: string[] = [];
+    const [bn, bd] = fr(os[q.ans] ?? os[0]);
+    const push = (n: number, d: number) => {
+      if (n <= 0 || d <= 0) return;
+      const g = gcd2(n, d) || 1; n /= g; d /= g;
+      const s = d === 1 ? String(n) : `${n}/${d}`;
+      if (!same(n / d) && !have.has(neg(s)) && !cands.includes(s)) cands.push(s);
+    };
+    push(bn + 1, bd); push(bn - 1, bd); push(bn, bd + 1); push(bn, bd - 1); push(bn + 1, bd + 1); push(bn + 2, bd);
+    if (!cands.length) return null;
+    return withFifth(q, cands[Math.floor(r() * Math.min(3, cands.length))], r);
+  }
+  return null;
+}
+
+/** Clock times such as "7:45", "07:45" or "7:45 PM": shift by 5–30 minutes, keep the same style. */
+function synthClock5th(q: Q): Q | null {
+  const re = /^(\d{1,2}):(\d{2})(\s*(?:AM|PM|am|pm|a\.m\.|p\.m\.))?$/;
+  const os = q.opts.map((o) => o.trim());
+  if (!os.every((o) => re.test(o))) return null;
+  const parts = os.map((o) => o.match(re)!);
+  const mins = parts.map((m) => Number(m[1]) * 60 + Number(m[2]));
+  if (parts.some((m) => Number(m[2]) > 59)) return null;
+  // "a:bb" also matches the ratio pattern; a question that talks about ratios/proportions is a ratio, not a clock time.
+  const ratioWording = /\b(ratio|ratios|proportion|proportions|proportionate)\b/i.test(q.q);
+  const clockWording = /\b(clock|time|o'clock|hours?|minutes?)\b|\b[ap]\.?m\.?\b/i.test(q.q) || parts.some((m) => !!m[3] || m[1].startsWith('0'));
+  if (ratioWording && !clockWording) return null;
+  const pad = parts[0][1].length === 2;
+  const suffix = parts[0][3] || '';
+  if (!parts.every((m) => (m[3] || '').toLowerCase() === suffix.toLowerCase())) return null;
+  const r = mulberry32(hashStr(q.id + '|p5t|' + q.q));
+  const base = mins[q.ans] ?? mins[0];
+  for (const dlt of [15, -15, 10, -10, 30, -30, 5, -5, 20, -20]) {
+    const t = base + dlt; if (t < 0 || t >= 24 * 60) continue;
+    if (mins.some((x) => x === t)) continue;
+    const h = Math.floor(t / 60), mm = t % 60;
+    const fifth = `${pad ? String(h).padStart(2, '0') : String(h)}:${String(mm).padStart(2, '0')}${suffix}`;
+    if (q.opts.some((o) => neg(o.trim()) === neg(fifth))) continue;
+    return withFifth(q, fifth, r);
+  }
+  return null;
+}
+
+
+const escRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const tmplRe = (t: string) => new RegExp('^' + escRe(t).replace('\\{k\\}', '(.+?)').replace('\\{v\\}', '(.+?)') + '$');
+interface FactTpl { re: RegExp; kind: 'fwd' | 'rev'; rows: [string, string][] }
+let FACT_TPLS: FactTpl[] | null = null;
+function factTpls(): FactTpl[] {
+  if (FACT_TPLS) return FACT_TPLS;
+  const out: FactTpl[] = [];
+  for (const t of TABLES as { fwd: string; rev?: string; rows: [string, string][] }[]) {
+    out.push({ re: tmplRe(t.fwd), kind: 'fwd', rows: t.rows });
+    if (t.rev) out.push({ re: tmplRe(t.rev), kind: 'rev', rows: t.rows });
+  }
+  FACT_TPLS = out; return out;
+}
+/** Fact-table question: borrow another value (or key) from the same table, only when it is definitely not an answer to this question. */
+function factFifth(q: Q): Q | null {
+  if (q.src !== 'fact') return null;
+  const os = q.opts.map((o) => o.trim());
+  const correct = q.opts[q.ans].trim();
+  const have = new Set(os.map(neg));
+  for (const t of factTpls()) {
+    const m = q.q.trim().match(t.re); if (!m) continue;
+    let pool: string[] = [];
+    if (t.kind === 'fwd') {
+      const k = m[1];
+      const rows = t.rows.filter((x) => x[0] === k);
+      if (rows.length !== 1 || rows[0][1] !== correct) continue;
+      // values of other keys, excluding anything this key maps to
+      const own = new Set(t.rows.filter((x) => x[0] === k).map((x) => x[1]));
+      pool = t.rows.filter((x) => x[0] !== k && !own.has(x[1])).map((x) => x[1]);
+    } else {
+      const v = m[1];
+      const keys = Array.from(new Set(t.rows.filter((x) => x[1] === v).map((x) => x[0])));
+      if (keys.length !== 1 || keys[0] !== correct) continue;
+      // keys whose value differs from v (a key listed with v anywhere is excluded)
+      const bad = new Set(t.rows.filter((x) => x[1] === v).map((x) => x[0]));
+      pool = t.rows.filter((x) => x[1] !== v && !bad.has(x[0])).map((x) => x[0]);
+    }
+    pool = Array.from(new Set(pool)).filter((x) => !have.has(neg(x.trim())) && !POS_REF.test(x) && !/^(all|none) of/i.test(x));
+    if (!pool.length) continue;
+    const r = mulberry32(hashStr(q.id + '|p5f|' + q.q));
+    return withFifth(q, pool[Math.floor(r() * pool.length)], r);
+  }
+  return null;
 }
 
 /** Add a fifth option to a 4-option question without changing which option is correct.
@@ -78,6 +219,11 @@ export function padTo5(q: Q): Q {
   if (q.opts.length !== 4) return q;
   const numPadded = synthNumeric5th(q);
   if (numPadded) return numPadded;
+  // Clock times ('7:45') also look like ratios, so try the clock handler first; it declines ratio-worded questions.
+  const rfPadded = synthClock5th(q) ?? synthRatioFraction5th(q);
+  if (rfPadded) return rfPadded;
+  const factPadded = factFifth(q);
+  if (factPadded) return factPadded;
   const have = new Set(q.opts.map(neg)); const correct = neg(q.opts[q.ans]);
   const cands = ['None of these', 'All of the above', 'Cannot be determined'].filter((c) => !have.has(neg(c)) && !(c === 'None of these' && /\b(none|neither)\b/.test(correct)) && !(c === 'All of the above' && /\b(all|both)\b/.test(correct)) && !(c === 'Cannot be determined' && /(cannot|can't|insufficient|not possible|indeterminate)/.test(correct)) && !q.opts.some((o) => /(cannot be determined|data insufficient|insufficient)/i.test(o) && c === 'Cannot be determined'));
   if (!cands.length) return q;
