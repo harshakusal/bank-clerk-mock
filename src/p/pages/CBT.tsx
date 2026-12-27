@@ -29,6 +29,10 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const [visited, setVisited] = useState<boolean[]>(restored?.visited ?? Array(n).fill(false));
   const [checked, setChecked] = useState<boolean[]>(restored?.checked ?? Array(n).fill(false));
   const times = useRef<number[]>(restored?.times ?? Array(n).fill(0));
+  // Time is measured from the clock (not by counting interval ticks): moving to another question restarts the
+  // interval, so tick counting lost every partial second and made "time taken" far too small.
+  const curRef = useRef(restored?.cur ?? 0); const lastTs = useRef<number | null>(null); const runningRef = useRef(false);
+  const flushTime = () => { const now = performance.now(); if (lastTs.current != null && runningRef.current) { const dt = Math.max(0, (now - lastTs.current) / 1000); const i = curRef.current; times.current[i] = (times.current[i] || 0) + dt; } lastTs.current = now; };
   const [remaining, setRemaining] = useState<number[]>(restored?.remaining ?? secTimes);
   const [sec, setSec] = useState(restored?.sec ?? 0); const [cur, setCur] = useState(restored?.cur ?? 0);
   const [sel, setSel] = useState<number | null>(null); const [confirm, setConfirm] = useState(false); const [side, setSide] = useState(false); const [paused, setPaused] = useState(false); const [full, setFull] = useState(false);
@@ -48,7 +52,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
   const secOf = (i: number) => Math.max(0, paper.sections.findIndex((s) => i >= s.start && i < s.end));
 
   const submit = useCallback(async (auto = false) => {
-    if (done.current) return; done.current = true;
+    if (done.current) return; flushTime(); done.current = true; runningRef.current = false;
     const summary = scoreAttempt(paper, answers, times.current);
     await saveAttempt(user.id, { summary, paper, answers, times: times.current, marked });
     syncAttempt(user.id, summary, paper);
@@ -57,20 +61,22 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
 
   // timer
   useEffect(() => {
+    curRef.current = cur; // set here (after the previous effect's cleanup flushed time to the previous question)
+    runningRef.current = !paused && !done.current && started; lastTs.current = performance.now();
     const t = setInterval(() => {
       if (paused || done.current || !started) return;
-      times.current[cur] = (times.current[cur] || 0) + 1; setElapsed((e) => e + 1);
+      flushTime(); setElapsed(times.current.reduce((a, b) => a + (b || 0), 0));
       if (practice) return;
       setRemaining((r) => { const k = paper.sectional ? sec : 0; const nr = r.slice(); nr[k] = Math.max(0, nr[k] - 1); return nr; });
     }, 1000);
-    return () => clearInterval(t);
+    return () => { flushTime(); clearInterval(t); };
   }, [cur, sec, paused, practice, started]); // eslint-disable-line
   useEffect(() => {
     if (practice || done.current) return; const k = paper.sectional ? sec : 0;
     if (remaining[k] <= 0) { if (paper.sectional && sec < paper.sections.length - 1) { setSec(sec + 1); setCur(paper.sections[sec + 1].start); } else submit(true); }
   }, [remaining]); // eslint-disable-line
   // autosave
-  const persist = () => { try { localStorage.setItem(SK, JSON.stringify({ paper, answers, marked, visited, times: times.current, remaining, sec, cur, checked, savedAt: new Date().toISOString() })); } catch { /* storage full */ } };
+  const persist = () => { flushTime(); try { localStorage.setItem(SK, JSON.stringify({ paper, answers, marked, visited, times: times.current, remaining, sec, cur, checked, savedAt: new Date().toISOString() })); } catch { /* storage full */ } };
   const persistRef = useRef(persist); persistRef.current = persist;
   useEffect(() => { const t = setInterval(() => { if (!done.current && startedRef.current) persistRef.current(); }, 4000); return () => clearInterval(t); }, []);
   useEffect(() => { const f = (e: BeforeUnloadEvent) => { if (!done.current) { e.preventDefault(); } }; addEventListener('beforeunload', f); return () => removeEventListener('beforeunload', f); }, []);
@@ -141,7 +147,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               {practice ? <div className="row wrap"><span className="bold">Question {cur + 1}</span><BookmarkBtn q={q} label /><SaveTypeBtn q={q} /><span className="badge">{subjectName(q.subject)}</span><span className="badge b-pri">{q.topic}</span>{q.sub !== q.topic && <span className="badge hide-sm">{q.sub}</span>}{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}<span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span></div>
                 : <div className="row wrap" style={{ gap: 8 }}><span className="bold qno">Question No. {cur + 1}</span><BookmarkBtn q={q} label /><SaveTypeBtn q={q} quiet />{q.src === 'ai' && <span className="badge b-ai" title={q.aiv ? 'Answer key confirmed by a second, independent AI pass' : 'Answer key not independently checked'}>AI-generated — verify</span>}</div>}
               {practice ? <span className="tiny muted mono">Time on this question: {clock(times.current[cur] || 0)}</span>
-                : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{fmtMark(S.pos)}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{fmtMark(S.neg)}</b><span className="mono muted" style={{ marginLeft: 8 }}>{clock(times.current[cur] || 0)}</span></span>}
+                : <span className="tiny marks"><span className="hide-sm">Marks for correct answer </span><b className="pos">+{fmtMark(S.pos)}</b><span className="hide-sm"> | Negative marks </span><span className="show-sm"> / </span><b className="neg">−{fmtMark(S.neg)}</b><span className="mono muted q-time" title="Time spent on this question"><Clock size={12} aria-hidden="true" />{clock(times.current[cur] || 0)}</span></span>}
             </div>
             {paper.meta?.aiNote && cur === paper.sections[sec]?.start && <div className="note small mb8 ai-note" role="note">{paper.meta.aiNote}</div>}
             <QBody q={teQ ? { ...q, q: teQ.q } : q} />
@@ -164,6 +170,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               <div className="flex1" />
               <button className="btn" onClick={() => go(cur - 1)} disabled={cur === 0 || (paper.sectional && cur === S.start)}><ChevronLeft size={16} />Previous</button>
               <button className="btn btn-primary act-save" onClick={next}>Next <ChevronRight size={16} /></button>
+              <button className="btn act-submit show-sm" onClick={() => setConfirm(true)}><Send size={15} />Submit</button>
             </> : nta ? <>
               <button className="btn btn-primary act-save" onClick={saveNext}>Save &amp; Next</button>
               <button className="btn act-clear" onClick={clear}>Clear</button>
@@ -179,7 +186,7 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
               <div className="flex1" />
               <button className="btn hide-sm" onClick={() => go(cur - 1)} disabled={cur === 0 || (paper.sectional && cur === S.start)}><ChevronLeft size={16} />Back</button>
               <button className="btn btn-primary act-save" onClick={saveNext}>Save & Next <ChevronRight size={16} /></button>
-              <button className="btn act-submit hide-sm" onClick={() => setConfirm(true)}><Send size={15} />Submit</button>
+              <button className="btn act-submit" onClick={() => setConfirm(true)}><Send size={15} />Submit</button>
             </>}
           </div>
         </div>
@@ -213,10 +220,10 @@ export default function CBT({ paper, onExit }: { paper: Paper; onExit: () => voi
         </aside>
       </div>
       <Modal open={confirm} onClose={() => setConfirm(false)} title={paper.sectional && sec < paper.sections.length - 1 ? `Submit ${S.name}?` : 'Exam summary'}>
-        <div className="table-wrap"><table className="table sum-table"><thead><tr><th>Section</th><th>Qs</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Ans. &amp; marked</th><th>Not visited</th></tr></thead><tbody>{paper.sections.map((s, i) => { const c = secStat(s); return <tr key={s.name} className={i === sec ? 'cur' : ''}><td className="bold small">{s.name}</td><td>{s.end - s.start}</td><td>{c.an + c.am}</td><td>{c.na}</td><td>{c.mk}</td><td>{c.am}</td><td>{c.nv}</td></tr>; })}</tbody></table></div>
+        <div className="sum-body"><div className="table-wrap"><table className="table sum-table"><thead><tr><th>Section</th><th>Qs</th><th>An&shy;swered</th><th>Not an&shy;swered</th><th>Mark&shy;ed</th><th>Ans. &amp; mark&shy;ed</th><th>Not vis&shy;ited</th></tr></thead><tbody>{paper.sections.map((s, i) => { const c = secStat(s); return <tr key={s.name} className={i === sec ? 'cur' : ''}><td className="bold small">{s.name}</td><td>{s.end - s.start}</td><td>{c.an + c.am}</td><td>{c.na}</td><td>{c.mk}</td><td>{c.am}</td><td>{c.nv}</td></tr>; })}</tbody></table></div>
         {!practice && <p className="small mt12">Time left: <b className="mono">{clock(left)}</b>{paper.sectional ? ` in ${S.name}` : ''}. Answers you selected but did not save are not counted.</p>}
-        <p className="small muted mt8">{paper.sectional && sec < paper.sections.length - 1 ? 'You cannot return to this section after submitting it.' : 'Are you sure you want to submit? You will see your score, sectional analysis and solutions right after.'}</p>
-        <div className="row mt16" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={() => setConfirm(false)}>{practice ? 'Keep working' : 'No, go back'}</button>{paper.sectional && sec < paper.sections.length - 1 ? <button className="btn btn-primary" onClick={nextSection}>Yes, next section</button> : <button className="btn btn-primary" onClick={() => submit()}><Send size={15} />Yes, submit</button>}</div>
+        <p className="small muted mt8">{paper.sectional && sec < paper.sections.length - 1 ? 'You cannot return to this section after submitting it.' : 'Are you sure you want to submit? You will see your score, sectional analysis and solutions right after.'}</p></div>
+        <div className="row mt16 sum-actions" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={() => setConfirm(false)}>{practice ? 'Keep working' : 'No, go back'}</button>{paper.sectional && sec < paper.sections.length - 1 ? <button className="btn btn-primary" onClick={nextSection}>Yes, next section</button> : <button className="btn btn-primary" onClick={() => submit()}><Send size={15} />Yes, submit</button>}</div>
       </Modal>
       <Modal open={qp} onClose={() => setQp(false)} title={`Question paper${paper.sectional ? ' · ' + S.name : ''}`}>
         <div className="qp-list">{paper.questions.slice(qpRange[0], qpRange[1]).map((x, j) => { const i = qpRange[0] + j; return <button key={i} className="qp-item" onClick={() => { go(i); setQp(false); }}><b>Q{i + 1}.</b> <span>{x.q.length > 220 ? x.q.slice(0, 220) + '…' : x.q}</span></button>; })}</div>

@@ -36,7 +36,7 @@ export function WelcomeCard({ name }: { name: string }) {
       <CreatorAvatar size={44} />
       <div className="flex1" style={{ minWidth: 0 }}>
         <div className="bold">Welcome, {name}!</div>
-        <div className="small muted">Operated by {CREATOR.name} &amp; Team<span className="hide-sm"> · {CREATOR.oneLine}</span> <a href="./about.html" onClick={close}>Meet the team</a></div>
+        <div className="small muted">Operated by Harsha Vardhan Ramisetty &amp; Team<span className="hide-sm"> · {CREATOR.oneLine}</span> <a href="./about.html" onClick={close}>Meet the team</a></div>
       </div>
       <button className="btn btn-ghost btn-icon" aria-label="Close welcome" onClick={close}><X size={18} /></button>
     </div>

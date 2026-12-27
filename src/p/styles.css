@@ -990,3 +990,28 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
 .install-wrap { display: inline-flex; align-items: center; }
 .install-btn { white-space: nowrap; }
 @media (max-width: 520px) { .install-btn .install-lbl { display: none; } .qq-tx > span:not(.qq-meta) { display: none; } }
+
+/* ---------- Launch fixes: exam summary dialog, per-question timer spacing ---------- */
+/* Summary dialog: fits the viewport, only the body scrolls, the button row stays pinned and visible. */
+.modal:has(> .sum-body) { display: flex; flex-direction: column; max-width: 760px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: hidden; }
+.modal:has(> .sum-body) > .row.between { flex: none; }
+.sum-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.sum-body .table-wrap { max-width: 100%; }
+.sum-table { width: 100%; }
+.sum-actions { flex: none; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 12px !important; }
+@media (max-width: 900px) {
+  .modal:has(> .sum-body) { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+}
+@media (max-width: 640px) {
+  /* Let the summary table fit a phone instead of scrolling sideways: headers wrap, cells get tighter. */
+  /* table-layout fixed keeps every column inside the phone width; break-word only splits a word if it cannot fit at all. */
+  .sum-table { table-layout: fixed; }
+  .sum-table th:first-child, .sum-table td:first-child { width: 30%; }
+  .sum-table th, .sum-table td { white-space: normal; padding: 8px 2px; font-size: 11px; line-height: 1.25; overflow-wrap: break-word; hyphens: manual; }
+  .sum-table th { letter-spacing: 0; }
+  .sum-actions .btn { flex: 1 1 auto; }
+}
+/* Per-question timer: clear gap (and a divider) after the negative-marks value. */
+.marks .q-time { display: inline-flex; align-items: center; gap: 4px; margin-left: 14px; padding-left: 12px; border-left: 1px solid #c5ced8; white-space: nowrap; vertical-align: middle; }
+.marks .q-time svg { flex: none; }
+@media (max-width: 560px) { .marks .q-time { margin-left: 10px; padding-left: 10px; } }
