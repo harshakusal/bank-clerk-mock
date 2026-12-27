@@ -9,34 +9,40 @@ import { ALL_INDIA, examScope, sortForState, stateExamsFor, stateName, useStateC
 
 const BRANCHES: [string, string][] = [['ce', 'Civil'], ['me', 'Mechanical'], ['ee', 'Electrical'], ['ec', 'Electronics'], ['cs', 'Computer Sci'], ['in', 'Instrumentation'], ['ch', 'Chemical'], ['pi', 'Production'], ['ae', 'Aerospace'], ['mt', 'Metallurgy'], ['bt', 'Biotech'], ['xe', 'Engg Sciences'], ['da', 'Data Sci & AI']];
 const BRANCH_WORDS: Record<string, string> = Object.fromEntries(BRANCHES.map(([id, l]) => [id, l.toLowerCase() + (id === 'ee' ? ' eee' : id === 'ec' ? ' ece e&t' : id === 'me' ? ' mech' : id === 'cs' ? ' cse it' : '')]));
+const ENGINEERING_CATS = new Set(['Engineering Entrance', 'GATE & Engineering', 'B.Tech & Placements', 'Engineering Jobs', 'Diploma & Polytechnic']);
 const fmtNeg = (n: number) => (Math.abs(n - 1 / 3) < 1e-6 ? '1/3' : Math.abs(n - 2 / 3) < 1e-6 ? '2/3' : String(Math.round(n * 100) / 100));
 
 export default function Catalog({ cat, query }: { cat: string; query: string }) {
   const { nav } = useApp(); const [q, setQ] = useState(query); const [c, setC] = useState(cat); const [br, setBr] = useState(''); const [st] = useStateChoice(); const byState = !!st && st !== ALL_INDIA;
-  const list = useMemo(() => { const t = q.trim().toLowerCase().split(/\s+/).filter(Boolean); return EXAMS.filter((e) => (!c || e.cat === c) && (!br || (e.tags || []).includes(br)) && t.every((w) => `${e.name} ${e.short} ${e.body} ${e.cat} ${e.desc} ${(e.tags || []).map((x) => x + ' ' + (BRANCH_WORDS[x] || '')).join(' ')}`.toLowerCase().includes(w))); }, [q, c, br]);
-  const approxN = EXAMS.filter((e) => e.approx).length;
+  const pickCat = (next: string) => { setC(next); if (!ENGINEERING_CATS.has(next)) setBr(''); };
+  const showBranch = ENGINEERING_CATS.has(c);
+  const branch = showBranch ? br : '';
+  const list = useMemo(() => { const t = q.trim().toLowerCase().split(/\s+/).filter(Boolean); return EXAMS.filter((e) => (!c || e.cat === c) && (!branch || (e.tags || []).includes(branch)) && t.every((w) => `${e.name} ${e.short} ${e.body} ${e.cat} ${e.desc} ${(e.tags || []).map((x) => x + ' ' + (BRANCH_WORDS[x] || '')).join(' ')}`.toLowerCase().includes(w))); }, [q, c, branch]);
   const grouped = useMemo(() => CATEGORIES.map((k) => ({ k, items: sortForState(list.filter((e) => e.cat === k.id), st) })).filter((g) => g.items.length), [list, st]);
-  const forState = useMemo(() => (byState && !c && !br && !q.trim() ? stateExamsFor(st) : []), [byState, st, c, br, q]);
-  return (
-    <div>
-      <div className="page-head"><div><h1>Exam catalog</h1><p>{EXAMS.length} exam papers · {CATEGORIES.length} categories · {approxN} marked “Approx.” where the official pattern varies or our bank is still small</p></div><a className="btn btn-primary" href="#/create">Create your own exam</a></div>
-      <div style={{ marginBottom: 12 }}><StatePicker /></div>
-      <div className="card" style={{ padding: 14 }}>
-        <div style={{ position: 'relative' }}><Search size={18} style={{ position: 'absolute', left: 14, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ padding: '12px 14px 12px 42px' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search exams" aria-label="Search exams: CGL, NEET, TSPSC, CTET, GATE CS, Class 10" /></div>
-        <div className="row wrap mt12 chip-scroll" style={{ gap: 8 }}>
-          <span className={'chip' + (!c ? ' on' : '')} onClick={() => setC('')}>All · {EXAMS.length}</span>
-          {CATEGORIES.map((k) => <span key={k.id} className={'chip' + (c === k.id ? ' on' : '')} onClick={() => setC(c === k.id ? '' : k.id)}>{k.id} · {EXAMS.filter((e) => e.cat === k.id).length}</span>)}
-        </div>
-        <div className="row wrap mt8 chip-scroll branch-chips" style={{ gap: 6 }} aria-label="Filter by engineering branch">
-          <span className="tiny muted" style={{ alignSelf: 'center', whiteSpace: 'nowrap', flex: 'none' }}>Branch:</span>
-          {BRANCHES.map(([id, label]) => { const n = EXAMS.filter((e) => (e.tags || []).includes(id)).length; return <span key={id} className={'chip chip-sm' + (br === id ? ' on' : '')} onClick={() => setBr(br === id ? '' : id)}>{label} · {n}</span>; })}
-        </div>
-      </div>
-      <a className="card hover mt12 ai-build-cta" href="#/create">
+  const forState = useMemo(() => (byState && !c && !branch && !q.trim() ? stateExamsFor(st) : []), [byState, st, c, branch, q]);
+  const aiCard = (
+    <a className="card hover mt12 ai-build-cta" href="#/create">
         <span className="ai-dot"><Sparkles size={18} /></span>
         <div style={{ flex: 1, minWidth: 0 }}><b>Can't find your exam? Build it with AI</b><div className="small muted">{q.trim() ? <>Make a mock for “{q.trim()}” — </> : null}type the exam name, sections and syllabus; AI questions are tagged “AI-generated — verify”.</div></div>
         <ChevronRight size={18} />
       </a>
+  );
+  return (
+    <div>
+      <div className="page-head"><div><h1>Exam catalog</h1><p>{EXAMS.length} exam papers · {CATEGORIES.length} categories</p></div><a className="btn btn-primary" href="#/create">Create your own exam</a></div>
+      <div style={{ marginBottom: 12 }}><StatePicker /></div>
+      <div className="card" style={{ padding: 14 }}>
+        <div style={{ position: 'relative' }}><Search size={18} style={{ position: 'absolute', left: 14, top: 13, color: 'var(--muted)' }} /><input className="input" style={{ padding: '12px 14px 12px 42px' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search exams" aria-label="Search exams: CGL, NEET, TSPSC, CTET, GATE CS, Class 10" /></div>
+        <div className="row wrap mt12 chip-scroll" style={{ gap: 8 }}>
+          <span className={'chip' + (!c ? ' on' : '')} onClick={() => pickCat('')}>All · {EXAMS.length}</span>
+          {CATEGORIES.map((k) => <span key={k.id} className={'chip' + (c === k.id ? ' on' : '')} onClick={() => pickCat(c === k.id ? '' : k.id)}>{k.id} · {EXAMS.filter((e) => e.cat === k.id).length}</span>)}
+        </div>
+        {showBranch && <div className="row wrap mt8 chip-scroll branch-chips" style={{ gap: 6 }} aria-label="Filter by engineering branch">
+          <span className="tiny muted" style={{ alignSelf: 'center', whiteSpace: 'nowrap', flex: 'none' }}>Branch:</span>
+          {BRANCHES.map(([id, label]) => { const n = EXAMS.filter((e) => (e.tags || []).includes(id)).length; return <span key={id} className={'chip chip-sm' + (br === id ? ' on' : '')} onClick={() => setBr(br === id ? '' : id)}>{label} · {n}</span>; })}
+        </div>}
+      </div>
+      {!forState.length && aiCard}
       {!list.length && <div className="card mt16 empty"><h4>No exams match “{q}”</h4><div className="row wrap mt16" style={{ gap: 8, justifyContent: 'center' }}><a className="btn btn-primary btn-sm" href="#/create">Build it with AI</a><a className="btn btn-ghost btn-sm" href="#/build">Build a custom test</a></div></div>}
       {forState.length > 0 && (
         <section className="mt24" data-state-section>
@@ -44,7 +50,8 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
           <div className="grid gauto mt12">{forState.map((e) => <ExamCard key={e.id} e={e} onOpen={() => nav('exam/' + e.id)} scope={examScope(e, st) === 'generic' ? 'State-level mock' : stateName(st)} />)}</div>
         </section>
       )}
-      {byState && !c && !br && !q.trim() && <div className="row wrap mt24" style={{ gap: 8 }}><h2 style={{ fontSize: 19 }}>All exams by category</h2><span className="state-sec-note">National exams come before other states&apos; exams in each category</span></div>}
+      {forState.length > 0 && aiCard}
+      {byState && !c && !branch && !q.trim() && <div className="row wrap mt24" style={{ gap: 8 }}><h2 style={{ fontSize: 19 }}>All exams by category</h2><span className="state-sec-note">National exams come before other states&apos; exams in each category</span></div>}
       {grouped.map(({ k, items }) => (
         <section key={k.id} className="mt24">
           <div className="row mb8"><Tile icon={k.icon} color={k.color} size={34} /><h2 style={{ fontSize: 19 }}>{k.id}</h2><span className="badge">{items.length}</span></div>
