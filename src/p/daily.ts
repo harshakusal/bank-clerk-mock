@@ -11,6 +11,7 @@ import { loadWrong, missedIndices } from './wrongq';
 import { EXAMS, examById, type Exam } from './exams';
 import { loadStudyPlan } from './studyPlan';
 import { loadMyExams } from './myexams';
+import { getState, sortForState } from './states';
 
 export const DAILY_N = 10;
 export const DAILY_KEY = 'daily:practice';
@@ -51,7 +52,8 @@ export function recentExam(uid: string): ExamRef | null {
 
 export function pickChoices(): Exam[] {
   const pop = EXAMS.filter((e) => e.popular); const rest = EXAMS.filter((e) => !e.popular);
-  return [...pop, ...rest].slice(0, 40);
+  // Chosen state first: that state's exams, then generic state-level mocks, then national, then other states.
+  return sortForState([...pop, ...rest], getState()).slice(0, 40);
 }
 
 export function dailyPlan(uid: string): DailyPlan {
@@ -80,7 +82,8 @@ function practiceSpec(title: string, key: string, count: number, from: Filter[],
 /** Today's set. The seed is fixed per student and day, so reopening it gives the same questions. */
 export function dailySpec(uid: string, plan: DailyPlan, pickedExamId?: string): (Omit<BuildSpec, 'seen'> & { seed: number }) | null {
   const day = todayKey(); const seed = hashStr(`daily|${uid}|${day}`) >>> 0;
-  if (plan.mode === 'history') return practiceSpec("Today's practice", DAILY_KEY, DAILY_N, plan.from, plan.wrong, seed);
+  // Pass the most recent exam id so the exam's state-GK scoping applies to the fresh questions (past mistakes are kept as they are).
+  if (plan.mode === 'history') { const recent = recentExam(uid); return practiceSpec("Today's practice", DAILY_KEY, DAILY_N, plan.from, plan.wrong, seed, recent && examById(recent.id) ? recent.id : undefined); }
   const ex = plan.mode === 'exam' ? plan.exam : (() => { const e = pickedExamId ? examById(pickedExamId) : undefined; return e ? { id: e.id, name: e.short, from: examFilters(e), why: 'saved' as const } : null; })();
   if (!ex) return null;
   return practiceSpec(`Today's practice · ${ex.name}`, DAILY_KEY, DAILY_N, ex.from, [], seed, examById(ex.id)?.id);
