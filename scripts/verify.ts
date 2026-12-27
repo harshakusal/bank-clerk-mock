@@ -204,7 +204,7 @@ picks.slice(0, 6).forEach(({ title, q }, i) => {
         if (apts && q.subject === 'gk' && OTHER_STATE_GK_TOPICS.includes(q.topic)) fail(`${tag}: other-state GK in an AP/TS paper: ${q.q.slice(0, 90)}`);
         if (!apts && q.topic === APTS_CA_TOPIC) fail(`${tag}: AP/TS current affairs in a non-AP/TS paper`);
         if (!q.exp || !q.exp.some((e) => String(e ?? '').trim())) fail(`${tag}: missing explanation: ${q.q.slice(0, 90)}`);
-        const opts = q.opts.map((o) => String(o ?? '').trim().toLowerCase());
+        const opts = q.opts.map((o) => String(o ?? '').trim()); // case-sensitive: 'D' and 'd' are different symbols
         if (opts.some((o) => !o)) fail(`${tag}: empty option ${JSON.stringify(q.opts)}`);
         if (new Set(opts).size !== opts.length) fail(`${tag}: duplicate options ${JSON.stringify(q.opts)}`);
         if (!(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < q.opts.length)) fail(`${tag}: answer index ${q.ans}`);
