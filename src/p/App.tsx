@@ -49,6 +49,7 @@ const Doubt = lazy(() => import('./pages/Doubt'));
 import CloudBadge from './ui/CloudBadge';
 import { GateHost, GatePage, isSignedIn, requireAccount, LockBadge } from './ui/Gate';
 import GuestBanner from './ui/GuestBanner';
+import { guestMayStart, noteGuestMockStarted, isFullCatalogMock, freeMockUsed, FREE_MOCK_USED_REASON } from './guestMock';
 import { session as cloudSession, cloudLogout, syncAll as cloudSyncAll } from './cloud';
 import { loadSummaries } from './store';
 
@@ -105,7 +106,7 @@ export default function App() {
   const nav = useCallback((to: string) => { location.hash = '#/' + to.replace(/^#?\/?/, ''); setRoute(parse()); }, []);
   const setSettings = (s: Settings) => { saveSettings(s); setSettingsS(s); };
   const logout = () => { auth.logout(); cloudLogout(); localStorage.removeItem('lp.guest'); setUser(null); nav(''); };
-  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { if (!requireAccount('Starting a mock or practice test')) return; track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
+  const ctx = useMemo(() => user && { user, isGuest: user.id === 'guest', settings, setSettings, nav, toast: setToast, refresh: () => setTick((t) => t + 1), startPaper: (p: Paper) => { if (!guestMayStart(p)) { requireAccount(isFullCatalogMock(p) && freeMockUsed() ? FREE_MOCK_USED_REASON : 'Starting a mock or practice test'); return; } noteGuestMockStarted(p); track('mock_start', { exam: p.examId || '', kind: p.kind }); setPaper(p); }, logout, setUser, tick }, [user, settings, tick]); // eslint-disable-line
 
   const { path, q } = route; const p0 = path[0] || '';
   const toastEl = toastMsg && <div className="toast" role="status">{toastMsg}</div>;
