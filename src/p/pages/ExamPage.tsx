@@ -6,6 +6,7 @@ import { LEVELS, LEVEL_NOTE, hashStr, fmtMark, type Level } from '../core';
 import { Tile, Note, Spinner, accBadge } from '../ui/kit';
 import { useApp } from '../ctx';
 import { LockBadge, locked, requireAccount } from '../ui/Gate';
+import { freeMockUsed, FREE_MOCK_USED_REASON } from '../guestMock';
 import { uiThemeOf, THEMES, themeBadge } from '../uiTheme';
 import { useLaunch, specFromExam } from '../launch';
 import { loadSummaries } from '../store';
@@ -57,8 +58,10 @@ export default function ExamPage({ id }: { id: string }) {
           <div className="seg seg-grid" style={{ width: '100%' }}>{LEVELS.map((l) => <button key={l} className={'flex1' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>{l}</button>)}</div>
           <p className="tiny muted mt8">{LEVEL_NOTE[level]}</p>
           <div className="col mt16">
-            {locked() && <div className="guest-hint" role="button" tabIndex={0} onClick={() => requireAccount('Starting a mock or practice test')}><Lock size={14} /><span>Mocks are locked for guests — <b>sign up free</b> to unlock all 189 real-interface mocks.</span></div>}
-            <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs<LockBadge text="" className="btn-lock" /></button>
+            {locked() && (freeMockUsed()
+              ? <div className="guest-hint" role="button" tabIndex={0} onClick={() => requireAccount(FREE_MOCK_USED_REASON)}><Lock size={14} /><span>You have used your one free mock — <b>sign up free</b> to keep practising all real-interface mocks.</span></div>
+              : <div className="guest-hint free-hint" data-free-mock-hint><span><b>Your first full mock is free</b> — no sign-up needed. Mini mocks, practice and more mocks need a free account.</span></div>)}
+            <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs{locked() && !freeMockUsed() ? <span className="badge b-ok free-badge">Free · no sign-up</span> : <LockBadge text="" className="btn-lock" />}</button>
             <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs<LockBadge text="" className="btn-lock" /></button>
             <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)<LockBadge text="" className="btn-lock" /></button>
             <button className="btn btn-soft" onClick={() => nav('build?exam=' + e.id)}><SlidersHorizontal size={16} />Customise this exam<LockBadge text="" className="btn-lock" /></button>
@@ -67,12 +70,12 @@ export default function ExamPage({ id }: { id: string }) {
         </div>
       </div>
       <div className="start-spacer" aria-hidden="true" />
-      <div className="start-bar"><button className="btn btn-primary" disabled={busy} onClick={() => launch(specFromExam(e, level))}><Play size={16} />Start full test<LockBadge text="" className="btn-lock" /></button><button className="btn" disabled={busy} onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={15} />Short test<LockBadge text="" className="btn-lock" /></button></div>
+      <div className="start-bar"><button className="btn btn-primary" disabled={busy} onClick={() => launch(specFromExam(e, level))}><Play size={16} />Start full test{locked() && !freeMockUsed() ? <span className="badge b-ok free-badge">Free</span> : <LockBadge text="" className="btn-lock" />}</button><button className="btn" disabled={busy} onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={15} />Short test<LockBadge text="" className="btn-lock" /></button></div>
       <div className="card" id="series">
         <div className="card-head"><h3><ListChecks size={18} />Test series · {SERIES_N} fixed mocks</h3><span className="small muted">Exam-level · same paper every time you open it</span></div>
         <div className="series-grid">{Array.from({ length: SERIES_N }, (_, i) => { const n = i + 1; const key = `exam:${id}:m${n}`; const tries = past.filter((p) => p.key === key); const top = tries.length ? tries.reduce((a, b) => (b.score > a.score ? b : a)) : null;
           return <button key={n} className={'series-item' + (top ? ' done' : '')} disabled={busy} onClick={() => launch({ ...specFromExam(e, 'Exam-level'), title: `${e.name} · Mock ${n}`, key, seed: (hashStr(id + '#' + n) >>> 0), seriesKey: key })}>
-            {locked() && <Lock size={12} className="series-lock" aria-label="Locked" />}<span className="series-n">Mock {n}</span><span className="series-s">{top ? `Best ${top.score}/${top.max} · ${tries.length}×` : 'Not attempted'}</span></button>; })}</div>
+            {locked() && freeMockUsed() && <Lock size={12} className="series-lock" aria-label="Locked" />}<span className="series-n">Mock {n}</span><span className="series-s">{top ? `Best ${top.score}/${top.max} · ${tries.length}×` : 'Not attempted'}</span></button>; })}</div>
         <p className="tiny muted mt12">Mocks are generated from our own question bank in the exam's pattern, so you can compare your own attempts over time. They are not official papers.</p>
       </div>
       <div className="grid g2">

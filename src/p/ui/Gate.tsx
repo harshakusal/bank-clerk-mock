@@ -3,6 +3,7 @@ import { Lock, CheckCircle2 } from 'lucide-react';
 import { Modal } from './kit';
 import CloudAuth from './CloudAuth';
 import { session } from '../cloud';
+import { FREE_MOCK_USED_REASON } from '../guestMock';
 
 /** Guests (not signed in to a PrepNova account) can preview the home page and browse exams, but full features need a free account. */
 export const isSignedIn = () => !!session();
@@ -22,7 +23,7 @@ const PERKS = ['All 189 real-interface mock tests and practice sets (TCS iON, NT
 export function GateCard({ reason }: { reason?: string }) {
   return (
     <div className="stack" style={{ gap: 12 }}>
-      <div className="row" style={{ gap: 10 }}><div className="icon-tile" style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}><Lock size={20} /></div><div><h2 style={{ margin: 0, fontSize: 21 }}>Create a free account or log in</h2><div className="small muted">{reason || 'This feature'} needs a free PrepNova account. Create one in about 10 seconds to unlock all 189 real-interface mocks, AI Tutor in English, Telugu and Hindi, Live Rank and Mistake Coach.</div></div></div>
+      <div className="row" style={{ gap: 10 }}><div className="icon-tile" style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}><Lock size={20} /></div><div><h2 style={{ margin: 0, fontSize: 21 }}>Create a free account or log in</h2><div className="small muted">{reason === FREE_MOCK_USED_REASON ? <>You have used your one free mock — nice work! Sign up free (about 10 seconds) to keep practising. Your free mock result is saved to your new account.</> : <>{reason || 'This feature'} needs a free PrepNova account. Create one in about 10 seconds to unlock all 189 real-interface mocks, AI Tutor in English, Telugu and Hindi, Live Rank and Mistake Coach.</>}</div></div></div>
       <ul className="list-clean small stack" style={{ gap: 6 }}>{PERKS.map((p) => <li key={p} className="row" style={{ gap: 8, alignItems: 'flex-start' }}><CheckCircle2 size={16} color="var(--ok)" style={{ flex: 'none', marginTop: 2 }} />{p}</li>)}</ul>
       <CloudAuth initial="register" onDone={() => dispatchEvent(new Event('lp-gate-close'))} />
     </div>

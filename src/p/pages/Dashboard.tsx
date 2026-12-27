@@ -1,4 +1,5 @@
-import { LockBadge } from '../ui/Gate';
+import { LockBadge, locked } from '../ui/Gate';
+import { freeMockUsed } from '../guestMock';
 import { useMemo, useState } from 'react';
 import { loadSavedTypes, seenCount } from '../seen';
 import { Flame, Target, Trophy, Zap, ArrowRight, Play, BookOpenCheck, Sparkles, Mic, Keyboard, FileText, Clock, TrendingUp, ChevronRight, Lightbulb, RotateCcw, Layers } from 'lucide-react';
@@ -121,7 +122,7 @@ export default function Dashboard() {
             {recs.map((e) => { const cat = CATEGORIES.find((c) => c.id === e.cat)!; return (
               <div key={e.id} className="card hover" style={{ padding: 16, boxShadow: 'none' }} onClick={() => nav('exam/' + e.id)}>
                 <div className="row"><Tile icon={cat.icon} color={cat.color} size={38} /><div className="flex1"><div className="bold small" style={{ lineHeight: 1.3 }}>{e.short}</div><div className="tiny muted">{totalQs(e)} Qs · {e.minutes} min</div></div></div>
-                <div className="row mt12"><button className="btn btn-soft btn-sm flex1" onClick={(ev) => { ev.stopPropagation(); launch(specFromExam(e, 'Moderate', { scale: 0.25 })); }}>Mini mock<LockBadge text="" className="btn-lock" /></button><button className="btn btn-sm flex1" onClick={(ev) => { ev.stopPropagation(); launch(specFromExam(e, 'Moderate')); }}>Full mock<LockBadge text="" className="btn-lock" /></button></div>
+                <div className="row mt12"><button className="btn btn-soft btn-sm flex1" onClick={(ev) => { ev.stopPropagation(); launch(specFromExam(e, 'Moderate', { scale: 0.25 })); }}>Mini mock<LockBadge text="" className="btn-lock" /></button><button className="btn btn-sm flex1" onClick={(ev) => { ev.stopPropagation(); launch(specFromExam(e, 'Moderate')); }}>Full mock{locked() && !freeMockUsed() ? <span className="badge b-ok free-badge">Free</span> : <LockBadge text="" className="btn-lock" />}</button></div>
               </div>); })}
           </div>
         </div>

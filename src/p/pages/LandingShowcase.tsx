@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { isSignedIn } from '../ui/Gate';
 import {
-  Lock,
+
   ArrowRight,
   Calculator,
   Check,
@@ -277,7 +277,7 @@ export function HeroSwitcher({ open }: { open: Open }) {
             open('#/exam/' + TRY[t][0]);
           }}
         >
-          {!isSignedIn() && <Lock size={13} />}
+          
           Try {TRY[t][1]} <ArrowRight size={14} />
         </button>
       </div>
@@ -344,7 +344,7 @@ export function HallSection({ open }: { open: Open }) {
                     open('#/exam/' + TRY[t][0]);
                   }}
                 >
-                  {!isSignedIn() && <Lock size={13} />}
+                  
                   Try {TRY[t][1]} <ArrowRight size={14} />
                 </button>
               </article>
