@@ -25,6 +25,7 @@ import ShortcutFinder from '../ui/ShortcutFinder';
 import { sprintById, sprintSpec } from '../quickquiz';
 import StatePicker from '../ui/StatePicker';
 import { ALL_INDIA, sortForState, examScope, stateName, useStateChoice } from '../states';
+import DailyPractice from '../ui/DailyPractice';
 
 export default function Dashboard() {
   const { user, nav, tick, startPaper } = useApp(); const { launch, busy } = useLaunch();
@@ -69,6 +70,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <DailyPractice tick={tick} />
 
       {!inprog?.paper && (
         <ContinueCard

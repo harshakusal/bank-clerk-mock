@@ -20,6 +20,7 @@ import { requireAccount, useSignedIn } from '../ui/Gate';
 import { waLink } from '../share';
 import { CutoffCard, ShareScore } from '../ui/CutoffShare';
 import { missedIndices, wrongPaper } from '../wrongq';
+import { mistakesSpec } from '../daily';
 import { QLangToggle, useQLang } from '../ui/QLang';
 import { hasTelugu, teluguOf } from '../bank/ap-police-te';
 import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
@@ -74,6 +75,7 @@ function ReportView({ a, tab, setTab }: { a: Attempt; tab: Tab; setTab: (t: Tab)
               {weak.length > 0 && <button className="btn btn-soft" onClick={practiceWeak}><BookOpenCheck size={16} />Practise weak topics</button>}
               <button className="btn" onClick={retake}><RotateCcw size={15} />New paper, same setup</button>
               {missed.length > 0 && <button className="btn btn-reattempt" onClick={reattempt} data-reattempt-wrong><RotateCcw size={15} />Re-Attempt Wrong Questions ({missed.length})</button>}
+              {missed.length > 0 && <button className="btn btn-soft" disabled={busy} onClick={() => { const sp = mistakesSpec(a); if (sp) void launch(sp); }} data-practise-mistakes><Target size={15} />Practise these mistakes</button>}
               {!p.practice && <ChallengeButton make={(nm) => challengeFrom(a, nm || myName, ch?.chain ?? [])} label={them ? 'Challenge back' : 'Challenge a friend'} />}
               <button className="btn btn-ghost" onClick={() => print()}><Printer size={15} />Print</button>
             </div>

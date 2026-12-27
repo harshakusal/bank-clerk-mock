@@ -1321,3 +1321,5 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
   .state-pick-select { flex: 1 1 160px; min-width: 0; width: auto; }
   .state-pick-hint { flex-basis: 100%; }
 }
+/* Today's practice card (Dashboard) */
+@media (max-width: 560px) { .daily-practice .daily-start { width: 100%; justify-content: center; } .daily-practice .select { width: 100%; } }
