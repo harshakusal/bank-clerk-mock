@@ -313,6 +313,13 @@ function freshBuild(spec: BuildSpec): Paper {
           drawn = shuffle(r, drawn); }
         else drawn = drawQuestions(s.from, need, { ...o, level: spec.level, seed, graded: spec.graded });
       }
+      // A difficulty level can have too few distinct questions for the section (e.g. CA Foundation Paper 4 at Easy/Moderate).
+      // Fill any gap from other difficulty levels of the same topics: unseen questions first, then oldest-seen (LRU).
+      if (drawn.length < need && s.from.length) {
+        const others = (['Moderate', 'Hard', 'Easy', 'Exam-level'] as Level[]).filter((l) => l !== spec.level);
+        others.forEach((lv, t) => { if (drawn.length < need) drawn.push(...drawQuestions(s.from, need - drawn.length, { ...o, noCycle: true, level: lv, seed: seed + 6007 + t * 7901 })); });
+        others.forEach((lv, t) => { if (drawn.length < need) drawn.push(...drawQuestions(s.from, need - drawn.length, { ...o, level: lv, seed: seed + 6011 + t * 7901 })); });
+      }
       cycled += o.cyc.n;
       const part = [...own, ...drawn].slice(0, s.count);
       sections.push({ name: s.name, start: qs.length, end: qs.length + part.length, time: s.time, pos: s.pos, neg: s.neg }); qs.push(...part);
@@ -332,8 +339,10 @@ export const OTHER_STATE_GK_TOPICS = ['Uttar Pradesh GK', 'Bihar GK', 'Rajasthan
 /** AP and Telangana exams (APPSC, TGPSC, AP/TS police, TET, LAWCET, EdCET, EAPCET, POLYCET, ICET, ECET, state AE…). */
 export function isApTsExam(id?: string): boolean {
   if (!id) return false;
-  return /^(appsc-|tspsc-|ap-|ts-|ecet-|genco-transco-ae-|state-ae-)/.test(id) || ['police-ts-ap-pre', 'police-si-ts', 'eapcet-am'].includes(id);
+  return /^(appsc-|tspsc-|ap-|ts-|ecet-|genco-transco-ae-|state-ae-|pgecet-)/.test(id) || ['police-ts-ap-pre', 'police-si-ts', 'eapcet-am'].includes(id);
 }
+/** Telangana-only exams: TGPSC, TS EAPCET, TS POLYCET. */
+export function isTelanganaOnlyExam(id?: string): boolean { return !!id && (/^tspsc-/.test(id) || ['ts-eapcet-e', 'ts-polycet'].includes(id)); }
 /** Current-affairs topic with AP & Telangana 2026 news; drawn only by AP/TS exams. */
 export const APTS_CA_TOPIC = 'AP & TS Current Affairs';
 /**
@@ -354,4 +363,63 @@ function scopeStateGk(spec: BuildSpec): BuildSpec {
     return { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), APTS_CA_TOPIC])) };
   }) })) };
 }
-export function buildPaper(spec: BuildSpec): Paper { const s = scopeStateGk(spec); return s.fresh ? freshBuild(s) : legacyBuild(s); }
+
+/** GK topics that belong to one particular state. */
+export const STATE_GK_TOPICS = [...OTHER_STATE_GK_TOPICS, 'Andhra Pradesh GK', 'Telangana & Andhra Pradesh'];
+/** Other states' own exams → the state GK topic(s) they may keep (none for TN / Delhi). */
+const OTHER_STATE_EXAMS: Record<string, string[]> = {
+  'up-police-constable': ['Uttar Pradesh GK'],
+  'bihar-police-constable': ['Bihar GK'],
+  'rajasthan-police-constable': ['Rajasthan GK'],
+  'maharashtra-police-bharti': ['Maharashtra GK'],
+  'mht-cet-pcm': ['Maharashtra GK'],
+  'tnpsc-g4': [],
+  'delhi-police-const': [],
+  'dsssb-prt': [],
+};
+/** Generic state-level mocks: the state selector decides their state GK, so they are left alone here. */
+export function isGenericStateMock(id: string): boolean {
+  return /^state-psc-/.test(id) || /^state-je-/.test(id) || ['state-police-constable-generic', 'state-tet-generic', 'high-court-assistant', 'forest-officer-generic'].includes(id);
+}
+export function isOtherStateExam(id?: string): boolean { return !!id && Object.prototype.hasOwnProperty.call(OTHER_STATE_EXAMS, id); }
+/** National exams: any exam that is not AP/TS, not another state's own exam and not a generic state-level mock. */
+export function isNationalExam(id?: string): boolean { return !!id && !isApTsExam(id) && !isOtherStateExam(id) && !isGenericStateMock(id); }
+/**
+ * National exams: drop every state-specific GK topic. Other states' own exams: keep their own state's GK, drop the other states'.
+ * A topic a gk filter names explicitly is left alone. Returns the spec unchanged when nothing applies, and marks whether anything was excluded.
+ */
+/**
+ * Extra state-GK exclusions on top of scopeStateGk:
+ * - Telangana-only exams: drop 'Andhra Pradesh GK' (keep 'Telangana & Andhra Pradesh').
+ * - National exams: drop every state-specific GK topic. Other states' own exams: keep their own state's GK, drop the other states'.
+ * A topic a gk filter names explicitly is left alone. `changed` says whether anything was excluded.
+ */
+function scopeExamStateGk(spec: BuildSpec): { spec: BuildSpec; changed: boolean } {
+  const id = spec.examId;
+  if (!id || isGenericStateMock(id)) return { spec, changed: false };
+  let drop: string[];
+  if (isTelanganaOnlyExam(id)) drop = ['Andhra Pradesh GK'];
+  else if (isApTsExam(id)) return { spec, changed: false };
+  else { const keep = OTHER_STATE_EXAMS[id] ?? []; drop = STATE_GK_TOPICS.filter((t) => !keep.includes(t)); }
+  let changed = false;
+  const sections = spec.sections.map((s) => ({ ...s, from: s.from.map((f) => {
+    if (f.subject !== 'gk') return f;
+    const ex = drop.filter((t) => !f.topics?.includes(t) && !f.excludeTopics?.includes(t));
+    if (!ex.length) return f;
+    changed = true;
+    return { ...f, excludeTopics: [...(f.excludeTopics ?? []), ...ex] };
+  }) }));
+  return changed ? { spec: { ...spec, sections }, changed } : { spec, changed: false };
+}
+function buildScoped(s: BuildSpec): Paper { return s.fresh ? freshBuild(s) : legacyBuild(s); }
+export function buildPaper(spec: BuildSpec): Paper {
+  const base = scopeStateGk(spec);
+  const { spec: scoped, changed } = scopeExamStateGk(base);
+  const paper = buildScoped(scoped);
+  if (!changed) return paper;
+  const want = scoped.sections.reduce((a, s) => a + s.count, 0);
+  if (paper.questions.length >= want) return paper;
+  // Leaving out state GK made the paper short: rebuild without the new exclusions so the paper stays full.
+  const full = buildScoped(base);
+  return full.questions.length > paper.questions.length ? full : paper;
+}
