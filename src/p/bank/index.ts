@@ -124,8 +124,8 @@ function genD(r: RNG, level: Level): 1 | 2 | 3 {
   return x < 0.15 ? 2 : 3;
 }
 
-export interface Filter { subject: string; topics?: string[]; subs?: string[] }
-const matches = (s: { subject: string; topic: string; sub: string }, f: Filter) => s.subject === f.subject && (!f.topics?.length || f.topics.includes(s.topic)) && (!f.subs?.length || f.subs.includes(s.sub));
+export interface Filter { subject: string; topics?: string[]; subs?: string[]; /** topics never drawn for this filter (e.g. other states' GK in AP/TS exams) */ excludeTopics?: string[] }
+const matches = (s: { subject: string; topic: string; sub: string }, f: Filter) => s.subject === f.subject && (!f.topics?.length || f.topics.includes(s.topic)) && (!f.subs?.length || f.subs.includes(s.sub)) && (!f.excludeTopics?.length || !f.excludeTopics.includes(s.topic));
 
 // ---------- engine pool (bank pattern) ----------
 const enginePool: Record<string, Q[]> = {};

@@ -327,4 +327,16 @@ function freshBuild(spec: BuildSpec): Paper {
     meta: { ...(spec.meta || {}), optCount: spec.optCount ?? spec.meta?.optCount, spec: { ...rest, meta: rest.meta ? { ...rest.meta, spec: undefined, seenUsed: undefined, challenge: undefined, freshness: undefined } : undefined }, seenUsed: (seenList ?? []).filter((id) => pool.has(id)), seenAll: seenList ?? [], freshness: { total: questions.length, repeated, fresh: questions.length - repeated, cycled, history: keys.length > 0 } } };
 }
 
-export function buildPaper(spec: BuildSpec): Paper { return spec.fresh ? freshBuild(spec) : legacyBuild(spec); }
+/** GK topics that belong to states other than Andhra Pradesh / Telangana. */
+export const OTHER_STATE_GK_TOPICS = ['Uttar Pradesh GK', 'Bihar GK', 'Rajasthan GK', 'Maharashtra GK'];
+/** AP and Telangana exams (APPSC, TGPSC, AP/TS police, TET, LAWCET, EdCET, EAPCET, POLYCET, ICET, ECET, state AE…). */
+export function isApTsExam(id?: string): boolean {
+  if (!id) return false;
+  return /^(appsc-|tspsc-|ap-|ts-|ecet-|genco-transco-ae-|state-ae-)/.test(id) || ['police-ts-ap-pre', 'police-si-ts', 'eapcet-am'].includes(id);
+}
+/** For AP/TS exams, drop other states' GK from every gk filter so papers only carry national + AP/TS state GK. */
+function scopeStateGk(spec: BuildSpec): BuildSpec {
+  if (!isApTsExam(spec.examId)) return spec;
+  return { ...spec, sections: spec.sections.map((s) => ({ ...s, from: s.from.map((f) => (f.subject === 'gk' ? { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), ...OTHER_STATE_GK_TOPICS])) } : f)) })) };
+}
+export function buildPaper(spec: BuildSpec): Paper { const s = scopeStateGk(spec); return s.fresh ? freshBuild(s) : legacyBuild(s); }
