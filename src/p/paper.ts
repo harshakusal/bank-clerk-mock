@@ -411,6 +411,15 @@ function scopeExamStateGk(spec: BuildSpec): { spec: BuildSpec; changed: boolean 
   }) }));
   return changed ? { spec: { ...spec, sections }, changed } : { spec, changed: false };
 }
+/**
+ * The filters of an exam's sections after the same state-GK scoping buildPaper applies (scopeStateGk + scopeExamStateGk),
+ * for features that pick questions directly instead of through buildPaper (e.g. Telugu / Hindi medium practice).
+ */
+export function scopedExamFilters(examId: string | undefined, sections: { from: Filter[] }[]): Filter[][] {
+  const base: BuildSpec = { title: '', kind: 'practice', examId, key: '', level: 'Moderate', seed: 1, minutes: 1, sectional: false, practice: true,
+    sections: sections.map((s) => ({ name: '', count: 1, from: s.from, pos: 1, neg: 0 })) };
+  return scopeExamStateGk(scopeStateGk(base)).spec.sections.map((s) => s.from);
+}
 function buildScoped(s: BuildSpec): Paper { return s.fresh ? freshBuild(s) : legacyBuild(s); }
 export function buildPaper(spec: BuildSpec): Paper {
   const base = scopeStateGk(spec);

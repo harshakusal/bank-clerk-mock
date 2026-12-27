@@ -11,6 +11,8 @@ import { ALL_SETS, finalizeId, type Filter } from './bank';
 import { mulberry32, shuffle, type Q } from './core';
 import { hasTelugu, teluguOf } from './bank/ap-police-te';
 import type { Exam } from './exams';
+import { scopedExamFilters } from './paper';
+import { genericStateFilters } from './stateGk';
 
 export type TrLang = 'te' | 'hi';
 export const TR_LANGS: TrLang[] = ['te', 'hi'];
@@ -89,20 +91,12 @@ export function trOf(lang: TrLang, q: Pick<Q, 'q' | 'opts'>): { q: string; opts:
 export const MEDIUM_MIN = 20;
 export const MEDIUM_MAX = 50;
 
-/** GK topics that belong to states other than Andhra Pradesh / Telangana (same list as paper.ts). */
-const OTHER_STATE_GK_TOPICS = ['Uttar Pradesh GK', 'Bihar GK', 'Rajasthan GK', 'Maharashtra GK'];
-const APTS_CA_TOPIC = 'AP & TS Current Affairs';
-const isApTsExam = (id?: string) => !!id && (/^(appsc-|tspsc-|ap-|ts-|ecet-|genco-transco-ae-|state-ae-)/.test(id) || ['police-ts-ap-pre', 'police-si-ts', 'eapcet-am'].includes(id));
-/** Mirror of scopeStateGk in paper.ts (which only touches filters, not extra questions, so extra must be scoped here). */
-function scope(examId: string, f: Filter): Filter {
-  if (f.subject !== 'gk') return f;
-  if (isApTsExam(examId)) {
-    const g: Filter = { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), ...OTHER_STATE_GK_TOPICS])) };
-    if (g.topics?.length && g.topics.includes('Current Affairs') && !g.topics.includes(APTS_CA_TOPIC)) g.topics = [...g.topics, APTS_CA_TOPIC];
-    return g;
-  }
-  if (f.topics?.includes(APTS_CA_TOPIC)) return f;
-  return { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), APTS_CA_TOPIC])) };
+/**
+ * State scoping for medium practice, which picks questions directly (buildPaper only scopes filters it builds itself).
+ * Uses the same rules as buildPaper (scopedExamFilters) and, for generic state-level mocks, the chosen state (genericStateFilters).
+ */
+function scopeSections(e: Exam): Filter[][] {
+  return scopedExamFilters(e.id, e.sections).map((fs) => genericStateFilters(e.id, fs));
 }
 const matches = (s: { subject: string; topic: string; sub: string }, f: Filter) => s.subject === f.subject && (!f.topics?.length || f.topics.includes(s.topic)) && (!f.subs?.length || f.subs.includes(s.sub)) && (!f.excludeTopics?.length || !f.excludeTopics.includes(s.topic));
 const letterOpts = (o: string[]) => o.every((x) => /^[A-E]$/.test(x));
@@ -110,7 +104,7 @@ const letterOpts = (o: string[]) => o.every((x) => /^[A-E]$/.test(x));
 /** Every curated question with a translation in `lang` that one of the exam's sections can draw (after the exam's state scoping). */
 export function mediumPool(e: Exam, lang: TrLang): Q[] {
   const out: Q[] = []; const seen = new Set<string>();
-  const filters = e.sections.flatMap((s) => s.from.map((f) => scope(e.id, f)));
+  const filters = scopeSections(e).flat();
   for (const set of ALL_SETS) {
     if (!filters.some((f) => matches(set, f))) continue;
     set.items.forEach((it, i) => {
@@ -128,12 +122,12 @@ export function mediumPool(e: Exam, lang: TrLang): Q[] {
 
 /** Up to MEDIUM_MAX random questions from the pool, mixing the exam's sections in proportion to their sizes. */
 export function mediumPick(e: Exam, lang: TrLang): Q[] {
-  const pool = mediumPool(e, lang); const r = mulberry32((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+  const pool = mediumPool(e, lang); const scoped = scopeSections(e); const r = mulberry32((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
   if (pool.length <= MEDIUM_MAX) return shuffle(r, pool);
   const picked: Q[] = []; const used = new Set<string>();
   const total = e.sections.reduce((a, s) => a + s.count, 0) || 1;
   e.sections.forEach((s) => {
-    const fs = s.from.map((f) => scope(e.id, f));
+    const fs = scoped[e.sections.indexOf(s)];
     const quota = Math.round((MEDIUM_MAX * s.count) / total);
     const mine = shuffle(r, pool.filter((q) => !used.has(q.id) && fs.some((f) => matches(q, f))));
     for (const q of mine.slice(0, quota)) { if (picked.length < MEDIUM_MAX) { picked.push(q); used.add(q.id); } }
