@@ -22,7 +22,7 @@ import { CutoffCard, ShareScore } from '../ui/CutoffShare';
 import { missedIndices, wrongPaper } from '../wrongq';
 import { mistakesSpec } from '../daily';
 import { QLangToggle, useQLang } from '../ui/QLang';
-import { hasTelugu, teluguOf } from '../bank/ap-police-te';
+import { hasTr, trOf, useI18nVersion, loadLang, langLoaded, FALLBACK_NOTE, type TrLang } from '../i18nQ';
 import { challengeFrom, findChallenge, resultOf, saveChallenge, updateChallenge } from '../challenge';
 
 type Tab = 'overview' | 'topics' | 'time' | 'compare' | 'plan' | 'solutions';
@@ -217,8 +217,17 @@ function Solutions({ a }: { a: Attempt }) {
   const list = qs.filter((x) => (f === 'all' || (f === 'wrong' && x.ans != null && x.ans !== x.q.ans) || (f === 'skipped' && x.ans == null) || (f === 'correct' && x.ans === x.q.ans) || (f === 'marked' && x.m)) && (!topic || x.q.topic === topic));
   const topics = Array.from(new Set(a.paper.questions.map((q) => q.topic)));
   const [qlang, setQLang] = useQLang();
-  const teAvailable = (a.paper.examId || '').startsWith('ap-police-constable') || a.paper.questions.some(hasTelugu);
-  const te = qlang === 'te' && teAvailable;
+  const iv = useI18nVersion();
+  useEffect(() => { if (qlang !== 'en' && !langLoaded(qlang)) void loadLang(qlang); }, [qlang]);
+  const trLang: TrLang | null = qlang === 'en' ? null : qlang;
+  const hasAny = (l: TrLang) => (l === 'te' && (a.paper.examId || '').startsWith('ap-police-constable')) || a.paper.questions.some((x) => hasTr(l, x));
+  useEffect(() => {
+    if (hasAny('te') || hasAny('hi')) return;
+    let live = true; const t = setTimeout(() => { void loadLang('te').then(() => { if (live && !hasAny('te') && !langLoaded('hi')) return loadLang('hi'); }); }, 300);
+    return () => { live = false; clearTimeout(t); };
+  }, [a, trLang]); // eslint-disable-line
+  void iv;
+  const teAvailable = hasAny('te') || hasAny('hi');
   const shownPassages = new Set<string>();
   return (
     <div>
@@ -226,8 +235,8 @@ function Solutions({ a }: { a: Attempt }) {
       <div className="mt16">{list.map(({ q, i, ans, t }) => { const pk = q.passage || q.table?.title || ''; const showP = pk && !shownPassages.has(pk); if (pk) shownPassages.add(pk); return (
         <div key={i} className="qcard">
           <div className="row between wrap mb8"><div className="row wrap"><span className="bold">Q{i + 1}</span><BookmarkBtn q={q} label /><SaveTypeBtn q={q} /><span className="badge b-pri">{q.topic}</span><span className="badge">{q.sub}</span><span className={'badge ' + (q.d === 1 ? 'b-ok' : q.d === 2 ? 'b-warn' : 'b-bad')}>{['', 'Easy', 'Moderate', 'Hard'][q.d]}</span>{q.src === 'rrb' && <span className="badge" title="Written in the style and pattern of recent bank-exam papers. It is not an actual past-year question.">Previous-year style</span>}{q.src === 'ai' && <span className="badge b-ai">AI-generated — verify{q.aiv ? ' · double-checked' : ''}</span>}{ans == null ? <span className="badge">Skipped</span> : ans === q.ans ? <span className="badge b-ok"><CheckCircle2 size={12} />Correct</span> : <span className="badge b-bad"><XCircle size={12} />Wrong</span>}</div><span className="tiny muted mono">{clock(t)}</span></div>
-          {(() => { const t = te ? teluguOf(q) : null; return <>{showP || !pk ? <QBody q={t ? { ...q, q: t.q } : q} compact /> : <><div className="tiny muted mb8">(Uses the same passage/table as above)</div><div className="qtext" lang={t ? 'te' : undefined}>{t ? t.q : q.q}</div></>}{te && !t && <div className="tiny te-fallback mb8" role="note">Telugu translation not available for this question — showing English.</div>}</>; })()}
-          <div className="opts" style={{ marginTop: 12 }}>{q.opts.map((o, k) => <div key={k} className={'opt' + (k === q.ans ? ' right' : k === ans ? ' wrong' : '')} style={{ cursor: 'default', padding: '9px 12px' }}><span className="k">{'ABCDE'[k]}</span>{te ? (teluguOf(q)?.opts[k] ?? o) : o}{k === ans && <span className="badge" style={{ marginLeft: 'auto' }}>Your answer</span>}</div>)}</div>
+          {(() => { const t = trLang ? trOf(trLang, q) : null; return <>{showP || !pk ? <QBody q={t ? { ...q, q: t.q } : q} compact /> : <><div className="tiny muted mb8">(Uses the same passage/table as above)</div><div className="qtext" lang={t ? trLang ?? undefined : undefined}>{t ? t.q : q.q}</div></>}{trLang && teAvailable && langLoaded(trLang) && !t && <div className="tiny te-fallback mb8" role="note" lang={trLang}>{FALLBACK_NOTE[trLang]}</div>}</>; })()}
+          <div className="opts" style={{ marginTop: 12 }}>{q.opts.map((o, k) => <div key={k} className={'opt' + (k === q.ans ? ' right' : k === ans ? ' wrong' : '')} style={{ cursor: 'default', padding: '9px 12px' }}><span className="k">{'ABCDE'[k]}</span>{trLang ? (trOf(trLang, q)?.opts[k] ?? o) : o}{k === ans && <span className="badge" style={{ marginLeft: 'auto' }}>Your answer</span>}</div>)}</div>
           <Solution q={q} user={ans} />
           {ans != null && ans !== q.ans && q.trap && <div className="row small muted mt8"><AlertTriangle size={14} />Check whether you fell for the trap above.</div>}
         </div>); })}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Lock, Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight } from 'lucide-react';
+import { Lock, Play, Zap, SlidersHorizontal, Clock, ListChecks, Info, BookOpenCheck, ArrowLeft, TrendingUp, FileText, ExternalLink, History, Route, ArrowRight, Languages as LanguagesIcon } from 'lucide-react';
 import { examById, CATEGORIES, totalQs, totalMarks, PATTERN_NOTE } from '../exams';
 import { subjectName } from '../bank';
 import { LEVELS, LEVEL_NOTE, hashStr, fmtMark, type Level } from '../core';
@@ -16,10 +16,14 @@ import { newSeed } from '../launch';
 import { journeyFor, stageOf } from '../journeys';
 import { JourneyStepper } from './Journey';
 import { pyqLinks, noLinkNote, PYQ_PATTERNS, examForPattern } from '../pyq';
+import { useTranslations, mediumPool, mediumPick, MEDIUM_MIN, MEDIUM_MAX, type TrLang } from '../i18nQ';
+import { saveQLang } from '../ui/QLang';
+import type { SpecSection } from '../paper';
 
 const SERIES_N = 10;
 export default function ExamPage({ id }: { id: string }) {
   const e = examById(id); const { user, nav } = useApp(); const { launch, busy } = useLaunch(); const [level, setLevel] = useState<Level>('Exam-level');
+  const i18nV = useTranslations(); // Telugu / Hindi files, fetched only on this page to know which medium practice to offer
   const past = useMemo(() => loadSummaries(user.id).filter((s) => s.examId === id).reverse(), [user.id, id]);
   if (!e) return <div className="card empty"><h4>Exam not found</h4><a className="btn btn-primary btn-sm mt16" href="#/exams">Back to catalog</a></div>;
   const cat = CATEGORIES.find((c) => c.id === e.cat)!;
@@ -64,6 +68,8 @@ export default function ExamPage({ id }: { id: string }) {
             <button className="btn btn-primary btn-lg" onClick={() => launch(specFromExam(e, level))}><Play size={17} />Full mock · {totalQs(e)} Qs{locked() && !freeMockUsed() ? <span className="badge b-ok free-badge">Free · no sign-up</span> : <LockBadge text="" className="btn-lock" />}</button>
             <button className="btn" onClick={() => launch(specFromExam(e, level, { scale: 0.25 }))}><Zap size={16} />Mini mock · ~{Math.max(1, Math.round(totalQs(e) / 4))} Qs<LockBadge text="" className="btn-lock" /></button>
             <button className="btn" onClick={() => launch({ ...specFromExam(e, level, { scale: 0.2, practice: true }), title: e.short + ' · Practice', kind: 'practice' })}><BookOpenCheck size={16} />Practice mode (instant answers)<LockBadge text="" className="btn-lock" /></button>
+            {(['te', 'hi'] as TrLang[]).map((l) => { void i18nV; const pool = mediumPool(e, l); if (pool.length < MEDIUM_MIN) return null; const n = Math.min(MEDIUM_MAX, pool.length); return (
+              <button key={l} className="btn" data-medium={l} lang={l} onClick={() => { const qs = mediumPick(e, l); if (qs.length < MEDIUM_MIN) return; saveQLang(l); const base = specFromExam(e, level, { practice: true }); const sec: SpecSection = { name: (l === 'te' ? 'Telugu' : 'Hindi') + ' medium practice', count: qs.length, from: [], pos: 1, neg: 0, extra: qs }; void launch({ ...base, title: e.short + ' · ' + (l === 'te' ? 'Telugu' : 'Hindi') + ' medium practice', kind: 'practice', key: 'medium:' + l + ':' + e.id, practice: true, sectional: false, engine: false, minutes: Math.max(10, qs.length), sections: [sec] }); }}><LanguagesIcon />{l === 'te' ? 'Telugu medium' : 'Hindi medium'} · {n} Qs<LockBadge text="" className="btn-lock" /></button>); })}
             <button className="btn btn-soft" onClick={() => nav('build?exam=' + e.id)}><SlidersHorizontal size={16} />Customise this exam<LockBadge text="" className="btn-lock" /></button>
             <ChallengeButton make={() => openChallenge(e.name + ' (mini)', { ...specFromExam(e, level, { scale: 0.25 }), seed: newSeed() })} label="Challenge a friend (mini mock)" />
           </div>

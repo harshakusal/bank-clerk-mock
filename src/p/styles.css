@@ -964,6 +964,7 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
 .qlang-light button.on { background: var(--primary); color: #fff; }
 .te-fallback { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; }
 [lang='te'] { line-height: 1.7; }
+[lang='hi'] { line-height: 1.6; }
 @media (max-width: 560px) { .qlang button { padding: 4px 8px; font-size: 12px; } .cutoff-score { text-align: left; } .share-score .btn { flex: 1 1 auto; justify-content: center; } .wrong-nb .btn { flex: 1 1 auto; justify-content: center; } }
 
 /* ---- 10-min quick quizzes, streak pill, saved bookmarks, install button ---- */
@@ -1323,3 +1324,14 @@ div.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; fo
 }
 /* Today's practice card (Dashboard) */
 @media (max-width: 560px) { .daily-practice .daily-start { width: 100%; justify-content: center; } .daily-practice .select { width: 100%; } }
+/* Question-language toggle on light exam-style top bars (TCS iON, OMR): dark text so English / हिन्दी stay readable. */
+.cbt.real .qlang { background: rgba(20,30,60,.05); border-color: rgba(20,30,60,.25); }
+.cbt.real .qlang span { color: rgba(20,30,60,.45); }
+.cbt.real .qlang button { color: #1d2330; }
+.cbt.real .qlang button.on { background: #1f4e8c; color: #fff; }
+.cbt.theme-upsc-omr.real .qlang { border-color: #b9a77c; }
+.cbt.theme-upsc-omr.real .qlang button.on { background: #7a2e12; }
+.cbt.theme-nta-cbt.real .qlang, .cbt.theme-gate-cbt.real .qlang { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); }
+.cbt.theme-nta-cbt.real .qlang span, .cbt.theme-gate-cbt.real .qlang span { color: rgba(255,255,255,.6); }
+.cbt.theme-nta-cbt.real .qlang button, .cbt.theme-gate-cbt.real .qlang button { color: #fff; }
+.cbt.theme-nta-cbt.real .qlang button.on, .cbt.theme-gate-cbt.real .qlang button.on { background: #fff; color: #1e1b4b; }
