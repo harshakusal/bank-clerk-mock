@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, Star, Clock, ListChecks, ChevronRight, Info, Sparkles } from 'lucide-react';
 import { EXAMS, CATEGORIES, totalQs, totalMarks } from '../exams';
 import { Tile } from '../ui/kit';
@@ -10,10 +10,11 @@ import { ALL_INDIA, examScope, sortForState, stateExamsFor, stateName, useStateC
 const BRANCHES: [string, string][] = [['ce', 'Civil'], ['me', 'Mechanical'], ['ee', 'Electrical'], ['ec', 'Electronics'], ['cs', 'Computer Sci'], ['in', 'Instrumentation'], ['ch', 'Chemical'], ['pi', 'Production'], ['ae', 'Aerospace'], ['mt', 'Metallurgy'], ['bt', 'Biotech'], ['xe', 'Engg Sciences'], ['da', 'Data Sci & AI']];
 const BRANCH_WORDS: Record<string, string> = Object.fromEntries(BRANCHES.map(([id, l]) => [id, l.toLowerCase() + (id === 'ee' ? ' eee' : id === 'ec' ? ' ece e&t' : id === 'me' ? ' mech' : id === 'cs' ? ' cse it' : '')]));
 const ENGINEERING_CATS = new Set(['Engineering Entrance', 'GATE & Engineering', 'B.Tech & Placements', 'Engineering Jobs', 'Diploma & Polytechnic']);
+const STATE_SECTION_LIMIT = 8;
 const fmtNeg = (n: number) => (Math.abs(n - 1 / 3) < 1e-6 ? '1/3' : Math.abs(n - 2 / 3) < 1e-6 ? '2/3' : String(Math.round(n * 100) / 100));
 
 export default function Catalog({ cat, query }: { cat: string; query: string }) {
-  const { nav } = useApp(); const [q, setQ] = useState(query); const [c, setC] = useState(cat); const [br, setBr] = useState(''); const [st] = useStateChoice(); const byState = !!st && st !== ALL_INDIA;
+  const { nav } = useApp(); const [q, setQ] = useState(query); const [c, setC] = useState(cat); const [br, setBr] = useState(''); const [st] = useStateChoice(); const [showAllState, setShowAllState] = useState(false); useEffect(() => { setShowAllState(false); }, [st]); const byState = !!st && st !== ALL_INDIA;
   const pickCat = (next: string) => { setC(next); if (!ENGINEERING_CATS.has(next)) setBr(''); };
   const showBranch = ENGINEERING_CATS.has(c);
   const branch = showBranch ? br : '';
@@ -47,7 +48,8 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
       {forState.length > 0 && (
         <section className="mt24" data-state-section>
           <div className="row wrap mb8" style={{ gap: 8 }}><h2 style={{ fontSize: 19 }}>For {stateName(st)}</h2><span className="badge">{forState.length}</span><span className="state-sec-note">{stateName(st)} exams and state-level mocks, shown first</span></div>
-          <div className="grid gauto mt12">{forState.map((e) => <ExamCard key={e.id} e={e} onOpen={() => nav('exam/' + e.id)} scope={examScope(e, st) === 'generic' ? 'State-level mock' : stateName(st)} />)}</div>
+          <div className="grid gauto mt12">{(showAllState ? forState : forState.slice(0, STATE_SECTION_LIMIT)).map((e) => <ExamCard key={e.id} e={e} onOpen={() => nav('exam/' + e.id)} scope={examScope(e, st) === 'generic' ? 'State-level mock' : stateName(st)} />)}</div>
+          {forState.length > STATE_SECTION_LIMIT && <div className="row mt12" style={{ justifyContent: 'center' }}><button type="button" className="btn btn-ghost btn-sm" aria-expanded={showAllState} onClick={() => setShowAllState((v) => !v)}>{showAllState ? 'Show fewer' : `Show all ${forState.length}`}</button></div>}
         </section>
       )}
       {forState.length > 0 && aiCard}
