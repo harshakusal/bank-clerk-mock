@@ -93,10 +93,26 @@ export function sortForState<T extends Pick<Exam, 'id'>>(list: T[], state: strin
   if (!state || state === ALL_INDIA) return list;
   return list.map((e, i) => ({ e, i, r: RANK[examScope(e, state)] })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.e);
 }
-/** The chosen state's own exams plus generic state-level mocks (for a "For <state>" section). */
+/**
+ * Generic state-level mocks that may be featured in the "For <state>" section, most relevant first, with the kind of exam
+ * each one stands for. A generic mock is skipped when the state already has its own exam of that kind; at most a handful
+ * (FEATURED_GENERIC_MAX) are shown. The other generic mocks stay in their categories.
+ */
+const FEATURED_GENERIC: [string, 'psc' | 'police' | 'tet' | 'other'][] = [
+  ['state-psc-generic', 'psc'], ['state-police-constable-generic', 'police'], ['state-tet-generic', 'tet'],
+  ['state-psc-g2-generic', 'psc'], ['high-court-assistant', 'other'], ['forest-officer-generic', 'other'],
+];
+export const FEATURED_GENERIC_MAX = 4;
+const kindOf = (e: Exam): 'psc' | 'police' | 'tet' | 'other' => (e.cat === 'State PSC' ? 'psc' : e.cat === 'Police' ? 'police' : /tet/i.test(e.id) ? 'tet' : 'other');
+
+/** The chosen state's own exams plus at most a handful of the most relevant generic state-level mocks (for a "For <state>" section). */
 export function stateExamsFor(state: string): Exam[] {
   if (!state || state === ALL_INDIA) return [];
-  return sortForState(EXAMS.filter((e) => { const s = examScope(e, state); return s === 'state' || s === 'generic'; }), state);
+  const own = EXAMS.filter((e) => examScope(e, state) === 'state');
+  const ownKinds = new Set(own.map(kindOf));
+  const featured = FEATURED_GENERIC.filter(([id, kind]) => EXAMS.some((e) => e.id === id) && (kind === 'other' || !ownKinds.has(kind)))
+    .slice(0, FEATURED_GENERIC_MAX).map(([id]) => EXAMS.find((e) => e.id === id)!);
+  return [...own, ...featured];
 }
 
 // ---------------- persistence ----------------

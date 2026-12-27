@@ -16,7 +16,7 @@ export default function Catalog({ cat, query }: { cat: string; query: string }) 
   const list = useMemo(() => { const t = q.trim().toLowerCase().split(/\s+/).filter(Boolean); return EXAMS.filter((e) => (!c || e.cat === c) && (!br || (e.tags || []).includes(br)) && t.every((w) => `${e.name} ${e.short} ${e.body} ${e.cat} ${e.desc} ${(e.tags || []).map((x) => x + ' ' + (BRANCH_WORDS[x] || '')).join(' ')}`.toLowerCase().includes(w))); }, [q, c, br]);
   const approxN = EXAMS.filter((e) => e.approx).length;
   const grouped = useMemo(() => CATEGORIES.map((k) => ({ k, items: sortForState(list.filter((e) => e.cat === k.id), st) })).filter((g) => g.items.length), [list, st]);
-  const forState = useMemo(() => (byState && !c && !br && !q.trim() ? sortForState(stateExamsFor(st), st) : []), [byState, st, c, br, q]);
+  const forState = useMemo(() => (byState && !c && !br && !q.trim() ? stateExamsFor(st) : []), [byState, st, c, br, q]);
   return (
     <div>
       <div className="page-head"><div><h1>Exam catalog</h1><p>{EXAMS.length} exam papers · {CATEGORIES.length} categories · {approxN} marked “Approx.” where the official pattern varies or our bank is still small</p></div><a className="btn btn-primary" href="#/create">Create your own exam</a></div>
