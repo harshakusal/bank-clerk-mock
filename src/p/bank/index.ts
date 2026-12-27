@@ -20,6 +20,7 @@ import { CUR_CA, CA_BANK_TOPIC, CA_BANK_TOPIC_BANKING } from './cur-affairs';
 import { CUR_AP_POLICE } from './cur-ap-police';
 import { CUR_QUALITY } from './cur-quality';
 import { CUR_POLISH } from './cur-polish';
+import { CUR_APTS } from './cur-apts';
 import { GEN_QUALITY } from './gen-quality';
 import { qfp } from '../seen';
 import { generatePaper, hashStr as eHash, type Question as EQ, type PaperLevel } from '../../gen/engine';
@@ -59,7 +60,7 @@ export const subjectName = (id: string) => SUBJECTS.find((s) => s.id === id)?.na
 // ---------- sources ----------
 type Source = { kind: 'gen'; subject: string; topic: string; sub: string; g: GenDef } | { kind: 'cur'; subject: string; topic: string; sub: string; set: CSet; i: number };
 const GENS: GenDef[] = [...QUANT, ...REASONING, ...MATHS, ...PHYSICS, ...CHEMISTRY, ...CS, ...FACTS, ...ENGG, ...MORE, ...HARD, ...GEN_QUALITY];
-const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4, ...CUR_POLICE, ...CUR_AP_POLICE, ...CUR_CA, ...CUR_QUALITY, ...CUR_POLISH];
+const SETS: CSet[] = [...CUR_SCI, ...CUR_GK, ...CUR_PRO, ...CUR_DEEP, ...CUR_DEEP2, ...CUR_DEEP3, ...CUR_DEEP4, ...CUR_POLICE, ...CUR_AP_POLICE, ...CUR_CA, ...CUR_QUALITY, ...CUR_POLISH, ...CUR_APTS];
 /** Verified Current Affairs get a mild ordering boost so GA / banking-awareness sections reliably include fresh 2025–26 questions (still subject to the no-repeat registry). */
 const CA_BOOST = 0.9;
 /** …but never more than this share of a broad draw, so Current Affairs stay a realistic slice of GA (and the 50-question pool lasts across many mocks). Explicit 'Current Affairs'-only practice is uncapped. */

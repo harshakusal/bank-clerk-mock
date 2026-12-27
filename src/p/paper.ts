@@ -334,9 +334,24 @@ export function isApTsExam(id?: string): boolean {
   if (!id) return false;
   return /^(appsc-|tspsc-|ap-|ts-|ecet-|genco-transco-ae-|state-ae-)/.test(id) || ['police-ts-ap-pre', 'police-si-ts', 'eapcet-am'].includes(id);
 }
-/** For AP/TS exams, drop other states' GK from every gk filter so papers only carry national + AP/TS state GK. */
+/** Current-affairs topic with AP & Telangana 2026 news; drawn only by AP/TS exams. */
+export const APTS_CA_TOPIC = 'AP & TS Current Affairs';
+/**
+ * AP/TS exams: drop other states' GK from every gk filter, and let filters that draw Current Affairs
+ * (or all of gk) also draw the AP & TS current-affairs topic.
+ * Other exams (and papers without an exam): never draw the AP & TS current-affairs topic unless a filter names it.
+ */
 function scopeStateGk(spec: BuildSpec): BuildSpec {
-  if (!isApTsExam(spec.examId)) return spec;
-  return { ...spec, sections: spec.sections.map((s) => ({ ...s, from: s.from.map((f) => (f.subject === 'gk' ? { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), ...OTHER_STATE_GK_TOPICS])) } : f)) })) };
+  const apts = isApTsExam(spec.examId);
+  return { ...spec, sections: spec.sections.map((s) => ({ ...s, from: s.from.map((f) => {
+    if (f.subject !== 'gk') return f;
+    if (apts) {
+      const g: Filter = { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), ...OTHER_STATE_GK_TOPICS])) };
+      if (g.topics?.length && g.topics.includes('Current Affairs') && !g.topics.includes(APTS_CA_TOPIC)) g.topics = [...g.topics, APTS_CA_TOPIC];
+      return g;
+    }
+    if (f.topics?.includes(APTS_CA_TOPIC)) return f;
+    return { ...f, excludeTopics: Array.from(new Set([...(f.excludeTopics ?? []), APTS_CA_TOPIC])) };
+  }) })) };
 }
 export function buildPaper(spec: BuildSpec): Paper { const s = scopeStateGk(spec); return s.fresh ? freshBuild(s) : legacyBuild(s); }
