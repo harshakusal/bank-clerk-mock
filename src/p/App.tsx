@@ -182,6 +182,7 @@ export default function App() {
               <a className="tn-brand" href="#/home"><span className="brand-mark"><GraduationCap size={19} color="#fff" /></span>{APP_NAME}</a>
               <form className="tn-search" onSubmit={onSearch}><Search size={16} /><input className="input" name="q" placeholder="Search exams" defaultValue={q.get('q') || ''} key={cur} aria-label="Search exams" /></form>
               <div className="flex1" />
+              <button className="btn btn-ghost btn-icon ai-top" aria-label="Ask AI tutor" title="Ask AI" onClick={() => { if (requireAccount('The Ask AI tutor')) window.dispatchEvent(new Event('pn-ask-ai')); }}><Sparkles size={19} /></button>
               <CloudBadge />
               <InstallApp />
               <button className="btn btn-ghost btn-icon" aria-label="Toggle theme" onClick={() => setSettings({ ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' })}>{settings.theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
@@ -191,7 +192,7 @@ export default function App() {
             </div>
           </header>
           <GuestBanner />
-          <main className="content fade" key={cur + tick}>{p0 !== 'contact' && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<div className="sk-page" aria-busy="true" aria-label="Loading"><div className="skeleton sk-title" /><div className="skeleton sk-line" style={{ width: '72%' }} /><div className="skeleton sk-card" /><div className="skeleton sk-card" /></div>}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./blog/">Blog / Guides</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
+          <main className="content fade" key={cur + tick}>{(p0 === 'home' || p0 === '') && <WelcomeCard name={user.name.split(' ')[0]} />}<Suspense fallback={<div className="sk-page" aria-busy="true" aria-label="Loading"><div className="skeleton sk-title" /><div className="skeleton sk-line" style={{ width: '72%' }} /><div className="skeleton sk-card" /><div className="skeleton sk-card" /></div>}>{page}</Suspense><footer className="app-footer"><a href="#/contact">About & contact</a>·<a href="./blog/">Blog / Guides</a>·<a href="./classic.html">Classic mock</a><div className="mt8">Built by Ramisetty Harsha Vardhan · Not affiliated with any exam body.</div></footer></main>
         </div>
         <nav className="bottom-nav">
           {[['home', 'Home', <LayoutDashboard size={22} key="a" />], ['exams', 'Exams', <Library size={22} key="b" />], ['learn', 'Learn', <BookOpenCheck size={22} key="c" />], ['tutor', 'Tutor', <Mic size={22} key="d" />], ['analytics', 'Stats', <BarChart2 size={22} key="e" />]].map(([to, l, ic]) => <a key={to as string} href={'#/' + to} className={isActive(to as string) ? 'active' : ''}>{ic}{l}{GATED.has(to as string) && <LockBadge text="" className="bn-lock" />}</a>)}
