@@ -86,7 +86,7 @@ const write = (p, s) => fs.writeFileSync(p, s);
       <p><a href="./blog/">All blog posts and exam guides</a> · <a href="./about.html">About &amp; Team</a> · <a href="./contact.html">Contact Us</a></p>
       </div>
     </div></div>`;
-  if (s.includes('id="seo-prerender"')) s = s.replace(/<div id="root"><div id="seo-prerender">[\s\S]*?<\/div><\/div>\n/, pre + '\n');
+  if (s.includes('id="seo-prerender"')) s = s.replace(/<div id="root"><div id="seo-prerender">[\s\S]*?\n    <\/div><\/div>\n/, pre + '\n');
   else s = s.replace('<div id="root"></div>', pre);
   write(f, s);
 }
