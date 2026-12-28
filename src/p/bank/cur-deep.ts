@@ -45,7 +45,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'biology', topic: 'Plant Physiology', sub: 'Plant hormones & photosynthesis', items: [
     ['Which plant hormone mainly promotes cell division?', ['Cytokinin', 'Abscisic acid', 'Ethylene', 'Auxin only'], "Cytokinins mainly promote cell division (cytokinesis) in plants, and they also delay the ageing of leaves. Shortcut: cytokinin = cell division; auxin = cell elongation; ethylene = fruit ripening.", 1],
-    ['Which plant hormone promotes fruit ripening?', ['Ethylene', 'Gibberellin', 'Cytokinin', 'Auxin'], 'Ethylene is a gaseous hormone that hastens ripening.', 1],
+    ['Which plant hormone promotes fruit ripening?', ['Ethylene', 'Gibberellin', 'Cytokinin', 'Auxin'], "Ethylene is the plant hormone that promotes fruit ripening. It is a gaseous hormone, which is why it is often used to ripen fruits artificially.", 1],
     ['In C4 plants, the first stable product of CO₂ fixation is:', ['Oxaloacetic acid (4-carbon)', '3-phosphoglyceric acid', 'Glucose', 'Pyruvic acid'], 'PEP carboxylase fixes CO₂ into oxaloacetate in mesophyll cells.', 2],
     ['The enzyme that fixes CO₂ in the Calvin cycle is:', ['RuBisCO', 'PEP carboxylase', 'ATP synthase', 'Nitrogenase'], "RuBisCO is the enzyme that fixes CO₂ in the Calvin cycle by joining it to RuBP to form two molecules of 3-PGA. Shortcut: PEP carboxylase fixes CO₂ in C4 plants.", 2],
     ['Opening of stomata is associated with the entry of which ions into guard cells?', ['Potassium (K⁺)', 'Sodium (Na⁺)', 'Calcium (Ca²⁺)', 'Chloride only'], 'K⁺ influx lowers water potential; water enters and guard cells swell.', 3],
@@ -150,7 +150,7 @@ export const CUR_DEEP: CSet[] = [
     ['Laterite soil forms mainly due to:', ['Intense leaching under high temperature and heavy rainfall', 'Deposition by rivers', 'Wind deposition in deserts', 'Volcanic activity'], 'It is rich in iron and aluminium oxides; found in Kerala, Karnataka, Odisha and the Northeast.', 2],
     ['The Indian state with the longest coastline is:', ['Gujarat', 'Andhra Pradesh', 'Tamil Nadu', 'Maharashtra'], "Gujarat has the longest coastline among Indian states, about 1,600 km, because of its long shore on the Arabian Sea and the gulfs of Kachchh and Khambhat.", 1],
     ['Chilika Lake, a large brackish-water lagoon, is in:', ['Odisha', 'Andhra Pradesh', 'Kerala', 'West Bengal'], "Chilika Lake, one of the largest brackish-water lagoons in Asia, is in Odisha and is a Ramsar wetland site.", 1],
-    ['Loktak Lake, known for its floating phumdis, is in:', ['Manipur', 'Mizoram', 'Assam', 'Meghalaya'], 'Keibul Lamjao National Park floats on it.', 1],
+    ['Loktak Lake, known for its floating phumdis, is in:', ['Manipur', 'Mizoram', 'Assam', 'Meghalaya'], "Loktak Lake, known for its floating masses of vegetation called phumdis, is in Manipur. Keibul Lamjao, the only floating national park in the world, lies on this lake.", 1],
     ['The Sundarbans mangroves lie in the delta of the:', ['Ganga and Brahmaputra', 'Mahanadi', 'Godavari', 'Krishna'], "The Sundarbans, the largest mangrove forest in the world, lie in the delta of the Ganga and Brahmaputra rivers and are shared by India and Bangladesh.", 1],
   ] },
   { subject: 'gk', topic: 'Indian Economy', sub: 'Money, banking & planning', items: [
@@ -189,7 +189,7 @@ export const CUR_DEEP: CSet[] = [
     ['The Kelvin–Planck statement says it is impossible for a cyclic engine to:', ['Convert all heat from a single reservoir into work', 'Transfer heat from cold to hot without work', 'Conserve energy', 'Reach absolute zero'], 'The Clausius statement is about heat flowing from cold to hot without work.', 2],
     ['For an isothermal process of an ideal gas, the change in internal energy is:', ['Zero', 'Equal to the work done', 'Equal to the heat added', 'Maximum'], 'U of an ideal gas depends only on temperature.', 1],
     ['The Otto cycle consists of:', ['Two isentropic and two constant-volume processes', 'Two isentropic and two constant-pressure processes', 'Two isothermal and two isentropic processes', 'Two isothermal and two constant-volume processes'], 'Heat is added at constant volume; the Diesel cycle adds heat at constant pressure.', 2],
-    ['In a four-stroke engine, there is one power stroke for every:', ['Two crankshaft revolutions', 'One crankshaft revolution', 'Four crankshaft revolutions', 'Half revolution'], 'A two-stroke engine has one power stroke per revolution.', 1],
+    ['In a four-stroke engine, there is one power stroke for every:', ['Two crankshaft revolutions', 'One crankshaft revolution', 'Four crankshaft revolutions', 'Half revolution'], "In a four-stroke engine, there is one power stroke for every two revolutions of the crankshaft, because the cycle has four strokes. Shortcut: a two-stroke engine has one power stroke per revolution.", 1],
   ] },
   { subject: 'mech', topic: 'Fluid Mechanics & Machinery', sub: 'Turbines & pumps', items: [
     ['A Pelton wheel is a:', ['Impulse turbine for high heads', 'Reaction turbine for low heads', 'Reaction turbine for medium heads', 'Centrifugal pump'], 'Francis = medium-head reaction; Kaplan = low-head axial reaction turbine.', 1],
@@ -264,10 +264,10 @@ export const CUR_DEEP: CSet[] = [
   { subject: 'agri', topic: 'Agronomy & Soil Science', sub: 'Crops, soils & fertilisers', items: [
     ['Which is a rabi crop?', ['Wheat', 'Rice', 'Soybean', 'Cotton'], 'Rabi crops are sown in winter (Oct–Dec) and harvested in spring.', 1],
     ['Which is a typical kharif crop?', ['Rice', 'Wheat', 'Mustard', 'Gram'], 'Kharif crops are sown with the onset of the south-west monsoon.', 1],
-    ['The bacterium that fixes nitrogen in legume root nodules is:', ['Rhizobium', 'Azotobacter', 'Clostridium', 'Nitrosomonas'], 'Azotobacter is free-living; Nitrosomonas oxidises ammonia.', 1],
+    ['The bacterium that fixes nitrogen in legume root nodules is:', ['Rhizobium', 'Azotobacter', 'Clostridium', 'Nitrosomonas'], "The bacterium that fixes nitrogen in the root nodules of legumes is Rhizobium, which lives in symbiosis with the plant. Azotobacter is free-living, and Nitrosomonas oxidises ammonia.", 1],
     ['Urea contains about how much nitrogen?', ['46%', '21%', '16%', '60%'], "Urea contains about 46% nitrogen, the highest among common solid nitrogen fertilisers. Shortcut: urea = 46% N; ammonium sulphate = about 21% N.", 2],
     ['Acidic soils are usually corrected by applying:', ['Lime', 'Gypsum', 'Sulphur', 'Urea'], 'Gypsum is used to reclaim sodic (alkali) soils.', 1],
-    ['Sodic (alkali) soils are commonly reclaimed using:', ['Gypsum', 'Lime', 'Ammonium nitrate', 'Potash'], 'Calcium from gypsum replaces exchangeable sodium.', 2],
+    ['Sodic (alkali) soils are commonly reclaimed using:', ['Gypsum', 'Lime', 'Ammonium nitrate', 'Potash'], "Sodic (alkali) soils are commonly reclaimed using gypsum, because the calcium from gypsum replaces the exchangeable sodium on the soil particles, and the sodium is then leached away.", 2],
     ['Golden rice is enriched with:', ['Beta-carotene (provitamin A)', 'Iron', 'Vitamin C', 'Protein'], "Golden rice is enriched with beta-carotene, a precursor that the body converts into vitamin A, so it was developed to help fight vitamin A deficiency.", 1],
     ['The "Father of the Green Revolution in India" is:', ['M. S. Swaminathan', 'Verghese Kurien', 'Norman Borlaug', 'C. Subramaniam'], 'Verghese Kurien led Operation Flood (milk); Borlaug is the global father of the Green Revolution.', 1],
     ['Vermicompost is prepared with the help of:', ['Earthworms', 'Honey bees', 'Silkworms', 'Nematodes'], 'Earthworms convert organic waste into nutrient-rich compost.', 1],

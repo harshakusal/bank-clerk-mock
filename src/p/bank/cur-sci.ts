@@ -25,7 +25,7 @@ export const CUR_SCI: CSet[] = [
     ['In DNA, adenine pairs with thymine through how many hydrogen bonds?', ['Two', 'Three', 'One', 'Four'], "In DNA, adenine pairs with thymine through two hydrogen bonds, while guanine pairs with cytosine through three hydrogen bonds. Shortcut: A=T (2 bonds); G≡C (3 bonds).", 2],
     ['The most abundant protein in the animal world is:', ['Collagen', 'Haemoglobin', 'Insulin', 'Keratin'], 'Collagen is the most abundant animal protein; RuBisCO is the most abundant protein in the biosphere.', 2],
     ['Competitive inhibitors of enzymes:', ['Resemble the substrate and bind the active site', 'Bind only to allosteric sites', 'Destroy the enzyme permanently', 'Increase Vmax'], 'They compete for the active site; Km rises, Vmax is unchanged.', 3],
-    ['Bile is produced by the:', ['Liver', 'Gall bladder', 'Pancreas', 'Stomach'], 'The liver makes bile; the gall bladder only stores it.', 1],
+    ['Bile is produced by the:', ['Liver', 'Gall bladder', 'Pancreas', 'Stomach'], "Bile is produced by the liver. Shortcut: the liver makes bile; the gall bladder only stores and concentrates it.", 1],
     ['Bile helps in digestion of fats by:', ['Emulsifying fats', 'Hydrolysing fats into fatty acids', 'Absorbing fats directly', 'Converting fats to glucose'], 'Bile salts break fat into small droplets so lipase can act. Bile has no enzymes.', 2],
     ['Most absorption of digested food takes place in the:', ['Small intestine', 'Stomach', 'Large intestine', 'Oesophagus'], 'Villi and microvilli of the small intestine give a huge surface area.', 1],
     ['HCl in the stomach is secreted by:', ['Parietal (oxyntic) cells', 'Chief cells', 'Goblet cells', 'Kupffer cells'], 'Parietal cells secrete HCl and intrinsic factor; chief cells secrete pepsinogen.', 3],
@@ -92,7 +92,7 @@ export const CUR_SCI: CSet[] = [
     ['The endosperm in angiosperms is usually:', ['Triploid', 'Diploid', 'Haploid', 'Tetraploid'], 'It forms from triple fusion (2 polar nuclei + 1 male gamete).', 2],
     ['Sperms are produced in the:', ['Seminiferous tubules', 'Epididymis', 'Vas deferens', 'Prostate'], 'Spermatogenesis occurs in seminiferous tubules; sperm mature in the epididymis.', 1],
     ['Copper-releasing IUDs (e.g. Cu-T) mainly act by:', ['Suppressing sperm motility and fertilising capacity', 'Blocking ovulation hormonally', 'Killing the ovum in the ovary', 'Preventing sperm production'], 'Cu ions suppress sperm motility and fertilising capacity (NCERT). Hormone-releasing IUDs make the uterus unsuitable for implantation.', 3],
-    ['Pollination by wind is called:', ['Anemophily', 'Entomophily', 'Hydrophily', 'Zoophily'], 'Anemo = wind; ento = insect; hydro = water.', 1],
+    ['Pollination by wind is called:', ['Anemophily', 'Entomophily', 'Hydrophily', 'Zoophily'], "Pollination by wind is called anemophily. Shortcut: anemophily = wind; entomophily = insects; hydrophily = water; zoophily = animals.", 1],
   ] },
   { subject: 'biology', topic: 'Ecology & Environment', sub: 'Ecosystems', items: [
     ['In a food chain, energy transfer from one trophic level to the next is about:', ['10%', '50%', '90%', '1%'], "In a food chain, only about 10% of the energy passes from one trophic level to the next, while the rest is lost as heat or used up; this is Lindeman's 10% law.", 1],

@@ -73,7 +73,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ['The poet Vemana is known for his simple Telugu verses written in the:', ['Ataveladi metre', 'Champu style only', 'Persian ghazal form', 'English sonnet form'], 'Vemana\'s satirical verses on society and morality are widely quoted.', 2],
     ['Gurajada Apparao wrote the famous patriotic song beginning with:', ['"Desamunu preminchumanna"', '"Jana gana mana"', '"Vande Mataram"', '"Sare Jahan Se Achha"'], "Gurajada Apparao wrote the patriotic song 'Desamunu preminchumanna', which means 'Love your country', and it urges people to put the country before themselves.", 2],
     ['Rayalaseema is the name given to the region of Andhra Pradesh made up mainly of:', ['Kurnool, Kadapa, Anantapur and Chittoor areas', 'Srikakulam, Vizianagaram and Visakhapatnam', 'Guntur, Krishna and Prakasam', 'East and West Godavari'], "Rayalaseema is the dry southern inland region of Andhra Pradesh, made up mainly of the Kurnool, Kadapa, Anantapur and Chittoor areas.", 1],
-    ['Uttarandhra (North Andhra) refers mainly to the districts of:', ['Srikakulam, Vizianagaram and Visakhapatnam', 'Chittoor and Kadapa', 'Guntur and Prakasam', 'Nellore and Tirupati'], 'These districts lie along the northern coast of AP.', 1],
+    ['Uttarandhra (North Andhra) refers mainly to the districts of:', ['Srikakulam, Vizianagaram and Visakhapatnam', 'Chittoor and Kadapa', 'Guntur and Prakasam', 'Nellore and Tirupati'], "Uttarandhra (North Andhra) refers mainly to the districts of Srikakulam, Vizianagaram and Visakhapatnam, which lie along the northern coast of Andhra Pradesh.", 1],
     ['Machilipatnam (Masula) is famous for which traditional craft?', ['Kalamkari textiles', 'Marble inlay', 'Blue pottery', 'Pashmina shawls'], "Machilipatnam (Masula) is famous for Kalamkari textiles, a hand-painted or block-printed cloth art. Pedana, near Machilipatnam, is also known for Kalamkari.", 1],
     ['Etikoppaka near Visakhapatnam is famous for:', ['Lacquered wooden toys', 'Silk sarees', 'Brass lamps', 'Stone carving of temples'], 'Etikoppaka toys are made of soft wood and coloured with natural lacquer.', 2],
     ['Dharmavaram in Andhra Pradesh is well known for:', ['Silk sarees', 'Wooden toys', 'Pearls', 'Bidri metalware'], 'Dharmavaram (Sri Sathya Sai district) silk sarees are a famous handloom product.', 2],
@@ -249,7 +249,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ["The Veerabhadra temple at Lepakshi was built during the:", ["Vijayanagara period", "Mughal period", "British period", "Satavahana period"], "The temple was built in the 16th century by Virupanna and Viranna under the Vijayanagara rulers.", 2],
     ["Tholu Bommalata is the traditional:", ["Shadow puppet theatre of Andhra Pradesh", "Classical dance of Kerala", "Boat race of Kerala", "Martial art of Manipur"], "Tholu Bommalata uses leather puppets whose shadows are cast on a screen.", 1],
     ["The Tirumala Venkateswara temple is dedicated to:", ["Lord Venkateswara, a form of Vishnu", "Lord Shiva", "Lord Brahma", "Lord Ayyappa"], "Tirumala near Tirupati is one of the richest and most visited temples in the world, dedicated to Lord Venkateswara.", 1],
-    ["The Simhachalam temple near Visakhapatnam is dedicated to:", ["Lord Varaha Narasimha", "Lord Venkateswara", "Lord Mallikarjuna", "Lord Rama"], "The deity at Simhachalam is worshipped as Varaha Narasimha.", 2],
+    ["The Simhachalam temple near Visakhapatnam is dedicated to:", ["Lord Varaha Narasimha", "Lord Venkateswara", "Lord Mallikarjuna", "Lord Rama"], "The Simhachalam temple near Visakhapatnam is dedicated to Lord Varaha Narasimha, a form of Lord Vishnu who is half man and half lion.", 2],
     ["Srisailam in Andhra Pradesh is famous as one of the twelve:", ["Jyotirlingas", "Char Dhams of the Himalayas", "Buddhist stupas", "Shakti Peethas only"], "The Mallikarjuna temple at Srisailam is one of the twelve Jyotirlingas; it is also a Shakti Peetha.", 2],
     ["Ahobilam in Andhra Pradesh is a famous pilgrimage centre dedicated to:", ["Lord Narasimha", "Lord Venkateswara", "Lord Shiva", "Lord Ganesha"], "Ahobilam in the Nallamala hills (Nandyal district) is known for its Narasimha temples.", 2],
     ["The annual Brahmotsavam at Tirumala is celebrated in honour of:", ["Lord Venkateswara", "Lord Shiva", "Goddess Kanaka Durga", "Lord Rama"], "The yearly Brahmotsavams at Tirumala are grand festivals of Lord Venkateswara.", 1],
@@ -295,6 +295,6 @@ export const CUR_AP_POLICE: CSet[] = [
   ] },
   { subject: 'gk', topic: 'Science & Technology', sub: 'General science & GK (APSLPRB, expanded)', items: [
     ["The national animal of India is the:", ["Tiger", "Lion", "Elephant", "Leopard"], "The Royal Bengal Tiger was declared the national animal in 1973.", 1],
-    ["The chemical formula of water is:", ["H₂O", "CO₂", "H₂O₂", "NaCl"], "Water is made of two hydrogen atoms and one oxygen atom.", 1],
+    ["The chemical formula of water is:", ["H₂O", "CO₂", "H₂O₂", "NaCl"], "The chemical formula of water is H₂O, because each water molecule is made of two hydrogen atoms and one oxygen atom.", 1],
   ] },
 ];
