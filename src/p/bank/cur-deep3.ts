@@ -113,7 +113,7 @@ export const CUR_DEEP3: CSet[] = [
   ] },
   { subject: 'agri', topic: 'Plant Protection', sub: 'IPM, pests & pesticides', items: [
     ["Integrated Pest Management (IPM) means:", ["Combining several control methods to keep pests below damaging levels", "Using only chemical sprays", "Removing all insects", "Using only resistant varieties"], "It uses cultural, biological and chemical tools in a planned way.", 1],
-    ["The Economic Threshold Level (ETL) is the pest density at which:", ["Control should start to stop the pest reaching the economic injury level", "The crop is destroyed", "Pests first appear", "Yield is highest"], "It is a decision-making point for spraying.", 2],
+    ["The Economic Threshold Level (ETL) is the pest density at which:", ["Control should start to stop the pest reaching the economic injury level", "The crop is destroyed", "Pests first appear", "Yield is highest"], "The Economic Threshold Level (ETL) is the pest density at which control measures should start, so that the pest population is stopped before it reaches the economic injury level.", 2],
     ["Bordeaux mixture is a combination of:", ["Copper sulphate and lime", "Sulphur and lime", "Zinc sulphate and urea", "Copper oxychloride and gypsum"], "It is a classic protective fungicide.", 1],
     ["Trichoderma is widely used as a:", ["Biocontrol fungus against soil-borne diseases", "Chemical insecticide", "Herbicide", "Growth hormone"], "It is applied to seed or soil.", 2],
     ["Bacillus thuringiensis (Bt) is used to control:", ["Caterpillars (lepidopteran larvae)", "Aphids only", "Weeds", "Nematodes only"], "Its crystal protein kills insect larvae that eat it.", 2],
@@ -214,10 +214,10 @@ export const CUR_DEEP3: CSet[] = [
 
   // ================= AEROSPACE (inside Mechanical) =================
   { subject: 'mech', topic: 'Aerodynamics & Flight Mechanics', sub: 'Flow, propulsion & stability', items: [
-    ["Mach number is defined as:", ["Flow speed ÷ local speed of sound", "Flow speed × speed of sound", "Speed of sound ÷ flow speed", "Pressure ÷ density"], "It is dimensionless.", 1],
+    ["Mach number is defined as:", ["Flow speed ÷ local speed of sound", "Flow speed × speed of sound", "Speed of sound ÷ flow speed", "Pressure ÷ density"], "Mach number is the speed of the flow (or object) divided by the local speed of sound. It is a dimensionless number, meaning it has no unit.", 1],
     ["The speed of sound in an ideal gas is:", ["√(γRT)", "γRT", "√(RT/γ)", "RT"], "The speed of sound in an ideal gas is √(γRT), where γ is the ratio of specific heats, R is the gas constant and T is the absolute temperature. It depends on temperature but not on pressure.", 2],
     ["Bernoulli's equation for incompressible, inviscid flow says that along a streamline:", ["p + ½ρV² is constant", "p − ½ρV² is constant", "V is constant", "ρ varies with p"], "Pressure falls where speed rises.", 1],
-    ["The Reynolds number is:", ["ρVL ÷ μ", "μVL ÷ ρ", "V ÷ a", "ρV² ÷ p"], "It is the ratio of inertial to viscous forces.", 1],
+    ["The Reynolds number is:", ["ρVL ÷ μ", "μVL ÷ ρ", "V ÷ a", "ρV² ÷ p"], "The Reynolds number is ρVL ÷ μ (density × velocity × length ÷ viscosity), and it is the ratio of inertial forces to viscous forces in a fluid flow.", 1],
     ["Induced drag of a wing decreases when:", ["Aspect ratio increases", "Aspect ratio decreases", "Speed decreases at fixed lift", "Weight increases"], "Induced drag is caused by wingtip vortices. A wing with a higher aspect ratio (long and narrow) has weaker tip vortices, so its induced drag is lower.", 2],
     ["For a parabolic drag polar, minimum total drag occurs when:", ["Zero-lift (parasite) drag equals induced drag", "Induced drag is zero", "Parasite drag is zero", "Lift is zero"], "Total drag is parasite drag plus induced drag. As speed changes, one rises while the other falls, and their sum is smallest when the two are equal.", 3],
     ["Boundary layer separation is caused by:", ["An adverse pressure gradient", "A favourable pressure gradient", "Zero viscosity", "Low Reynolds number only"], "In an adverse pressure gradient the pressure rises in the direction of flow, which slows the fluid near the wall until it stops and reverses, causing the boundary layer to separate.", 2],
@@ -231,7 +231,7 @@ export const CUR_DEEP3: CSet[] = [
     ["The correct order of components in a basic turbojet is:", ["Compressor → combustor → turbine → nozzle", "Combustor → compressor → turbine → nozzle", "Turbine → compressor → combustor → nozzle", "Nozzle → compressor → turbine → combustor"], "In a turbojet, air is first compressed by the compressor, then mixed with fuel and burnt in the combustor; the hot gases drive the turbine, which turns the compressor, and finally leave through the nozzle.", 1],
     ["In the International Standard Atmosphere, sea-level temperature is:", ["288.15 K (15 °C)", "273.15 K", "300 K", "250 K"], "In the International Standard Atmosphere, the sea-level temperature is 288.15 K, which is 15 °C, and the sea-level pressure is 101,325 Pa.", 2],
     ["The temperature in the ISA troposphere decreases with altitude at about:", ["6.5 K per km", "1 K per km", "10 K per km", "0 K per km"], "In the troposphere of the International Standard Atmosphere, temperature falls by about 6.5 K for every kilometre of height. This is called the standard lapse rate.", 2],
-    ["Ailerons mainly control:", ["Roll", "Pitch", "Yaw", "Speed"], "They are on the trailing edge of the wings.", 1],
+    ["Ailerons mainly control:", ["Roll", "Pitch", "Yaw", "Speed"], "Ailerons mainly control roll, the tilting of the aircraft sideways about its length. They are fitted on the trailing edge of the wings, near the tips.", 1],
     ["The aspect ratio of a wing is:", ["Span² ÷ wing area", "Span ÷ chord²", "Area ÷ span", "Chord ÷ area"], "The aspect ratio of a wing is the square of the span divided by the wing area (span² ÷ area). For a rectangular wing this is the same as span ÷ chord.", 2],
   ] },
 

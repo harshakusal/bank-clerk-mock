@@ -74,7 +74,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ['Gurajada Apparao wrote the famous patriotic song beginning with:', ['"Desamunu preminchumanna"', '"Jana gana mana"', '"Vande Mataram"', '"Sare Jahan Se Achha"'], "Gurajada Apparao wrote the patriotic song 'Desamunu preminchumanna', which means 'Love your country', and it urges people to put the country before themselves.", 2],
     ['Rayalaseema is the name given to the region of Andhra Pradesh made up mainly of:', ['Kurnool, Kadapa, Anantapur and Chittoor areas', 'Srikakulam, Vizianagaram and Visakhapatnam', 'Guntur, Krishna and Prakasam', 'East and West Godavari'], "Rayalaseema is the dry southern inland region of Andhra Pradesh, made up mainly of the Kurnool, Kadapa, Anantapur and Chittoor areas.", 1],
     ['Uttarandhra (North Andhra) refers mainly to the districts of:', ['Srikakulam, Vizianagaram and Visakhapatnam', 'Chittoor and Kadapa', 'Guntur and Prakasam', 'Nellore and Tirupati'], 'These districts lie along the northern coast of AP.', 1],
-    ['Machilipatnam (Masula) is famous for which traditional craft?', ['Kalamkari textiles', 'Marble inlay', 'Blue pottery', 'Pashmina shawls'], 'Pedana near Machilipatnam is also known for Kalamkari.', 1],
+    ['Machilipatnam (Masula) is famous for which traditional craft?', ['Kalamkari textiles', 'Marble inlay', 'Blue pottery', 'Pashmina shawls'], "Machilipatnam (Masula) is famous for Kalamkari textiles, a hand-painted or block-printed cloth art. Pedana, near Machilipatnam, is also known for Kalamkari.", 1],
     ['Etikoppaka near Visakhapatnam is famous for:', ['Lacquered wooden toys', 'Silk sarees', 'Brass lamps', 'Stone carving of temples'], 'Etikoppaka toys are made of soft wood and coloured with natural lacquer.', 2],
     ['Dharmavaram in Andhra Pradesh is well known for:', ['Silk sarees', 'Wooden toys', 'Pearls', 'Bidri metalware'], 'Dharmavaram (Sri Sathya Sai district) silk sarees are a famous handloom product.', 2],
     ['The Tirupati Laddu, offered as prasadam at Tirumala, has been given:', ['Geographical Indication (GI) status', 'UNESCO heritage status', 'Patent protection', 'ISO certification only'], "The Tirupati Laddu, the prasadam offered at the Tirumala temple, has been given Geographical Indication (GI) status, which protects its name from being misused by others.", 2],
@@ -92,8 +92,8 @@ export const CUR_AP_POLICE: CSet[] = [
     ['The chemical name of baking soda is:', ['Sodium hydrogen carbonate (sodium bicarbonate)', 'Sodium carbonate', 'Calcium carbonate', 'Sodium chloride'], "Baking soda is sodium hydrogen carbonate, also called sodium bicarbonate, with the formula NaHCO₃. Shortcut: baking soda = NaHCO₃; washing soda = Na₂CO₃.", 1],
     ['Deficiency of vitamin C causes:', ['Scurvy', 'Rickets', 'Beriberi', 'Night blindness'], 'Rickets is caused by vitamin D deficiency, beriberi by vitamin B1, and night blindness by vitamin A.', 1],
     ['The SI unit of electric current is the:', ['Ampere', 'Volt', 'Ohm', 'Watt'], 'Volt measures potential difference, ohm measures resistance and watt measures power.', 1],
-    ['The gas released during photosynthesis is:', ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Hydrogen'], 'Plants take in carbon dioxide and release oxygen.', 1],
-    ['The instrument used to measure blood pressure is the:', ['Sphygmomanometer', 'Barometer', 'Hygrometer', 'Lactometer'], 'A barometer measures atmospheric pressure.', 1],
+    ['The gas released during photosynthesis is:', ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Hydrogen'], "The gas released during photosynthesis is oxygen. Plants take in carbon dioxide and water, use sunlight to make food, and release oxygen.", 1],
+    ['The instrument used to measure blood pressure is the:', ['Sphygmomanometer', 'Barometer', 'Hygrometer', 'Lactometer'], "Blood pressure is measured with a sphygmomanometer. Shortcut: sphygmomanometer = blood pressure; barometer = atmospheric pressure; lactometer = milk purity.", 1],
   ] },
   // Expanded bank (Dec 2026): additional APSLPRB-grade bilingual questions; Telugu entries follow in the same order in ap-police-te.ts.
   { subject: 'gk', topic: AP_GK_TOPIC, sub: 'AP history, Andhra State & freedom struggle (expanded)', items: [
@@ -182,7 +182,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ["The three tiers of the Panchayati Raj system in Andhra Pradesh are the Gram Panchayat, the Mandal Praja Parishad and the:", ["Zilla Praja Parishad", "Municipal Corporation", "Cantonment Board", "Legislative Council"], "Andhra Pradesh follows a three-tier Panchayati Raj system: village, mandal and district level.", 1],
     ["The Mandal system of administration was introduced in Andhra Pradesh in 1985 during the Chief Ministership of:", ["N. T. Rama Rao", "Neelam Sanjiva Reddy", "Kasu Brahmananda Reddy", "Tanguturi Prakasam"], "N. T. Rama Rao introduced mandals in 1985, replacing the earlier taluk-level blocks.", 2],
     ["The Gram Sabha consists of:", ["All registered voters of the village panchayat", "Only the elected ward members", "Only government officials", "Only village elders"], "Article 243(b) defines the Gram Sabha as persons registered in the electoral rolls of a village within a panchayat.", 2],
-    ["Fundamental Rights are contained in which Part of the Constitution of India?", ["Part III", "Part IV", "Part II", "Part V"], "Fundamental Rights are in Articles 12 to 35 in Part III.", 1],
+    ["Fundamental Rights are contained in which Part of the Constitution of India?", ["Part III", "Part IV", "Part II", "Part V"], "Fundamental Rights are contained in Part III of the Constitution of India, in Articles 12 to 35. Shortcut: Part III = Fundamental Rights; Part IV = Directive Principles.", 1],
     ["The Directive Principles of State Policy are contained in which Part of the Constitution?", ["Part IV", "Part III", "Part IV-A", "Part II"], "The Directive Principles of State Policy are in Part IV of the Constitution, in Articles 36 to 51. Shortcut: Fundamental Rights = Part III; Directive Principles = Part IV; Fundamental Duties = Part IV-A.", 1],
     ["Fundamental Duties were added to the Constitution by the:", ["42nd Amendment Act, 1976", "44th Amendment Act, 1978", "86th Amendment Act, 2002", "73rd Amendment Act, 1992"], "The 42nd Amendment added Part IV-A with Article 51A; the 86th Amendment later added the 11th duty.", 2],
     ["The Right to Constitutional Remedies, called the \"heart and soul\" of the Constitution by Dr B. R. Ambedkar, is in:", ["Article 32", "Article 14", "Article 19", "Article 21"], "Article 32 lets a person move the Supreme Court to enforce Fundamental Rights.", 2],
@@ -276,7 +276,7 @@ export const CUR_AP_POLICE: CSet[] = [
   ] },
   { subject: 'gk', topic: 'Science & Technology', sub: 'General science (APSLPRB, expanded)', items: [
     ["The planet nearest to the Sun is:", ["Mercury", "Venus", "Earth", "Mars"], "Mercury is the closest planet to the Sun and the smallest planet.", 1],
-    ["The largest planet in the solar system is:", ["Jupiter", "Saturn", "Earth", "Neptune"], "Jupiter is the largest planet and has the Great Red Spot.", 1],
+    ["The largest planet in the solar system is:", ["Jupiter", "Saturn", "Earth", "Neptune"], "Jupiter is the largest planet in the solar system, and it is known for the Great Red Spot, a huge storm on its surface.", 1],
     ["The chemical symbol of gold is:", ["Au", "Ag", "Fe", "Gd"], "Au comes from the Latin word aurum; Ag is silver and Fe is iron.", 1],
     ["Deficiency of vitamin D causes:", ["Rickets", "Scurvy", "Beriberi", "Night blindness"], "Vitamin D helps the body absorb calcium; its deficiency weakens bones, causing rickets in children.", 1],
     ["The number of chambers in the human heart is:", ["Four", "Two", "Three", "Six"], "The human heart has four chambers: two upper chambers called atria and two lower chambers called ventricles.", 1],
@@ -284,8 +284,8 @@ export const CUR_AP_POLICE: CSet[] = [
     ["The SI unit of force is the:", ["Newton", "Joule", "Watt", "Pascal"], "The joule is the unit of energy, the watt of power and the pascal of pressure.", 1],
     ["Sound cannot travel through:", ["Vacuum", "Air", "Water", "Steel"], "Sound needs a material medium, so it cannot travel through vacuum.", 1],
     ["The pH value of a neutral solution such as pure water is:", ["7", "0", "14", "1"], "A neutral solution such as pure water has equal concentrations of H⁺ and OH⁻ ions, and its pH is 7. Shortcut: pH below 7 = acidic; above 7 = basic.", 1],
-    ["Acids turn blue litmus paper:", ["Red", "Green", "Yellow", "Colourless"], "Bases turn red litmus blue; acids turn blue litmus red.", 1],
-    ["Insulin, which controls blood sugar, is produced by the:", ["Pancreas", "Liver", "Kidney", "Thyroid gland"], "Beta cells of the pancreas produce insulin.", 1],
+    ["Acids turn blue litmus paper:", ["Red", "Green", "Yellow", "Colourless"], "Acids turn blue litmus paper red. Shortcut: acids turn blue litmus red; bases turn red litmus blue.", 1],
+    ["Insulin, which controls blood sugar, is produced by the:", ["Pancreas", "Liver", "Kidney", "Thyroid gland"], "Insulin, the hormone that controls blood sugar, is produced by the beta cells in the islets of Langerhans of the pancreas.", 1],
     ["In the human body, blood is filtered by the:", ["Kidneys", "Lungs", "Heart", "Stomach"], "In the human body, blood is filtered by the kidneys, which remove waste products from the blood and form urine.", 1],
   ] },
   { subject: 'gk', topic: 'Indian Economy', sub: 'Indian economy (APSLPRB, expanded)', items: [
