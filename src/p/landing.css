@@ -3950,3 +3950,28 @@
     font-size: 11.5px;
   }
 }
+
+/* ===== V2: BANNER ARROWS CLEAR OF THE TEXT ===== */
+@media (min-width: 761px) {
+  .lp-bn-copy {
+    padding-left: 84px;
+  }
+  .lp-bn-dots {
+    left: 84px;
+  }
+  .lp-bn-media {
+    padding-right: 0;
+  }
+  .lp-bn-nav.next {
+    right: 14px;
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+  .lp-bn-nav.next:hover {
+    transform: scale(1.06);
+  }
+  .lp-bn-nav.prev {
+    left: 18px;
+  }
+}

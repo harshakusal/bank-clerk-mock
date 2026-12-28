@@ -212,8 +212,8 @@ const FAQ: [string, string][] = [
 
 const BANNERS: { img: string; alt: string; kicker: string; title: string; cta: string; tone: string; act: 'guest' | 'state' | 'daily' }[] = [
   {
-    img: 'hero',
-    alt: 'Student practising a mock test on a laptop and phone',
+    img: 'free-mock',
+    alt: 'Student answering a free mock test on a tablet',
     kicker: 'No sign-up needed',
     title: 'Your first full mock test is free',
     cta: 'Start free mock',
