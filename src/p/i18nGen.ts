@@ -169,7 +169,7 @@ export const GEN_TEMPLATES: GenTemplate[] = [
     : `दो संख्याओं का म.स. (HCF) ${m[1]} है और उनका ल.स. (LCM) ${m[2]} है। यदि एक संख्या ${m[3]} है, तो दूसरी संख्या ज्ञात कीजिए।` },
   { id: 'remainder', subject: 'quant', re: /^What is the remainder when (\d+) is divided by (\d+)\?$/, tr: (m, l) => l === 'te' ? `${m[1]}ను ${m[2]}తో భాగిస్తే వచ్చే శేషం ఎంత?` : `${m[1]} को ${m[2]} से भाग देने पर शेषफल क्या होगा?` },
   { id: 'remainder-multiple', subject: 'quant', re: /^A number leaves remainder (\d+) when divided by (\d+)\. What is the remainder when (\d+) times the number is divided by (\d+)\?$/, tr: (m, l) => l === 'te'
-    ? `ఒక సంఖ్యను ${m[2]}తో భాగిస్తే శేషం ${m[1]} వస్తుంది. ఆ సంఖ్యకు ${m[3]} రెట్లు ఉన్న సంఖ్యను ${m[4]}తో భాగిస్తే శేషం ఎంత?`
+    ? `ఒక సంఖ్యను ${m[2]}తో భాగిస్తే శేషం ${m[1]} వస్తుంది. ఆ సంఖ్యను ${m[3]}తో గుణిస్తే వచ్చే సంఖ్యను ${m[4]}తో భాగిస్తే శేషం ఎంత?`
     : `किसी संख्या को ${m[2]} से भाग देने पर ${m[1]} शेष बचता है। उस संख्या के ${m[3]} गुने को ${m[4]} से भाग देने पर शेषफल क्या होगा?` },
   { id: 'simplify', subject: 'quant', re: /^Simplify: (.+) = \?$/, tr: (m, l) => l === 'te' ? `సూక్ష్మీకరించండి: ${m[1]} = ?` : `सरल कीजिए: ${m[1]} = ?` },
   { id: 'square', subject: 'quant', re: /^(\d+)² = \?$/, tr: (m) => `${m[1]}² = ?` },
@@ -182,7 +182,7 @@ export const GEN_TEMPLATES: GenTemplate[] = [
     ? `${m[2]} మీ. భుజం ఉన్న చతురస్రం ${m[1] === 'perimeter' ? 'చుట్టుకొలతను' : 'వైశాల్యాన్ని'} కనుగొనండి.` : `${m[2]} मी भुजा वाले वर्ग का ${m[1] === 'perimeter' ? 'परिमाप' : 'क्षेत्रफल'} ज्ञात कीजिए।` },
   { id: 'mens-rectangle', subject: 'quant', re: /^Find the (perimeter|area) of a rectangle (\d+) m × (\d+) m\.$/, tr: (m, l) => l === 'te'
     ? `${m[2]} మీ. × ${m[3]} మీ. కొలతలున్న దీర్ఘచతురస్రం ${m[1] === 'perimeter' ? 'చుట్టుకొలతను' : 'వైశాల్యాన్ని'} కనుగొనండి.` : `${m[2]} मी × ${m[3]} मी वाले आयत का ${m[1] === 'perimeter' ? 'परिमाप' : 'क्षेत्रफल'} ज्ञात कीजिए।` },
-  { id: 'mens-cube', subject: 'quant', re: /^Find the total surface area of a cube with edge (\d+) cm\.$/, tr: (m, l) => l === 'te' ? `${m[1]} సెం.మీ. అంచు ఉన్న సమఘనం సంపూర్ణతల వైశాల్యాన్ని కనుగొనండి.` : `${m[1]} सेमी किनारे (भुजा) वाले घन का कुल पृष्ठीय क्षेत्रफल ज्ञात कीजिए।` },
+  { id: 'mens-cube', subject: 'quant', re: /^Find the total surface area of a cube with edge (\d+) cm\.$/, tr: (m, l) => l === 'te' ? `${m[1]} సెం.మీ. అంచు ఉన్న సమఘనం యొక్క మొత్తం ఉపరితల వైశాల్యాన్ని కనుగొనండి.` : `${m[1]} सेमी किनारे (भुजा) वाले घन का कुल पृष्ठीय क्षेत्रफल ज्ञात कीजिए।` },
   { id: 'mens-cuboid', subject: 'quant', re: /^Find the volume of a cuboid (\d+) cm × (\d+) cm × (\d+) cm\.$/, tr: (m, l) => l === 'te' ? `${m[1]} సెం.మీ. × ${m[2]} సెం.మీ. × ${m[3]} సెం.మీ. కొలతలున్న దీర్ఘఘనం ఘనపరిమాణాన్ని కనుగొనండి.` : `${m[1]} सेमी × ${m[2]} सेमी × ${m[3]} सेमी वाले घनाभ का आयतन ज्ञात कीजिए।` },
   { id: 'mens-solid', subject: 'quant', re: /^Find the volume of a (cylinder|cone|sphere) with radius (\d+) cm(?: and height (\d+) cm)?\. \(π = 22\/7\)$/, tr: (m, l) => {
     const te: Record<string, string> = { cylinder: 'స్థూపం', cone: 'శంకువు', sphere: 'గోళం' }; const hi: Record<string, string> = { cylinder: 'बेलन', cone: 'शंकु', sphere: 'गोले' };
@@ -190,7 +190,7 @@ export const GEN_TEMPLATES: GenTemplate[] = [
       : `${m[2]} सेमी त्रिज्या${m[3] ? ` और ${m[3]} सेमी ऊँचाई` : ''} वाले ${hi[m[1]]} का आयतन ज्ञात कीजिए। (π = 22/7)`;
   } },
   { id: 'prob-dice', subject: 'quant', re: /^Two fair dice are thrown\. What is the probability that the sum is (\d+)\?$/, tr: (m, l) => l === 'te' ? `రెండు నిష్పాక్షిక పాచికలను దొర్లించారు. వాటిపై వచ్చిన సంఖ్యల మొత్తం ${m[1]} అయ్యే సంభావ్యత ఎంత?` : `दो निष्पक्ष पासे फेंके जाते हैं। उन पर आई संख्याओं का योग ${m[1]} होने की प्रायिकता क्या है?` },
-  { id: 'prob-coins', subject: 'quant', re: /^(\d+) fair coins are tossed\. What is the probability of getting exactly (\d+) heads?\?$/, tr: (m, l) => l === 'te' ? `${m[1]} నిష్పాక్షిక నాణేలను ఎగురవేశారు. సరిగ్గా ${m[2]} బొమ్మలు (heads) పడే సంభావ్యత ఎంత?` : `${m[1]} निष्पक्ष सिक्के उछाले जाते हैं। ठीक ${m[2]} चित (heads) आने की प्रायिकता क्या है?` },
+  { id: 'prob-coins', subject: 'quant', re: /^(\d+) fair coins are tossed\. What is the probability of getting exactly (\d+) heads?\?$/, tr: (m, l) => l === 'te' ? `${m[1]} నిష్పాక్షిక నాణేలను ఎగురవేశారు. సరిగ్గా ${m[2]} బొమ్మ${m[2] === '1' ? '' : 'లు'} (heads) పడే సంభావ్యత ఎంత?` : `${m[1]} निष्पक्ष सिक्के उछाले जाते हैं। ठीक ${m[2]} चित (heads) आने की प्रायिकता क्या है?` },
   { id: 'pc-committee', subject: 'quant', re: /^In how many ways can a committee of (\d+) be chosen from (\d+) people\?$/, tr: (m, l) => l === 'te' ? `${m[2]} మంది వ్యక్తుల నుండి ${m[1]} మందితో ఒక కమిటీని ఎన్ని విధాలుగా ఎంపిక చేయవచ్చు?` : `${m[2]} व्यक्तियों में से ${m[1]} की एक समिति कितने तरीकों से चुनी जा सकती है?` },
   { id: 'pc-seating', subject: 'quant', re: /^In how many ways can (\d+) people from (\d+) be seated in a row of (\d+) chairs\?$/, tr: (m, l) => l === 'te' ? `${m[2]} మందిలో నుండి ${m[1]} మందిని ${m[3]} కుర్చీల వరుసలో ఎన్ని విధాలుగా కూర్చోబెట్టవచ్చు?` : `${m[2]} में से ${m[1]} व्यक्तियों को ${m[3]} कुर्सियों की एक पंक्ति में कितने तरीकों से बैठाया जा सकता है?` },
   { id: 'number-series', subject: 'quant', re: /^Find the missing number: ([\d\s,?]+)$/, tr: (m, l) => l === 'te' ? `లోపించిన సంఖ్యను కనుగొనండి: ${m[1]}` : `लुप्त संख्या ज्ञात कीजिए: ${m[1]}` },
@@ -255,7 +255,7 @@ export const GEN_TEMPLATES: GenTemplate[] = [
     return l === 'te' ? `ప్రవచనాలు:\n${parts[0]}\n${parts[1]}\n\nనిర్ధారణలు:\nI. ${parts[2]}\nII. ${parts[3]}` : `कथन:\n${parts[0]}\n${parts[1]}\n\nनिष्कर्ष:\nI. ${parts[2]}\nII. ${parts[3]}`;
   } },
   { id: 'inequality', subject: 'reasoning', re: /^Statement: ([A-Z ≥≤><=]+)\n\nConclusion: ([A-Z ≥≤><=]+)\nDoes the conclusion definitely follow\?$/, tr: (m, l) => l === 'te'
-    ? `ప్రవచనం: ${m[1]}\n\nనిర్ధారణ: ${m[2]}\nఈ నిర్ధారణ ఖచ్చితంగా అనుసరిస్తుందా?` : `कथन: ${m[1]}\n\nनिष्कर्ष: ${m[2]}\nक्या यह निष्कर्ष निश्चित रूप से अनुसरण करता है?` },
+    ? `ప్రవచనం: ${m[1]}\n\nనిర్ధారణ: ${m[2]}\nఈ నిర్ధారణ ఖచ్చితంగా సరైనదేనా?` : `कथन: ${m[1]}\n\nनिष्कर्ष: ${m[2]}\nक्या यह निष्कर्ष निश्चित रूप से सत्य है?` },
 ];
 
 export interface GenTr { id: string; q: string; opts: string[] }
