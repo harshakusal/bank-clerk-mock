@@ -3975,3 +3975,83 @@
     left: 18px;
   }
 }
+
+/* ===== V2: VISUALS IN FEATURES, PRICING AND FINAL CTA ===== */
+.lp-sec .lp-head:has(+ .lp-feat-art) {
+  margin-bottom: 18px;
+}
+.lp-feat-art {
+  margin: 0 auto 26px;
+  width: min(560px, 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #efeaff;
+  box-shadow: 0 22px 44px -28px rgba(79, 70, 229, 0.55), 0 0 0 1px rgba(99, 102, 241, 0.12);
+}
+.lp-feat-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 24 / 9;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.lp-price-art {
+  margin: -26px -26px 18px;
+  overflow: hidden;
+  background: #efeaff;
+  border-bottom: 1px solid #e0e7ff;
+}
+.lp-price-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.lp-final {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 90% at 85% 20%, rgba(124, 58, 237, 0.45), transparent 70%),
+    radial-gradient(50% 80% at 10% 90%, rgba(79, 70, 229, 0.4), transparent 70%),
+    #0f172a;
+}
+.lp-final-in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+}
+.lp-final-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.lp-final .lp-ctas.center {
+  justify-content: flex-start;
+}
+@media (max-width: 760px) {
+  .lp-feat-art img {
+    aspect-ratio: 16 / 9;
+  }
+  .lp-final-in {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    text-align: center;
+  }
+  .lp-final-art {
+    width: min(320px, 86%);
+    margin: 0 auto;
+    aspect-ratio: 16 / 10;
+  }
+  .lp-final .lp-ctas.center {
+    justify-content: center;
+  }
+}

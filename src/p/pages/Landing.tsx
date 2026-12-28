@@ -833,6 +833,16 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
               <h2 id="feat-h">Everything you need in one place</h2>
               <p>Reports, fastest methods, exam journeys and AI tools — all included.</p>
             </div>
+            <figure className="lp-feat-art rv" aria-hidden="false">
+              <img
+                src="./img/landing/shortcuts.webp"
+                alt="Student finding a shortcut method for an exam problem"
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
 
             <div className="lp-ftabs" role="tablist" aria-label="Core features">
               {SPOTLIGHT_FEATURES.map((f, idx) => (
@@ -897,11 +907,21 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
             <div className="lp-head rv">
               <span className="lp-eyebrow">Plans &amp; Pricing</span>
               <h2 id="pricing-h">₹0 forever — compare what you get</h2>
-              <p>All prices are in ₹ (INR). No hidden charges, no trial traps, and no locked mocks.</p>
+              <p>No hidden charges, no trial traps, no locked mocks.</p>
             </div>
 
             <div className="lp-price-split rv">
               <div className="lp-price-card">
+                <div className="lp-price-art">
+                  <img
+                    src="./img/landing/progress.webp"
+                    alt="Student reviewing her score progress on a chart"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <span className="lp-price-tag">Free Plan · Full access</span>
                 <div className="lp-price-big">
                   ₹0 <small>forever</small>
@@ -1056,6 +1076,16 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
         {/* FINAL CTA */}
         <section className="lp-final rv">
           <div className="lp-wrap lp-final-in">
+            <img
+              className="lp-final-art"
+              src="./img/landing/celebrate.webp"
+              alt="Student celebrating after finishing a mock test"
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="lp-final-copy">
             <h2>Your next mock is one tap away.</h2>
             <p>Start practising on the real exam interface — ₹0 forever, no card required.</p>
             <div className="lp-ctas center">
@@ -1073,6 +1103,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                   Explore as guest
                 </button>
               )}
+            </div>
             </div>
           </div>
         </section>
