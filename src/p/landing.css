@@ -4068,8 +4068,14 @@
   }
   #main-content > * {
     order: 5;
+    min-width: 0;
   }
-  .lp-hero-copy {
+  #main-content .lp-hero-copy,
+  #main-content .lp-hero-preview,
+  #main-content .lp-hero-art-d {
+    min-width: 0;
+  }
+  #main-content .lp-hero-copy {
     order: 1;
     width: 100%;
     max-width: 1160px;
@@ -4080,16 +4086,16 @@
       radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.045), transparent 40%),
       linear-gradient(180deg, #f8fafc 0%, #ffffff 82%);
   }
-  .lp-hero-art-d {
+  #main-content .lp-hero-art-d {
     order: 1;
   }
-  .lp-banners {
+  #main-content > .lp-banners {
     order: 2;
   }
-  .lp-cats {
+  #main-content > .lp-cats {
     order: 3;
   }
-  .lp-hero-preview {
+  #main-content .lp-hero-preview {
     order: 4;
     width: 100%;
     max-width: 1160px;
@@ -4103,5 +4109,24 @@
   }
   .lp-hero-preview {
     padding: 22px 16px 30px;
+  }
+}
+
+/* ===== V3: MOBILE — DAILY PRACTICE CARDS STAY WITHIN THE SCREEN ===== */
+@media (max-width: 980px) {
+  .lp-daily-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-daily-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* The hero box is flattened on mobile, so its decorative glow blobs would escape and widen the page */
+@media (max-width: 980px) {
+  .lp-hero::before,
+  .lp-hero::after {
+    display: none;
   }
 }
