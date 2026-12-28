@@ -898,6 +898,127 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'the three laws of motion': 'Newton\'s laws of motion were published in his book Principia.',
     'discovering the electron': 'J. J. Thomson discovered the electron using cathode ray experiments.',
   } },
+  // ---------------- Polity, history, economy & banking ----------------
+  'Constitution articles': { s: 'Article {k} of the Indian Constitution deals with: {v}.', rows: {
+    '32': 'Dr B. R. Ambedkar called Article 32 the "heart and soul" of the Constitution.',
+    '21': 'The Supreme Court has read Article 21 widely, and it now includes the right to privacy.',
+    '21A': 'Article 21A was added by the 86th Amendment in 2002.',
+    '14': 'Articles 14 to 18 together give the Right to Equality.',
+    '19': 'Article 19 gives six freedoms, including freedom of speech and expression.',
+    '51A': 'Fundamental duties were added by the 42nd Amendment in 1976; there are now 11 duties.',
+    '368': 'A constitutional amendment needs a special majority in Parliament.',
+    '356': "President's rule is imposed when the constitutional machinery in a state fails.",
+    '112': 'The Union Budget is presented to Parliament as the annual financial statement.',
+    '324': 'The Election Commission conducts elections to Parliament, the state legislatures and the offices of President and Vice-President.',
+    '280': 'The Finance Commission is set up by the President every five years.',
+    '17': 'The practice of untouchability is an offence punishable by law.',
+  } },
+  'Schedules': { s: 'The {k} Schedule of the Constitution deals with: {v}.', more: 'The Constitution originally had 8 Schedules; it now has 12.', rows: {
+    'Eighth': 'The Eighth Schedule originally had 14 languages; it now lists 22.',
+    'Tenth': 'The anti-defection law was added by the 52nd Amendment in 1985.',
+    'Seventh': 'The Seventh Schedule divides subjects among the Union, State and Concurrent Lists.',
+    'Eleventh': 'The Eleventh Schedule was added by the 73rd Amendment in 1992.',
+    'Twelfth': 'The Twelfth Schedule was added by the 74th Amendment in 1992.',
+  } },
+  'Constitutional amendments': { s: 'The {k} Constitutional Amendment is known for {lv}.', rows: {
+    '42nd (1976)': 'The 42nd Amendment is often called the "Mini-Constitution" because of its many changes.',
+    '44th (1978)': 'The Right to Property is now a legal right under Article 300A.',
+    '73rd (1992)': 'The 73rd Amendment added Part IX and the Eleventh Schedule to the Constitution.',
+    '74th (1992)': 'The 74th Amendment added Part IXA and the Twelfth Schedule to the Constitution.',
+    '86th (2002)': 'It made free and compulsory education for children aged 6 to 14 a Fundamental Right.',
+    '101st (2016)': 'GST came into force on 1 July 2017.',
+    '61st (1988)': 'Because of this amendment, every Indian citizen aged 18 or above can vote.',
+    '52nd (1985)': 'The anti-defection law decides when a legislator loses the seat for switching parties.',
+    '7th (1956)': 'The States Reorganisation Act, 1956 redrew state boundaries mainly on the basis of language.',
+    '103rd (2019)': 'The EWS quota applies to people who are not covered by existing reservations.',
+  } },
+  'Battles': { s: '{K} was fought in {v}.', rows: {
+    'the Battle of Plassey': 'The British, led by Robert Clive, defeated Siraj-ud-Daulah, the Nawab of Bengal.',
+    'the Battle of Buxar': 'The British defeated the combined forces of Mir Qasim, Shuja-ud-Daulah and Shah Alam II.',
+    'the First Battle of Panipat': 'Babur defeated Ibrahim Lodi and laid the foundation of the Mughal Empire.',
+    'the Second Battle of Panipat': "Akbar's army, led by Bairam Khan, defeated Hemu.",
+    'the Third Battle of Panipat': 'Ahmad Shah Abdali defeated the Marathas.',
+    'the Battle of Haldighati': 'Maharana Pratap of Mewar fought the Mughal army led by Man Singh.',
+    'the Battle of Talikota': 'The combined Deccan sultanates defeated the Vijayanagara Empire.',
+    'the First Battle of Tarain': 'Prithviraj Chauhan defeated Muhammad Ghori.',
+    'the Second Battle of Tarain': 'Muhammad Ghori defeated Prithviraj Chauhan.',
+    'the Battle of Khanwa': 'Babur defeated Rana Sanga of Mewar.',
+    'the Battle of Wandiwash': 'The British defeated the French, ending French hopes in India.',
+  } },
+  'Freedom struggle events': { s: '{K} took place in {v}.', full: {
+    'the founding of the Indian National Congress': 'The Indian National Congress was founded in {v}.',
+    'the launch of the Non-Cooperation Movement': 'The Non-Cooperation Movement was launched in {v}.',
+    "India's independence": 'India won independence in {v}.',
+    'the Constitution of India coming into force': 'The Constitution of India came into force in {v}.',
+  }, rows: {
+    'the Revolt (First War of Independence)': 'The revolt began at Meerut in May 1857.',
+    'the founding of the Indian National Congress': 'The first session was held in Bombay, and A. O. Hume played a key role in founding it.',
+    'the Partition of Bengal': 'Lord Curzon announced the partition, which led to the Swadeshi movement.',
+    'the Jallianwala Bagh massacre': 'The massacre took place in Amritsar on 13 April 1919.',
+    'the launch of the Non-Cooperation Movement': 'Gandhi launched it after the Jallianwala Bagh massacre and in support of the Khilafat cause.',
+    'the Chauri Chaura incident': 'After this incident, Gandhi called off the Non-Cooperation Movement.',
+    'the Purna Swaraj resolution at Lahore': '26 January was chosen as Republic Day to remember the Purna Swaraj declaration.',
+    'the Dandi (Salt) March': 'Gandhi started the march from Sabarmati Ashram on 12 March 1930.',
+    'the Quit India Movement': 'The Quit India Movement was launched with the call "Do or Die".',
+    "India's independence": 'India became independent on 15 August 1947.',
+    'the Constitution of India coming into force': 'The Constitution came into force on 26 January 1950, which is celebrated as Republic Day.',
+  } },
+  'Reformers & organisations': { s: '{K} was founded by {v}.', full: {
+    "the Indian National Army's revival (Azad Hind Fauj, 1943)": 'The Indian National Army (Azad Hind Fauj) was revived under {v} in 1943.',
+    'the Aligarh movement (MAO College)': 'The Aligarh movement was started by {v}, who founded the Muhammadan Anglo-Oriental (MAO) College.',
+  }, rows: {
+    'the Brahmo Samaj': 'Raja Ram Mohan Roy founded the Brahmo Samaj in 1828.',
+    'the Arya Samaj': 'Swami Dayanand Saraswati founded the Arya Samaj in 1875 and gave the call "Back to the Vedas".',
+    'the Ramakrishna Mission': 'Swami Vivekananda founded the Ramakrishna Mission in 1897.',
+    'the Servants of India Society': 'Gopal Krishna Gokhale founded the Servants of India Society in 1905.',
+    'the Satyashodhak Samaj': 'Jyotirao Phule founded the Satyashodhak Samaj in 1873 to fight caste discrimination.',
+    'the Forward Bloc': 'Subhas Chandra Bose founded the Forward Bloc in 1939.',
+    'the Self-Respect Movement': 'Periyar started the Self-Respect Movement in Tamil Nadu.',
+    'the Aligarh movement (MAO College)': 'The college later became Aligarh Muslim University.',
+    "the Indian National Army's revival (Azad Hind Fauj, 1943)": 'In 1943 Subhas Chandra Bose took charge of the INA in Singapore.',
+    'the Ghadar Party': 'The Ghadar Party was formed by Indians living abroad, mainly in North America.',
+  } },
+  'Bank headquarters': { s: 'The headquarters of {k} is in {v}.', rows: {
+    'State Bank of India': 'The State Bank of India is the largest public sector bank in India.',
+    'NABARD': 'NABARD provides credit for agriculture and rural development.',
+    'SIDBI': 'SIDBI is the main financial institution for the development of small industries.',
+    'NPCI': 'NPCI operates UPI, RuPay and other retail payment systems.',
+    'Bank of Baroda': 'Bank of Baroda was founded in 1908 by Maharaja Sayajirao Gaekwad III.',
+    'Indian Bank': 'Indian Bank and Indian Overseas Bank are both headquartered in Chennai.',
+  } },
+  'Banking terms': { s: 'In banking, {k} refers to: {v}.', rows: {
+    'CRR': 'CRR is kept as cash with the RBI, and banks earn no interest on it.',
+    'SLR': 'SLR is kept by the bank itself in liquid assets such as gold and government securities.',
+    'Repo rate': 'When the repo rate rises, borrowing from the RBI becomes costlier for banks.',
+    'Reverse repo rate': 'A higher reverse repo rate encourages banks to park more money with the RBI.',
+    'NPA': 'NPA stands for non-performing asset.',
+    'UPI': 'UPI was developed by the NPCI.',
+    'RTGS': 'RTGS transfers are settled one by one in real time, unlike NEFT, which settles in batches.',
+    'KYC': 'KYC stands for Know Your Customer.',
+    'IFSC': 'IFSC stands for Indian Financial System Code.',
+  } },
+  'Establishment years': { s: '{K} was established in {v}.', full: {
+    'the first bank nationalisation (14 banks)': 'The first bank nationalisation, covering 14 banks, took place in {v}.',
+    'the second bank nationalisation (6 banks)': 'The second bank nationalisation, covering 6 banks, took place in {v}.',
+    'SEBI as a statutory body': 'SEBI became a statutory body in {v}.',
+    'NITI Aayog (replacing the Planning Commission)': 'NITI Aayog was set up in {v}, replacing the Planning Commission.',
+    'GST': 'GST was introduced in {v}.',
+    'the State Bank of India (from Imperial Bank)': 'The State Bank of India was formed from the Imperial Bank of India in {v}.',
+  }, rows: {
+    'the Reserve Bank of India': 'The RBI started its operations on 1 April 1935.',
+    'GST': 'GST came into force on 1 July 2017.',
+    'NITI Aayog (replacing the Planning Commission)': 'NITI Aayog stands for National Institution for Transforming India.',
+    'the first bank nationalisation (14 banks)': '14 major commercial banks were nationalised in July 1969.',
+    'the second bank nationalisation (6 banks)': '6 more commercial banks were nationalised in 1980.',
+    'the State Bank of India (from Imperial Bank)': 'The Imperial Bank of India was renamed the State Bank of India in 1955.',
+    'NABARD': 'NABARD was set up on the recommendation of the B. Sivaraman Committee.',
+    'SEBI as a statutory body': 'SEBI was first set up in 1988 and became a statutory body in 1992.',
+  } },
+  'Insurance companies & regulators': { s: 'The headquarters of {k} is in {v}.', rows: {
+    'IRDAI': 'IRDAI is the Insurance Regulatory and Development Authority of India, the regulator of the insurance sector.',
+    'Life Insurance Corporation of India (LIC)': 'LIC was formed in 1956 when life insurance was nationalised.',
+    'General Insurance Corporation of India (GIC Re)': 'GIC Re is the national reinsurance company of India.',
+  } },
 };
 const fillTpl = (tpl: string, k: string, v: string) => {
   const up = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -908,7 +1029,7 @@ const fillTpl = (tpl: string, k: string, v: string) => {
 function factExp(t: FT, k: string, v: string): string[] {
   const e = EXPLAIN[t.sub];
   if (!e) return [`${k} → ${v}.`];
-  const main = e.full?.[k] ?? (e.s ? fillTpl(e.s, k, v) : `${k} → ${v}.`);
+  const main = e.full?.[k] ? fillTpl(e.full[k], k, v) : (e.s ? fillTpl(e.s, k, v) : `${k} → ${v}.`);
   const more = e.rows?.[k] ?? e.more;
   const clean = (x: string) => x.replace(/\.\s*\.$/, '.');
   return more ? [clean(main), clean(fillTpl(more, k, v))] : [clean(main)];
