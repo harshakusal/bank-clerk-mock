@@ -66,6 +66,19 @@ const SYL_NOUN: Record<string, L> = {
 
 export interface GenTemplate { id: string; subject: 'quant' | 'reasoning' | 'bank'; re: RegExp; tr: (m: RegExpExecArray, lang: TrLang) => string | null }
 
+/** Bank-pattern simplification / approximation expressions: translate the English words inside ("of", "increased by" ...), keep every number and symbol. */
+function bankExpr(e: string, l: TrLang): string | null {
+  let x = e.replace(/((?:\?|\d+(?:\.\d+)?)%|\d+\s+\d+\/\d+|\d+\/\d+) of (\d+(?:\.\d+)?)/g, (_m, a: string, b: string) => l === 'te' ? `${b}లో ${a} వంతు` : `${b} का ${a}`);
+  const w = /^(\d+) increased by (\d+)% and then (increased|decreased) by (\d+)%, (minus|plus) (\d+)[²³], equals \?$/.exec(x);
+  if (w) {
+    const pw = /[²³]/.exec(x)![0];
+    x = l === 'te'
+      ? `${w[1]}ను ${w[2]}% పెంచి, తర్వాత ${w[4]}% ${w[3] === 'increased' ? 'పెంచి' : 'తగ్గించి'}, అందులో నుండి ${w[6]}${pw} ${w[5] === 'minus' ? 'తీసివేస్తే' : 'కలిపితే'} వచ్చేది ?`
+      : `${w[1]} को ${w[2]}% बढ़ाने और फिर ${w[4]}% ${w[3] === 'increased' ? 'बढ़ाने' : 'घटाने'} के बाद, उसमें से ${w[6]}${pw} ${w[5] === 'minus' ? 'घटाने' : 'जोड़ने'} पर ?`;
+  }
+  return /[A-Za-z]/.test(x) ? null : x;
+}
+
 const rise = (w: string, lang: TrLang) => (w === 'rises' ? (lang === 'te' ? 'పెరిగింది' : 'बढ़ा') : (lang === 'te' ? 'తగ్గింది' : 'घटा'));
 
 export const GEN_TEMPLATES: GenTemplate[] = [
@@ -256,6 +269,15 @@ export const GEN_TEMPLATES: GenTemplate[] = [
   } },
   { id: 'inequality', subject: 'reasoning', re: /^Statement: ([A-Z ≥≤><=]+)\n\nConclusion: ([A-Z ≥≤><=]+)\nDoes the conclusion definitely follow\?$/, tr: (m, l) => l === 'te'
     ? `ప్రవచనం: ${m[1]}\n\nనిర్ధారణ: ${m[2]}\nఈ నిర్ధారణ ఖచ్చితంగా సరైనదేనా?` : `कथन: ${m[1]}\n\nनिष्कर्ष: ${m[2]}\nक्या यह निष्कर्ष निश्चित रूप से सत्य है?` },
+  // ---------------- Bank pattern (IBPS) ----------------
+  { id: 'bank-simplify', subject: 'bank', re: /^Find the value of \?\n\n(.+)$/, tr: (m, l) => {
+    const e = bankExpr(m[1], l); if (!e) return null;
+    return (l === 'te' ? '? విలువను కనుగొనండి.' : '? का मान ज्ञात कीजिए।') + '\n\n' + e;
+  } },
+  { id: 'bank-approx', subject: 'bank', re: /^Find the approximate value of \?\n\n(.+)$/, tr: (m, l) => {
+    const e = bankExpr(m[1], l); if (!e) return null;
+    return (l === 'te' ? '? యొక్క సుమారు విలువను కనుగొనండి.' : '? का लगभग मान ज्ञात कीजिए।') + '\n\n' + e;
+  } },
 ];
 
 export interface GenTr { id: string; q: string; opts: string[] }
