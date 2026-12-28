@@ -53,7 +53,7 @@ export const CUR_DEEP2: CSet[] = [
   ] },
   // ================= AGRICULTURE =================
   { subject: 'agri', topic: 'Plant Protection', sub: 'Crop diseases & pests', items: [
-    ['Blast disease of rice is caused by a:', ['Fungus (Magnaporthe / Pyricularia oryzae)', 'Bacterium', 'Virus', 'Nematode'], 'One of the most destructive rice diseases.', 2],
+    ['Blast disease of rice is caused by a:', ['Fungus (Magnaporthe / Pyricularia oryzae)', 'Bacterium', 'Virus', 'Nematode'], "Blast disease of rice is caused by the fungus Magnaporthe oryzae (also called Pyricularia oryzae), and it is one of the most destructive diseases of rice.", 2],
     ['Late blight of potato is caused by:', ['Phytophthora infestans', 'Puccinia', 'Xanthomonas', 'Alternaria solani'], 'It caused the Irish potato famine. Early blight is caused by Alternaria solani.', 2],
     ['Rust of wheat is caused by:', ['Puccinia species', 'Phytophthora', 'Ustilago only', 'Pseudomonas'], 'Black, brown and yellow rusts are caused by Puccinia.', 2],
     ['Red rot of sugarcane is caused by:', ['Colletotrichum falcatum', 'Puccinia', 'Phytophthora', 'Xanthomonas'], 'A fungal disease, known as the "cancer of sugarcane".', 2],
@@ -255,7 +255,7 @@ export const CUR_DEEP2: CSet[] = [
   { subject: 'gk', topic: 'Geography', sub: 'Rivers, dams & protected areas', items: [
     ['The largest freshwater lake in India is:', ['Wular Lake', 'Chilika Lake', 'Dal Lake', 'Loktak Lake'], "Wular Lake in Jammu and Kashmir is the largest freshwater lake in India. Shortcut: Chilika is larger but is a brackish-water lagoon, not a freshwater lake.", 2],
     ['The tallest dam in India is the:', ['Tehri Dam', 'Bhakra Dam', 'Hirakud Dam', 'Sardar Sarovar Dam'], "The Tehri Dam on the Bhagirathi river in Uttarakhand, about 260 m high, is the tallest dam in India. Shortcut: tallest dam = Tehri; longest dam = Hirakud.", 2],
-    ['The Hirakud Dam is on the river:', ['Mahanadi', 'Godavari', 'Narmada', 'Sutlej'], 'In Odisha.', 1],
+    ['The Hirakud Dam is on the river:', ['Mahanadi', 'Godavari', 'Narmada', 'Sutlej'], "The Hirakud Dam, one of the longest earthen dams in the world, is built across the Mahanadi river in Odisha.", 1],
     ['The Bhakra Nangal Dam is on the river:', ['Sutlej', 'Beas', 'Ravi', 'Yamuna'], 'On the Himachal–Punjab border.', 1],
     ['The Sardar Sarovar Dam is on the river:', ['Narmada', 'Tapi', 'Mahi', 'Sabarmati'], "The Sardar Sarovar Dam is built across the Narmada river in Gujarat. Shortcut: Sardar Sarovar = Narmada.", 1],
     ['The Ten Degree Channel separates:', ['Andaman Islands from Nicobar Islands', 'India from Sri Lanka', 'Lakshadweep from Maldives', 'Little Andaman from South Andaman'], "The Ten Degree Channel, which lies along the 10°N latitude, separates the Andaman Islands from the Nicobar Islands. Shortcut: Duncan Passage separates South Andaman from Little Andaman.", 2],
@@ -314,8 +314,8 @@ export const CUR_DEEP2: CSet[] = [
   ] },
   // ================= UGC NET Paper 1 / CSIR Part A aptitude =================
   { subject: 'teaching', topic: 'Research Aptitude', sub: 'Methods, sampling & ethics', items: [
-    ['A hypothesis is best described as:', ['A tentative statement that can be tested', 'A proven fact', 'A summary of results', 'A research title'], 'Data are collected to test it.', 1],
-    ['The null hypothesis usually states that:', ['There is no difference or relationship', 'There is a strong relationship', 'The sample is biased', 'The research is complete'], 'Research tries to reject it with evidence.', 1],
+    ['A hypothesis is best described as:', ['A tentative statement that can be tested', 'A proven fact', 'A summary of results', 'A research title'], "A hypothesis is a tentative (not yet proven) statement that predicts something and can be tested with data. It becomes accepted or rejected only after it is tested.", 1],
+    ['The null hypothesis usually states that:', ['There is no difference or relationship', 'There is a strong relationship', 'The sample is biased', 'The research is complete'], "The null hypothesis usually states that there is no difference or no relationship between the variables being studied. Researchers collect evidence to try to reject it.", 1],
     ['A Type I error means:', ['Rejecting a true null hypothesis', 'Accepting a false null hypothesis', 'Using a small sample', 'Choosing the wrong test'], "A Type I error means rejecting a null hypothesis that is actually true. Shortcut: Type I = rejecting a true null; Type II = accepting a false null.", 2],
     ['In simple random sampling:', ['Every member has an equal chance of selection', 'Only volunteers are chosen', 'The researcher picks convenient people', 'Groups are chosen by referral'], 'It is a probability sampling method.', 1],
     ['Snowball sampling is a:', ['Non-probability method using referrals', 'Probability method', 'Type of stratified sampling', 'Census method'], "Snowball sampling is a non-probability method in which existing participants refer other people, and it is useful for hard-to-reach groups. Shortcut: snowball = referrals, like a snowball growing.", 2],

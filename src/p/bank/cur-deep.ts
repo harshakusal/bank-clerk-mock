@@ -5,11 +5,11 @@ import type { CSet } from './cur-sci';
 export const CUR_DEEP: CSet[] = [
   // ---------------- NEET biology ----------------
   { subject: 'biology', topic: 'Diversity of Living World', sub: 'Plant & animal kingdom', items: [
-    ['Which plant group is called the "amphibians of the plant kingdom"?', ['Bryophytes', 'Pteridophytes', 'Gymnosperms', 'Algae'], 'Bryophytes live on land but need water for fertilisation.', 1],
+    ['Which plant group is called the "amphibians of the plant kingdom"?', ['Bryophytes', 'Pteridophytes', 'Gymnosperms', 'Algae'], "Bryophytes are called the \"amphibians of the plant kingdom\" because they live on land but need water for fertilisation.", 1],
     ['In gymnosperms, the seeds are:', ['Naked — not enclosed in an ovary', 'Enclosed inside a fruit', 'Absent', 'Formed only after double fertilisation'], 'Gymnosperm ovules sit exposed on sporophylls; there is no ovary wall, so no fruit.', 1],
     ['The dominant phase in the life cycle of a fern is the:', ['Sporophyte', 'Gametophyte', 'Protonema', 'Prothallus'], 'In pteridophytes the main plant body is the diploid sporophyte; the prothallus is the small gametophyte.', 2],
     ['Agar is commercially obtained from:', ['Red algae such as Gelidium and Gracilaria', 'Brown algae', 'Green algae', 'Blue-green algae'], 'Agar is a red-algal product used in culture media and jellies.', 2],
-    ['In Whittaker\'s five-kingdom classification, all prokaryotes are placed in:', ['Monera', 'Protista', 'Fungi', 'Plantae'], 'Monera includes bacteria and cyanobacteria.', 1],
+    ['In Whittaker\'s five-kingdom classification, all prokaryotes are placed in:', ['Monera', 'Protista', 'Fungi', 'Plantae'], "In Whittaker's five-kingdom classification, all prokaryotes (organisms without a true nucleus), such as bacteria and cyanobacteria, are placed in kingdom Monera.", 1],
     ['Mycorrhiza is a symbiotic association between:', ['Fungi and roots of higher plants', 'Algae and fungi', 'Bacteria and legume roots', 'Algae and corals'], 'The fungus helps absorb phosphorus; the plant provides sugars. Algae + fungi = lichen.', 2],
     ['Which animal phylum has a water canal system?', ['Porifera', 'Cnidaria', 'Annelida', 'Mollusca'], 'Sponges pump water through ostia and canals lined by choanocytes.', 1],
     ['Stinging cells (cnidoblasts) are characteristic of:', ['Cnidaria', 'Porifera', 'Platyhelminthes', 'Echinodermata'], 'Cnidoblasts are used for anchoring, defence and capturing prey.', 1],
@@ -126,7 +126,7 @@ export const CUR_DEEP: CSet[] = [
     ['The quorum to hold a sitting of either House of Parliament is:', ['One-tenth of the total membership', 'One-third of the members', 'Half of the members', 'One-fourth of the members'], "The quorum for a sitting of either House of Parliament is one-tenth of the total membership of that House, including the presiding officer (Article 100). Shortcut: quorum = 1/10.", 2],
   ] },
   { subject: 'gk', topic: 'Indian History', sub: 'Battles, movements & reformers', items: [
-    ['The Battle of Plassey (1757) was fought between the British and:', ['Siraj-ud-Daulah', 'Mir Qasim', 'Tipu Sultan', 'Shah Alam II'], 'Robert Clive won with the help of Mir Jafar\'s betrayal.', 1],
+    ['The Battle of Plassey (1757) was fought between the British and:', ['Siraj-ud-Daulah', 'Mir Qasim', 'Tipu Sultan', 'Shah Alam II'], "The Battle of Plassey (1757) was fought between the British, led by Robert Clive, and Siraj-ud-Daulah, the Nawab of Bengal. Clive won largely because Mir Jafar betrayed the Nawab.", 1],
     ['At the Battle of Buxar (1764), the British defeated the combined forces of Mir Qasim, Shuja-ud-Daula and:', ['Shah Alam II', 'Siraj-ud-Daulah', 'Tipu Sultan', 'Ranjit Singh'], "At the Battle of Buxar (1764), the British defeated the combined forces of Mir Qasim, Shuja-ud-Daula and the Mughal emperor Shah Alam II. Shortcut: Buxar led to the Treaty of Allahabad (1765) and Diwani rights for the British.", 2],
     ['The first session of the Indian National Congress (1885) was held at:', ['Bombay', 'Calcutta', 'Madras', 'Lahore'], "The first session of the Indian National Congress was held in Bombay in December 1885, with W. C. Bonnerjee as its president. Shortcut: 1885, Bombay, Bonnerjee.", 2],
     ['The Jallianwala Bagh massacre took place in:', ['1919', '1909', '1921', '1930'], 'On 13 April 1919 at Amritsar, under General Dyer.', 1],
@@ -136,7 +136,7 @@ export const CUR_DEEP: CSet[] = [
     ['The partition of Bengal (1905) was carried out by:', ['Lord Curzon', 'Lord Minto', 'Lord Ripon', 'Lord Dalhousie'], 'It was annulled in 1911.', 1],
     ['The Arya Samaj was founded by:', ['Swami Dayananda Saraswati', 'Swami Vivekananda', 'Raja Ram Mohan Roy', 'Keshab Chandra Sen'], "Swami Dayananda Saraswati founded the Arya Samaj in 1875 in Bombay and gave the call 'Go back to the Vedas'. Shortcut: Arya Samaj = Dayananda Saraswati (1875); Brahmo Samaj = Raja Ram Mohan Roy (1828).", 1],
     ['The Brahmo Samaj was founded by:', ['Raja Ram Mohan Roy', 'Dayananda Saraswati', 'Ishwar Chandra Vidyasagar', 'Jyotiba Phule'], "Raja Ram Mohan Roy founded the Brahmo Samaj in 1828 in Calcutta, first as the Brahmo Sabha, to reform Hindu society and oppose practices such as sati.", 1],
-    ['The Battle of Haldighati (1576) was fought between Akbar\'s army and:', ['Maharana Pratap', 'Rana Sanga', 'Hemu', 'Shivaji'], 'Akbar\'s army was led by Man Singh.', 1],
+    ['The Battle of Haldighati (1576) was fought between Akbar\'s army and:', ['Maharana Pratap', 'Rana Sanga', 'Hemu', 'Shivaji'], "The Battle of Haldighati (1576) was fought between Akbar's army, led by Man Singh, and Maharana Pratap, the ruler of Mewar.", 1],
     ['In the First Battle of Panipat (1526), Babur defeated:', ['Ibrahim Lodi', 'Rana Sanga', 'Hemu', 'Sher Shah Suri'], 'This founded the Mughal Empire in India.', 1],
     ['The Ajanta caves are best known for:', ['Buddhist murals and paintings', 'Jain bronze statues', 'Mughal miniature paintings', 'Chola temples'], 'They date from about the 2nd century BCE to the 6th century CE.', 1],
     ['The Arthashastra was written by:', ['Kautilya (Chanakya)', 'Kalidasa', 'Megasthenes', 'Banabhatta'], 'A treatise on statecraft from the Mauryan period. Megasthenes wrote Indica.', 1],
@@ -144,8 +144,8 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'gk', topic: 'Geography', sub: 'Indian physical geography', items: [
     ['The highest peak located in India is:', ['Kangchenjunga', 'Nanda Devi', 'Mount Everest', 'K2'], 'Everest is in Nepal–China; K2 is in Pakistan-administered territory claimed by India.', 2],
-    ['The largest Indian state by area is:', ['Rajasthan', 'Madhya Pradesh', 'Maharashtra', 'Uttar Pradesh'], 'Rajasthan covers about 10.4% of India\'s area.', 1],
-    ['Which river is called the "Sorrow of Bihar"?', ['Kosi', 'Gandak', 'Son', 'Damodar'], 'The Damodar was called the "Sorrow of Bengal".', 1],
+    ['The largest Indian state by area is:', ['Rajasthan', 'Madhya Pradesh', 'Maharashtra', 'Uttar Pradesh'], "Rajasthan is the largest Indian state by area and covers about 10.4% of India's total area. Madhya Pradesh is the second largest.", 1],
+    ['Which river is called the "Sorrow of Bihar"?', ['Kosi', 'Gandak', 'Son', 'Damodar'], "The Kosi is called the \"Sorrow of Bihar\" because it often changes its course and causes severe floods. Shortcut: the Damodar was earlier called the \"Sorrow of Bengal\".", 1],
     ['Majuli, one of the largest river islands in the world, is on the:', ['Brahmaputra', 'Ganga', 'Godavari', 'Indus'], 'Majuli is in Assam.', 1],
     ['Laterite soil forms mainly due to:', ['Intense leaching under high temperature and heavy rainfall', 'Deposition by rivers', 'Wind deposition in deserts', 'Volcanic activity'], 'It is rich in iron and aluminium oxides; found in Kerala, Karnataka, Odisha and the Northeast.', 2],
     ['The Indian state with the longest coastline is:', ['Gujarat', 'Andhra Pradesh', 'Tamil Nadu', 'Maharashtra'], 'Gujarat has about 1,600 km of coastline.', 1],
