@@ -278,6 +278,8 @@ export const GEN_TEMPLATES: GenTemplate[] = [
     const e = bankExpr(m[1], l); if (!e) return null;
     return (l === 'te' ? '? యొక్క సుమారు విలువను కనుగొనండి.' : '? का लगभग मान ज्ञात कीजिए।') + '\n\n' + e;
   } },
+  { id: 'bank-series-wrong', subject: 'bank', re: /^Find the wrong number in the following series\.\n\n([\d\s,.?\-]+)$/, tr: (m, l) => (l === 'te' ? 'కింది శ్రేణిలో తప్పు సంఖ్యను కనుగొనండి.' : 'निम्नलिखित श्रृंखला में गलत संख्या ज्ञात कीजिए।') + '\n\n' + m[1] },
+  { id: 'bank-series-missing', subject: 'bank', re: /^What will come in place of the question mark \(\?\) in the following series\?\n\n([\d\s,.?\-]+)$/, tr: (m, l) => (l === 'te' ? 'కింది శ్రేణిలో ప్రశ్నార్థక గుర్తు (?) స్థానంలో ఏమి వస్తుంది?' : 'निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?') + '\n\n' + m[1] },
 ];
 
 export interface GenTr { id: string; q: string; opts: string[] }
