@@ -780,6 +780,140 @@ export const SPELL: [string, string[]][] = [
   ['Hierarchy', ['Heirarchy', 'Hierarcy', 'Hiearchy']], ['Tomorrow', ['Tommorow', 'Tomorow', 'Tommorrow']], ['Achievement', ['Acheivement', 'Achievment', 'Acheivment']],
 ];
 
+
+/** Natural-language explanations for generated fact-table questions, keyed by table sub-topic.
+ *  Placeholders: {k} key, {v} value, {K} key with capital first letter, {lv} value with lower-case first letter.
+ *  Only the explanation text is built here; questions, options and the random sequence are untouched. */
+interface ExplainSpec { s?: string; more?: string; rows?: Record<string, string>; full?: Record<string, string> }
+const EXPLAIN: Record<string, ExplainSpec> = {
+  // ---------------- Static GK, art, geography, books, inventions ----------------
+  'States & capitals': { s: '{v} is the capital of {k}.', rows: {
+    'Andhra Pradesh': 'Amaravati, on the banks of the Krishna river, was chosen as the capital of Andhra Pradesh after Telangana was formed in 2014.',
+    'Telangana': 'Hyderabad has been the capital of Telangana since the state was formed on 2 June 2014.',
+    'Haryana': 'Chandigarh is a Union Territory and serves as the capital of both Haryana and Punjab.',
+    'Punjab': 'Chandigarh is a Union Territory and serves as the capital of both Punjab and Haryana.',
+    'Himachal Pradesh': 'Shimla was the summer capital of British India.',
+    'West Bengal': 'Kolkata was the capital of British India until 1911.',
+    'Bihar': 'Patna was known as Pataliputra in ancient times.',
+    'Rajasthan': 'Jaipur is called the Pink City.',
+    'Maharashtra': 'Mumbai is also known as the financial capital of India.',
+    'Assam': 'Dispur is a part of Guwahati.',
+    'Karnataka': 'Bengaluru was earlier spelt Bangalore.',
+    'Tamil Nadu': 'Chennai was earlier called Madras.',
+    'Uttar Pradesh': 'Lucknow is known as the City of Nawabs.',
+    'Odisha': 'Bhubaneswar is known as the Temple City of India.',
+  } },
+  'Countries & currencies': { s: 'The currency of {k} is the {v}.', rows: {
+    'Bhutan': 'The ngultrum is pegged to the Indian rupee.',
+    'Bangladesh': 'Among India\'s neighbours, the taka (Bangladesh), ngultrum (Bhutan) and kyat (Myanmar) are frequent exam questions.',
+    'Germany': 'Germany is part of the eurozone, so it uses the euro.',
+    'Switzerland': 'Switzerland is not in the eurozone, so it keeps its own currency, the Swiss franc.',
+    'Sri Lanka': 'Sri Lanka\'s currency is also called the rupee, but it is different from the Indian rupee.',
+    'Myanmar': 'Myanmar was earlier known as Burma.',
+  } },
+  'Countries & capitals': { s: '{v} is the capital of {k}.', rows: {
+    'Australia': 'Canberra is the capital of Australia, not Sydney.',
+    'Canada': 'Ottawa is the capital of Canada, not Toronto.',
+    'Brazil': 'Brasília is the capital of Brazil, not Rio de Janeiro.',
+    'Turkey': 'Ankara is the capital of Turkey, not Istanbul.',
+    'Nigeria': 'Abuja replaced Lagos as the capital of Nigeria.',
+    'Myanmar': 'Naypyidaw replaced Yangon as the capital of Myanmar.',
+    'Sri Lanka': 'Sri Jayawardenepura Kotte is the administrative capital, while Colombo is the commercial capital.',
+    'Pakistan': 'Islamabad replaced Karachi as the capital of Pakistan.',
+    'Switzerland': 'Bern is the capital of Switzerland, not Zurich or Geneva.',
+    'New Zealand': 'Wellington is the capital of New Zealand, not Auckland.',
+  } },
+  'Dances & states': { s: '{k} is a dance form of {v}.', rows: {
+    'Kuchipudi': 'Kuchipudi is one of the eight classical dances of India; it began in Kuchipudi village in Andhra Pradesh.',
+    'Perini Shivatandavam': 'Perini Shivatandavam is a dance from Telangana performed in honour of Lord Shiva.',
+    'Kathakali': 'Kathakali is a classical dance-drama of Kerala known for its colourful face make-up.',
+    'Mohiniyattam': 'Mohiniyattam is a classical dance of Kerala.',
+    'Bharatanatyam': 'Bharatanatyam is one of the oldest classical dance forms of India.',
+    'Sattriya': 'Sattriya was introduced by the saint Srimanta Sankardev in Assam.',
+    'Bihu': 'Bihu is performed during the Bihu festival of Assam.',
+    'Garba': 'Garba is popular during the Navratri festival in Gujarat.',
+    'Bhangra': 'Bhangra is a lively folk dance linked with the harvest season in Punjab.',
+    'Kathak': 'Kathak is a classical dance of North India.',
+  } },
+  'National parks': { s: '{k} is located in {v}.', rows: {
+    'Jim Corbett National Park': 'Jim Corbett, set up in 1936, was India\'s first national park.',
+    'Kaziranga National Park': 'Kaziranga is famous for the one-horned rhinoceros and is a UNESCO World Heritage Site.',
+    'Gir National Park': 'Gir is the last home of the Asiatic lion.',
+    'Sundarbans National Park': 'The Sundarbans is famous for the Royal Bengal tiger and its mangrove forests.',
+    'Keibul Lamjao National Park': 'Keibul Lamjao is the only floating national park in the world; it lies on Loktak Lake.',
+    'Kasu Brahmananda Reddy National Park': 'It is located in the middle of Hyderabad, Telangana.',
+    'Papikonda National Park': 'Papikonda National Park lies along the Godavari river in Andhra Pradesh.',
+    'Hemis National Park': 'Hemis is the largest national park in India and is known for the snow leopard.',
+    'Manas National Park': 'Manas is a UNESCO World Heritage Site and a tiger reserve.',
+    'Periyar National Park': 'Periyar is famous for its elephants and a lake inside the park.',
+  } },
+  'Dams & rivers': { s: '{k} is built on the {v} river.', rows: {
+    'Nagarjuna Sagar Dam': 'Nagarjuna Sagar, on the border of Telangana and Andhra Pradesh, is one of the largest masonry dams in the world.',
+    'Srisailam Dam': 'The Srisailam dam is built across the Krishna river in the Nallamala hills.',
+    'Hirakud Dam': 'Hirakud is one of the longest earthen dams in the world.',
+    'Tehri Dam': 'Tehri is the highest dam in India.',
+    'Sardar Sarovar Dam': 'Sardar Sarovar is a major dam of Gujarat on the Narmada.',
+    'Bhakra Nangal Dam': 'Bhakra is one of the highest gravity dams in the world.',
+    'Farakka Barrage': 'The Farakka Barrage diverts Ganga water towards the Hooghly river.',
+    'Mettur Dam': 'Mettur Dam supplies water for irrigation in Tamil Nadu.',
+  } },
+  'Mountain passes': { s: '{k} is located in {v}.', rows: {
+    'Nathu La': 'Nathu La connects Sikkim with Tibet.',
+    'Jelep La': 'Jelep La connects Sikkim with Tibet and was part of the old trade route to Lhasa.',
+    'Zoji La': 'Zoji La connects Srinagar with Ladakh.',
+    'Rohtang Pass': 'Rohtang Pass connects the Kullu valley with Lahaul and Spiti.',
+    'Shipki La': 'The Sutlej river enters India through Shipki La.',
+    'Banihal Pass': 'Banihal Pass connects the Kashmir valley with the Jammu region.',
+    'Lipulekh Pass': 'Lipulekh is a pass on the route to Kailash Mansarovar.',
+    'Palghat Gap': 'Palghat Gap is a break in the Western Ghats between Kerala and Tamil Nadu.',
+    'Bomdi La': 'Bomdi La connects Arunachal Pradesh with Tibet.',
+    'Khardung La': 'Khardung La is one of the highest motorable passes in the world.',
+  } },
+  'International organisations HQ': { s: 'The headquarters of {k} is in {v}.', rows: {
+    'World Health Organization (WHO)': 'Geneva also hosts the WTO and the ILO.',
+    'SAARC Secretariat': 'SAARC is the South Asian Association for Regional Cooperation.',
+    'ASEAN Secretariat': 'ASEAN is the Association of Southeast Asian Nations.',
+    'International Court of Justice': 'The International Court of Justice is the main judicial organ of the United Nations.',
+    'New Development Bank (BRICS)': 'The New Development Bank was set up by the BRICS countries.',
+    'UNESCO': 'UNESCO works for education, science and culture.',
+    'Interpol': 'Interpol helps police forces of different countries work together.',
+  } },
+  'Books & authors': { s: '"{k}" was written by {v}.', rows: {
+    'Gitanjali': 'Rabindranath Tagore won the Nobel Prize in Literature in 1913, mainly for Gitanjali.',
+    'Wings of Fire': 'Wings of Fire is the autobiography of A. P. J. Abdul Kalam.',
+    'The Discovery of India': 'Jawaharlal Nehru wrote it while he was in Ahmednagar Fort prison.',
+    'Anandamath': 'The national song Vande Mataram comes from the novel Anandamath.',
+    'Poverty and Un-British Rule in India': 'In this book Dadabhai Naoroji explained the drain of wealth from India.',
+    'The Story of My Experiments with Truth': 'This book is the autobiography of Mahatma Gandhi.',
+    'Arthashastra': 'The Arthashastra is an ancient treatise on statecraft and economy.',
+    'Godan': 'Godan is a famous Hindi novel about the life of peasants.',
+  } },
+  'Inventions & discoveries': { s: '{v} is credited with {k}.', rows: {
+    'the Raman effect': 'C. V. Raman received the Nobel Prize in Physics in 1930 for the Raman effect.',
+    'discovering penicillin': 'Penicillin was the first antibiotic.',
+    'inventing the World Wide Web': 'Tim Berners-Lee invented the World Wide Web in 1989.',
+    'inventing the telephone': 'Alexander Graham Bell patented the telephone in 1876.',
+    'discovering X-rays': 'Wilhelm Röntgen received the first Nobel Prize in Physics, in 1901.',
+    'the smallpox vaccine': 'Edward Jenner developed the first vaccine, against smallpox.',
+    'the three laws of motion': 'Newton\'s laws of motion were published in his book Principia.',
+    'discovering the electron': 'J. J. Thomson discovered the electron using cathode ray experiments.',
+  } },
+};
+const fillTpl = (tpl: string, k: string, v: string) => {
+  const up = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const low = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+  return tpl.split('{K}').join(up(k)).split('{lv}').join(low(v)).split('{k}').join(k).split('{v}').join(v);
+};
+/** Explanation lines for a fact row: a natural sentence, plus a related fact when one is known. */
+function factExp(t: FT, k: string, v: string): string[] {
+  const e = EXPLAIN[t.sub];
+  if (!e) return [`${k} → ${v}.`];
+  const main = e.full?.[k] ?? (e.s ? fillTpl(e.s, k, v) : `${k} → ${v}.`);
+  const more = e.rows?.[k] ?? e.more;
+  const clean = (x: string) => x.replace(/\.\s*\.$/, '.');
+  return more ? [clean(main), clean(fillTpl(more, k, v))] : [clean(main)];
+}
+
 function tableGens(t: FT): GenDef[] {
   const out: GenDef[] = [];
   const values = Array.from(new Set(t.rows.map((x) => x[1])));
@@ -788,10 +922,10 @@ function tableGens(t: FT): GenDef[] {
     const useRev = !!t.rev && unique.length > 3 && r() < 0.4;
     if (useRev) {
       const [k, v] = pick(r, unique); const others = shuffle(r, t.rows.filter((x) => x[1] !== v).map((x) => x[0])).filter((x, i, a) => a.indexOf(x) === i);
-      return mcq(r, { subject: t.subject, topic: t.topic, sub: t.sub, d: Math.max(t.d, d === 3 ? 2 : 1) as 1 | 2 | 3, q: t.rev!.replace('{v}', v).replace('{k}', k), exp: [`${k} → ${v}.`], tip: t.tip }, k, others, 4, 'fact');
+      return mcq(r, { subject: t.subject, topic: t.topic, sub: t.sub, d: Math.max(t.d, d === 3 ? 2 : 1) as 1 | 2 | 3, q: t.rev!.replace('{v}', v).replace('{k}', k), exp: factExp(t, k, v), tip: t.tip }, k, others, 4, 'fact');
     }
     const [k, v] = pick(r, t.rows); const others = shuffle(r, values.filter((x) => x !== v));
-    return mcq(r, { subject: t.subject, topic: t.topic, sub: t.sub, d: t.d, q: t.fwd.replace('{k}', k), exp: [`${k} → ${v}.`], tip: t.tip }, v, others, 4, 'fact');
+    return mcq(r, { subject: t.subject, topic: t.topic, sub: t.sub, d: t.d, q: t.fwd.replace('{k}', k), exp: factExp(t, k, v), tip: t.tip }, v, others, 4, 'fact');
   } });
   return out;
 }
