@@ -186,7 +186,7 @@ export const CUR_DEEP2: CSet[] = [
   { subject: 'mech', topic: 'Aerodynamics & Flight Mechanics', sub: 'Concepts', items: [
     ['Lift on an aerofoil acts:', ['Perpendicular to the relative airflow', 'Parallel to the relative airflow', 'Along the chord always', 'Vertically downwards'], 'Drag acts parallel to the relative wind.', 1],
     ['Flight at Mach numbers above 1 is called:', ['Supersonic', 'Subsonic', 'Transonic', 'Hypersonic (always)'], 'Hypersonic usually means above about Mach 5.', 1],
-    ['The Kutta–Joukowski theorem gives lift per unit span as:', ['ρV∞Γ', '½ρV²', 'ρgh', 'mV²/r'], 'Γ is the circulation around the aerofoil.', 3],
+    ['The Kutta–Joukowski theorem gives lift per unit span as:', ['ρV∞Γ', '½ρV²', 'ρgh', 'mV²/r'], "The Kutta–Joukowski theorem states that the lift per unit span of an aerofoil is ρV∞Γ, where ρ is air density, V∞ is the free-stream speed and Γ is the circulation around the aerofoil.", 3],
     ['A wing stalls when:', ['The angle of attack exceeds the critical value', 'Speed exceeds Mach 1', 'Flaps are retracted', 'Engine power is reduced'], 'Flow separates from the upper surface.', 1],
     ['Aircraft pitch is controlled by the:', ['Elevator', 'Ailerons', 'Rudder', 'Spoilers only'], 'Ailerons control roll; rudder controls yaw.', 1],
     ['A ramjet cannot produce thrust:', ['When stationary', 'At supersonic speed', 'At high altitude', 'With liquid fuel'], 'It needs ram compression from forward speed.', 2],
@@ -236,7 +236,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The Attorney General of India is appointed under:', ['Article 76', 'Article 148', 'Article 165', 'Article 124'], "The Attorney General of India, the highest law officer of the Union, is appointed under Article 76. Shortcut: Article 165 is the Advocate General of a state.", 2],
     ['The "basic structure" doctrine was laid down in:', ['Kesavananda Bharati case (1973)', 'Golaknath case (1967)', 'Minerva Mills case (1980)', 'Maneka Gandhi case (1978)'], "In the Kesavananda Bharati case (1973), the Supreme Court laid down the basic structure doctrine, which says Parliament cannot amend the basic structure of the Constitution. Shortcut: basic structure = Kesavananda Bharati, 1973.", 2],
     ['How many members can the President nominate to the Rajya Sabha?', ['12', '2', '10', '14'], "The President can nominate 12 members to the Rajya Sabha from people with special knowledge in art, literature, science and social service (Article 80). Shortcut: Rajya Sabha nominated = 12.", 1],
-    ['The GST Council is chaired by the:', ['Union Finance Minister', 'Prime Minister', 'President', 'RBI Governor'], 'Created by the 101st Constitutional Amendment, 2016.', 1],
+    ['The GST Council is chaired by the:', ['Union Finance Minister', 'Prime Minister', 'President', 'RBI Governor'], "The GST Council, set up under Article 279A by the 101st Constitutional Amendment, is chaired by the Union Finance Minister and includes the finance ministers of the states.", 1],
     ['Disputes about the election of the President are decided by the:', ['Supreme Court', 'Election Commission', 'Parliament', 'High Court of Delhi'], "Under Article 71, all doubts and disputes about the election of the President or Vice-President are decided by the Supreme Court. Shortcut: President/Vice-President election disputes = Supreme Court.", 2],
   ] },
   { subject: 'gk', topic: 'Indian History', sub: 'More events & dynasties', items: [
@@ -268,7 +268,7 @@ export const CUR_DEEP2: CSet[] = [
     ['Fourteen major banks were nationalised in:', ['1969', '1980', '1991', '1955'], 'Six more were nationalised in 1980.', 1],
     ['SEBI was given statutory powers in:', ['1992', '1988', '1999', '2005'], 'It was set up in 1988 and became statutory under the SEBI Act, 1992.', 2],
     ['The economic reforms of liberalisation, privatisation and globalisation began in:', ['1991', '1985', '1980', '2000'], 'Triggered by the balance-of-payments crisis.', 1],
-    ['MGNREGA guarantees how many days of wage employment a year to a rural household?', ['100 days', '150 days', '200 days', '50 days'], 'Enacted in 2005.', 1],
+    ["Before it was replaced by the VB-G RAM G Act on 1 July 2026, MGNREGA guaranteed how many days of wage employment a year to a rural household?", ['100 days', '150 days', '200 days', '50 days'], "MGNREGA, enacted in 2005, guaranteed 100 days of wage employment a year to a rural household. From 1 July 2026 it was replaced by the VB-G RAM G Act, 2025, which guarantees 125 days. Shortcut: MGNREGA = 100 days; VB-G RAM G = 125 days.", 1],
     ['The Gini coefficient measures:', ['Income inequality', 'Inflation', 'Unemployment', 'Fiscal deficit'], '0 = perfect equality; 1 = maximum inequality.', 1],
     ['The Laffer curve shows the relationship between:', ['Tax rates and tax revenue', 'Inflation and unemployment', 'Price and demand', 'Savings and investment'], "The Laffer curve shows the relationship between tax rates and tax revenue: beyond a certain rate, raising taxes can reduce revenue. Shortcut: Phillips curve = inflation vs unemployment.", 2],
     ['The FRBM Act, aimed at fiscal discipline, was passed in:', ['2003', '1991', '2010', '1997'], "The Fiscal Responsibility and Budget Management (FRBM) Act, aimed at fiscal discipline and reducing deficits, was passed in 2003. Shortcut: FRBM = 2003.", 2],
@@ -283,7 +283,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The state bird of Telangana is the:', ['Indian roller (Palapitta)', 'Rose-ringed parakeet', 'Peacock', 'Great Indian bustard'], "The state bird of Telangana is the Indian roller, called Palapitta in Telugu. Shortcut: Telangana = Indian roller (Palapitta); Andhra Pradesh = rose-ringed parakeet.", 2],
     ['The state animal of Telangana is the:', ['Spotted deer', 'Blackbuck', 'Tiger', 'Elephant'], "The spotted deer (chital), called 'Jinka' in Telugu, is the state animal of Telangana. Shortcut: Telangana = spotted deer (Jinka); Andhra Pradesh = blackbuck.", 2],
     ['The integration of Hyderabad State into India in September 1948 is known as:', ['Operation Polo', 'Operation Vijay', 'Operation Blue Star', 'Operation Flood'], 'Also called the "police action".', 1],
-    ['The Nagarjuna Sagar and Srisailam dams are on the river:', ['Krishna', 'Godavari', 'Tungabhadra', 'Penna'], 'Both are major multipurpose projects.', 1],
+    ['The Nagarjuna Sagar and Srisailam dams are on the river:', ['Krishna', 'Godavari', 'Tungabhadra', 'Penna'], "Both the Nagarjuna Sagar dam and the Srisailam dam are large multipurpose projects built across the Krishna river. Shortcut: Nagarjuna Sagar and Srisailam = Krishna.", 1],
     ['The Salar Jung Museum is in:', ['Hyderabad', 'Visakhapatnam', 'Vijayawada', 'Warangal'], 'One of India\'s national museums.', 1],
   ] },
   // ================= COMMERCE (CA Foundation) =================

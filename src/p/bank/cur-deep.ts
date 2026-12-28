@@ -93,7 +93,7 @@ export const CUR_DEEP: CSet[] = [
     // dup-removed     ['The most electronegative element is:', ['Fluorine', 'Oxygen', 'Chlorine', 'Nitrogen'], 'Fluorine has Pauling electronegativity 4.0.', 1],
   ] },
   { subject: 'chemistry', topic: 'Organic Chemistry', sub: 'Nomenclature, reactions & polymers', items: [
-    ['The IUPAC name of CH₃COCH₃ is:', ['Propanone', 'Propanal', 'Ethanone', 'Propan-2-ol'], 'Acetone is a 3-carbon ketone.', 1],
+    ['The IUPAC name of CH₃COCH₃ is:', ['Propanone', 'Propanal', 'Ethanone', 'Propan-2-ol'], "CH₃COCH₃ is a ketone with three carbon atoms, so its IUPAC name is propanone; it is commonly called acetone. Shortcut: acetone = propanone.", 1],
     ['The IUPAC name of HCHO is:', ['Methanal', 'Methanol', 'Ethanal', 'Formic acid'], 'Formaldehyde is the simplest aldehyde.', 1],
     ['Markovnikov\'s rule applies to:', ['Addition of HX to unsymmetrical alkenes', 'Substitution in benzene', 'Elimination in alcohols', 'Esterification'], "Markovnikov's rule tells where H and X go when HX is added to an unsymmetrical alkene: the hydrogen attaches to the carbon that already has more hydrogen atoms. Shortcut: 'the rich get richer' — H goes to the carbon with more H.", 2],
     ['Nylon-6,6 is made from:', ['Hexamethylenediamine and adipic acid', 'Caprolactam only', 'Ethylene glycol and terephthalic acid', 'Isoprene'], 'A condensation polymer; PET is from ethylene glycol + terephthalic acid.', 2],
@@ -121,7 +121,7 @@ export const CUR_DEEP: CSet[] = [
     ['The words "Socialist" and "Secular" were added to the Preamble by the:', ['42nd Amendment, 1976', '44th Amendment, 1978', '1st Amendment, 1951', '86th Amendment, 2002'], "The 42nd Amendment Act, 1976 added the words 'Socialist' and 'Secular' to the Preamble, along with 'Integrity'. Shortcut: 42nd Amendment = 'Socialist, Secular, Integrity'.", 2],
     ['The Right to Education (Article 21A) was inserted by the:', ['86th Amendment, 2002', '42nd Amendment, 1976', '73rd Amendment, 1992', '101st Amendment, 2016'], "The 86th Amendment Act, 2002 inserted Article 21A, making free and compulsory education a Fundamental Right for children aged 6 to 14. Shortcut: 86th Amendment = Right to Education.", 2],
     ['The ex-officio Chairman of the Rajya Sabha is the:', ['Vice-President', 'President', 'Speaker', 'Prime Minister'], 'The Deputy Chairman is elected from among the members.', 1],
-    ['The oath of office to the President is administered by the:', ['Chief Justice of India', 'Vice-President', 'Speaker of the Lok Sabha', 'Prime Minister'], 'In the CJI\'s absence, the senior-most Supreme Court judge.', 1],
+    ['The oath of office to the President is administered by the:', ['Chief Justice of India', 'Vice-President', 'Speaker of the Lok Sabha', 'Prime Minister'], "Under Article 60, the Chief Justice of India administers the oath of office to the President; if the CJI is not available, the senior-most judge of the Supreme Court does it.", 1],
     ['The Finance Commission is constituted under:', ['Article 280', 'Article 324', 'Article 312', 'Article 148'], '324 = Election Commission; 148 = CAG; 312 = All-India Services.', 2],
     ['The quorum to hold a sitting of either House of Parliament is:', ['One-tenth of the total membership', 'One-third of the members', 'Half of the members', 'One-fourth of the members'], "The quorum for a sitting of either House of Parliament is one-tenth of the total membership of that House, including the presiding officer (Article 100). Shortcut: quorum = 1/10.", 2],
   ] },
@@ -164,22 +164,22 @@ export const CUR_DEEP: CSet[] = [
   ] },
   // ---------------- Engineering branches (concepts) ----------------
   { subject: 'civil', topic: 'Building Materials & Concrete', sub: 'Cement, concrete & bricks', items: [
-    ['As per IS 456:2000, the minimum grade of concrete for RCC (mild exposure) is:', ['M20', 'M15', 'M25', 'M10'], 'M15 is allowed for plain concrete in mild exposure.', 1],
-    ['The initial setting time of ordinary Portland cement should not be less than:', ['30 minutes', '10 minutes', '60 minutes', '600 minutes'], 'Final setting time should not exceed 600 minutes.', 1],
+    ['As per IS 456:2000, the minimum grade of concrete for RCC (mild exposure) is:', ['M20', 'M15', 'M25', 'M10'], "IS 456:2000 requires reinforced concrete to be at least M20 for mild exposure, while M15 is allowed only for plain concrete. Shortcut: RCC minimum = M20; plain concrete minimum = M15.", 1],
+    ['The initial setting time of ordinary Portland cement should not be less than:', ['30 minutes', '10 minutes', '60 minutes', '600 minutes'], "As per IS 269, the initial setting time of ordinary Portland cement must not be less than 30 minutes, which gives enough time to mix, transport and place the concrete. Its final setting time must not exceed 600 minutes.", 1],
     ['The slump test measures the:', ['Workability of fresh concrete', 'Compressive strength', 'Fineness of cement', 'Soundness of cement'], 'Compaction factor and Vee-Bee tests also measure workability.', 1],
     ['The nominal size of a modular brick (with mortar) in India is:', ['200 × 100 × 100 mm', '190 × 90 × 90 mm', '230 × 110 × 70 mm', '250 × 120 × 75 mm'], 'The actual brick is 190 × 90 × 90 mm; 10 mm mortar joints make it 200 × 100 × 100.', 2],
   ] },
   { subject: 'civil', topic: 'Geotechnical Engineering', sub: 'Soil tests', items: [
-    ['The liquid limit of a soil is found using the:', ['Casagrande apparatus', 'Proctor test', 'Vane shear test', 'Sieve analysis'], 'The number of blows to close the groove (25) defines LL.', 1],
+    ['The liquid limit of a soil is found using the:', ['Casagrande apparatus', 'Proctor test', 'Vane shear test', 'Sieve analysis'], "The liquid limit is found with the Casagrande apparatus, and it is the water content at which the groove cut in the soil closes over 12 mm after 25 blows. Shortcut: liquid limit = Casagrande apparatus; compaction = Proctor test.", 1],
     ['Permeability of coarse-grained soil is found in the lab by the:', ['Constant head test', 'Falling head test', 'Oedometer test', 'Triaxial test'], 'Falling head is used for fine-grained soils with low permeability.', 2],
   ] },
   { subject: 'civil', topic: 'Strength of Materials', sub: 'Shear force & bending concepts', items: [
     ['For a simply supported beam under UDL, the maximum shear force occurs at the:', ['Supports', 'Mid-span', 'Quarter span', 'Point of contraflexure'], 'SF is wL/2 at each support and zero at mid-span, where BM is maximum.', 1],
-    ['A point of contraflexure is where the:', ['Bending moment changes sign', 'Shear force is maximum', 'Deflection is maximum', 'Slope is zero'], 'BM passes through zero and changes sign there.', 2],
+    ['A point of contraflexure is where the:', ['Bending moment changes sign', 'Shear force is maximum', 'Deflection is maximum', 'Slope is zero'], "A point of contraflexure is a point on a beam where the bending moment changes from sagging to hogging or the reverse, so the bending moment is zero there. Shortcut: contraflexure = bending moment changes sign (BM = 0).", 2],
   ] },
   { subject: 'civil', topic: 'Surveying', sub: 'Instruments & methods', items: [
-    ['A theodolite is used to measure:', ['Horizontal and vertical angles', 'Only distances', 'Only levels', 'Areas directly'], 'It is the main angle-measuring instrument in surveying.', 1],
-    ['Plane table surveying is a:', ['Graphical method where plotting is done in the field', 'Purely numerical method', 'Method used only underground', 'Method of levelling'], 'The map is drawn at the same time as observations.', 1],
+    ['A theodolite is used to measure:', ['Horizontal and vertical angles', 'Only distances', 'Only levels', 'Areas directly'], "A theodolite is the main angle-measuring instrument in surveying and can measure both horizontal and vertical angles accurately. Shortcut: theodolite = angles; dumpy level = heights; chain/tape = distances.", 1],
+    ['Plane table surveying is a:', ['Graphical method where plotting is done in the field', 'Purely numerical method', 'Method used only underground', 'Method of levelling'], "Plane table surveying is a graphical method in which the observations are plotted and the map is drawn on the drawing sheet in the field itself, at the same time as the survey.", 1],
   ] },
   { subject: 'civil', topic: 'Environmental Engineering', sub: 'Water quality & treatment', items: [
     ['Hardness of water is mainly caused by salts of:', ['Calcium and magnesium', 'Sodium and potassium', 'Iron and copper', 'Lead and zinc'], 'Temporary hardness is due to bicarbonates; permanent to sulphates and chlorides.', 1],
@@ -211,14 +211,14 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'elec', topic: 'Electrical Machines', sub: 'DC machines & transformers', items: [
     ['Which DC motor has nearly constant speed from no load to full load?', ['Shunt motor', 'Series motor', 'Cumulative compound motor with heavy series field', 'Universal motor'], 'Shunt motors suit lathes and fans; series motors suit traction.', 1],
-    ['A DC series motor should never be started at:', ['No load', 'Full load', 'Half load', 'Rated voltage'], 'At no load its speed rises to dangerous values.', 1],
+    ['A DC series motor should never be started at:', ['No load', 'Full load', 'Half load', 'Rated voltage'], "In a DC series motor the field winding carries the armature current, so at no load the current and flux are very small and the speed rises to a dangerously high value.", 1],
     ['Transformer cores are laminated to reduce:', ['Eddy current loss', 'Copper loss', 'Hysteresis loss only', 'Leakage flux'], 'Silicon steel reduces hysteresis loss; lamination reduces eddy currents.', 1],
-    ['A Buchholz relay protects:', ['Oil-immersed transformers', 'Transmission lines', 'Generators only', 'Induction motors'], 'It senses gas formed by internal faults.', 2],
+    ['A Buchholz relay protects:', ['Oil-immersed transformers', 'Transmission lines', 'Generators only', 'Induction motors'], "A Buchholz relay is fitted in the pipe between the tank and the conservator of an oil-immersed transformer, where it detects the gas or oil surge produced by internal faults. Shortcut: Buchholz relay = oil-filled transformer.", 2],
   ] },
   { subject: 'elec', topic: 'Electrical Circuits', sub: 'Laws & instruments', items: [
     ['Kirchhoff\'s current law is based on conservation of:', ['Charge', 'Energy', 'Momentum', 'Mass'], "Kirchhoff's current law says that the total current entering a junction equals the total current leaving it, because electric charge cannot pile up at a point. Shortcut: KCL = conservation of charge; KVL = conservation of energy.", 1],
-    ['The power factor of a purely inductive circuit is:', ['Zero (lagging)', 'Unity', '0.5 lagging', 'Zero (leading)'], 'Current lags voltage by 90°, so cos 90° = 0.', 1],
-    ['Insulation resistance is measured with a:', ['Megger', 'Ammeter', 'Wattmeter', 'Energy meter'], 'A megger applies a high DC voltage and reads megohms.', 1],
+    ['The power factor of a purely inductive circuit is:', ['Zero (lagging)', 'Unity', '0.5 lagging', 'Zero (leading)'], "In a purely inductive circuit the current lags the voltage by 90°, so the power factor is cos 90° = 0 (lagging). Shortcut: pure inductor → power factor 0 lagging; pure capacitor → 0 leading.", 1],
+    ['Insulation resistance is measured with a:', ['Megger', 'Ammeter', 'Wattmeter', 'Energy meter'], "A megger applies a high DC voltage across the insulation and measures the very small leakage current, showing the insulation resistance in megohms. Shortcut: megger = insulation resistance.", 1],
   ] },
   { subject: 'ece', topic: 'Digital Electronics', sub: 'Gates & flip-flops', items: [
     ['Which gates are called universal gates?', ['NAND and NOR', 'AND and OR', 'XOR and XNOR', 'NOT and AND'], 'Any logic function can be built using only NAND or only NOR gates.', 1],

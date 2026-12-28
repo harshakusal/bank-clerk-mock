@@ -14,7 +14,7 @@ export const CUR_GK: CSet[] = [
     ['Joint sittings of Parliament are presided over by the:', ['Speaker of the Lok Sabha', 'President', 'Vice-President', 'Prime Minister'], "A joint sitting of the two Houses of Parliament (Article 108) is presided over by the Speaker of the Lok Sabha. Shortcut: the President summons the joint sitting, but the Speaker chairs it.", 2],
     ['The minimum age to become a member of the Rajya Sabha is:', ['30 years', '25 years', '35 years', '21 years'], "The minimum age to become a member of the Rajya Sabha is 30 years (Article 84). Shortcut: Lok Sabha = 25 years; Rajya Sabha = 30 years; President = 35 years.", 1],
     ['Writ of habeas corpus means:', ['"To have the body" — produce a detained person before court', 'Command to perform a duty', 'Prohibit a lower court', 'By what authority'], 'Mandamus = command; prohibition; certiorari; quo warranto = by what authority.', 2],
-    ['The Preamble declares India to be a:', ['Sovereign Socialist Secular Democratic Republic', 'Federal Democratic Republic', 'Sovereign Democratic Monarchy', 'Secular Federal Union'], '"Socialist" and "Secular" were added by the 42nd Amendment.', 1],
+    ['The Preamble declares India to be a:', ['Sovereign Socialist Secular Democratic Republic', 'Federal Democratic Republic', 'Sovereign Democratic Monarchy', 'Secular Federal Union'], "The Preamble declares India to be a 'Sovereign Socialist Secular Democratic Republic'. The words 'Socialist' and 'Secular' were added by the 42nd Amendment in 1976.", 1],
     ['The Comptroller and Auditor General of India is appointed by the:', ['President', 'Prime Minister', 'Parliament', 'Chief Justice'], "The Comptroller and Auditor General of India is appointed by the President (Article 148). Shortcut: CAG = Article 148, appointed by the President.", 1],
     ['Panchayati Raj was first introduced (in 1959) in:', ['Rajasthan (Nagaur)', 'Andhra Pradesh', 'Gujarat', 'Bihar'], 'Inaugurated by Nehru on 2 October 1959; Andhra Pradesh followed soon after.', 2],
     ['Which body conducts elections to the Lok Sabha and State Assemblies?', ['Election Commission of India', 'State Election Commissions', 'Parliament', 'Supreme Court'], 'Article 324. Panchayat/municipal polls are by State Election Commissions.', 1],
@@ -56,7 +56,7 @@ export const CUR_GK: CSet[] = [
   { subject: 'gk', topic: 'Geography', sub: 'Indian & world geography', items: [
     ['The Tropic of Cancer does NOT pass through which state?', ['Odisha', 'Jharkhand', 'Gujarat', 'Mizoram'], 'It passes through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.', 2],
     ['The longest river flowing entirely within India is:', ['Ganga', 'Godavari', 'Krishna', 'Narmada'], 'Godavari is the longest peninsular river ("Dakshin Ganga").', 1],
-    ['Which river flows westward into the Arabian Sea?', ['Narmada', 'Godavari', 'Krishna', 'Mahanadi'], 'Narmada and Tapi flow west through rift valleys.', 1],
+    ['Which river flows westward into the Arabian Sea?', ['Narmada', 'Godavari', 'Krishna', 'Mahanadi'], "The Narmada flows westward through a rift valley between the Vindhya and Satpura ranges and drains into the Arabian Sea. Shortcut: west-flowing rivers = Narmada and Tapi.", 1],
     ['The southernmost point of India is:', ['Indira Point', 'Kanyakumari', 'Rameswaram', 'Port Blair'], 'Indira Point is on Great Nicobar Island; Kanyakumari is the mainland tip.', 2],
     ['Black (regur) soil is best suited for:', ['Cotton', 'Tea', 'Rice', 'Coffee'], 'It retains moisture; formed from Deccan lava rocks.', 1],
     ['The Western Ghats are also known as:', ['Sahyadri', 'Aravalli', 'Vindhya', 'Satpura'], 'They run parallel to the western coast.', 1],
@@ -89,7 +89,7 @@ export const CUR_GK: CSet[] = [
     ['The "Red Data Book" is maintained by:', ['IUCN', 'UNEP', 'WWF', 'MoEFCC'], 'It lists threatened species.', 1],
   ] },
   { subject: 'gk', topic: 'Science & Technology', sub: 'General science', items: [
-    ['Which gas is most abundant in the Earth\'s atmosphere?', ['Nitrogen', 'Oxygen', 'Carbon dioxide', 'Argon'], 'About 78% N₂, 21% O₂.', 1],
+    ['Which gas is most abundant in the Earth\'s atmosphere?', ['Nitrogen', 'Oxygen', 'Carbon dioxide', 'Argon'], "Nitrogen makes up about 78% of the Earth's atmosphere by volume, while oxygen is about 21% and argon about 0.9%.", 1],
     ['The hardest natural substance is:', ['Diamond', 'Graphite', 'Quartz', 'Iron'], 'Diamond is 10 on the Mohs scale.', 1],
     ['Which metal is liquid at room temperature?', ['Mercury', 'Sodium', 'Gallium', 'Aluminium'], 'Gallium melts near 30 °C — just above room temperature.', 1],
     ['ISRO\'s headquarters is in:', ['Bengaluru', 'Sriharikota', 'Thiruvananthapuram', 'Hyderabad'], 'Launches happen at Satish Dhawan Space Centre, Sriharikota.', 1],
