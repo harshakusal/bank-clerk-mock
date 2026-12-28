@@ -7,12 +7,13 @@
  * and takes precedence for Telugu.
  */
 import { useEffect, useState } from 'react';
-import { ALL_SETS, finalizeId, type Filter } from './bank';
+import { ALL_GENS, ALL_SETS, finalizeId, type Filter } from './bank';
 import { mulberry32, shuffle, type Q } from './core';
 import { hasTelugu, teluguOf } from './bank/ap-police-te';
 import type { Exam } from './exams';
 import { scopedExamFilters } from './paper';
 import { genericStateFilters } from './stateGk';
+import { getState } from './states';
 
 export type TrLang = 'te' | 'hi';
 export const TR_LANGS: TrLang[] = ['te', 'hi'];
@@ -126,10 +127,44 @@ function scopeSections(e: Exam): Filter[][] {
 const matches = (s: { subject: string; topic: string; sub: string }, f: Filter) => s.subject === f.subject && (!f.topics?.length || f.topics.includes(s.topic)) && (!f.subs?.length || f.subs.includes(s.sub)) && (!f.excludeTopics?.length || !f.excludeTopics.includes(s.topic));
 const letterOpts = (o: string[]) => o.every((x) => /^[A-E]$/.test(x));
 
-/** Every curated question with a translation in `lang` that one of the exam's sections can draw (after the exam's state scoping). */
+/** Bank-pattern sections (bankq / bankr) are quant / reasoning sections too; map them to the main generators. */
+const GEN_SUBJECT: Record<string, string> = { quant: 'quant', bankq: 'quant', reasoning: 'reasoning', bankr: 'reasoning' };
+const GEN_POOL = new Map<string, Q[]>();
+
+/**
+ * Generated quant / reasoning questions that translate into `lang`, drawn only from generators the exam's (state-scoped)
+ * quant / reasoning sections can use. Questions without a template translation are left out, so every question shows in `lang`.
+ */
+function generatedMedium(e: Exam, lang: TrLang, scoped: Filter[][]): Q[] {
+  if (!GEN) return [];
+  const key = e.id + '|' + lang + '|' + (getState() ?? '');
+  const hit = GEN_POOL.get(key); if (hit) return hit;
+  const filters = scoped.flat().filter((f) => GEN_SUBJECT[f.subject]).map((f) => ({ ...f, subject: GEN_SUBJECT[f.subject] }));
+  const out: Q[] = [];
+  if (filters.length) {
+    const seen = new Set<string>();
+    for (const g of ALL_GENS) {
+      if (!filters.some((f) => matches(g, f))) continue;
+      let kept = 0;
+      for (let s = 1; s <= 12 && kept < 4; s++) for (const d of [1, 2, 3] as const) {
+        if (kept >= 4) break;
+        let q: Q; try { q = g.gen(mulberry32((s * 7919 + d * 104729 + e.id.length * 31) >>> 0), d); } catch { continue; }
+        if (q.sub !== g.sub) q = { ...q, sub: g.sub };
+        if (q.ans < 0 || q.opts.length < 2 || seen.has(q.q) || !filters.some((f) => matches(q, f))) continue;
+        const t = GEN(lang, q); if (!t || t.opts.length !== q.opts.length) continue;
+        seen.add(q.q); kept++;
+        out.push(finalizeId({ ...q, id: '' }));
+      }
+    }
+  }
+  GEN_POOL.set(key, out); return out;
+}
+
+/** Every curated question with a translation in `lang`, plus translatable generated quant / reasoning questions, that one of the exam's sections can draw (after the exam's state scoping). */
 export function mediumPool(e: Exam, lang: TrLang): Q[] {
   const out: Q[] = []; const seen = new Set<string>();
-  const filters = scopeSections(e).flat();
+  const scoped = scopeSections(e);
+  const filters = scoped.flat();
   for (const set of ALL_SETS) {
     if (!filters.some((f) => matches(set, f))) continue;
     set.items.forEach((it, i) => {
@@ -142,6 +177,7 @@ export function mediumPool(e: Exam, lang: TrLang): Q[] {
       out.push(finalizeId({ id: '', subject: set.subject, topic: set.topic, sub: set.sub, d: d ?? 2, q: text, opts: o, ans: o.indexOf(correct), exp: [exp], src: 'bank' }));
     });
   }
+  for (const q of generatedMedium(e, lang, scoped)) if (!seen.has(q.q)) { seen.add(q.q); out.push(q); }
   return out;
 }
 
