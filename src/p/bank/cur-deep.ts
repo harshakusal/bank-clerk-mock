@@ -34,7 +34,7 @@ export const CUR_DEEP: CSet[] = [
     ['Which of these is a stop codon?', ['UAA', 'AUG', 'UUU', 'GGG'], 'UAA, UAG and UGA are stop codons.', 1],
     ['The lac operon is an example of:', ['An inducible operon in prokaryotes', 'A repressible operon', 'Eukaryotic splicing', 'DNA replication control'], 'Lactose (allolactose) acts as an inducer by inactivating the repressor.', 2],
     ['Semi-conservative replication of DNA was experimentally proved by:', ['Meselson and Stahl', 'Watson and Crick', 'Griffith', 'Hershey and Chase'], 'They used ¹⁵N/¹⁴N labelling and density-gradient centrifugation (1958).', 2],
-    ['The human genome has approximately:', ['3 billion base pairs', '3 million base pairs', '30 billion base pairs', '300 thousand base pairs'], 'About 3 × 10⁹ bp per haploid genome.', 2],
+    ['The human genome has approximately:', ['3 billion base pairs', '3 million base pairs', '30 billion base pairs', '300 thousand base pairs'], "The human genome has about 3 billion (3 × 10⁹) base pairs in a haploid set. Shortcut: 3 billion bp.", 2],
   ] },
   { subject: 'biology', topic: 'Human Physiology', sub: 'Hormones & chemical coordination', items: [
     ['Insulin is secreted by the:', ['Beta cells of the islets of Langerhans', 'Alpha cells of the islets', 'Adrenal cortex', 'Thyroid gland'], 'Alpha cells secrete glucagon; beta cells secrete insulin.', 1],
@@ -59,14 +59,14 @@ export const CUR_DEEP: CSet[] = [
   ] },
   // ---------------- JEE physics ----------------
   { subject: 'physics', topic: 'Units & Measurement', sub: 'Dimensions', items: [
-    ['The dimensional formula of force is:', ['[MLT⁻²]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML⁻¹T⁻²]'], 'F = ma → kg·m/s².', 1],
+    ['The dimensional formula of force is:', ['[MLT⁻²]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML⁻¹T⁻²]'], "Force = mass × acceleration, so its dimensions are [M] × [LT⁻²] = [MLT⁻²]. Shortcut: [ML²T⁻²] is energy or work, not force.", 1],
     ['The dimensional formula of Planck\'s constant is:', ['[ML²T⁻¹]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML²T]'], "Planck's constant h = E/ν, so its dimensions are energy divided by frequency: [ML²T⁻²] / [T⁻¹] = [ML²T⁻¹]. Shortcut: h has the same dimensions as angular momentum.", 2],
     ['Young\'s modulus has the same dimensions as:', ['Pressure (stress)', 'Force', 'Strain', 'Energy'], 'Y = stress/strain and strain is dimensionless.', 1],
   ] },
   { subject: 'physics', topic: 'Electrostatics', sub: 'Fields, conductors & capacitors', items: [
     ['The electric field inside a charged conducting sphere (in equilibrium) is:', ['Zero', 'Maximum at the centre', 'Same as on the surface', 'Infinite'], 'Charges reside on the surface; E inside a conductor is zero.', 1],
     ['The SI unit of electric flux is:', ['N·m²/C', 'N/C', 'C/m²', 'V/m'], "Electric flux Φ = E·A, so its SI unit is (N/C) × m² = N·m²/C, which is the same as V·m. Shortcut: flux = field × area.", 2],
-    ['When a dielectric of constant K completely fills a parallel-plate capacitor, its capacitance becomes:', ['K times', '1/K times', 'Unchanged', 'K² times'], 'C = Kε₀A/d.', 1],
+    ['When a dielectric of constant K completely fills a parallel-plate capacitor, its capacitance becomes:', ['K times', '1/K times', 'Unchanged', 'K² times'], "When a dielectric of constant K completely fills a parallel-plate capacitor, C = Kε₀A/d, so the capacitance becomes K times the original. Shortcut: dielectric increases capacitance K times.", 1],
   ] },
   { subject: 'physics', topic: 'Rotational Motion', sub: 'Moment of inertia & angular momentum', items: [
     ['The moment of inertia of a thin ring (mass M, radius R) about its central axis is:', ['MR²', '½MR²', '⅖MR²', '⅔MR²'], 'All mass is at distance R from the axis.', 1],
@@ -116,7 +116,7 @@ export const CUR_DEEP: CSet[] = [
     ['Article 21 guarantees:', ['Protection of life and personal liberty', 'Freedom of speech', 'Right to equality', 'Right to property'], 'It has been interpreted widely to include dignity, privacy and more.', 1],
     ['A Financial Emergency can be proclaimed under:', ['Article 360', 'Article 352', 'Article 356', 'Article 365'], '352 = national emergency; 356 = President\'s rule in a state.', 2],
     ['The languages of India are listed in the:', ['Eighth Schedule', 'Seventh Schedule', 'Tenth Schedule', 'Fifth Schedule'], 'It currently lists 22 languages.', 1],
-    ['The anti-defection law is contained in the:', ['Tenth Schedule', 'Ninth Schedule', 'Eighth Schedule', 'Twelfth Schedule'], 'Added by the 52nd Amendment Act, 1985.', 2],
+    ['The anti-defection law is contained in the:', ['Tenth Schedule', 'Ninth Schedule', 'Eighth Schedule', 'Twelfth Schedule'], "The anti-defection law is contained in the Tenth Schedule, which was added by the 52nd Amendment Act, 1985. Shortcut: Tenth Schedule = anti-defection.", 2],
     ['The 73rd Constitutional Amendment deals with:', ['Panchayati Raj institutions', 'Municipalities', 'GST', 'Anti-defection'], 'The 74th Amendment deals with urban local bodies (municipalities).', 1],
     ['The words "Socialist" and "Secular" were added to the Preamble by the:', ['42nd Amendment, 1976', '44th Amendment, 1978', '1st Amendment, 1951', '86th Amendment, 2002'], "The 42nd Amendment Act, 1976 added the words 'Socialist' and 'Secular' to the Preamble, along with 'Integrity'. Shortcut: 42nd Amendment = 'Socialist, Secular, Integrity'.", 2],
     ['The Right to Education (Article 21A) was inserted by the:', ['86th Amendment, 2002', '42nd Amendment, 1976', '73rd Amendment, 1992', '101st Amendment, 2016'], "The 86th Amendment Act, 2002 inserted Article 21A, making free and compulsory education a Fundamental Right for children aged 6 to 14. Shortcut: 86th Amendment = Right to Education.", 2],

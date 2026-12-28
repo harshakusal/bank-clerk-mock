@@ -275,7 +275,7 @@ export const CUR_DEEP4: CSet[] = [
     ["The Charminar in Hyderabad was built in:", ["1591", "1687", "1724", "1857"], "It was built by Muhammad Quli Qutb Shah.", 1],
     ["The Golconda diamonds, including the Koh-i-Noor, came mainly from mines in the:", ["Krishna river basin", "Godavari delta only", "Deccan trap of Pune", "Vindhya hills"], "The famous Golconda diamonds, including the Koh-i-Noor, came mainly from mines such as Kollur in the Krishna river basin. Shortcut: link Golconda diamonds with the Krishna river.", 3],
     ["The library movement in the Andhra region was led by:", ["Iyyanki Venkata Ramanayya", "Kandukuri Veeresalingam", "Tanguturi Prakasam", "Alluri Sitarama Raju"], "Iyyanki Venkata Ramanayya led the library movement in the Andhra region and is called the father of the library movement there. Shortcut: library movement = Iyyanki; social reform = Veeresalingam.", 3],
-    ["Kandukuri Veeresalingam, a social reformer, is known as the:", ["Father of the Telugu renaissance", "Father of the Green Revolution", "Andhra Kesari", "Manyam Veerudu"], "He worked for widow remarriage and women's education.", 2],
+    ["Kandukuri Veeresalingam, a social reformer, is known as the:", ["Father of the Telugu renaissance", "Father of the Green Revolution", "Andhra Kesari", "Manyam Veerudu"], "Kandukuri Veeresalingam worked for widow remarriage and women's education and is known as the father of the Telugu renaissance. Shortcut: 'Andhra Kesari' is Tanguturi Prakasam, and 'Manyam Veerudu' is Alluri Sitarama Raju.", 2],
     ["Tanguturi Prakasam was popularly called:", ["Andhra Kesari", "Deshabandhu", "Lokmanya", "Manyam Veerudu"], "He bared his chest to British police guns during the Simon Commission protest.", 2],
   ] },
   { subject: 'gk', topic: TSAP, sub: 'Geography & rivers', items: [
@@ -305,12 +305,12 @@ export const CUR_DEEP4: CSet[] = [
   { subject: 'gk', topic: TSAP, sub: 'Economy, schemes & polity', items: [
     ["The Telangana Legislative Council has how many seats?", ["40", "50", "119", "58"], "The Telangana Legislative Council (Vidhan Parishad) has 40 members. Shortcut: the Telangana Assembly has 119 seats, and the Andhra Pradesh Council has 58 members.", 3],
     ["The Andhra Pradesh Legislative Council has how many seats?", ["58", "40", "175", "25"], "The Andhra Pradesh Legislative Council (Vidhan Parishad) has 58 members. Shortcut: the AP Assembly has 175 seats, and the Telangana Council has 40 members.", 3],
-    ["The Andhra Pradesh Legislative Assembly has how many seats?", ["175", "119", "294", "224"], "Telangana's Assembly has 119 seats.", 2],
+    ["The Andhra Pradesh Legislative Assembly has how many seats?", ["175", "119", "294", "224"], "The Andhra Pradesh Legislative Assembly has 175 seats. Shortcut: Telangana's Assembly has 119 seats.", 2],
     ["The number of Lok Sabha seats from Telangana is:", ["17", "25", "42", "14"], "Andhra Pradesh has 25 Lok Sabha seats.", 2],
     ["The Kakatiya dynasty is remembered in Telangana through tanks such as:", ["Ramappa and Pakhal lakes", "Hussain Sagar only", "Pulicat lake", "Kolleru lake"], "The Kakatiya rulers built large irrigation tanks such as Ramappa Lake and Pakhal Lake, and Telangana is still known for these tanks. Shortcut: Mission Kakatiya restores such old tanks.", 3],
     ["Hyderabad is a major centre in India for the production of:", ["Bulk drugs and pharmaceuticals", "Tea", "Jute", "Rubber"], "Genome Valley and pharma clusters are located around Hyderabad.", 2],
     ["The Rajiv Gandhi International Airport serves:", ["Hyderabad", "Vijayawada", "Visakhapatnam", "Tirupati"], "It is at Shamshabad.", 1],
     ["Sri City, a large integrated business city, is located in:", ["Andhra Pradesh (Tirupati district area)", "Telangana", "Karnataka", "Tamil Nadu"], "Sri City, a large integrated business city, is in the Tirupati district area of Andhra Pradesh, close to the Andhra Pradesh–Tamil Nadu border. Shortcut: Sri City = Andhra Pradesh, near Tamil Nadu.", 3],
-    ["Telangana was formed as the ___ state of India:", ["29th", "28th", "30th", "27th"], "It was formed on 2 June 2014.", 2],
+    ["Telangana was formed as the ___ state of India:", ["29th", "28th", "30th", "27th"], "Telangana was formed on 2 June 2014 as the 29th state of India. Shortcut: Telangana = 29th state.", 2],
   ] },
 ];
