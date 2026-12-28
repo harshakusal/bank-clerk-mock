@@ -342,8 +342,20 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                 The <span className="lp-hl">shortcut finder</span> for any problem — on real exam screens.
               </h1>
 
+              <figure className="lp-hero-art lp-hero-art-m">
+                <img
+                  src="./img/landing/hero.webp"
+                  alt="Indian student preparing for a government exam with a laptop, phone and notebooks"
+                  width={960}
+                  height={720}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </figure>
+
               <p className="lp-sub">
-                Get the fastest method for any quant, reasoning, or grammar problem, then practise full-length mocks for {EXAMS.length}+ Indian exams on real TCS iON, NTA, OMR & GATE screens.
+                Fastest methods for any problem, plus full mocks for {EXAMS.length}+ Indian exams on real exam screens.
               </p>
 
               <form
@@ -419,7 +431,19 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
               </p>
             </div>
 
-            <HeroSwitcher open={open} />
+            <div className="lp-hero-side">
+              <figure className="lp-hero-art lp-hero-art-d">
+                <img
+                  src="./img/landing/hero.webp"
+                  alt="Indian student preparing for a government exam with a laptop, phone and notebooks"
+                  width={960}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <HeroSwitcher open={open} />
+            </div>
           </div>
         </section>
 
