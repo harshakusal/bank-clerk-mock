@@ -306,6 +306,15 @@ export const GEN_TEMPLATES: GenTemplate[] = [
     const a = qtyLine(m[1], l), b = qtyLine(m[2], l); if (!a || !b) return null;
     return l === 'te' ? `పరిమాణం I: ${a}\nపరిమాణం II: ${b}\n\nరెండు పరిమాణాలను పోల్చండి.` : `मात्रा I: ${a}\nमात्रा II: ${b}\n\nदोनों मात्राओं की तुलना कीजिए।`;
   } },
+  { id: 'bank-inequality', subject: 'bank', re: /^Statement: ([^\n]+)\n\nConclusions:\nI\. ([^\n]+)\nII\. ([^\n]+)$/, tr: (m, l) => l === 'te'
+    ? `ప్రవచనం: ${m[1]}\n\nనిర్ధారణలు:\nI. ${m[2]}\nII. ${m[3]}` : `कथन: ${m[1]}\n\nनिष्कर्ष:\nI. ${m[2]}\nII. ${m[3]}` },
+  { id: 'bank-inequality-coded', subject: 'bank', re: /^In the following questions, the symbols ([^\n]+?) are used with the following meanings:\n([^\n]+)\n\nStatement: ([^\n]+)\n\nConclusions:\nI\. ([^\n]+)\nII\. ([^\n]+)$/, tr: (m, l) => {
+    const mean = m[2].replace(/\.$/, '').split(', ').map((p) => { const x = /^(\S+) means (\S+)$/.exec(p); return x ? (l === 'te' ? `${x[1]} అంటే ${x[2]}` : `${x[1]} का अर्थ ${x[2]} है`) : null; });
+    if (mean.some((x) => !x) || mean.length < 2) return null;
+    return l === 'te'
+      ? `కింది ప్రశ్నలలో ${m[1]} గుర్తులను ఈ అర్థాలతో వాడారు:\n${mean.join(', ')}.\n\nప్రవచనం: ${m[3]}\n\nనిర్ధారణలు:\nI. ${m[4]}\nII. ${m[5]}`
+      : `निम्नलिखित प्रश्नों में ${m[1]} चिह्नों का प्रयोग इन अर्थों में किया गया है:\n${mean.join(', ')}।\n\nकथन: ${m[3]}\n\nनिष्कर्ष:\nI. ${m[4]}\nII. ${m[5]}`;
+  } },
 ];
 
 export interface GenTr { id: string; q: string; opts: string[] }
