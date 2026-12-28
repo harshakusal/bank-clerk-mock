@@ -54,7 +54,7 @@ export const CUR_DEEP: CSet[] = [
     ['Penicillin was discovered by:', ['Alexander Fleming', 'Louis Pasteur', 'Robert Koch', 'Edward Jenner'], 'Fleming noticed Penicillium mould killing Staphylococcus in 1928.', 1],
     ['Biogas is mainly:', ['Methane', 'Carbon monoxide', 'Hydrogen sulphide', 'Nitrogen'], 'Methanogens produce methane from organic waste.', 1],
     ['Restriction enzymes cut DNA at:', ['Specific recognition (often palindromic) sequences', 'Random positions', 'Only the ends of chromosomes', 'RNA sites'], 'Each restriction endonuclease recognises a particular base sequence.', 2],
-    ['Taq polymerase used in PCR is obtained from:', ['Thermus aquaticus', 'Escherichia coli', 'Bacillus thuringiensis', 'Agrobacterium tumefaciens'], 'It is heat-stable, so it survives the denaturation step.', 2],
+    ['Taq polymerase used in PCR is obtained from:', ['Thermus aquaticus', 'Escherichia coli', 'Bacillus thuringiensis', 'Agrobacterium tumefaciens'], "Taq polymerase, used in PCR, is obtained from the heat-loving bacterium Thermus aquaticus, so it survives the high temperature of the denaturation step. Shortcut: Taq = Thermus aquaticus.", 2],
     ['Bt cotton gives protection against:', ['Bollworms (insect pests)', 'Fungal diseases', 'Drought', 'Weeds'], 'Cry genes from Bacillus thuringiensis produce insecticidal proteins.', 1],
   ] },
   // ---------------- JEE physics ----------------
@@ -70,7 +70,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'physics', topic: 'Rotational Motion', sub: 'Moment of inertia & angular momentum', items: [
     ['The moment of inertia of a thin ring (mass M, radius R) about its central axis is:', ['MR²', '½MR²', '⅖MR²', '⅔MR²'], 'All mass is at distance R from the axis.', 1],
-    ['The moment of inertia of a solid sphere about a diameter is:', ['⅖MR²', '⅔MR²', 'MR²', '½MR²'], 'A thin spherical shell has ⅔MR².', 2],
+    ['The moment of inertia of a solid sphere about a diameter is:', ['⅖MR²', '⅔MR²', 'MR²', '½MR²'], "The moment of inertia of a solid sphere about a diameter is (2/5)MR². Shortcut: solid sphere = 2/5 MR²; thin spherical shell = 2/3 MR².", 2],
     ['Angular momentum of a system is conserved when:', ['The net external torque is zero', 'The net external force is zero', 'Kinetic energy is constant', 'The body is at rest'], 'dL/dt = τ_ext.', 1],
   ] },
   { subject: 'physics', topic: 'Semiconductors', sub: 'Devices & logic gates', items: [
@@ -102,7 +102,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'chemistry', topic: 'Coordination & Industrial Chemistry', sub: 'Complexes, catalysts & kinetics', items: [
     ['The coordination number of cobalt in [Co(NH₃)₆]³⁺ is:', ['6', '3', '4', '9'], 'Six NH₃ ligands are bonded to Co.', 1],
-    ['The oxidation state of iron in K₄[Fe(CN)₆] is:', ['+2', '+3', '+4', '0'], '4(+1) + x + 6(−1) = 0 → x = +2.', 2],
+    ['The oxidation state of iron in K₄[Fe(CN)₆] is:', ['+2', '+3', '+4', '0'], "In K₄[Fe(CN)₆], potassium is +1 and cyanide is −1, so 4(+1) + x + 6(−1) = 0, which gives x = +2. Shortcut: total charge of a neutral compound is zero.", 2],
     ['The catalyst used in the Haber process for ammonia is:', ['Iron (with molybdenum as promoter)', 'Platinum', 'Vanadium pentoxide', 'Nickel'], 'N₂ + 3H₂ ⇌ 2NH₃ over iron at about 450 °C and 200 atm.', 1],
     ['The catalyst used in the contact process for sulphuric acid is:', ['V₂O₅', 'Fe', 'Ni', 'Pt only'], 'SO₂ is oxidised to SO₃ over vanadium pentoxide.', 1],
     ['A reaction whose half-life is independent of the initial concentration is of:', ['First order', 'Zero order', 'Second order', 'Third order'], "For a first-order reaction, t½ = 0.693/k, which does not contain the initial concentration, so the half-life stays the same whatever the starting concentration. Shortcut: first order = half-life independent of concentration.", 2],
@@ -115,7 +115,7 @@ export const CUR_DEEP: CSet[] = [
     ['The Right to Constitutional Remedies is in:', ['Article 32', 'Article 226', 'Article 21', 'Article 19'], 'Dr Ambedkar called Article 32 the "heart and soul" of the Constitution. Article 226 gives High Courts writ powers.', 1],
     ['Article 21 guarantees:', ['Protection of life and personal liberty', 'Freedom of speech', 'Right to equality', 'Right to property'], 'It has been interpreted widely to include dignity, privacy and more.', 1],
     ['A Financial Emergency can be proclaimed under:', ['Article 360', 'Article 352', 'Article 356', 'Article 365'], '352 = national emergency; 356 = President\'s rule in a state.', 2],
-    ['The languages of India are listed in the:', ['Eighth Schedule', 'Seventh Schedule', 'Tenth Schedule', 'Fifth Schedule'], 'It currently lists 22 languages.', 1],
+    ['The languages of India are listed in the:', ['Eighth Schedule', 'Seventh Schedule', 'Tenth Schedule', 'Fifth Schedule'], "The languages of India are listed in the Eighth Schedule of the Constitution, which currently lists 22 languages. Shortcut: Eighth Schedule = languages.", 1],
     ['The anti-defection law is contained in the:', ['Tenth Schedule', 'Ninth Schedule', 'Eighth Schedule', 'Twelfth Schedule'], "The anti-defection law is contained in the Tenth Schedule, which was added by the 52nd Amendment Act, 1985. Shortcut: Tenth Schedule = anti-defection.", 2],
     ['The 73rd Constitutional Amendment deals with:', ['Panchayati Raj institutions', 'Municipalities', 'GST', 'Anti-defection'], 'The 74th Amendment deals with urban local bodies (municipalities).', 1],
     ['The words "Socialist" and "Secular" were added to the Preamble by the:', ['42nd Amendment, 1976', '44th Amendment, 1978', '1st Amendment, 1951', '86th Amendment, 2002'], "The 42nd Amendment Act, 1976 added the words 'Socialist' and 'Secular' to the Preamble, along with 'Integrity'. Shortcut: 42nd Amendment = 'Socialist, Secular, Integrity'.", 2],

@@ -19,7 +19,7 @@ export const CUR_PRO: CSet[] = [
     ['He is good ___ mathematics.', ['at', 'in', 'on', 'with'], '"Good at" a subject or skill.', 1],
     ['She has been waiting ___ morning.', ['since', 'for', 'from', 'by'], '"Since" with a point in time.', 1],
     ['I prefer tea ___ coffee.', ['to', 'than', 'over', 'from'], '"Prefer X to Y".', 1],
-    ['He died ___ cholera.', ['of', 'from', 'by', 'with'], '"Die of" a disease; "die from" an injury/cause like wounds.', 2],
+    ['He died ___ cholera.', ['of', 'from', 'by', 'with'], "We usually say 'die of' a disease, so 'He died of cholera' is correct. Shortcut: die of a disease; die from an injury such as wounds.", 2],
     ['___ honest man is respected everywhere.', ['An', 'A', 'The', 'No article'], '"Honest" begins with a vowel sound (silent h).', 1],
     ['She is ___ European writer.', ['a', 'an', 'the', 'no article'], "'European' begins with a 'yu' sound, which is a consonant sound, so we use 'a' and not 'an'. Shortcut: the choice of a/an depends on the sound, not the letter.", 2],
     ['By the time we reached, the film ___.', ['had started', 'has started', 'started', 'was starting'], "When two actions happened in the past, the earlier one takes the past perfect, so the film 'had started' before we reached. Shortcut: earlier past action → had + past participle.", 2],
@@ -30,7 +30,7 @@ export const CUR_PRO: CSet[] = [
     ['This is the boy ___ father is a doctor.', ['whose', 'who', 'whom', 'which'], 'Possessive relative pronoun.', 1],
     ['I look forward to ___ you.', ['meeting', 'meet', 'met', 'have met'], "In 'look forward to', the word 'to' is a preposition, so it is followed by the -ing form: 'I look forward to meeting you.' Shortcut: look forward to + verb-ing.", 2],
     ['She is the ___ of the two sisters.', ['taller', 'tallest', 'more tall', 'most tall'], 'Comparing two → comparative.', 1],
-    ['The work must be finished ___ Friday.', ['by', 'until', 'since', 'at'], '"By" = not later than a deadline.', 1],
+    ['The work must be finished ___ Friday.', ['by', 'until', 'since', 'at'], "'By' means not later than a deadline, so 'The work must be finished by Friday' means on or before Friday. Shortcut: by = deadline; until = continuing up to a time.", 1],
   ] },
   { subject: 'english', topic: 'Grammar', sub: 'Voice & narration', items: [
     ['Change to passive: "The cat killed the rat."', ['The rat was killed by the cat.', 'The rat is killed by the cat.', 'The rat had been killed by the cat.', 'The cat was killed by the rat.'], 'Simple past active → was/were + past participle.', 1],
@@ -50,7 +50,7 @@ export const CUR_PRO: CSet[] = [
   ] },
   { subject: 'english', topic: 'Grammar', sub: 'Sentence improvement', items: [
     ['Improve: "He did not knew the answer."', ['He did not know the answer.', 'He does not knew the answer.', 'He did not known the answer.', 'No improvement'], 'After "did", use the base form of the verb.', 1],
-    ['Improve: "The more you practise, better you become."', ['the better you become', 'more better you become', 'best you become', 'No improvement'], 'The comparative correlative needs "the … the …".', 2],
+    ['Improve: "The more you practise, better you become."', ['the better you become', 'more better you become', 'best you become', 'No improvement'], "The comparative correlative needs 'the … the …', so the correct sentence is 'The more you practise, the better you become.' Shortcut: the more …, the better …", 2],
     ['Improve: "I am going to the market for buying vegetables."', ['to buy vegetables', 'for buy vegetables', 'for to buy vegetables', 'No improvement'], "Purpose is expressed with the to-infinitive, so the correct sentence is 'I am going to the market to buy vegetables.' Shortcut: 'for + -ing' is not used to show purpose.", 1],
     ['Improve: "She is having two cars."', ['She has two cars.', 'She is has two cars.', 'She was having two cars.', 'No improvement'], 'Stative verbs like "have" (possession) are not used in continuous tenses.', 2],
     ['Improve: "No sooner did he arrive when the meeting began."', ['than the meeting began', 'then the meeting began', 'as the meeting began', 'No improvement'], "'No sooner' is always followed by 'than', not 'when', so the correct form is 'No sooner did he arrive than the meeting began.' Shortcut: no sooner … than; hardly/scarcely … when.", 2],
@@ -165,9 +165,9 @@ export const CUR_PRO: CSet[] = [
   { subject: 'engineering', topic: 'Electrical Engineering', sub: 'Machines & circuits', items: [
     ['The speed of a DC shunt motor is nearly:', ['Constant', 'Highly variable', 'Zero at no load', 'Infinite at full load'], "A DC shunt motor runs at nearly constant speed from no load to full load, so it is used where constant speed is needed. Shortcut: shunt = constant speed; series = high starting torque.", 2],
     ['A DC series motor should never be started:', ['At no load', 'At full load', 'With a starter', 'With low voltage'], "In a DC series motor the field current is the same as the armature current, so at no load the current is very small and the speed can rise to a dangerously high value. Shortcut: series motor = never start without load.", 2],
-    ['Power factor of a purely resistive circuit is:', ['1', '0', '0.5', 'Lagging 0.8'], 'Voltage and current are in phase.', 1],
+    ['Power factor of a purely resistive circuit is:', ['1', '0', '0.5', 'Lagging 0.8'], "In a purely resistive circuit, voltage and current are in phase (phase angle 0°), and power factor = cos 0° = 1. Shortcut: pure resistor → power factor 1; pure inductor or capacitor → 0.", 1],
     ['The synchronous speed of a 4-pole, 50 Hz machine is:', ['1500 rpm', '3000 rpm', '1000 rpm', '750 rpm'], "Synchronous speed Ns = 120f/P = 120 × 50 / 4 = 1500 rpm. Shortcut: at 50 Hz, 2 poles → 3000 rpm, 4 poles → 1500 rpm, 6 poles → 1000 rpm.", 2],
-    ['In a transformer, iron losses depend on:', ['Supply voltage and frequency', 'Load current', 'Winding resistance only', 'Power factor'], 'Copper losses depend on load current.', 2],
+    ['In a transformer, iron losses depend on:', ['Supply voltage and frequency', 'Load current', 'Winding resistance only', 'Power factor'], "Iron losses (hysteresis and eddy-current losses) happen in the core and depend on the supply voltage and frequency, while copper losses depend on the load current. Shortcut: iron loss = constant loss; copper loss = load-dependent loss.", 2],
     ['Thevenin\'s theorem replaces a network by:', ['A voltage source in series with a resistance', 'A current source in parallel with a resistance', 'A single resistance', 'An ideal transformer'], "Thevenin's theorem replaces a linear network by a single voltage source in series with a resistance. Shortcut: Norton's theorem is the current-source version, with a current source in parallel with a resistance.", 2],
   ] },
   { subject: 'engineering', topic: 'Mechanical Engineering', sub: 'Thermodynamics & mechanics', items: [
@@ -175,15 +175,15 @@ export const CUR_PRO: CSet[] = [
     ['Efficiency of the Otto cycle depends on:', ['Compression ratio', 'Cut-off ratio only', 'Load', 'Fuel colour'], "The Otto cycle efficiency is η = 1 − 1/r^(γ−1), so it depends on the compression ratio r. Shortcut: higher compression ratio = higher Otto cycle efficiency.", 2],
     ['The ratio of lateral strain to linear strain is called:', ["Poisson's ratio", "Young's modulus", 'Bulk modulus', 'Shear modulus'], 'Typically 0.25–0.33 for metals.', 1],
     ['Hooke\'s law holds up to the:', ['Proportional limit', 'Yield point', 'Ultimate stress', 'Breaking point'], 'Stress ∝ strain within the proportional limit.', 1],
-    ['Which welding uses a non-consumable electrode?', ['TIG welding', 'MIG welding', 'Shielded metal arc welding', 'Submerged arc welding'], 'TIG uses a tungsten electrode.', 2],
-    ['The entropy of an isolated system in an irreversible process:', ['Increases', 'Decreases', 'Stays constant', 'Becomes zero'], 'Second law of thermodynamics.', 2],
+    ['Which welding uses a non-consumable electrode?', ['TIG welding', 'MIG welding', 'Shielded metal arc welding', 'Submerged arc welding'], "TIG (tungsten inert gas) welding uses a non-consumable tungsten electrode, while MIG and shielded metal arc welding use consumable electrodes. Shortcut: TIG = tungsten = non-consumable.", 2],
+    ['The entropy of an isolated system in an irreversible process:', ['Increases', 'Decreases', 'Stays constant', 'Becomes zero'], "The second law of thermodynamics says that the entropy of an isolated system never decreases; in an irreversible process it increases. Shortcut: isolated system + irreversible change → entropy rises.", 2],
   ] },
   { subject: 'engineering', topic: 'Civil Engineering', sub: 'Structures & materials', items: [
     ['The standard size of a modular brick in India is:', ['19 × 9 × 9 cm', '23 × 11 × 7 cm', '20 × 10 × 10 cm', '25 × 12 × 8 cm'], "The standard size of a modular brick in India is 19 × 9 × 9 cm, and with mortar its nominal size becomes 20 × 10 × 10 cm. Shortcut: modular brick = 19 × 9 × 9 cm; traditional brick ≈ 23 × 11 × 7 cm.", 2],
     ['Initial setting time of ordinary Portland cement should not be less than:', ['30 minutes', '10 minutes', '60 minutes', '600 minutes'], "For ordinary Portland cement, the initial setting time should not be less than 30 minutes, and the final setting time should not exceed 600 minutes. Shortcut: initial ≥ 30 min, final ≤ 600 min.", 2],
     ['The maximum bending moment of a simply supported beam with a central point load W over span L is:', ['WL/4', 'WL/8', 'WL/2', 'WL'], 'For a uniformly distributed load w per unit length it is wL²/8.', 2],
-    ['Slump test is used to measure the ___ of concrete.', ['Workability', 'Strength', 'Durability', 'Density'], 'Higher slump = more workable mix.', 1],
-    ['Which instrument is used for measuring horizontal and vertical angles in surveying?', ['Theodolite', 'Dumpy level', 'Plane table', 'Chain'], 'A dumpy level measures relative heights.', 1],
+    ['Slump test is used to measure the ___ of concrete.', ['Workability', 'Strength', 'Durability', 'Density'], "The slump test measures the workability of fresh concrete: a higher slump means a more workable (wetter) mix. Shortcut: slump = workability.", 1],
+    ['Which instrument is used for measuring horizontal and vertical angles in surveying?', ['Theodolite', 'Dumpy level', 'Plane table', 'Chain'], "A theodolite is used in surveying to measure both horizontal and vertical angles. Shortcut: dumpy level = heights; chain = distances; theodolite = angles.", 1],
   ] },
   { subject: 'engineering', topic: 'Electronics & Communication', sub: 'Devices & signals', items: [
     ['In a BJT, the emitter is:', ['Heavily doped', 'Lightly doped', 'Undoped', 'Moderately doped and widest'], 'Base is thin and lightly doped; collector is widest.', 2],

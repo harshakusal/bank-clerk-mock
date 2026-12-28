@@ -61,7 +61,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ['The Andhra Pradesh Legislative Assembly has how many seats?', ['175', '119', '294', '234'], "The Andhra Pradesh Legislative Assembly has 175 seats. Shortcut: the AP Legislative Council has 58 members.", 1],
     ['How many Lok Sabha seats does Andhra Pradesh have?', ['25', '17', '42', '28'], 'Telangana has 17 Lok Sabha seats.', 1],
     ['Visakhapatnam is home to which of the following?', ['The headquarters of the Eastern Naval Command', 'The headquarters of the Western Naval Command', 'The Indian Military Academy', 'The National Defence Academy'], 'The Eastern Naval Command of the Indian Navy is based at Visakhapatnam.', 1],
-    ['Hindustan Shipyard Limited, a major shipbuilding yard, is located at:', ['Visakhapatnam', 'Kakinada', 'Machilipatnam', 'Krishnapatnam'], 'It is one of India\'s oldest shipyards.', 2],
+    ['Hindustan Shipyard Limited, a major shipbuilding yard, is located at:', ['Visakhapatnam', 'Kakinada', 'Machilipatnam', 'Krishnapatnam'], "Hindustan Shipyard Limited, one of India's oldest shipyards, is located at Visakhapatnam. Shortcut: shipyard = Visakhapatnam.", 2],
     ['The Rajahmundry–Kovvur region on the Godavari is famous for the cultivation of:', ['Banana and other horticultural crops', 'Apples', 'Saffron', 'Tea'], 'The fertile Godavari delta is known for rice, banana, coconut and sugarcane.', 2],
     ['Guntur district of Andhra Pradesh is especially famous for:', ['Chillies and tobacco', 'Tea gardens', 'Jute mills only', 'Rubber plantations'], 'Guntur is one of Asia\'s largest chilli markets.', 1],
   ] },

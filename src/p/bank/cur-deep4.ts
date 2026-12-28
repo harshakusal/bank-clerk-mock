@@ -287,11 +287,11 @@ export const CUR_DEEP4: CSet[] = [
     ["The river Tungabhadra is a tributary of the:", ["Krishna", "Godavari", "Penna", "Cauvery"], "The Tungabhadra dam at Hospet is on this river.", 1],
     ["The Pranahita river, a tributary of the Godavari, is formed by the:", ["Wardha and Wainganga", "Manjira and Musi", "Bhima and Tungabhadra", "Indravati and Sabari"], "The Pranahita is formed by the meeting of the Wardha and Wainganga rivers, and it then joins the Godavari in Telangana. Shortcut: Wardha + Wainganga = Pranahita.", 3],
     ["The Kuntala and Pochera waterfalls in Telangana are on the river:", ["Kadam (a Godavari tributary)", "Krishna", "Musi", "Penna"], "The Kuntala and Pochera waterfalls in the Adilabad district area of Telangana are both formed by the Kadam river, a tributary of the Godavari. Shortcut: Kuntala is the highest waterfall in Telangana.", 3],
-    ["The Penna (Pennar) river flows mainly through:", ["Rayalaseema", "Telangana", "Coastal Odisha", "North Karnataka"], "It flows through Anantapur, Kadapa and Nellore.", 2],
+    ["The Penna (Pennar) river flows mainly through:", ["Rayalaseema", "Telangana", "Coastal Odisha", "North Karnataka"], "The Penna (Pennar) river flows mainly through the Rayalaseema region of Andhra Pradesh, passing Anantapur, Kadapa and Nellore. Shortcut: Penna = Rayalaseema.", 2],
     ["Visakhapatnam is known as the:", ["City of Destiny", "City of Pearls", "City of Lakes", "Pink City"], "Hyderabad is the City of Pearls.", 1],
   ] },
   { subject: 'gk', topic: TSAP, sub: 'Culture, art & literature', items: [
-    ["Cheriyal scroll painting is a folk art from:", ["Telangana", "Kerala", "Odisha", "Rajasthan"], "Cheriyal is in Siddipet district.", 2],
+    ["Cheriyal scroll painting is a folk art from:", ["Telangana", "Kerala", "Odisha", "Rajasthan"], "Cheriyal scroll painting is a folk art from Cheriyal in Siddipet district, Telangana, in which stories are painted on long scrolls. Shortcut: Cheriyal = Telangana scroll art.", 2],
     ["Bommala Koluvu is a traditional display of:", ["Dolls, arranged during Navaratri / Dasara", "Masks", "Puppets on strings", "Lamps"], "It is popular in Telugu homes during the festival.", 2],
     ["Oggu Katha is a folk storytelling tradition of:", ["Telangana", "Tamil Nadu", "Bengal", "Gujarat"], "Oggu Katha is a folk storytelling tradition of Telangana, in which performers called Oggus narrate the stories of Mallanna and Beerappa with drums. Shortcut: Oggu Katha = Telangana folk narrative.", 3],
     ["Tolubommalata is a traditional:", ["Shadow puppet theatre", "Classical dance", "Folk song", "Painting style"], "Leather puppets cast shadows on a screen.", 2],
