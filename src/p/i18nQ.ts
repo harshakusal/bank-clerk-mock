@@ -54,14 +54,36 @@ function index(lang: TrLang, raw: Raw): Map<string, Entry> {
 }
 
 /** Fetch (once) the translation file of a language. Resolves even if the fetch fails (then nothing is translated). */
+// Generated quant / reasoning translations (template code in i18nGen.ts) are a separate lazy chunk, fetched with the first language.
+type GenTrFn = typeof import('./i18nGen')['genTrOf'];
+let GEN: GenTrFn | null = null;
+let GEN_DONE = false;
+let GEN_P: Promise<void> | null = null;
+function loadGen(): Promise<void> {
+  if (GEN_DONE) return Promise.resolve();
+  if (GEN_P) return GEN_P;
+  GEN_P = import('./i18nGen').then((m) => { GEN = m.genTrOf; }).catch(() => {}).then(() => { GEN_DONE = true; GEN_P = null; dispatchEvent(new Event('pn-i18n')); });
+  return GEN_P;
+}
+
 export function loadLang(lang: TrLang): Promise<void> {
-  if (DATA[lang]) return Promise.resolve();
+  const gen = loadGen();
+  if (DATA[lang]) return gen;
   if (PENDING[lang]) return PENDING[lang]!;
   const url = new URL('i18n/' + lang + '.json', new URL(import.meta.env.BASE_URL || './', location.href)).href;
-  const p = fetch(url).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((raw: Raw) => { DATA[lang] = index(lang, raw || {}); delete PENDING[lang]; dispatchEvent(new Event('pn-i18n')); });
+  const json = fetch(url).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((raw: Raw) => { DATA[lang] = index(lang, raw || {}); });
+  const p = Promise.all([json, gen]).then(() => { delete PENDING[lang]; dispatchEvent(new Event('pn-i18n')); });
   PENDING[lang] = p; return p;
 }
-export const langLoaded = (lang: TrLang) => !!DATA[lang];
+/** True once the language file and the generated-question translations have both been fetched (or failed). */
+export const langLoaded = (lang: TrLang) => !!DATA[lang] && GEN_DONE;
+
+type GenQ = Pick<Q, 'q'> & Partial<Pick<Q, 'opts' | 'subject' | 'passage'>>;
+function genTr(lang: TrLang, q: GenQ): { q: string; opts: string[] } | null {
+  if (!GEN) return null;
+  const t = GEN(lang, { q: q.q, opts: q.opts ?? [], subject: q.subject, passage: q.passage });
+  return t ? { q: t.q, opts: t.opts } : null;
+}
 
 /** Re-renders the component whenever a translation file finishes loading. */
 export function useI18nVersion(): number {
@@ -76,14 +98,17 @@ export function useTranslations(langs: TrLang[] = TR_LANGS): number {
   return v;
 }
 
-export function hasTr(lang: TrLang, q: Pick<Q, 'q'>): boolean {
+export function hasTr(lang: TrLang, q: GenQ): boolean {
   if (lang === 'te' && hasTelugu(q)) return true;
-  return !!DATA[lang]?.has(q.q);
+  if (DATA[lang]?.has(q.q)) return true;
+  return !!genTr(lang, q);
 }
 /** Translated question and options aligned to the displayed (shuffled) English option order; null if none. */
-export function trOf(lang: TrLang, q: Pick<Q, 'q' | 'opts'>): { q: string; opts: string[] } | null {
+export function trOf(lang: TrLang, q: Pick<Q, 'q' | 'opts'> & Partial<Pick<Q, 'subject' | 'passage'>>): { q: string; opts: string[] } | null {
   if (lang === 'te') { const t = teluguOf(q); if (t) return t; }
-  const e = DATA[lang]?.get(q.q); if (!e) return null;
+  const e = DATA[lang]?.get(q.q);
+  // Curated translations win; otherwise try the generated quant / reasoning templates. Both keep the displayed option order.
+  if (!e) return genTr(lang, q);
   return { q: e.q, opts: q.opts.map((o) => e.map[o] ?? PAD[lang][o] ?? o) };
 }
 
