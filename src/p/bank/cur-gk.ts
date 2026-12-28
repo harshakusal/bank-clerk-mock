@@ -30,7 +30,7 @@ export const CUR_GK: CSet[] = [
     ['Ashoka embraced Buddhism after the war of:', ['Kalinga', 'Panipat', 'Hydaspes', 'Tarain'], 'Around 261 BCE.', 1],
     ['Who founded the Maurya dynasty?', ['Chandragupta Maurya', 'Ashoka', 'Bindusara', 'Bimbisara'], 'With the guidance of Chanakya (Kautilya).', 1],
     ['The Gupta ruler known as the "Napoleon of India" is:', ['Samudragupta', 'Chandragupta II', 'Skandagupta', 'Kumaragupta'], 'Historian V. A. Smith used this title for his conquests.', 2],
-    ['Nalanda University was founded by the Gupta ruler:', ['Kumaragupta I', 'Harsha', 'Ashoka', 'Kanishka'], 'Founded in the 5th century CE.', 3],
+    ['Nalanda University was founded by the Gupta ruler:', ['Kumaragupta I', 'Harsha', 'Ashoka', 'Kanishka'], "Nalanda, the great Buddhist centre of learning in Bihar, was founded by the Gupta emperor Kumaragupta I in the 5th century CE. Shortcut: link Nalanda with the Guptas, the golden age of learning.", 3],
     ['The Delhi Sultanate was founded by:', ['Qutb-ud-din Aibak', 'Iltutmish', 'Alauddin Khilji', 'Balban'], 'In 1206, beginning the Mamluk (Slave) dynasty.', 1],
     ['Who introduced the token currency in medieval India?', ['Muhammad bin Tughlaq', 'Alauddin Khilji', 'Sher Shah Suri', 'Akbar'], 'Copper/brass token coins were introduced around 1329–30.', 2],
     ['The silver coin "Rupiya" was introduced by:', ['Sher Shah Suri', 'Akbar', 'Babur', 'Humayun'], 'Sher Shah also built the Grand Trunk Road (Sadak-e-Azam).', 2],

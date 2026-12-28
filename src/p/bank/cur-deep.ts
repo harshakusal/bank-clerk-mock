@@ -60,7 +60,7 @@ export const CUR_DEEP: CSet[] = [
   // ---------------- JEE physics ----------------
   { subject: 'physics', topic: 'Units & Measurement', sub: 'Dimensions', items: [
     ['The dimensional formula of force is:', ['[MLT⁻²]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML⁻¹T⁻²]'], 'F = ma → kg·m/s².', 1],
-    ['The dimensional formula of Planck\'s constant is:', ['[ML²T⁻¹]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML²T]'], 'h = E/ν → (ML²T⁻²)/(T⁻¹).', 2],
+    ['The dimensional formula of Planck\'s constant is:', ['[ML²T⁻¹]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML²T]'], "Planck's constant h = E/ν, so its dimensions are energy divided by frequency: [ML²T⁻²] / [T⁻¹] = [ML²T⁻¹]. Shortcut: h has the same dimensions as angular momentum.", 2],
     ['Young\'s modulus has the same dimensions as:', ['Pressure (stress)', 'Force', 'Strain', 'Energy'], 'Y = stress/strain and strain is dimensionless.', 1],
   ] },
   { subject: 'physics', topic: 'Electrostatics', sub: 'Fields, conductors & capacitors', items: [
@@ -160,7 +160,7 @@ export const CUR_DEEP: CSet[] = [
     ['India\'s official GDP estimates are released by the:', ['National Statistics Office (MoSPI)', 'RBI', 'NITI Aayog', 'Finance Commission'], 'The NSO is under the Ministry of Statistics and Programme Implementation.', 2],
     ['Stagflation means:', ['High inflation together with stagnant growth and high unemployment', 'Falling prices with high growth', 'Rapid growth with low inflation', 'Deflation only'], 'A combination of stagnation and inflation.', 2],
     ['NABARD was established in:', ['1982', '1969', '1991', '1975'], 'It is the apex development bank for agriculture and rural development.', 2],
-    ['Priority-sector lending target for domestic scheduled commercial banks is:', ['40% of adjusted net bank credit', '18% of deposits', '25% of profits', '10% of total assets'], 'Within it, agriculture has a sub-target of 18%.', 3],
+    ['Priority-sector lending target for domestic scheduled commercial banks is:', ['40% of adjusted net bank credit', '18% of deposits', '25% of profits', '10% of total assets'], "RBI requires domestic scheduled commercial banks to give 40% of their adjusted net bank credit (ANBC) to priority sectors such as agriculture, MSMEs, education and housing. Shortcut: 40% overall, and inside it 18% for agriculture.", 3],
   ] },
   // ---------------- Engineering branches (concepts) ----------------
   { subject: 'civil', topic: 'Building Materials & Concrete', sub: 'Cement, concrete & bricks', items: [
