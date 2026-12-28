@@ -98,6 +98,35 @@ function qtyLine(e: string, l: TrLang): string | null {
   return bankExpr(e, l);
 }
 
+/** Bank-pattern syllogism nouns (plural and singular), exam-style. */
+const BANK_SYL: Record<string, L> = {
+  banks: both('బ్యాంకులు', 'बैंक'), bank: both('బ్యాంకు', 'बैंक'), clerks: both('గుమస్తాలు', 'क्लर्क'), clerk: both('గుమస్తా', 'क्लर्क'),
+  deposits: both('డిపాజిట్లు', 'जमा'), deposit: both('డిపాజిట్', 'जमा'), loans: both('రుణాలు', 'ऋण'), loan: both('రుణం', 'ऋण'),
+  branches: both('శాఖలు', 'शाखाएँ'), branch: both('శాఖ', 'शाखा'), accounts: both('ఖాతాలు', 'खाते'), account: both('ఖాతా', 'खाता'),
+  managers: both('మేనేజర్లు', 'प्रबंधक'), manager: both('మేనేజర్', 'प्रबंधक'), officers: both('అధికారులు', 'अधिकारी'), officer: both('అధికారి', 'अधिकारी'),
+  bonds: both('బాండ్లు', 'बॉन्ड'), bond: both('బాండ్', 'बॉन्ड'), ledgers: both('లెడ్జర్లు', 'बहीखाते'), ledger: both('లెడ్జర్', 'बहीखाता'),
+  coins: both('నాణేలు', 'सिक्के'), coin: both('నాణెం', 'सिक्का'), files: both('ఫైళ్లు', 'फाइलें'), file: both('ఫైల్', 'फाइल'),
+  offices: both('కార్యాలయాలు', 'कार्यालय'), office: both('కార్యాలయం', 'कार्यालय'), wallets: both('పర్సులు', 'बटुए'), wallet: both('పర్సు', 'बटुआ'),
+  shares: both('షేర్లు', 'शेयर'), share: both('షేర్', 'शेयर'), cheques: both('చెక్కులు', 'चेक'), cheque: both('చెక్కు', 'चेक'),
+  lockers: both('లాకర్లు', 'लॉकर'), locker: both('లాకర్', 'लॉकर'), vaults: both('ఖజానాలు', 'तिजोरियाँ'), vault: both('ఖజానా', 'तिजोरी'),
+  cards: both('కార్డులు', 'कार्ड'), card: both('కార్డు', 'कार्ड'), notes: both('నోట్లు', 'नोट'), note: both('నోటు', 'नोट'),
+};
+function bankSylLine(s: string, l: TrLang): string | null {
+  const n = (w: string) => BANK_SYL[w]?.[l] ?? null;
+  let x: RegExpExecArray | null;
+  if ((x = /^All ([a-z]+) are ([a-z]+)\.$/.exec(s))) { const a = n(x[1]), b = n(x[2]); return a && b ? (l === 'te' ? `అన్ని ${a} ${b}.` : `सभी ${a} ${b} हैं।`) : null; }
+  if ((x = /^Only a few ([a-z]+) are ([a-z]+)\.$/.exec(s))) { const a = n(x[1]), b = n(x[2]); return a && b ? (l === 'te' ? `కొన్ని ${a} మాత్రమే ${b}.` : `केवल कुछ ${a} ही ${b} हैं।`) : null; }
+  if ((x = /^Some ([a-z]+) are not ([a-z]+)\.$/.exec(s))) { const a = n(x[1]), b = n(x[2]); return a && b ? (l === 'te' ? `కొన్ని ${a} ${b} కావు.` : `कुछ ${a} ${b} नहीं हैं।`) : null; }
+  if ((x = /^Some ([a-z]+) are ([a-z]+)\.$/.exec(s))) { const a = n(x[1]), b = n(x[2]); return a && b ? (l === 'te' ? `కొన్ని ${a} ${b}.` : `कुछ ${a} ${b} हैं।`) : null; }
+  if ((x = /^No ([a-z]+) is (?:an? )?([a-z]+)\.$/.exec(s))) { const a = n(x[1]), b = n(x[2]); const pl = x[1].endsWith('s'); return a && b ? (l === 'te' ? `ఏ ${a} ${b} ${pl ? 'కావు' : 'కాదు'}.` : `कोई ${a} ${b} नहीं ${pl ? 'हैं' : 'है'}।`) : null; }
+  if ((x = /^(All|Some) ([a-z]+) being ([a-z]+) is a possibility\.$/.exec(s))) {
+    const a = n(x[2]), b = n(x[3]); if (!a || !b) return null;
+    if (l === 'te') return `${x[1] === 'All' ? 'అన్ని' : 'కొన్ని'} ${a} ${b} అయ్యే అవకాశం ఉంది.`;
+    return `${x[1] === 'All' ? 'सभी' : 'कुछ'} ${a} के ${b} होने की संभावना है।`;
+  }
+  return null;
+}
+
 const rise = (w: string, lang: TrLang) => (w === 'rises' ? (lang === 'te' ? 'పెరిగింది' : 'बढ़ा') : (lang === 'te' ? 'తగ్గింది' : 'घटा'));
 
 export const GEN_TEMPLATES: GenTemplate[] = [
@@ -315,6 +344,11 @@ export const GEN_TEMPLATES: GenTemplate[] = [
       ? `కింది ప్రశ్నలలో ${m[1]} గుర్తులను ఈ అర్థాలతో వాడారు:\n${mean.join(', ')}.\n\nప్రవచనం: ${m[3]}\n\nనిర్ధారణలు:\nI. ${m[4]}\nII. ${m[5]}`
       : `निम्नलिखित प्रश्नों में ${m[1]} चिह्नों का प्रयोग इन अर्थों में किया गया है:\n${mean.join(', ')}।\n\nकथन: ${m[3]}\n\nनिष्कर्ष:\nI. ${m[4]}\nII. ${m[5]}`;
   } },
+  { id: 'bank-syllogism', subject: 'bank', re: /^Statements:\n([^\n]+(?:\n[^\n]+){1,3})\n\nConclusions:\nI\. ([^\n]+)\nII\. ([^\n]+)$/, tr: (m, l) => {
+    const sts = m[1].split('\n').map((x) => bankSylLine(x, l)); const c1 = bankSylLine(m[2], l), c2 = bankSylLine(m[3], l);
+    if (sts.some((x) => !x) || !c1 || !c2) return null;
+    return l === 'te' ? `ప్రవచనాలు:\n${sts.join('\n')}\n\nనిర్ధారణలు:\nI. ${c1}\nII. ${c2}` : `कथन:\n${sts.join('\n')}\n\nनिष्कर्ष:\nI. ${c1}\nII. ${c2}`;
+  } },
 ];
 
 export interface GenTr { id: string; q: string; opts: string[] }
@@ -325,7 +359,7 @@ export function genTrOf(lang: TrLang, q: { q: string; opts: string[]; subject?: 
   if (q.subject && !['quant', 'reasoning', 'bankq', 'bankr'].includes(q.subject)) return null;
   for (const t of GEN_TEMPLATES) {
     const m = t.re.exec(q.q); if (!m) continue;
-    const text = t.tr(m, lang); if (!text) return null;
+    const text = t.tr(m, lang); if (!text) continue; // this template cannot translate it cleanly: try the next one
     return { id: t.id, q: text, opts: q.opts.map((o) => trOption(lang, o)) };
   }
   return null;
