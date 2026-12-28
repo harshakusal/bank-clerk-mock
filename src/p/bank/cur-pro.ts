@@ -58,11 +58,11 @@ export const CUR_PRO: CSet[] = [
   // ---------------- Teaching ----------------
   { subject: 'teaching', topic: 'Child Development & Pedagogy', sub: 'Theories of learning', items: [
     ['According to Piaget, the stage in which a child develops object permanence is:', ['Sensorimotor', 'Pre-operational', 'Concrete operational', 'Formal operational'], 'Sensorimotor stage: birth to about 2 years.', 1],
-    ['Abstract and hypothetical thinking develops in Piaget\'s:', ['Formal operational stage', 'Concrete operational stage', 'Pre-operational stage', 'Sensorimotor stage'], 'From about 11–12 years onwards.', 1],
+    ['Abstract and hypothetical thinking develops in Piaget\'s:', ['Formal operational stage', 'Concrete operational stage', 'Pre-operational stage', 'Sensorimotor stage'], "In Piaget's formal operational stage, which begins at about 11–12 years, children can think abstractly, reason about hypothetical situations and think logically about possibilities.", 1],
     ['"Zone of Proximal Development" was proposed by:', ['Lev Vygotsky', 'Jean Piaget', 'B. F. Skinner', 'Howard Gardner'], 'The gap between what a learner can do alone and with guidance.', 1],
     ['Scaffolding in teaching means:', ['Temporary support that is gradually withdrawn', 'Strict punishment', 'Rote memorisation', 'Grouping by ability'], 'Linked to Vygotsky\'s ZPD.', 1],
     ['Operant conditioning is associated with:', ['B. F. Skinner', 'Ivan Pavlov', 'Albert Bandura', 'Kohlberg'], 'Learning through reinforcement and punishment.', 1],
-    ['Classical conditioning was demonstrated by:', ['Ivan Pavlov', 'B. F. Skinner', 'Thorndike', 'Jean Piaget'], 'Dogs salivating at the sound of a bell.', 1],
+    ['Classical conditioning was demonstrated by:', ['Ivan Pavlov', 'B. F. Skinner', 'Thorndike', 'Jean Piaget'], "Ivan Pavlov demonstrated classical conditioning with dogs, which learned to salivate at the sound of a bell that had been paired with food. Shortcut: Pavlov = classical conditioning; Skinner = operant conditioning.", 1],
     ['The theory of Multiple Intelligences was given by:', ['Howard Gardner', 'Alfred Binet', 'Charles Spearman', 'Daniel Goleman'], 'Includes linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic and more.', 1],
     ['Observational (social) learning was proposed by:', ['Albert Bandura', 'Jerome Bruner', 'Erik Erikson', 'John Dewey'], 'The Bobo doll experiment.', 1],
     ['Kohlberg\'s theory deals with:', ['Moral development', 'Cognitive development', 'Language development', 'Physical growth'], 'Three levels: pre-conventional, conventional, post-conventional.', 1],
@@ -93,7 +93,7 @@ export const CUR_PRO: CSet[] = [
     ['The National Education Policy 2020 proposes a school structure of:', ['5 + 3 + 3 + 4', '10 + 2', '4 + 4 + 4', '5 + 5 + 2'], 'Foundational, preparatory, middle and secondary stages.', 1],
     ['The National Curriculum Framework that emphasised connecting knowledge to life outside school was:', ['NCF 2005', 'NCF 1975', 'NPE 1968', 'Kothari Commission'], "The National Curriculum Framework 2005 emphasised connecting classroom knowledge to life outside school and promoted 'learning without burden'. Shortcut: NCF 2005 = link learning to real life.", 2],
     ['The Kothari Commission (1964–66) was related to:', ['Education', 'Agriculture', 'Banking', 'Health'], "The Kothari Commission (1964–66) was an education commission that recommended a common school system, the 10+2+3 pattern and spending 6% of GDP on education. Shortcut: Kothari = education.", 2],
-    ['Assessment "for" learning means:', ['Using assessment to improve teaching and learning', 'Grading at the end', 'Ranking students', 'Board exams'], 'It is formative and diagnostic.', 1],
+    ['Assessment "for" learning means:', ['Using assessment to improve teaching and learning', 'Grading at the end', 'Ranking students', 'Board exams'], "Assessment 'for' learning is formative and diagnostic: it is used during teaching to find out what students understand and to improve teaching and learning. Shortcut: assessment for learning = formative; assessment of learning = summative.", 1],
     ['A child who is gifted needs:', ['Enrichment and challenging tasks', 'Extra drill of easy tasks', 'Isolation from peers', 'Strict discipline only'], 'Enrichment keeps gifted learners engaged.', 1],
     ['Cooperative learning mainly develops:', ['Social and team skills along with learning', 'Competition only', 'Rote memory', 'Individual isolation'], 'Students learn by working together towards shared goals.', 1],
     ['"Constructivism" holds that learners:', ['Build their own understanding through experience', 'Passively receive knowledge', 'Learn only by punishment', 'Should memorise facts'], 'Piaget and Vygotsky are constructivists.', 1],
@@ -103,7 +103,7 @@ export const CUR_PRO: CSet[] = [
     ['Learning disability "dysgraphia" relates to:', ['Writing', 'Reading', 'Mathematics', 'Hearing'], 'Difficulty forming letters and written expression.', 1],
     ['Which is the best way to handle a slow learner?', ['Give individual attention and break tasks into smaller steps', 'Make them repeat a class', 'Compare with bright students', 'Ignore them'], 'Patience, remedial support and small steps.', 1],
     ['Action research in schools is done mainly to:', ['Solve a specific classroom problem', 'Create new theories', 'Rank schools', 'Publish books'], "Action research in schools is done by teachers mainly to solve a specific problem in their own classroom and improve their teaching. Shortcut: action research = practical problem-solving, not theory-building.", 2],
-    ['Children learn best when:', ['Learning is linked to their experiences and is active', 'They sit silently', 'They memorise definitions', 'They are afraid of failing'], 'Active, experiential learning works best.', 1],
+    ['Children learn best when:', ['Learning is linked to their experiences and is active', 'They sit silently', 'They memorise definitions', 'They are afraid of failing'], "Children learn best when they take part actively and when new ideas are linked to their own experiences, rather than by sitting silently or memorising.", 1],
     ['The "concrete operational" stage (Piaget) is typically:', ['7 to 11 years', '2 to 7 years', '0 to 2 years', '11 years onwards'], 'Children reason logically about concrete objects; conservation develops.', 1],
   ] },
   // ---------------- Legal ----------------
@@ -116,12 +116,12 @@ export const CUR_PRO: CSet[] = [
     ['Which Article of the Constitution guarantees equality before law?', ['Article 14', 'Article 19', 'Article 21', 'Article 32'], "Article 14 guarantees equality before the law and equal protection of the laws to all persons within India. Shortcut: Article 14 = equality; Article 19 = freedoms; Article 21 = life and liberty; Article 32 = constitutional remedies.", 1],
     ['The term "ultra vires" means:', ['Beyond the powers', 'Within the law', 'By the way', 'Of one\'s own accord'], 'An act beyond legal authority is void.', 1],
     ['"Res judicata" means:', ['A matter already judged cannot be tried again', 'Let the buyer beware', 'Guilty mind', 'For the time being'], "'Res judicata' is Latin for 'a matter already judged'. It means that a case already decided by a competent court cannot be tried again between the same parties. Shortcut: res judicata = already decided, cannot be reopened.", 2],
-    ['"Caveat emptor" means:', ['Let the buyer beware', 'Let the seller beware', 'Guilty act', 'Friend of the court'], 'The buyer must check goods before buying.', 1],
+    ['"Caveat emptor" means:', ['Let the buyer beware', 'Let the seller beware', 'Guilty act', 'Friend of the court'], "'Caveat emptor' is Latin for 'let the buyer beware', meaning that the buyer is responsible for checking the quality of goods before buying. Shortcut: caveat emptor = buyer beware; caveat venditor = seller beware.", 1],
     ['"Mens rea" refers to:', ['Guilty mind (criminal intent)', 'Guilty act', 'Burden of proof', 'Legal capacity'], "'Mens rea' is Latin for 'guilty mind' and means the criminal intention behind an offence. Shortcut: mens rea = guilty mind; actus reus = guilty act.", 1],
   ] },
   // ---------------- CS theory ----------------
   { subject: 'cs', topic: 'Operating Systems', sub: 'Concepts', items: [
-    ['Which is NOT a necessary condition for deadlock?', ['Preemption', 'Mutual exclusion', 'Hold and wait', 'Circular wait'], 'The four conditions include NO preemption.', 2],
+    ['Which is NOT a necessary condition for deadlock?', ['Preemption', 'Mutual exclusion', 'Hold and wait', 'Circular wait'], "The four necessary conditions for deadlock are mutual exclusion, hold and wait, no preemption, and circular wait. Since the condition is 'no preemption', preemption itself is not a necessary condition for deadlock.", 2],
     ['The Banker\'s algorithm is used for:', ['Deadlock avoidance', 'Deadlock detection', 'Page replacement', 'CPU scheduling'], 'It checks for safe states before allocating resources.', 2],
     ['Thrashing occurs when:', ['The system spends more time paging than executing', 'CPU is idle', 'Disk is full', 'Too few processes run'], 'Too little memory per process causes constant page faults.', 2],
     ['Belady\'s anomaly can occur in which page replacement algorithm?', ['FIFO', 'LRU', 'Optimal', 'LFU with aging'], 'With FIFO, more frames can sometimes cause more page faults.', 3],
@@ -130,7 +130,7 @@ export const CUR_PRO: CSet[] = [
     ['Virtual memory allows:', ['Running programs larger than physical memory', 'Faster CPU clock', 'More disk space', 'Unlimited RAM'], 'Using paging/segmentation with secondary storage.', 1],
   ] },
   { subject: 'cs', topic: 'DBMS & SQL', sub: 'Concepts', items: [
-    ['A table is in 2NF if it is in 1NF and:', ['Has no partial dependency on a composite key', 'Has no transitive dependency', 'Has only one column', 'Has no null values'], '3NF removes transitive dependencies.', 2],
+    ['A table is in 2NF if it is in 1NF and:', ['Has no partial dependency on a composite key', 'Has no transitive dependency', 'Has only one column', 'Has no null values'], "A table is in second normal form (2NF) if it is in 1NF and no non-key attribute depends on only part of a composite key, that is, it has no partial dependency. Shortcut: 2NF removes partial dependency; 3NF removes transitive dependency.", 2],
     ['Which SQL command removes all rows but keeps the table structure?', ['TRUNCATE', 'DROP', 'DELETE TABLE', 'REMOVE'], 'DROP removes the table itself.', 1],
     ['ACID in transactions stands for:', ['Atomicity, Consistency, Isolation, Durability', 'Accuracy, Consistency, Integrity, Durability', 'Atomicity, Concurrency, Isolation, Data', 'Availability, Consistency, Isolation, Durability'], 'Properties ensuring reliable transactions.', 1],
     ['A foreign key:', ['References the primary key of another table', 'Must be unique in its own table', 'Cannot be null ever', 'Is always a composite key'], 'It enforces referential integrity.', 1],
@@ -149,8 +149,8 @@ export const CUR_PRO: CSet[] = [
   { subject: 'cs', topic: 'Object-Oriented Programming', sub: 'Concepts', items: [
     ['Which OOP feature lets one interface be used for different data types?', ['Polymorphism', 'Encapsulation', 'Abstraction', 'Inheritance'], 'E.g. method overloading and overriding.', 1],
     ['Wrapping data and methods into a single unit is called:', ['Encapsulation', 'Polymorphism', 'Inheritance', 'Overloading'], 'Usually with private fields and public methods.', 1],
-    ['Method overriding is an example of:', ['Run-time polymorphism', 'Compile-time polymorphism', 'Encapsulation', 'Abstraction only'], 'Resolved by dynamic dispatch at run time.', 2],
-    ['In Java, multiple inheritance of classes is:', ['Not allowed (use interfaces instead)', 'Allowed', 'Allowed with friend classes', 'Allowed only for abstract classes'], 'Avoids the diamond problem.', 2],
+    ['Method overriding is an example of:', ['Run-time polymorphism', 'Compile-time polymorphism', 'Encapsulation', 'Abstraction only'], "In method overriding, a subclass redefines a method of its superclass, and which version runs is decided at run time based on the object, so it is run-time polymorphism. Shortcut: overriding = run-time polymorphism; overloading = compile-time polymorphism.", 2],
+    ['In Java, multiple inheritance of classes is:', ['Not allowed (use interfaces instead)', 'Allowed', 'Allowed with friend classes', 'Allowed only for abstract classes'], "Java does not allow a class to inherit from more than one class, because this could cause the 'diamond problem'. A class can, however, implement several interfaces.", 2],
     ['A constructor:', ['Has the same name as the class and no return type', 'Must return void', 'Is called manually only', 'Cannot be overloaded'], 'Constructors can be overloaded.', 1],
   ] },
   { subject: 'cs', topic: 'Data Structures', sub: 'Concepts', items: [
@@ -159,7 +159,7 @@ export const CUR_PRO: CSet[] = [
     ['Average time to search in a hash table is:', ['O(1)', 'O(n)', 'O(log n)', 'O(n²)'], 'Worst case O(n) with many collisions.', 1],
     ['A heap is commonly used to implement:', ['Priority queue', 'Stack', 'Linked list', 'Graph'], 'Insert and extract-min/max in O(log n).', 1],
     ['Which is the best structure to check balanced parentheses?', ['Stack', 'Queue', 'Array of size 1', 'Tree'], 'Push on open bracket, pop on close.', 1],
-    ['Dijkstra\'s algorithm fails with:', ['Negative edge weights', 'Undirected graphs', 'Weighted graphs', 'Dense graphs'], 'Use Bellman-Ford for negative weights.', 2],
+    ['Dijkstra\'s algorithm fails with:', ['Negative edge weights', 'Undirected graphs', 'Weighted graphs', 'Dense graphs'], "Dijkstra's algorithm assumes that adding an edge never reduces a path length, which is not true with negative edge weights, so it can give wrong answers. The Bellman-Ford algorithm can handle negative weights.", 2],
   ] },
   // ---------------- Engineering (GATE/JE) ----------------
   { subject: 'engineering', topic: 'Electrical Engineering', sub: 'Machines & circuits', items: [
@@ -188,9 +188,9 @@ export const CUR_PRO: CSet[] = [
   { subject: 'engineering', topic: 'Electronics & Communication', sub: 'Devices & signals', items: [
     ['In a BJT, the emitter is:', ['Heavily doped', 'Lightly doped', 'Undoped', 'Moderately doped and widest'], 'Base is thin and lightly doped; collector is widest.', 2],
     ['A Zener diode is mainly used as a:', ['Voltage regulator', 'Rectifier', 'Amplifier', 'Oscillator'], "A Zener diode is designed to work in reverse breakdown, where the voltage across it stays nearly constant over a range of currents, so it is used as a voltage regulator.", 1],
-    ['The Nyquist sampling rate for a signal of maximum frequency fm is:', ['2fm', 'fm', 'fm/2', '4fm'], 'Sampling below 2fm causes aliasing.', 1],
+    ['The Nyquist sampling rate for a signal of maximum frequency fm is:', ['2fm', 'fm', 'fm/2', '4fm'], "The Nyquist theorem says a signal must be sampled at least twice its highest frequency, so the Nyquist rate is 2fm. Sampling more slowly causes aliasing. Shortcut: Nyquist rate = 2fm.", 1],
     ['An op-amp ideally has:', ['Infinite input impedance and zero output impedance', 'Zero input impedance', 'Unity gain', 'Infinite output impedance'], "An ideal op-amp has infinite input impedance, so it draws no input current, and zero output impedance, so its output voltage does not drop when a load is connected. It also has infinite open-loop gain.", 2],
-    ['Frequency modulation is less affected by noise than AM because:', ['Information is carried in frequency, not amplitude', 'It uses less bandwidth', 'It needs no carrier', 'It uses digital signals'], 'Most noise affects amplitude; FM receivers use limiters.', 2],
+    ['Frequency modulation is less affected by noise than AM because:', ['Information is carried in frequency, not amplitude', 'It uses less bandwidth', 'It needs no carrier', 'It uses digital signals'], "In FM the message is carried by changes in the carrier's frequency, while most noise changes the amplitude of a signal. FM receivers also use limiters to remove amplitude changes, so FM is less affected by noise.", 2],
   ] },
   // ---------------- Reasoning (verbal) ----------------
   { subject: 'reasoning', topic: 'Verbal Reasoning', sub: 'Statements & assumptions', items: [

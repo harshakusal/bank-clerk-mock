@@ -28,7 +28,7 @@ export const CUR_DEEP: CSet[] = [
     ['ELISA works on the principle of:', ['Antigen–antibody interaction', 'DNA replication', 'Blood clotting', 'Osmosis'], 'ELISA detects antigens or antibodies using enzyme-linked reactions; used for HIV screening.', 2],
   ] },
   { subject: 'biology', topic: 'Genetics & Evolution', sub: 'Molecular basis of inheritance', items: [
-    ['Which enzyme makes RNA using a DNA template?', ['RNA polymerase', 'DNA polymerase', 'Ligase', 'Helicase'], 'Transcription is carried out by RNA polymerase.', 1],
+    ['Which enzyme makes RNA using a DNA template?', ['RNA polymerase', 'DNA polymerase', 'Ligase', 'Helicase'], "RNA polymerase reads a DNA template and builds a complementary RNA strand; this process is called transcription. Shortcut: transcription = RNA polymerase; replication = DNA polymerase.", 1],
     ['Okazaki fragments are formed on the:', ['Lagging strand', 'Leading strand', 'mRNA', 'tRNA'], 'The lagging strand is made discontinuously in short pieces joined by ligase.', 2],
     // dup-removed     ['The start codon AUG codes for:', ['Methionine', 'Glycine', 'Alanine', 'No amino acid'], 'AUG is the initiation codon and codes for methionine.', 1],
     ['Which of these is a stop codon?', ['UAA', 'AUG', 'UUU', 'GGG'], 'UAA, UAG and UGA are stop codons.', 1],
@@ -38,13 +38,13 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'biology', topic: 'Human Physiology', sub: 'Hormones & chemical coordination', items: [
     ['Insulin is secreted by the:', ['Beta cells of the islets of Langerhans', 'Alpha cells of the islets', 'Adrenal cortex', 'Thyroid gland'], 'Alpha cells secrete glucagon; beta cells secrete insulin.', 1],
-    ['Which hormone is called the "emergency hormone"?', ['Adrenaline', 'Insulin', 'Thyroxine', 'Oxytocin'], 'Adrenaline prepares the body for fight or flight.', 1],
+    ['Which hormone is called the "emergency hormone"?', ['Adrenaline', 'Insulin', 'Thyroxine', 'Oxytocin'], "Adrenaline, released by the adrenal medulla, prepares the body for 'fight or flight' in emergencies by raising heart rate, blood pressure and blood sugar. Shortcut: adrenaline = emergency hormone.", 1],
     ['Simple goitre is mainly caused by deficiency of:', ['Iodine', 'Iron', 'Calcium', 'Vitamin D'], 'Iodine is needed to make thyroid hormones.', 1],
     ['Diabetes insipidus is caused by deficiency of:', ['ADH (vasopressin)', 'Insulin', 'Glucagon', 'Aldosterone'], 'Without ADH, kidneys cannot concentrate urine, causing large volumes of dilute urine.', 2],
     ['Melatonin is secreted by the:', ['Pineal gland', 'Pituitary gland', 'Thymus', 'Adrenal medulla'], "Melatonin is secreted by the pineal gland and controls the body's sleep–wake (day–night) rhythm. Shortcut: pineal = melatonin = sleep.", 2],
   ] },
   { subject: 'biology', topic: 'Plant Physiology', sub: 'Plant hormones & photosynthesis', items: [
-    ['Which plant hormone mainly promotes cell division?', ['Cytokinin', 'Abscisic acid', 'Ethylene', 'Auxin only'], 'Cytokinins promote cytokinesis and delay leaf senescence.', 1],
+    ['Which plant hormone mainly promotes cell division?', ['Cytokinin', 'Abscisic acid', 'Ethylene', 'Auxin only'], "Cytokinins mainly promote cell division (cytokinesis) in plants, and they also delay the ageing of leaves. Shortcut: cytokinin = cell division; auxin = cell elongation; ethylene = fruit ripening.", 1],
     ['Which plant hormone promotes fruit ripening?', ['Ethylene', 'Gibberellin', 'Cytokinin', 'Auxin'], 'Ethylene is a gaseous hormone that hastens ripening.', 1],
     ['In C4 plants, the first stable product of CO₂ fixation is:', ['Oxaloacetic acid (4-carbon)', '3-phosphoglyceric acid', 'Glucose', 'Pyruvic acid'], 'PEP carboxylase fixes CO₂ into oxaloacetate in mesophyll cells.', 2],
     ['The enzyme that fixes CO₂ in the Calvin cycle is:', ['RuBisCO', 'PEP carboxylase', 'ATP synthase', 'Nitrogenase'], "RuBisCO is the enzyme that fixes CO₂ in the Calvin cycle by joining it to RuBP to form two molecules of 3-PGA. Shortcut: PEP carboxylase fixes CO₂ in C4 plants.", 2],
@@ -74,7 +74,7 @@ export const CUR_DEEP: CSet[] = [
     ['Angular momentum of a system is conserved when:', ['The net external torque is zero', 'The net external force is zero', 'Kinetic energy is constant', 'The body is at rest'], 'dL/dt = τ_ext.', 1],
   ] },
   { subject: 'physics', topic: 'Semiconductors', sub: 'Devices & logic gates', items: [
-    ['In a p-type semiconductor, the majority carriers are:', ['Holes', 'Electrons', 'Protons', 'Positive ions'], 'Trivalent dopants (B, Al) create holes.', 1],
+    ['In a p-type semiconductor, the majority carriers are:', ['Holes', 'Electrons', 'Protons', 'Positive ions'], "A p-type semiconductor is made by doping silicon with trivalent atoms such as boron or aluminium, which create holes, so holes are the majority carriers. Shortcut: p-type = holes; n-type = electrons.", 1],
     ['Doping silicon with phosphorus produces:', ['An n-type semiconductor', 'A p-type semiconductor', 'An insulator', 'A superconductor'], "Phosphorus has five valence electrons. When it replaces a silicon atom, four electrons form bonds and the fifth is free, so the silicon becomes an n-type semiconductor. Shortcut: pentavalent dopant (P, As) = n-type; trivalent dopant (B, Al) = p-type.", 1],
     ['A Zener diode is mainly used as a:', ['Voltage regulator', 'Rectifier only', 'Amplifier', 'Oscillator'], "A Zener diode is operated in reverse breakdown, where the voltage across it stays nearly constant, so it is mainly used as a voltage regulator.", 1],
     ['The gate whose output is 1 only when all inputs are 1 is:', ['AND', 'OR', 'NAND', 'XOR'], "An AND gate gives output 1 only when all of its inputs are 1. Shortcut: AND = all inputs 1; OR = any input 1; NAND = opposite of AND.", 1],
@@ -135,12 +135,12 @@ export const CUR_DEEP: CSet[] = [
     ['The Quit India Movement was launched in:', ['August 1942', 'March 1930', 'January 1920', 'August 1947'], "The Quit India Movement was launched after the All India Congress Committee passed the Quit India resolution in Bombay on 8 August 1942. Shortcut: Quit India = August 1942; Dandi March = March 1930.", 1],
     ['The partition of Bengal (1905) was carried out by:', ['Lord Curzon', 'Lord Minto', 'Lord Ripon', 'Lord Dalhousie'], 'It was annulled in 1911.', 1],
     ['The Arya Samaj was founded by:', ['Swami Dayananda Saraswati', 'Swami Vivekananda', 'Raja Ram Mohan Roy', 'Keshab Chandra Sen'], 'Founded in 1875; slogan "Go back to the Vedas".', 1],
-    ['The Brahmo Samaj was founded by:', ['Raja Ram Mohan Roy', 'Dayananda Saraswati', 'Ishwar Chandra Vidyasagar', 'Jyotiba Phule'], 'Founded in 1828 as the Brahmo Sabha.', 1],
+    ['The Brahmo Samaj was founded by:', ['Raja Ram Mohan Roy', 'Dayananda Saraswati', 'Ishwar Chandra Vidyasagar', 'Jyotiba Phule'], "Raja Ram Mohan Roy founded the Brahmo Samaj in 1828 in Calcutta, first as the Brahmo Sabha, to reform Hindu society and oppose practices such as sati.", 1],
     ['The Battle of Haldighati (1576) was fought between Akbar\'s army and:', ['Maharana Pratap', 'Rana Sanga', 'Hemu', 'Shivaji'], 'Akbar\'s army was led by Man Singh.', 1],
     ['In the First Battle of Panipat (1526), Babur defeated:', ['Ibrahim Lodi', 'Rana Sanga', 'Hemu', 'Sher Shah Suri'], 'This founded the Mughal Empire in India.', 1],
     ['The Ajanta caves are best known for:', ['Buddhist murals and paintings', 'Jain bronze statues', 'Mughal miniature paintings', 'Chola temples'], 'They date from about the 2nd century BCE to the 6th century CE.', 1],
     ['The Arthashastra was written by:', ['Kautilya (Chanakya)', 'Kalidasa', 'Megasthenes', 'Banabhatta'], 'A treatise on statecraft from the Mauryan period. Megasthenes wrote Indica.', 1],
-    ['Sangam literature is in which language?', ['Tamil', 'Sanskrit', 'Pali', 'Telugu'], 'Early Tamil poetry from the Sangam age.', 1],
+    ['Sangam literature is in which language?', ['Tamil', 'Sanskrit', 'Pali', 'Telugu'], "Sangam literature is the earliest Tamil literature, composed by poets in the assemblies (sangams) of ancient Tamilakam.", 1],
   ] },
   { subject: 'gk', topic: 'Geography', sub: 'Indian physical geography', items: [
     ['The highest peak located in India is:', ['Kangchenjunga', 'Nanda Devi', 'Mount Everest', 'K2'], 'Everest is in Nepal–China; K2 is in Pakistan-administered territory claimed by India.', 2],
@@ -225,11 +225,11 @@ export const CUR_DEEP: CSet[] = [
     ['The flip-flop that changes state on every clock pulse when its input is 1 is the:', ['T flip-flop', 'D flip-flop', 'SR latch', 'Master-slave SR'], 'T = toggle; JK with J = K = 1 behaves the same.', 1],
   ] },
   { subject: 'ece', topic: 'Communication Systems', sub: 'Modulation & networks', items: [
-    ['In amplitude modulation, the parameter of the carrier varied by the message is its:', ['Amplitude', 'Frequency', 'Phase', 'Pulse width'], 'FM varies frequency; PM varies phase.', 1],
-    ['An IPv4 address has how many bits?', ['32', '64', '128', '16'], 'IPv6 addresses have 128 bits.', 1],
+    ['In amplitude modulation, the parameter of the carrier varied by the message is its:', ['Amplitude', 'Frequency', 'Phase', 'Pulse width'], "In amplitude modulation (AM), the amplitude of the carrier wave is changed according to the message signal. Shortcut: AM = amplitude; FM = frequency; PM = phase.", 1],
+    ['An IPv4 address has how many bits?', ['32', '64', '128', '16'], "An IPv4 address is 32 bits long, usually written as four numbers separated by dots, while an IPv6 address is 128 bits long. Shortcut: IPv4 = 32 bits; IPv6 = 128 bits.", 1],
   ] },
   { subject: 'ece', topic: 'Analog Circuits', sub: 'Rectifiers', items: [
-    ['The ripple frequency at the output of a full-wave rectifier on 50 Hz mains is:', ['100 Hz', '50 Hz', '25 Hz', '200 Hz'], 'A half-wave rectifier gives 50 Hz ripple.', 2],
+    ['The ripple frequency at the output of a full-wave rectifier on 50 Hz mains is:', ['100 Hz', '50 Hz', '25 Hz', '200 Hz'], "A full-wave rectifier uses both halves of the AC cycle, so its output has two pulses for every input cycle and the ripple frequency is twice the supply frequency: 2 × 50 = 100 Hz. Shortcut: full-wave ripple = 2f; half-wave ripple = f.", 2],
   ] },
   { subject: 'inst', topic: 'Measurements & Instrumentation', sub: 'Transducers & control', items: [
     ['A thermocouple works on the:', ['Seebeck effect', 'Peltier effect only', 'Hall effect', 'Piezoelectric effect'], 'A junction of two metals at different temperatures produces an EMF.', 1],
