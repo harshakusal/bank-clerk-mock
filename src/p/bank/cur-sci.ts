@@ -11,7 +11,7 @@ export const CUR_SCI: CSet[] = [
     ['The fluid mosaic model of the plasma membrane was proposed by:', ['Singer and Nicolson', 'Watson and Crick', 'Schleiden and Schwann', 'Robert Hooke'], 'Singer and Nicolson proposed it in 1972: a lipid bilayer with proteins floating in it.', 2],
     ['Crossing over takes place during which stage of meiosis?', ['Pachytene of prophase I', 'Leptotene', 'Metaphase II', 'Anaphase I'], 'Homologous chromosomes exchange segments at pachytene, after synapsis in zygotene.', 3],
     ['How many daughter cells does one meiotic division produce, and with what chromosome number?', ['Four haploid cells', 'Two diploid cells', 'Four diploid cells', 'Two haploid cells'], 'Meiosis I halves the chromosome number; meiosis II separates chromatids → four haploid cells.', 2],
-    ['Chromosomes line up at the equator during:', ['Metaphase', 'Prophase', 'Anaphase', 'Telophase'], 'In metaphase, chromosomes align on the metaphase plate.', 1],
+    ['Chromosomes line up at the equator during:', ['Metaphase', 'Prophase', 'Anaphase', 'Telophase'], "Chromosomes line up at the equator (middle) of the cell during metaphase, forming the metaphase plate.", 1],
     ['Who first observed and named the "cell" (in cork)?', ['Robert Hooke', 'Anton van Leeuwenhoek', 'Robert Brown', 'Rudolf Virchow'], 'Robert Hooke described cork cells in 1665.', 1],
     ['"Omnis cellula e cellula" (all cells arise from pre-existing cells) was stated by:', ['Rudolf Virchow', 'Schleiden', 'Schwann', 'Hooke'], "Rudolf Virchow stated 'Omnis cellula e cellula' in 1855, meaning all cells arise from pre-existing cells, which completed the cell theory. Shortcut: Virchow = cells come from cells.", 2],
     ['Which organelle contains its own DNA besides the nucleus in animal cells?', ['Mitochondria', 'Golgi apparatus', 'Lysosome', 'Endoplasmic reticulum'], 'Mitochondria have circular DNA; in plants chloroplasts do too.', 2],
@@ -34,7 +34,7 @@ export const CUR_SCI: CSet[] = [
     ['Which blood vessel carries oxygenated blood from the lungs to the heart?', ['Pulmonary vein', 'Pulmonary artery', 'Aorta', 'Vena cava'], 'The pulmonary vein is the only vein carrying oxygenated blood (in adults).', 1],
     ['The pacemaker of the heart is the:', ['SA node', 'AV node', 'Bundle of His', 'Purkinje fibres'], "The sino-atrial (SA) node in the right atrium starts each heartbeat by sending out electrical impulses, so it is called the pacemaker of the heart. Shortcut: pacemaker = SA node.", 1],
     ['Universal donor blood group is:', ['O negative', 'AB positive', 'A positive', 'B negative'], "The universal donor blood group is O negative, because O red cells have no A or B antigens and Rh-negative blood has no Rh antigen, so it is least likely to cause a reaction.", 1],
-    ['Universal recipient blood group is:', ['AB positive', 'O negative', 'A negative', 'B positive'], 'AB+ has no anti-A, anti-B or anti-Rh antibodies.', 1],
+    ['Universal recipient blood group is:', ['AB positive', 'O negative', 'A negative', 'B positive'], "The universal recipient blood group is AB positive, because AB+ blood has no anti-A, anti-B or anti-Rh antibodies, so it can receive red cells from any group.", 1],
     ['Which cells are responsible for blood clotting?', ['Platelets (thrombocytes)', 'Red blood cells', 'Lymphocytes', 'Neutrophils'], "Platelets (thrombocytes) gather at the site of an injury and release clotting factors that help form a clot to stop bleeding.", 1],
     ['The exchange of gases in the lungs occurs in the:', ['Alveoli', 'Bronchi', 'Trachea', 'Pharynx'], "Alveoli are tiny air sacs with very thin walls surrounded by blood capillaries, so oxygen and carbon dioxide can pass easily between the air and the blood.", 1],
     ['Most CO₂ is transported in blood as:', ['Bicarbonate ions', 'Carbaminohaemoglobin', 'Dissolved CO₂', 'Carbonic acid gas'], 'About 70% travels as HCO₃⁻; ~20–25% as carbamino compounds; ~7% dissolved.', 3],
@@ -122,7 +122,7 @@ export const CUR_SCI: CSet[] = [
     ['Bt cotton is resistant to:', ['Bollworms (insect pests)', 'Drought', 'Herbicides', 'Fungi'], "Bt cotton carries cry genes from the bacterium Bacillus thuringiensis, which produce a protein toxic to bollworms, so the crop is resistant to these insect pests.", 1],
     ['The first recombinant human protein approved as a drug was:', ['Insulin (Humulin)', 'Interferon', 'Growth hormone', 'Erythropoietin'], "Recombinant human insulin (Humulin), marketed by Eli Lilly in 1982, was the first recombinant human protein approved as a drug. Shortcut: first recombinant drug = insulin.", 2],
     ['Gel electrophoresis separates DNA fragments based on:', ['Size', 'Colour', 'Base sequence', 'Charge sign only'], 'DNA is negatively charged; smaller fragments move faster through the gel.', 2],
-    ['Golden rice is enriched with:', ['Vitamin A precursor (β-carotene)', 'Iron', 'Vitamin C', 'Protein'], 'Engineered to fight vitamin A deficiency.', 1],
+    ['Golden rice is enriched with:', ['Vitamin A precursor (β-carotene)', 'Iron', 'Vitamin C', 'Protein'], "Golden rice is enriched with a vitamin A precursor, beta-carotene (β-carotene), and it was genetically engineered to help fight vitamin A deficiency.", 1],
   ] },
   // ---------------- Physics concepts ----------------
   { subject: 'physics', topic: 'Laws of Motion', sub: 'Concepts', items: [

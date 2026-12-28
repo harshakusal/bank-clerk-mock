@@ -98,6 +98,6 @@ export const CUR_GK: CSet[] = [
     ['The SI unit of work and energy is the joule, named after:', ['James Prescott Joule', 'James Watt', 'Isaac Newton', 'Michael Faraday'], "The joule, the SI unit of work and energy, is named after the English physicist James Prescott Joule. One joule equals one newton-metre.", 1],
     ['Which blood cells fight infections?', ['White blood cells', 'Red blood cells', 'Platelets', 'Plasma proteins'], "White blood cells (leucocytes) fight infections because they are part of the body's immune system and attack germs that enter the body.", 1],
     ['The largest gland in the human body is the:', ['Liver', 'Pancreas', 'Thyroid', 'Pituitary'], "The liver is the largest gland in the human body and produces bile, which helps digest fats. Shortcut: largest gland = liver; master gland = pituitary.", 1],
-    ['Which vitamin is produced in the skin in sunlight?', ['Vitamin D', 'Vitamin C', 'Vitamin A', 'Vitamin K'], 'UV-B converts 7-dehydrocholesterol to vitamin D₃.', 1],
+    ['Which vitamin is produced in the skin in sunlight?', ['Vitamin D', 'Vitamin C', 'Vitamin A', 'Vitamin K'], "Vitamin D is produced in the skin when sunlight falls on it, as UV-B rays convert 7-dehydrocholesterol in the skin into vitamin D₃.", 1],
   ] },
 ];

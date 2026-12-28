@@ -70,8 +70,8 @@ export const CUR_DEEP2: CSet[] = [
     ['Soil texture depends on the proportions of:', ['Sand, silt and clay', 'Humus and water', 'N, P and K', 'Air and water'], 'Loam has a balanced mix.', 1],
     ['Azolla is used as a biofertiliser in rice because it hosts:', ['Anabaena, a nitrogen-fixing cyanobacterium', 'Rhizobium', 'Mycorrhiza', 'Azotobacter only'], 'Azolla–Anabaena fixes nitrogen in flooded fields.', 2],
     ['The NPK grade of DAP is:', ['18-46-0', '46-0-0', '0-0-60', '10-26-26'], 'Diammonium phosphate has 18% N and 46% P₂O₅.', 2],
-    ['Single super phosphate contains about:', ['16% P₂O₅', '46% P₂O₅', '60% K₂O', '46% N'], 'It also supplies sulphur and calcium.', 2],
-    ['Most crops in India are classed as short-day or long-day; rice is generally a:', ['Short-day plant', 'Long-day plant', 'Day-neutral plant', 'Night-neutral plant'], 'Flowering is triggered by shorter days.', 2],
+    ['Single super phosphate contains about:', ['16% P₂O₅', '46% P₂O₅', '60% K₂O', '46% N'], "Single super phosphate (SSP) contains about 16% P₂O₅, and it also supplies sulphur and calcium to the crop.", 2],
+    ['Most crops in India are classed as short-day or long-day; rice is generally a:', ['Short-day plant', 'Long-day plant', 'Day-neutral plant', 'Night-neutral plant'], "Rice is generally a short-day plant, meaning it flowers when the days become shorter (when the dark period is longer than a critical length).", 2],
     ['Apiculture is the rearing of:', ['Honey bees', 'Silkworms', 'Fish', 'Poultry'], 'Sericulture = silkworms; pisciculture = fish.', 1],
     ['Olericulture is the cultivation of:', ['Vegetables', 'Fruits', 'Flowers', 'Grapes'], 'Pomology = fruits; viticulture = grapes; floriculture = flowers.', 1],
     ['The Blue Revolution is associated with:', ['Fisheries', 'Milk', 'Oilseeds', 'Eggs'], 'White = milk; Yellow = oilseeds.', 1],
@@ -79,7 +79,7 @@ export const CUR_DEEP2: CSet[] = [
     ['ICAR was established in:', ['1929', '1947', '1965', '1905'], 'As the Imperial Council of Agricultural Research; headquarters in New Delhi.', 2],
     ['Minimum Support Prices are announced by the government on the recommendation of the:', ['Commission for Agricultural Costs and Prices (CACP)', 'NABARD', 'FCI', 'NITI Aayog'], 'FCI handles procurement and storage.', 2],
     ['Under PM-KISAN, eligible farmer families receive:', ['₹6,000 a year in three instalments', '₹12,000 a year', '₹2,000 a year', '₹6,000 a month'], 'Launched in 2019 as direct income support.', 1],
-    ['The Kisan Credit Card scheme was introduced in:', ['1998', '1991', '2005', '2014'], 'It provides short-term crop credit.', 2],
+    ['The Kisan Credit Card scheme was introduced in:', ['1998', '1991', '2005', '2014'], "The Kisan Credit Card (KCC) scheme was introduced in 1998 to give farmers timely and easy short-term credit for crop cultivation.", 2],
     ['The Soil Health Card scheme was launched in:', ['2015', '2005', '2010', '2019'], 'Cards report nutrient status and fertiliser advice.', 2],
   ] },
   // ================= PRE-CLINICAL (NEET PG practice) =================
@@ -184,8 +184,8 @@ export const CUR_DEEP2: CSet[] = [
   ] },
   // ================= AEROSPACE (GATE AE) =================
   { subject: 'mech', topic: 'Aerodynamics & Flight Mechanics', sub: 'Concepts', items: [
-    ['Lift on an aerofoil acts:', ['Perpendicular to the relative airflow', 'Parallel to the relative airflow', 'Along the chord always', 'Vertically downwards'], 'Drag acts parallel to the relative wind.', 1],
-    ['Flight at Mach numbers above 1 is called:', ['Supersonic', 'Subsonic', 'Transonic', 'Hypersonic (always)'], 'Hypersonic usually means above about Mach 5.', 1],
+    ['Lift on an aerofoil acts:', ['Perpendicular to the relative airflow', 'Parallel to the relative airflow', 'Along the chord always', 'Vertically downwards'], "Lift on an aerofoil acts perpendicular (at right angles) to the relative airflow. Shortcut: lift is perpendicular to the airflow; drag is parallel to it.", 1],
+    ['Flight at Mach numbers above 1 is called:', ['Supersonic', 'Subsonic', 'Transonic', 'Hypersonic (always)'], "Flight at Mach numbers above 1 (faster than sound) is called supersonic. Hypersonic usually means flight above about Mach 5.", 1],
     ['The Kutta–Joukowski theorem gives lift per unit span as:', ['ρV∞Γ', '½ρV²', 'ρgh', 'mV²/r'], "The Kutta–Joukowski theorem states that the lift per unit span of an aerofoil is ρV∞Γ, where ρ is air density, V∞ is the free-stream speed and Γ is the circulation around the aerofoil.", 3],
     ['A wing stalls when:', ['The angle of attack exceeds the critical value', 'Speed exceeds Mach 1', 'Flaps are retracted', 'Engine power is reduced'], 'Flow separates from the upper surface.', 1],
     ['Aircraft pitch is controlled by the:', ['Elevator', 'Ailerons', 'Rudder', 'Spoilers only'], 'Ailerons control roll; rudder controls yaw.', 1],
@@ -200,7 +200,7 @@ export const CUR_DEEP2: CSet[] = [
     ['Cementite is:', ['Iron carbide, Fe₃C (6.67% C)', 'Pure iron', 'A solid solution of carbon in FCC iron', 'An iron–nickel alloy'], "Cementite is iron carbide, Fe₃C, which contains 6.67% carbon. It is very hard and brittle.", 2],
     ['Tempering after hardening is done to:', ['Reduce brittleness and relieve stresses', 'Increase hardness further', 'Melt the surface', 'Add carbon'], "Tempering is done after hardening to reduce brittleness and relieve internal stresses, trading a little hardness for greater toughness.", 1],
     ['Stainless steel contains at least about:', ['10.5% chromium', '2% carbon', '18% tungsten', '50% nickel'], "Stainless steel contains at least about 10.5% chromium, which forms a thin protective oxide layer on the surface and prevents rusting.", 2],
-    ['Brass is an alloy of:', ['Copper and zinc', 'Copper and tin', 'Iron and carbon', 'Aluminium and magnesium'], 'Bronze is copper and tin.', 1],
+    ['Brass is an alloy of:', ['Copper and zinc', 'Copper and tin', 'Iron and carbon', 'Aluminium and magnesium'], "Brass is an alloy of copper and zinc. Shortcut: brass = copper + zinc; bronze = copper + tin.", 1],
     ['The atomic packing factor of an FCC crystal is:', ['0.74', '0.68', '0.52', '0.34'], "The atomic packing factor is the fraction of the unit cell volume occupied by atoms. For an FCC crystal it is 0.74, the highest possible for equal spheres. Shortcut: APF: FCC and HCP = 0.74; BCC = 0.68; simple cubic = 0.52.", 2],
     ['The coordination number of a BCC lattice is:', ['8', '12', '6', '4'], "In a body-centred cubic (BCC) lattice, the atom at the centre touches 8 corner atoms, so its coordination number is 8. Shortcut: BCC = 8; FCC and HCP = 12; simple cubic = 6.", 2],
   ] },
@@ -212,18 +212,18 @@ export const CUR_DEEP2: CSet[] = [
     ['The Ti plasmid used in plant genetic engineering comes from:', ['Agrobacterium tumefaciens', 'Escherichia coli', 'Bacillus thuringiensis', 'Thermus aquaticus'], "The Ti (tumour-inducing) plasmid used in plant genetic engineering comes from the soil bacterium Agrobacterium tumefaciens, which naturally transfers part of this plasmid (T-DNA) into plant cells.", 1],
     ['In CRISPR-Cas9 genome editing, Cas9 is a:', ['DNA-cutting nuclease guided by RNA', 'DNA ligase', 'Reverse transcriptase', 'RNA polymerase'], "In CRISPR-Cas9 genome editing, Cas9 is a nuclease (an enzyme that cuts DNA), and a guide RNA directs it to the target DNA sequence. Shortcut: Cas9 = molecular scissors guided by RNA.", 2],
     ['Downstream processing in bioprocessing refers to:', ['Separation and purification of the product', 'Preparing the medium', 'Inoculum development', 'Sterilising the fermenter'], "Downstream processing covers the steps after fermentation, in which the product is separated from the broth and purified. Shortcut: upstream = medium, inoculum and fermentation; downstream = separation and purification.", 1],
-    ['Bacterial cells grow exponentially in the:', ['Log phase', 'Lag phase', 'Stationary phase', 'Death phase'], 'Lag phase is adaptation with little division.', 1],
+    ['Bacterial cells grow exponentially in the:', ['Log phase', 'Lag phase', 'Stationary phase', 'Death phase'], "Bacterial cells grow exponentially in the log (logarithmic) phase, when they divide rapidly at a constant rate. In the lag phase, cells adapt to the new medium and divide very little.", 1],
   ] },
   // ================= DATA SCIENCE (GATE DA) =================
   { subject: 'cs', topic: 'Data Science & ML Basics', sub: 'Concepts', items: [
     ['Supervised learning uses:', ['Labelled training data', 'Only unlabelled data', 'No data', 'Only rewards from an environment'], 'Reinforcement learning uses rewards.', 1],
     ['K-means is an example of:', ['Unsupervised clustering', 'Supervised classification', 'Reinforcement learning', 'Regression'], "K-means is an example of unsupervised clustering, because it groups unlabelled data points around k centre points called centroids.", 1],
     ['A model with very low training error but high test error is:', ['Overfitting', 'Underfitting', 'Well-generalised', 'Unbiased'], "A model with very low training error but high test error is overfitting, because it has memorised the training data instead of learning patterns that work on new data.", 1],
-    ['Logistic regression uses which function to output probabilities?', ['Sigmoid', 'ReLU', 'Step function', 'Softplus only'], 'σ(z) = 1/(1 + e^(−z)).', 1],
-    ['Principal Component Analysis is mainly used for:', ['Dimensionality reduction', 'Classification', 'Clustering only', 'Data encryption'], 'It finds directions of maximum variance.', 1],
+    ['Logistic regression uses which function to output probabilities?', ['Sigmoid', 'ReLU', 'Step function', 'Softplus only'], "Logistic regression uses the sigmoid function, σ(z) = 1/(1 + e^(−z)), to output probabilities, because it squeezes any value into the range between 0 and 1.", 1],
+    ['Principal Component Analysis is mainly used for:', ['Dimensionality reduction', 'Classification', 'Clustering only', 'Data encryption'], "Principal Component Analysis (PCA) is mainly used for dimensionality reduction, because it finds the directions in which the data varies the most and keeps only the most important ones.", 1],
     ['The ReLU activation is defined as:', ['max(0, x)', '1/(1 + e^(−x))', 'tanh(x)', 'x²'], 'It is cheap and reduces vanishing gradients.', 1],
-    ['Bayes\' theorem states P(A|B) =', ['P(B|A)·P(A) / P(B)', 'P(A)·P(B)', 'P(A) + P(B)', 'P(B|A) / P(A)'], 'It updates a prior with evidence.', 1],
-    ['k-fold cross-validation is used to:', ['Estimate how well a model generalises', 'Increase training data size', 'Encrypt features', 'Remove outliers'], 'Each fold is used once as the validation set.', 1],
+    ['Bayes\' theorem states P(A|B) =', ['P(B|A)·P(A) / P(B)', 'P(A)·P(B)', 'P(A) + P(B)', 'P(B|A) / P(A)'], "Bayes' theorem states P(A|B) = P(B|A)·P(A) / P(B). It is used to update a prior probability when new evidence is found.", 1],
+    ['k-fold cross-validation is used to:', ['Estimate how well a model generalises', 'Increase training data size', 'Encrypt features', 'Remove outliers'], "k-fold cross-validation is used to estimate how well a model generalises to new data. The data is split into k parts, and each part is used once as the validation set.", 1],
   ] },
   // ================= STATIC GK (UPSC / State PSC) =================
   { subject: 'gk', topic: 'Indian Polity', sub: 'More articles & landmark cases', items: [
@@ -265,7 +265,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The Tungabhadra and the Bhima are tributaries of the:', ['Krishna', 'Godavari', 'Kaveri', 'Mahanadi'], "The Tungabhadra and the Bhima are both tributaries of the Krishna river. Shortcut: Indravati, Manjira and Pranahita join the Godavari.", 2],
   ] },
   { subject: 'gk', topic: 'Indian Economy', sub: 'Reforms, institutions & measures', items: [
-    ['Fourteen major banks were nationalised in:', ['1969', '1980', '1991', '1955'], 'Six more were nationalised in 1980.', 1],
+    ['Fourteen major banks were nationalised in:', ['1969', '1980', '1991', '1955'], "Fourteen major commercial banks were nationalised in July 1969. Six more banks were nationalised in 1980.", 1],
     ['SEBI was given statutory powers in:', ['1992', '1988', '1999', '2005'], 'It was set up in 1988 and became statutory under the SEBI Act, 1992.', 2],
     ['The economic reforms of liberalisation, privatisation and globalisation began in:', ['1991', '1985', '1980', '2000'], "The economic reforms of liberalisation, privatisation and globalisation began in 1991, when India faced a serious balance-of-payments crisis.", 1],
     ["Before it was replaced by the VB-G RAM G Act on 1 July 2026, MGNREGA guaranteed how many days of wage employment a year to a rural household?", ['100 days', '150 days', '200 days', '50 days'], "MGNREGA, enacted in 2005, guaranteed 100 days of wage employment a year to a rural household. From 1 July 2026 it was replaced by the VB-G RAM G Act, 2025, which guarantees 125 days. Shortcut: MGNREGA = 100 days; VB-G RAM G = 125 days.", 1],
