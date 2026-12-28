@@ -50,7 +50,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ['The Krishna river enters the Bay of Bengal near:', ['Hamsaladeevi', 'Antarvedi', 'Bhadrachalam', 'Machilipatnam town'], 'The Godavari meets the sea near Antarvedi; the Krishna meets it at Hamsaladeevi.', 2],
     ['The Godavari splits into two main distributaries, the Gautami and the:', ['Vasishta', 'Tungabhadra', 'Bhima', 'Musi'], 'The splitting point is near Dowleswaram, forming the Godavari delta.', 2],
     ['Visakhapatnam Port is known as a:', ['Natural harbour', 'River port', 'Dry port', 'Artificial lagoon port only'], 'It is a natural harbour protected by the Dolphin\'s Nose hill.', 1],
-    ['The Rollapadu Wildlife Sanctuary in Andhra Pradesh is best known for protecting the:', ['Great Indian Bustard', 'Asiatic lion', 'One-horned rhinoceros', 'Snow leopard'], 'It is in the Nandyal/Kurnool area.', 3],
+    ['The Rollapadu Wildlife Sanctuary in Andhra Pradesh is best known for protecting the:', ['Great Indian Bustard', 'Asiatic lion', 'One-horned rhinoceros', 'Snow leopard'], "The Rollapadu Wildlife Sanctuary in the Nandyal/Kurnool area of Andhra Pradesh is best known for protecting the Great Indian Bustard. Shortcut: Rollapadu = Great Indian Bustard.", 3],
     ['The red sand dunes (Erra Matti Dibbalu) near Visakhapatnam are recognised as a:', ['National Geo-heritage Monument', 'UNESCO World Heritage city', 'Tiger reserve', 'Ramsar wetland'], 'The Geological Survey of India declared them a National Geo-heritage Monument in 2014.', 3],
   ] },
   { subject: 'gk', topic: AP_GK_TOPIC, sub: 'AP polity, governance & economy', items: [
