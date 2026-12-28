@@ -7,7 +7,7 @@
  * Run: npx tsx scripts/verify-i18n.ts
  */
 import { readFileSync, existsSync } from 'node:fs';
-import { ALL_GENS, ALL_SETS } from '../src/p/bank';
+import { ALL_GENS, ALL_SETS, rrbPaper } from '../src/p/bank';
 import { mulberry32, type Q } from '../src/p/core';
 import { GEN_TEMPLATES, genTrOf, trOption } from '../src/p/i18nGen';
 
@@ -89,8 +89,53 @@ for (const lang of ['te', 'hi'] as const) {
     }
   }
   for (const lang of ['te', 'hi'] as const) console.log(lang + ': generated quant/reasoning ' + stat[lang].matched + ' of ' + stat[lang].total + ' distinct questions translated (' + (stat[lang].matched / stat[lang].total * 100).toFixed(1) + '%)');
-  const unused = GEN_TEMPLATES.filter((t) => !used.has(t.id)).map((t) => t.id);
+  const unused = GEN_TEMPLATES.filter((t) => t.subject !== 'bank' && !used.has(t.id)).map((t) => t.id);
   if (unused.length) console.log('templates never matched by a generated sample: ' + unused.join(', '));
+}
+// ---------- bank-pattern (IBPS) generated questions from the engine (src/gen/engine.ts) ----------
+// Same checks as above for every bank-pattern question a template translates, plus coverage per topic.
+{
+  const SCRIPT = { te: /[\u0C00-\u0C7F]/, hi: /[\u0900-\u097F]/ } as const;
+  const OTHER = { te: /[\u0900-\u097F]/, hi: /[\u0C00-\u0C7F]/ } as const;
+  const englishRun = (s: string) => {
+    const clean = s.replace(/\([^)]*\)/g, ' ').replace(/\b[A-Z]{2,}\b/g, ' ');
+    const m = /(?:\b[A-Za-z]{2,}\b[ \t,;:'’-]+){2,}\b[A-Za-z]{2,}\b/.exec(clean);
+    return m ? m[0] : '';
+  };
+  const used = new Set<string>();
+  const byTopic: Record<string, { n: number; ok: number }> = {};
+  const seenQ = new Set<string>();
+  for (let s = 1; s <= 15; s++) for (const lv of ['Easy', 'Moderate', 'Hard'] as const) for (const q of rrbPaper(s, lv)) {
+    const key = q.q + '|' + q.opts.join('|'); if (seenQ.has(key)) continue; seenQ.add(key);
+    const tk = q.subject + ' / ' + q.topic; const e = (byTopic[tk] ||= { n: 0, ok: 0 }); e.n++;
+    const hits = (['te', 'hi'] as const).map((lang) => genTrOf(lang, q));
+    if (hits[0] && hits[1]) e.ok++;
+    else if (hits[0] || hits[1]) fail('bank: translated in only one of Telugu / Hindi: ' + q.q.slice(0, 80));
+    for (const lang of ['te', 'hi'] as const) {
+      const t = genTrOf(lang, q); if (!t) continue;
+      used.add(t.id);
+      const tag = lang + ' [' + t.id + '] ';
+      if (t.opts.length !== q.opts.length) fail(tag + 'option count ' + t.opts.length + ' vs ' + q.opts.length + ': ' + q.q.slice(0, 80));
+      q.opts.forEach((o, i) => {
+        if (t.opts[i] !== trOption(lang, o)) fail(tag + 'option ' + i + ' "' + t.opts[i] + '" is not the translation of "' + o + '" (order changed?): ' + q.q.slice(0, 60));
+        const miss = digits(o).filter((x) => !(digits(t.opts[i] ?? '') as string[]).includes(x));
+        if (miss.length) fail(tag + 'option numbers ' + miss.join(',') + ' missing: ' + o);
+      });
+      if (new Set(t.opts).size !== new Set(q.opts).size) fail(tag + 'translated options collide: ' + q.q.slice(0, 80));
+      const miss = digits(q.q).filter((x) => !(digits(t.q) as string[]).includes(x));
+      if (miss.length) fail(tag + 'numbers ' + miss.join(',') + ' missing in translation: ' + q.q.slice(0, 80));
+      if (!t.q.trim()) fail(tag + 'empty translation: ' + q.q.slice(0, 80));
+      if (/[a-z]{3,}/.test(q.q) && !SCRIPT[lang].test(t.q)) fail(tag + 'translation not in target script: ' + q.q.slice(0, 80));
+      if (OTHER[lang].test(t.q) || t.opts.some((o) => OTHER[lang].test(o))) fail(tag + 'wrong script mixed in: ' + q.q.slice(0, 80));
+      const left = englishRun(t.q) || t.opts.map(englishRun).find(Boolean);
+      if (left) fail(tag + 'untranslated English left "' + left + '": ' + q.q.slice(0, 80));
+    }
+  }
+  let tn = 0, tok = 0;
+  for (const [k, e] of Object.entries(byTopic).sort()) { tn += e.n; tok += e.ok; console.log('bank-pattern ' + k + ': ' + e.ok + ' of ' + e.n + ' distinct questions translated (' + (e.ok / e.n * 100).toFixed(1) + '%)'); }
+  console.log('bank-pattern total: ' + tok + ' of ' + tn + ' distinct questions translated (' + (tok / tn * 100).toFixed(1) + '%)');
+  const bankUnused = GEN_TEMPLATES.filter((t) => t.subject === 'bank' && !used.has(t.id)).map((t) => t.id);
+  if (bankUnused.length) fail('bank-pattern templates never matched: ' + bankUnused.join(', '));
 }
 console.log(fails ? fails + ' problem(s)' : 'i18n check passed');
 process.exit(fails ? 1 : 0);
