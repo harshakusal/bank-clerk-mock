@@ -378,7 +378,7 @@ export function CatalogExplorer({ open }: { open: Open }) {
         <div className="lp-head rv">
           <span className="lp-eyebrow">Exam catalog</span>
           <h2 id="cat-h">{EXAMS.length}+ Indian exams, ready to practise</h2>
-          <p>Fresh papers generated to each exam&apos;s real pattern, negative marking, and screen layout.</p>
+          <p>Fresh papers in each exam&apos;s real pattern.</p>
         </div>
 
         <div className="rv"><StatePicker variant="landing" /></div>

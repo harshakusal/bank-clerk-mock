@@ -353,6 +353,54 @@ function BannerCarousel({ loggedIn, open }: { loggedIn: boolean; open: (hash: st
   );
 }
 
+
+const CATEGORY_CARDS: { img: string; alt: string; title: string; sub: string; cat?: string; scroll?: string }[] = [
+  { img: 'banking', alt: 'Student preparing for banking exams with a laptop and calculator', title: 'Banking', sub: 'IBPS · SBI · RBI · Insurance', cat: 'Banking' },
+  { img: 'ssc', alt: 'Two students revising together for SSC exams', title: 'SSC', sub: 'CGL · CHSL · MTS · GD', cat: 'SSC' },
+  { img: 'railways', alt: 'Student revising on a railway platform beside a train', title: 'Railways', sub: 'RRB NTPC · Group D · ALP', cat: 'Railways' },
+  { img: 'police-state', alt: 'Aspirant training for police and state government exams', title: 'Police & State exams', sub: 'Constable · SI · State PSC', cat: 'Police' },
+  { img: 'languages', alt: 'Student practising with headphones in Telugu and Hindi', title: 'Telugu & Hindi', sub: 'Practise in your language', scroll: 'exams' },
+];
+
+function CategoryCards({ open }: { open: (hash: string) => void }) {
+  return (
+    <section className="lp-cats" aria-labelledby="lp-cats-h">
+      <div className="lp-wrap">
+        <div className="lp-head rv">
+          <span className="lp-eyebrow">Browse by exam</span>
+          <h2 id="lp-cats-h">Pick your exam family</h2>
+        </div>
+        <div className="lp-cats-grid">
+          {CATEGORY_CARDS.map((c, k) => (
+            <button
+              key={c.title}
+              type="button"
+              className="lp-catcard rv"
+              style={{ transitionDelay: k * 60 + 'ms' }}
+              onClick={() => {
+                if (c.scroll) return scrollToId(c.scroll);
+                recordVisit(c.title + ' exams', '#/exams?cat=' + encodeURIComponent(c.cat!), 'Exam category');
+                open('#/exams?cat=' + encodeURIComponent(c.cat!));
+              }}
+            >
+              <span className="lp-catcard-img">
+                <img src={`./img/landing/${c.img}.webp`} alt={c.alt} width={800} height={600} loading="lazy" decoding="async" />
+              </span>
+              <span className="lp-catcard-body">
+                <b>{c.title}</b>
+                <small>{c.sub}</small>
+                <span className="lp-catcard-go" aria-hidden="true">
+                  <ArrowRight size={15} />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: boolean; onGuest: () => void }) {
   useReveal();
   const st = stats();
@@ -624,7 +672,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                 <span className="lp-eyebrow">Try right now · No sign-up</span>
                 <h2 id="daily-h">Test yourself in 30 seconds &amp; plan your exam</h2>
               </div>
-              <p>Solve today&apos;s curated question with instant explanation, and set your personal exam countdown.</p>
+              <p>One question a day, with instant explanation.</p>
             </div>
             <div className="lp-daily-grid">
               <QuestionOfTheDay
@@ -747,6 +795,9 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
           </div>
         </section>
 
+        {/* EXAM CATEGORY IMAGE CARDS */}
+        <CategoryCards open={open} />
+
         {/* COMPLETE EXAM CATALOG */}
         <CatalogExplorer open={open} />
 
@@ -779,7 +830,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
             <div className="lp-head rv">
               <span className="lp-eyebrow">Features &amp; AI tools</span>
               <h2 id="feat-h">Everything you need in one place</h2>
-              <p>Score analytics, fastest solving methods, full exam journeys, and AI study tools — all included.</p>
+              <p>Reports, fastest methods, exam journeys and AI tools — all included.</p>
             </div>
 
             <div className="lp-ftabs" role="tablist" aria-label="Core features">
