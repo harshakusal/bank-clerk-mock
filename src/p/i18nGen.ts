@@ -38,6 +38,12 @@ const OPT: Record<string, L> = {
   'No, it does not follow': both('లేదు, ఇది అనుసరించదు', 'नहीं, यह अनुसरण नहीं करता'),
   'Only if all signs are strict': both('అన్ని గుర్తులు ఖచ్చితమైనవి అయితే మాత్రమే', 'केवल तभी जब सभी चिह्न निश्चित हों'),
   'Cannot be determined from any statement': both('ఏ ప్రవచనం నుండీ నిర్ధారించలేము', 'किसी भी कथन से निर्धारित नहीं किया जा सकता'),
+  'Quantity I > Quantity II': both('పరిమాణం I > పరిమాణం II', 'मात्रा I > मात्रा II'),
+  'Quantity I < Quantity II': both('పరిమాణం I < పరిమాణం II', 'मात्रा I < मात्रा II'),
+  'Quantity I = Quantity II': both('పరిమాణం I = పరిమాణం II', 'मात्रा I = मात्रा II'),
+  'Quantity I ≥ Quantity II': both('పరిమాణం I ≥ పరిమాణం II', 'मात्रा I ≥ मात्रा II'),
+  'Quantity I ≤ Quantity II': both('పరిమాణం I ≤ పరిమాణం II', 'मात्रा I ≤ मात्रा II'),
+  'The relationship cannot be established': both('సంబంధాన్ని నిర్ధారించలేము', 'संबंध स्थापित नहीं किया जा सकता'),
   'x = y or the relationship cannot be established': both('x = y లేదా సంబంధాన్ని నిర్ధారించలేము', 'x = y या संबंध स्थापित नहीं किया जा सकता'),
 };
 const UNIT: Record<string, L> = {
@@ -77,6 +83,19 @@ function bankExpr(e: string, l: TrLang): string | null {
       : `${w[1]} को ${w[2]}% बढ़ाने और फिर ${w[4]}% ${w[3] === 'increased' ? 'बढ़ाने' : 'घटाने'} के बाद, उसमें से ${w[6]}${pw} ${w[5] === 'minus' ? 'घटाने' : 'जोड़ने'} पर ?`;
   }
   return /[A-Za-z]/.test(x) ? null : x;
+}
+
+/** Quantity-comparison lines (bank pattern): translate the worded quantities, keep expressions as they are. */
+function qtyLine(e: string, l: TrLang): string | null {
+  let m: RegExpExecArray | null;
+  if ((m = /^Days taken by A and B together (?:to finish a work, )?if A (?:alone )?takes (\d+) days and B (?:alone )?takes (\d+) days$/.exec(e)))
+    return l === 'te' ? `A ఒంటరిగా ${m[1]} రోజులు, B ఒంటరిగా ${m[2]} రోజులు తీసుకుంటే, A మరియు B కలిసి పని పూర్తి చేయడానికి పట్టే రోజులు`
+      : `यदि A अकेले ${m[1]} दिन और B अकेले ${m[2]} दिन लेता है, तो A और B मिलकर काम पूरा करने में लगने वाले दिन`;
+  if ((m = /^Simple interest on Rs (\d+) at (\d+)% p\.a\. for (\d+) years$/.exec(e)))
+    return l === 'te' ? `Rs ${m[1]}పై సంవత్సరానికి ${m[2]}% చొప్పున ${m[3]} సంవత్సరాలకు సాధారణ వడ్డీ` : `Rs ${m[1]} पर ${m[2]}% वार्षिक दर से ${m[3]} वर्ष का साधारण ब्याज`;
+  if (/^Compound interest on the same sum, rate and time \(annual compounding\)$/.test(e))
+    return l === 'te' ? 'అదే మొత్తం, రేటు మరియు కాలానికి చక్రవడ్డీ (సంవత్సరానికి ఒకసారి లెక్కింపు)' : 'उसी राशि, दर और समय पर चक्रवृद्धि ब्याज (वार्षिक संयोजन)';
+  return bankExpr(e, l);
 }
 
 const rise = (w: string, lang: TrLang) => (w === 'rises' ? (lang === 'te' ? 'పెరిగింది' : 'बढ़ा') : (lang === 'te' ? 'తగ్గింది' : 'घटा'));
@@ -280,6 +299,13 @@ export const GEN_TEMPLATES: GenTemplate[] = [
   } },
   { id: 'bank-series-wrong', subject: 'bank', re: /^Find the wrong number in the following series\.\n\n([\d\s,.?\-]+)$/, tr: (m, l) => (l === 'te' ? 'కింది శ్రేణిలో తప్పు సంఖ్యను కనుగొనండి.' : 'निम्नलिखित श्रृंखला में गलत संख्या ज्ञात कीजिए।') + '\n\n' + m[1] },
   { id: 'bank-series-missing', subject: 'bank', re: /^What will come in place of the question mark \(\?\) in the following series\?\n\n([\d\s,.?\-]+)$/, tr: (m, l) => (l === 'te' ? 'కింది శ్రేణిలో ప్రశ్నార్థక గుర్తు (?) స్థానంలో ఏమి వస్తుంది?' : 'निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?') + '\n\n' + m[1] },
+  { id: 'bank-quadratic', subject: 'bank', re: /^In the following question, two equations numbered I and II are given\. Solve both the equations and mark the correct relation between x and y\.\n\nI\. ([^\n]+)\nII\. ([^\n]+)$/, tr: (m, l) => (l === 'te'
+    ? 'కింది ప్రశ్నలో I మరియు II అనే రెండు సమీకరణాలు ఇవ్వబడ్డాయి. రెండు సమీకరణాలను సాధించి, x మరియు y మధ్య సరైన సంబంధాన్ని గుర్తించండి.'
+    : 'निम्नलिखित प्रश्न में I और II से अंकित दो समीकरण दिए गए हैं। दोनों समीकरणों को हल कीजिए और x तथा y के बीच सही संबंध बताइए।') + `\n\nI. ${m[1]}\nII. ${m[2]}` },
+  { id: 'bank-quantity', subject: 'bank', re: /^Quantity I: ([^\n]+)\nQuantity II: ([^\n]+)\n\nCompare the two quantities\.$/, tr: (m, l) => {
+    const a = qtyLine(m[1], l), b = qtyLine(m[2], l); if (!a || !b) return null;
+    return l === 'te' ? `పరిమాణం I: ${a}\nపరిమాణం II: ${b}\n\nరెండు పరిమాణాలను పోల్చండి.` : `मात्रा I: ${a}\nमात्रा II: ${b}\n\nदोनों मात्राओं की तुलना कीजिए।`;
+  } },
 ];
 
 export interface GenTr { id: string; q: string; opts: string[] }
