@@ -312,7 +312,7 @@ export function HallSection({ open }: { open: Open }) {
         <div className="lp-head rv">
           <span className="lp-eyebrow">Real exam interfaces</span>
           <h2 id="hall-h">Four authentic exam-hall screens</h2>
-          <p>Every exam opens in the exact layout you will write it on — try all four live in the preview above.</p>
+          <p>The exact layout you will write your exam on.</p>
         </div>
         <div className="lp-hall-compact">
           {ORDER.map((t, k) => {
@@ -378,7 +378,7 @@ export function CatalogExplorer({ open }: { open: Open }) {
         <div className="lp-head rv">
           <span className="lp-eyebrow">Exam catalog</span>
           <h2 id="cat-h">{EXAMS.length}+ Indian exams, ready to practise</h2>
-          <p>Fresh papers generated to each exam&apos;s real pattern, negative marking, and screen layout.</p>
+          <p>Fresh papers in each exam&apos;s real pattern.</p>
         </div>
 
         <div className="rv"><StatePicker variant="landing" /></div>

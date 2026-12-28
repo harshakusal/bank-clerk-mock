@@ -16,6 +16,8 @@ import {
   Check,
   X,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Download,
   Mail,
   UserRound,
@@ -207,6 +209,203 @@ const FAQ: [string, string][] = [
   ['Are you affiliated with IBPS, SSC, NTA, or APSLPRB?', 'No. PrepNova is an independent practice platform that simulates real exam interfaces to help aspirants prepare.'],
 ];
 
+
+const BANNERS: { img: string; alt: string; kicker: string; title: string; cta: string; tone: string; act: 'guest' | 'state' | 'daily' | 'lang' }[] = [
+  {
+    img: 'free-mock',
+    alt: 'Student answering a free mock test on a tablet',
+    kicker: 'No sign-up needed',
+    title: 'Your first full mock test is free',
+    cta: 'Start free mock',
+    tone: 'indigo',
+    act: 'guest',
+  },
+  {
+    img: 'police-state',
+    alt: 'Aspirant training outdoors for police and state exams',
+    kicker: 'AP, Telangana & every state',
+    title: 'Pick your state, see its exams first',
+    cta: 'Choose your state',
+    tone: 'violet',
+    act: 'state',
+  },
+  {
+    img: 'languages',
+    alt: 'Student learning with headphones and a tablet',
+    kicker: 'తెలుగు · हिन्दी · English',
+    title: 'Practise in Telugu and Hindi',
+    cta: 'Try in your language',
+    tone: 'teal',
+    act: 'lang',
+  },
+  {
+    img: 'ssc',
+    alt: 'Two students revising together for a government exam',
+    kicker: 'A few minutes a day',
+    title: 'Daily practice: question of the day',
+    cta: "Solve today's question",
+    tone: 'amber',
+    act: 'daily',
+  },
+];
+
+function BannerCarousel({ loggedIn, open }: { loggedIn: boolean; open: (hash: string) => void }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = BANNERS.length;
+
+  const goTo = (i: number, smooth = true) => {
+    const el = track.current;
+    if (!el) return;
+    const k = (i + n) % n;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: k * el.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+
+  useEffect(() => {
+    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => {
+      const el = track.current;
+      if (!el || document.hidden) return;
+      const cur = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+      goTo(cur + 1);
+    }, 5500);
+    return () => clearInterval(t);
+  }, [paused]);
+
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    setIdx(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+  };
+
+  const act = (a: (typeof BANNERS)[number]['act']) => {
+    if (a === 'daily') return scrollToId('daily');
+    if (a === 'lang') return open('#/exam/ssc-cgl-t1'); // SSC CGL Tier 1 offers Telugu and Hindi medium practice
+    if (a === 'state') {
+      scrollToId('exams');
+      setTimeout(() => document.getElementById('state-pick-landing')?.focus({ preventScroll: true }), 600);
+      return;
+    }
+    if (loggedIn) location.hash = '#/exams';
+    else go('#/exams');
+    void open;
+  };
+
+  return (
+    <section
+      className="lp-banners"
+      aria-roledescription="carousel"
+      aria-label="PrepNova highlights"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+    >
+      <div className="lp-wrap">
+        <div className="lp-bn-shell">
+          <div className="lp-bn-track" ref={track} onScroll={onScroll}>
+            {BANNERS.map((b, i) => (
+              <article
+                key={b.title}
+                className={'lp-bn lp-bn-' + b.tone}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${n}`}
+                aria-hidden={idx !== i}
+              >
+                <div className="lp-bn-copy">
+                  <span className="lp-bn-kicker">{b.kicker}</span>
+                  <h2>{b.title}</h2>
+                  <button type="button" className="lp-btn lp-bn-btn" onClick={() => act(b.act)} tabIndex={idx === i ? 0 : -1}>
+                    {b.cta} <ArrowRight size={16} />
+                  </button>
+                </div>
+                <div className="lp-bn-media">
+                  <img src={`./img/landing/${b.img}.webp`} alt={b.alt} width={800} height={600} loading="lazy" decoding="async" />
+                </div>
+              </article>
+            ))}
+          </div>
+          <button type="button" className="lp-bn-nav prev" aria-label="Previous banner" onClick={() => goTo(idx - 1)}>
+            <ChevronLeft size={20} />
+          </button>
+          <button type="button" className="lp-bn-nav next" aria-label="Next banner" onClick={() => goTo(idx + 1)}>
+            <ChevronRight size={20} />
+          </button>
+          <div className="lp-bn-dots" role="tablist" aria-label="Choose banner">
+            {BANNERS.map((b, i) => (
+              <button
+                key={b.title}
+                type="button"
+                role="tab"
+                aria-selected={idx === i}
+                aria-label={`Banner ${i + 1}: ${b.title}`}
+                className={idx === i ? 'on' : ''}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+const CATEGORY_CARDS: { img: string; alt: string; title: string; sub: string; cat?: string; scroll?: string; href?: string }[] = [
+  { img: 'banking', alt: 'Student preparing for banking exams with a laptop and calculator', title: 'Banking', sub: 'IBPS · SBI · RBI · Insurance', cat: 'Banking' },
+  { img: 'ssc', alt: 'Two students revising together for SSC exams', title: 'SSC', sub: 'CGL · CHSL · MTS · GD', cat: 'SSC' },
+  { img: 'railways', alt: 'Student revising on a railway platform beside a train', title: 'Railways', sub: 'RRB NTPC · Group D · ALP', cat: 'Railways' },
+  { img: 'police-state', alt: 'Aspirant training for police and state government exams', title: 'Police & State exams', sub: 'Constable · SI · State PSC', cat: 'Police' },
+  { img: 'languages', alt: 'Student practising with headphones in Telugu and Hindi', title: 'Telugu & Hindi', sub: 'Practise in your language', href: '#/exam/ssc-cgl-t1' },
+];
+
+function CategoryCards({ open }: { open: (hash: string) => void }) {
+  return (
+    <section className="lp-cats" aria-labelledby="lp-cats-h">
+      <div className="lp-wrap">
+        <div className="lp-head rv">
+          <span className="lp-eyebrow">Browse by exam</span>
+          <h2 id="lp-cats-h">Pick your exam family</h2>
+        </div>
+        <div className="lp-cats-grid">
+          {CATEGORY_CARDS.map((c, k) => (
+            <button
+              key={c.title}
+              type="button"
+              className="lp-catcard rv"
+              style={{ transitionDelay: k * 60 + 'ms' }}
+              onClick={() => {
+                if (c.scroll) return scrollToId(c.scroll);
+                if (c.href) {
+                  recordVisit(c.title, c.href, 'Practice in your language');
+                  return open(c.href);
+                }
+                recordVisit(c.title + ' exams', '#/exams?cat=' + encodeURIComponent(c.cat!), 'Exam category');
+                open('#/exams?cat=' + encodeURIComponent(c.cat!));
+              }}
+            >
+              <span className="lp-catcard-img">
+                <img src={`./img/landing/${c.img}.webp`} alt={c.alt} width={800} height={600} loading="lazy" decoding="async" />
+              </span>
+              <span className="lp-catcard-body">
+                <b>{c.title}</b>
+                <small>{c.sub}</small>
+                <span className="lp-catcard-go" aria-hidden="true">
+                  <ArrowRight size={15} />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: boolean; onGuest: () => void }) {
   useReveal();
   const st = stats();
@@ -342,8 +541,19 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                 The <span className="lp-hl">shortcut finder</span> for any problem — on real exam screens.
               </h1>
 
+              <figure className="lp-hero-art lp-hero-art-m">
+                <img
+                  src="./img/landing/hero.webp"
+                  alt="Indian student preparing for a government exam with a laptop, phone and notebooks"
+                  width={960}
+                  height={720}
+                  loading="eager"
+                  decoding="async"
+                />
+              </figure>
+
               <p className="lp-sub">
-                Get the fastest method for any quant, reasoning, or grammar problem, then practise full-length mocks for {EXAMS.length}+ Indian exams on real TCS iON, NTA, OMR & GATE screens.
+                Fastest methods for any problem, plus full mocks for {EXAMS.length}+ Indian exams on real exam screens.
               </p>
 
               <form
@@ -419,9 +629,29 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
               </p>
             </div>
 
-            <HeroSwitcher open={open} />
+            <div className="lp-hero-side">
+              <figure className="lp-hero-art lp-hero-art-d">
+                <img
+                  src="./img/landing/hero.webp"
+                  alt="Indian student preparing for a government exam with a laptop, phone and notebooks"
+                  width={960}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div className="lp-hero-preview">
+                <HeroSwitcher open={open} />
+              </div>
+            </div>
           </div>
         </section>
+
+        {/* HIGHLIGHT BANNERS */}
+        <BannerCarousel loggedIn={loggedIn} open={open} />
+
+        {/* EXAM CATEGORY IMAGE CARDS */}
+        <CategoryCards open={open} />
 
         {/* CONTINUE WHERE YOU LEFT OFF (RETURNING VISITORS) */}
         <div className="lp-wrap">
@@ -451,7 +681,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                 <span className="lp-eyebrow">Try right now · No sign-up</span>
                 <h2 id="daily-h">Test yourself in 30 seconds &amp; plan your exam</h2>
               </div>
-              <p>Solve today&apos;s curated question with instant explanation, and set your personal exam countdown.</p>
+              <p>One question a day, with instant explanation.</p>
             </div>
             <div className="lp-daily-grid">
               <QuestionOfTheDay
@@ -606,8 +836,18 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
             <div className="lp-head rv">
               <span className="lp-eyebrow">Features &amp; AI tools</span>
               <h2 id="feat-h">Everything you need in one place</h2>
-              <p>Score analytics, fastest solving methods, full exam journeys, and AI study tools — all included.</p>
+              <p>Reports, fastest methods, exam journeys and AI tools — all included.</p>
             </div>
+            <figure className="lp-feat-art rv" aria-hidden="false">
+              <img
+                src="./img/landing/shortcuts.webp"
+                alt="Student finding a shortcut method for an exam problem"
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
 
             <div className="lp-ftabs" role="tablist" aria-label="Core features">
               {SPOTLIGHT_FEATURES.map((f, idx) => (
@@ -672,11 +912,21 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
             <div className="lp-head rv">
               <span className="lp-eyebrow">Plans &amp; Pricing</span>
               <h2 id="pricing-h">₹0 forever — compare what you get</h2>
-              <p>All prices are in ₹ (INR). No hidden charges, no trial traps, and no locked mocks.</p>
+              <p>No hidden charges, no trial traps, no locked mocks.</p>
             </div>
 
             <div className="lp-price-split rv">
               <div className="lp-price-card">
+                <div className="lp-price-art">
+                  <img
+                    src="./img/landing/progress.webp"
+                    alt="Student reviewing her score progress on a chart"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <span className="lp-price-tag">Free Plan · Full access</span>
                 <div className="lp-price-big">
                   ₹0 <small>forever</small>
@@ -831,6 +1081,16 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
         {/* FINAL CTA */}
         <section className="lp-final rv">
           <div className="lp-wrap lp-final-in">
+            <img
+              className="lp-final-art"
+              src="./img/landing/celebrate.webp"
+              alt="Student celebrating after finishing a mock test"
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="lp-final-copy">
             <h2>Your next mock is one tap away.</h2>
             <p>Start practising on the real exam interface — ₹0 forever, no card required.</p>
             <div className="lp-ctas center">
@@ -848,6 +1108,7 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                   Explore as guest
                 </button>
               )}
+            </div>
             </div>
           </div>
         </section>
