@@ -21,11 +21,11 @@ export const CUR_PRO: CSet[] = [
     ['I prefer tea ___ coffee.', ['to', 'than', 'over', 'from'], '"Prefer X to Y".', 1],
     ['He died ___ cholera.', ['of', 'from', 'by', 'with'], '"Die of" a disease; "die from" an injury/cause like wounds.', 2],
     ['___ honest man is respected everywhere.', ['An', 'A', 'The', 'No article'], '"Honest" begins with a vowel sound (silent h).', 1],
-    ['She is ___ European writer.', ['a', 'an', 'the', 'no article'], '"European" starts with a "yu" consonant sound.', 2],
+    ['She is ___ European writer.', ['a', 'an', 'the', 'no article'], "'European' begins with a 'yu' sound, which is a consonant sound, so we use 'a' and not 'an'. Shortcut: the choice of a/an depends on the sound, not the letter.", 2],
     ['By the time we reached, the film ___.', ['had started', 'has started', 'started', 'was starting'], 'Earlier of two past actions → past perfect.', 2],
     ['If it rains tomorrow, we ___ the match.', ['will cancel', 'would cancel', 'cancelled', 'had cancelled'], 'First conditional: If + present, will + base verb.', 1],
     ['Neither of the two answers ___ correct.', ['is', 'are', 'were', 'have been'], '"Neither of" takes a singular verb.', 2],
-    ['The teacher, along with her students, ___ going on a trip.', ['is', 'are', 'were', 'have been'], '"Along with" does not change the subject (the teacher).', 2],
+    ['The teacher, along with her students, ___ going on a trip.', ['is', 'are', 'were', 'have been'], "Phrases like 'along with', 'as well as' and 'together with' do not change the subject, so the verb agrees with 'the teacher' (singular): 'is going'. Shortcut: ignore the words between the commas.", 2],
     ['He insisted ___ paying the bill.', ['on', 'for', 'at', 'to'], '"Insist on" + gerund.', 1],
     ['This is the boy ___ father is a doctor.', ['whose', 'who', 'whom', 'which'], 'Possessive relative pronoun.', 1],
     ['I look forward to ___ you.', ['meeting', 'meet', 'met', 'have met'], '"Look forward to" + -ing (to is a preposition here).', 2],
@@ -51,9 +51,9 @@ export const CUR_PRO: CSet[] = [
   { subject: 'english', topic: 'Grammar', sub: 'Sentence improvement', items: [
     ['Improve: "He did not knew the answer."', ['He did not know the answer.', 'He does not knew the answer.', 'He did not known the answer.', 'No improvement'], 'After "did", use the base form of the verb.', 1],
     ['Improve: "The more you practise, better you become."', ['the better you become', 'more better you become', 'best you become', 'No improvement'], 'The comparative correlative needs "the … the …".', 2],
-    ['Improve: "I am going to the market for buying vegetables."', ['to buy vegetables', 'for buy vegetables', 'for to buy vegetables', 'No improvement'], 'Purpose is expressed with the to-infinitive.', 1],
+    ['Improve: "I am going to the market for buying vegetables."', ['to buy vegetables', 'for buy vegetables', 'for to buy vegetables', 'No improvement'], "Purpose is expressed with the to-infinitive, so the correct sentence is 'I am going to the market to buy vegetables.' Shortcut: 'for + -ing' is not used to show purpose.", 1],
     ['Improve: "She is having two cars."', ['She has two cars.', 'She is has two cars.', 'She was having two cars.', 'No improvement'], 'Stative verbs like "have" (possession) are not used in continuous tenses.', 2],
-    ['Improve: "No sooner did he arrive when the meeting began."', ['than the meeting began', 'then the meeting began', 'as the meeting began', 'No improvement'], '"No sooner" pairs with "than".', 2],
+    ['Improve: "No sooner did he arrive when the meeting began."', ['than the meeting began', 'then the meeting began', 'as the meeting began', 'No improvement'], "'No sooner' is always followed by 'than', not 'when', so the correct form is 'No sooner did he arrive than the meeting began.' Shortcut: no sooner … than; hardly/scarcely … when.", 2],
   ] },
   // ---------------- Teaching ----------------
   { subject: 'teaching', topic: 'Child Development & Pedagogy', sub: 'Theories of learning', items: [
@@ -195,7 +195,7 @@ export const CUR_PRO: CSet[] = [
   // ---------------- Reasoning (verbal) ----------------
   { subject: 'reasoning', topic: 'Verbal Reasoning', sub: 'Statements & assumptions', items: [
     ['Statement: "Use our toothpaste for stronger teeth." Assumption I: People want stronger teeth. Assumption II: People use toothpaste. Which is implicit?', ['Both I and II', 'Only I', 'Only II', 'Neither'], 'The advert assumes people care about strong teeth and that they use toothpaste.', 1],
-    ['Statement: "The school has decided to hold extra classes on Saturdays before exams." Assumption I: Students may benefit from extra classes. Assumption II: All teachers will refuse. Which is implicit?', ['Only I', 'Only II', 'Both', 'Neither'], 'A decision assumes benefit; II contradicts the decision.', 1],
+    ['Statement: "The school has decided to hold extra classes on Saturdays before exams." Assumption I: Students may benefit from extra classes. Assumption II: All teachers will refuse. Which is implicit?', ['Only I', 'Only II', 'Both', 'Neither'], "The school would decide to hold extra classes only if it assumes students may benefit from them (I), while II contradicts the decision, so only I is implicit. Shortcut: an assumption is something the statement takes for granted.", 1],
     ['Statement: "Please do not use mobile phones in the library." Assumption I: Phone use disturbs others. Assumption II: People read notices. Which is implicit?', ['Both I and II', 'Only I', 'Only II', 'Neither'], 'The notice exists because phones disturb, and it assumes it will be read.', 2],
     ['Statement: The government has raised the price of petrol by ₹2. Course of action I: People should stop using vehicles. Course of action II: People may use public transport more. Which follows?', ['Only II', 'Only I', 'Both', 'Neither'], "Stopping all vehicle use (I) is an extreme step, but using public transport more (II) is a practical response to costlier petrol, so only II follows. Shortcut: reject extreme courses of action.", 2],
     ['Cause and effect — I: The city received very heavy rainfall. II: Many schools declared a holiday. Which is correct?', ['I is the cause and II is its effect', 'II is the cause and I is its effect', 'Both are independent causes', 'Both are effects of a common cause'], "The very heavy rainfall (I) forced many schools to declare a holiday (II), so I is the cause and II is its effect. Shortcut: ask which event happened first and led to the other.", 1],

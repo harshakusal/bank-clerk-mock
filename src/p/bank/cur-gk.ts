@@ -10,7 +10,7 @@ export const CUR_GK: CSet[] = [
     ['The President of India is elected by:', ['An electoral college of elected MPs and elected MLAs', 'Direct vote of citizens', 'Lok Sabha only', 'Rajya Sabha and Lok Sabha only'], 'Elected members of both Houses of Parliament and of State (and Delhi/Puducherry) Assemblies.', 2],
     ['The maximum gap allowed between two sessions of Parliament is:', ['Six months', 'Three months', 'One year', 'Four months'], 'Article 85.', 2],
     ['Money Bills can be introduced only in:', ['Lok Sabha', 'Rajya Sabha', 'Either House', 'A joint sitting'], 'Rajya Sabha can only delay a Money Bill by 14 days.', 1],
-    ['Who decides whether a bill is a Money Bill?', ['Speaker of the Lok Sabha', 'President', 'Chairman of Rajya Sabha', 'Finance Minister'], 'The Speaker\'s decision is final (Article 110).', 2],
+    ['Who decides whether a bill is a Money Bill?', ['Speaker of the Lok Sabha', 'President', 'Chairman of Rajya Sabha', 'Finance Minister'], "The Speaker of the Lok Sabha decides whether a bill is a Money Bill, and the Speaker's decision is final (Article 110). Shortcut: Money Bill = Speaker decides.", 2],
     ['Joint sittings of Parliament are presided over by the:', ['Speaker of the Lok Sabha', 'President', 'Vice-President', 'Prime Minister'], 'Article 108; the President summons the joint sitting.', 2],
     ['The minimum age to become a member of the Rajya Sabha is:', ['30 years', '25 years', '35 years', '21 years'], 'Lok Sabha: 25 years; President: 35 years.', 1],
     ['Writ of habeas corpus means:', ['"To have the body" — produce a detained person before court', 'Command to perform a duty', 'Prohibit a lower court', 'By what authority'], 'Mandamus = command; prohibition; certiorari; quo warranto = by what authority.', 2],
@@ -18,7 +18,7 @@ export const CUR_GK: CSet[] = [
     ['The Comptroller and Auditor General of India is appointed by the:', ['President', 'Prime Minister', 'Parliament', 'Chief Justice'], 'Article 148.', 1],
     ['Panchayati Raj was first introduced (in 1959) in:', ['Rajasthan (Nagaur)', 'Andhra Pradesh', 'Gujarat', 'Bihar'], 'Inaugurated by Nehru on 2 October 1959; Andhra Pradesh followed soon after.', 2],
     ['Which body conducts elections to the Lok Sabha and State Assemblies?', ['Election Commission of India', 'State Election Commissions', 'Parliament', 'Supreme Court'], 'Article 324. Panchayat/municipal polls are by State Election Commissions.', 1],
-    ['The Rajya Sabha is a permanent body; one-third of its members retire every:', ['Two years', 'Year', 'Three years', 'Six years'], 'Each member serves six years.', 2],
+    ['The Rajya Sabha is a permanent body; one-third of its members retire every:', ['Two years', 'Year', 'Three years', 'Six years'], "The Rajya Sabha is never dissolved; each member serves six years, and one-third of the members retire every two years. Shortcut: 6-year term ÷ 3 = one-third every 2 years.", 2],
     ['Who appoints the Governor of a State?', ['President', 'Chief Minister', 'Prime Minister', 'Chief Justice of the High Court'], 'Article 155.', 1],
   ] },
   { subject: 'gk', topic: 'Indian History', sub: 'Ancient & medieval', items: [

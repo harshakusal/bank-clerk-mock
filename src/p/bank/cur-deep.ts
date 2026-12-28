@@ -21,10 +21,10 @@ export const CUR_DEEP: CSet[] = [
   { subject: 'biology', topic: 'Human Health & Disease', sub: 'Diseases & immunity', items: [
     ['Malaria is caused by:', ['Plasmodium, a protozoan', 'A virus', 'A bacterium', 'A fungus'], 'Plasmodium is transmitted by the female Anopheles mosquito.', 1],
     ['Typhoid fever is caused by:', ['Salmonella typhi', 'Plasmodium vivax', 'Rhinovirus', 'Entamoeba histolytica'], 'Typhoid is a bacterial disease spread through contaminated food and water.', 1],
-    ['The Widal test is used to confirm:', ['Typhoid', 'Malaria', 'AIDS', 'Tuberculosis'], 'It detects antibodies against Salmonella antigens.', 2],
-    ['HIV mainly destroys which cells?', ['Helper T lymphocytes', 'Red blood cells', 'Platelets', 'B lymphocytes only'], 'HIV infects CD4⁺ helper T cells, weakening immunity.', 2],
+    ['The Widal test is used to confirm:', ['Typhoid', 'Malaria', 'AIDS', 'Tuberculosis'], "The Widal test confirms typhoid by detecting antibodies against the antigens of Salmonella Typhi in the patient's blood. Shortcut: Widal = typhoid.", 2],
+    ['HIV mainly destroys which cells?', ['Helper T lymphocytes', 'Red blood cells', 'Platelets', 'B lymphocytes only'], "HIV mainly infects and destroys helper T lymphocytes (CD4⁺ cells), so the body's immune system becomes weaker over time. Shortcut: HIV → CD4 helper T cells → AIDS.", 2],
     ['Antibodies are produced by:', ['B lymphocytes (plasma cells)', 'T lymphocytes', 'Red blood cells', 'Platelets'], 'Activated B cells become plasma cells that secrete antibodies.', 1],
-    ['The most abundant antibody in human serum is:', ['IgG', 'IgA', 'IgM', 'IgE'], 'IgG is the main serum antibody and crosses the placenta.', 2],
+    ['The most abundant antibody in human serum is:', ['IgG', 'IgA', 'IgM', 'IgE'], "IgG is the most abundant antibody in human blood serum, and it is the only antibody that crosses the placenta to protect the baby. Shortcut: IgG = most abundant; IgE = allergy; IgM = first response.", 2],
     ['ELISA works on the principle of:', ['Antigen–antibody interaction', 'DNA replication', 'Blood clotting', 'Osmosis'], 'ELISA detects antigens or antibodies using enzyme-linked reactions; used for HIV screening.', 2],
   ] },
   { subject: 'biology', topic: 'Genetics & Evolution', sub: 'Molecular basis of inheritance', items: [
@@ -65,7 +65,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'physics', topic: 'Electrostatics', sub: 'Fields, conductors & capacitors', items: [
     ['The electric field inside a charged conducting sphere (in equilibrium) is:', ['Zero', 'Maximum at the centre', 'Same as on the surface', 'Infinite'], 'Charges reside on the surface; E inside a conductor is zero.', 1],
-    ['The SI unit of electric flux is:', ['N·m²/C', 'N/C', 'C/m²', 'V/m'], 'Φ = E·A → (N/C)·m². Equivalent to V·m.', 2],
+    ['The SI unit of electric flux is:', ['N·m²/C', 'N/C', 'C/m²', 'V/m'], "Electric flux Φ = E·A, so its SI unit is (N/C) × m² = N·m²/C, which is the same as V·m. Shortcut: flux = field × area.", 2],
     ['When a dielectric of constant K completely fills a parallel-plate capacitor, its capacitance becomes:', ['K times', '1/K times', 'Unchanged', 'K² times'], 'C = Kε₀A/d.', 1],
   ] },
   { subject: 'physics', topic: 'Rotational Motion', sub: 'Moment of inertia & angular momentum', items: [
@@ -80,7 +80,7 @@ export const CUR_DEEP: CSet[] = [
     ['The gate whose output is 1 only when all inputs are 1 is:', ['AND', 'OR', 'NAND', 'XOR'], 'NAND is the complement of AND.', 1],
   ] },
   { subject: 'physics', topic: 'Modern Physics', sub: 'Photoelectric effect & nuclei', items: [
-    ['In the photoelectric effect, the stopping potential depends on:', ['The frequency of the light (and the metal)', 'Only the intensity of light', 'The time of exposure', 'The area of the plate'], 'eV₀ = hν − φ; intensity changes only the current.', 2],
+    ['In the photoelectric effect, the stopping potential depends on:', ['The frequency of the light (and the metal)', 'Only the intensity of light', 'The time of exposure', 'The area of the plate'], "The stopping potential depends on the maximum kinetic energy of the photoelectrons, which is eV₀ = hν − φ, so it depends on the frequency of the light and the metal's work function. Shortcut: intensity changes only the number of electrons, not their energy.", 2],
     ['Binding energy per nucleon is highest for nuclei near:', ['Iron-56', 'Uranium-238', 'Helium-4', 'Hydrogen-1'], 'Fe-56 region is the most stable; fusion of light nuclei and fission of heavy nuclei both release energy.', 2],
     ['The escape speed from the Earth\'s surface is about:', ['11.2 km/s', '7.9 km/s', '3 km/s', '30 km/s'], 'v_e = √(2gR); 7.9 km/s is the orbital speed near the surface.', 1],
   ] },
@@ -95,10 +95,10 @@ export const CUR_DEEP: CSet[] = [
   { subject: 'chemistry', topic: 'Organic Chemistry', sub: 'Nomenclature, reactions & polymers', items: [
     ['The IUPAC name of CH₃COCH₃ is:', ['Propanone', 'Propanal', 'Ethanone', 'Propan-2-ol'], 'Acetone is a 3-carbon ketone.', 1],
     ['The IUPAC name of HCHO is:', ['Methanal', 'Methanol', 'Ethanal', 'Formic acid'], 'Formaldehyde is the simplest aldehyde.', 1],
-    ['Markovnikov\'s rule applies to:', ['Addition of HX to unsymmetrical alkenes', 'Substitution in benzene', 'Elimination in alcohols', 'Esterification'], 'H adds to the carbon that already has more hydrogens.', 2],
+    ['Markovnikov\'s rule applies to:', ['Addition of HX to unsymmetrical alkenes', 'Substitution in benzene', 'Elimination in alcohols', 'Esterification'], "Markovnikov's rule tells where H and X go when HX is added to an unsymmetrical alkene: the hydrogen attaches to the carbon that already has more hydrogen atoms. Shortcut: 'the rich get richer' — H goes to the carbon with more H.", 2],
     ['Nylon-6,6 is made from:', ['Hexamethylenediamine and adipic acid', 'Caprolactam only', 'Ethylene glycol and terephthalic acid', 'Isoprene'], 'A condensation polymer; PET is from ethylene glycol + terephthalic acid.', 2],
     ['Natural rubber is a polymer of:', ['Isoprene (cis-1,4-polyisoprene)', 'Chloroprene', 'Styrene', 'Ethylene'], 'Neoprene is polychloroprene.', 1],
-    ['Glucose and fructose are respectively:', ['An aldohexose and a ketohexose', 'Both aldoses', 'Both ketoses', 'A pentose and a hexose'], 'Both are C₆H₁₂O₆ but with different functional groups.', 2],
+    ['Glucose and fructose are respectively:', ['An aldohexose and a ketohexose', 'Both aldoses', 'Both ketoses', 'A pentose and a hexose'], "Glucose and fructose have the same formula, C₆H₁₂O₆, but glucose has an aldehyde group (aldohexose) while fructose has a ketone group (ketohexose). Shortcut: glucose = aldose, fructose = ketose.", 2],
   ] },
   { subject: 'chemistry', topic: 'Coordination & Industrial Chemistry', sub: 'Complexes, catalysts & kinetics', items: [
     ['The coordination number of cobalt in [Co(NH₃)₆]³⁺ is:', ['6', '3', '4', '9'], 'Six NH₃ ligands are bonded to Co.', 1],
@@ -119,11 +119,11 @@ export const CUR_DEEP: CSet[] = [
     ['The anti-defection law is contained in the:', ['Tenth Schedule', 'Ninth Schedule', 'Eighth Schedule', 'Twelfth Schedule'], 'Added by the 52nd Amendment Act, 1985.', 2],
     ['The 73rd Constitutional Amendment deals with:', ['Panchayati Raj institutions', 'Municipalities', 'GST', 'Anti-defection'], 'The 74th Amendment deals with urban local bodies (municipalities).', 1],
     ['The words "Socialist" and "Secular" were added to the Preamble by the:', ['42nd Amendment, 1976', '44th Amendment, 1978', '1st Amendment, 1951', '86th Amendment, 2002'], 'The 42nd Amendment also added "Integrity".', 2],
-    ['The Right to Education (Article 21A) was inserted by the:', ['86th Amendment, 2002', '42nd Amendment, 1976', '73rd Amendment, 1992', '101st Amendment, 2016'], 'Free and compulsory education for children aged 6–14.', 2],
+    ['The Right to Education (Article 21A) was inserted by the:', ['86th Amendment, 2002', '42nd Amendment, 1976', '73rd Amendment, 1992', '101st Amendment, 2016'], "The 86th Amendment Act, 2002 inserted Article 21A, making free and compulsory education a Fundamental Right for children aged 6 to 14. Shortcut: 86th Amendment = Right to Education.", 2],
     ['The ex-officio Chairman of the Rajya Sabha is the:', ['Vice-President', 'President', 'Speaker', 'Prime Minister'], 'The Deputy Chairman is elected from among the members.', 1],
     ['The oath of office to the President is administered by the:', ['Chief Justice of India', 'Vice-President', 'Speaker of the Lok Sabha', 'Prime Minister'], 'In the CJI\'s absence, the senior-most Supreme Court judge.', 1],
     ['The Finance Commission is constituted under:', ['Article 280', 'Article 324', 'Article 312', 'Article 148'], '324 = Election Commission; 148 = CAG; 312 = All-India Services.', 2],
-    ['The quorum to hold a sitting of either House of Parliament is:', ['One-tenth of the total membership', 'One-third of the members', 'Half of the members', 'One-fourth of the members'], 'Including the presiding officer.', 2],
+    ['The quorum to hold a sitting of either House of Parliament is:', ['One-tenth of the total membership', 'One-third of the members', 'Half of the members', 'One-fourth of the members'], "The quorum for a sitting of either House of Parliament is one-tenth of the total membership of that House, including the presiding officer (Article 100). Shortcut: quorum = 1/10.", 2],
   ] },
   { subject: 'gk', topic: 'Indian History', sub: 'Battles, movements & reformers', items: [
     ['The Battle of Plassey (1757) was fought between the British and:', ['Siraj-ud-Daulah', 'Mir Qasim', 'Tipu Sultan', 'Shah Alam II'], 'Robert Clive won with the help of Mir Jafar\'s betrayal.', 1],
