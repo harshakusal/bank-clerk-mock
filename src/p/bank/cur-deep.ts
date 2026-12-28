@@ -61,7 +61,7 @@ export const CUR_DEEP: CSet[] = [
   { subject: 'physics', topic: 'Units & Measurement', sub: 'Dimensions', items: [
     ['The dimensional formula of force is:', ['[MLT⁻²]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML⁻¹T⁻²]'], "Force = mass × acceleration, so its dimensions are [M] × [LT⁻²] = [MLT⁻²]. Shortcut: [ML²T⁻²] is energy or work, not force.", 1],
     ['The dimensional formula of Planck\'s constant is:', ['[ML²T⁻¹]', '[ML²T⁻²]', '[MLT⁻¹]', '[ML²T]'], "Planck's constant h = E/ν, so its dimensions are energy divided by frequency: [ML²T⁻²] / [T⁻¹] = [ML²T⁻¹]. Shortcut: h has the same dimensions as angular momentum.", 2],
-    ['Young\'s modulus has the same dimensions as:', ['Pressure (stress)', 'Force', 'Strain', 'Energy'], 'Y = stress/strain and strain is dimensionless.', 1],
+    ['Young\'s modulus has the same dimensions as:', ['Pressure (stress)', 'Force', 'Strain', 'Energy'], "Young's modulus = stress ÷ strain. Strain has no dimensions, so Young's modulus has the same dimensions as stress, which are the same as those of pressure. Shortcut: all moduli (Young's, bulk, shear) have the dimensions of pressure.", 1],
   ] },
   { subject: 'physics', topic: 'Electrostatics', sub: 'Fields, conductors & capacitors', items: [
     ['The electric field inside a charged conducting sphere (in equilibrium) is:', ['Zero', 'Maximum at the centre', 'Same as on the surface', 'Infinite'], 'Charges reside on the surface; E inside a conductor is zero.', 1],
@@ -86,7 +86,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   // ---------------- JEE chemistry ----------------
   { subject: 'chemistry', topic: 'Chemical Bonding', sub: 'Hybridisation & shapes', items: [
-    ['The hybridisation of carbon in methane (CH₄) is:', ['sp³', 'sp²', 'sp', 'dsp²'], 'Four σ bonds → tetrahedral, 109.5°.', 1],
+    ['The hybridisation of carbon in methane (CH₄) is:', ['sp³', 'sp²', 'sp', 'dsp²'], "In methane, the carbon atom forms four single (σ) bonds with hydrogen atoms, so it is sp³ hybridised and the molecule is tetrahedral with bond angles of 109.5°.", 1],
     ['The hybridisation of carbon atoms in ethyne (C₂H₂) is:', ['sp', 'sp²', 'sp³', 'sp³d'], 'Linear molecule with a triple bond.', 1],
     ['The shape of the ammonia (NH₃) molecule is:', ['Trigonal pyramidal', 'Trigonal planar', 'Tetrahedral', 'Linear'], "Ammonia has three bond pairs and one lone pair around nitrogen, which gives it a trigonal pyramidal shape. Shortcut: lone pair pushes the bonds down, making a pyramid.", 2],
     ['The H–O–H bond angle in water is about:', ['104.5°', '109.5°', '120°', '90°'], "Water has two bond pairs and two lone pairs around oxygen; the lone pairs repel the bonds and compress the tetrahedral angle of 109.5° to about 104.5°. Shortcut: more lone pairs = smaller bond angle.", 2],
@@ -132,7 +132,7 @@ export const CUR_DEEP: CSet[] = [
     ['The Jallianwala Bagh massacre took place in:', ['1919', '1909', '1921', '1930'], 'On 13 April 1919 at Amritsar, under General Dyer.', 1],
     ['The Non-Cooperation Movement was withdrawn after the:', ['Chauri Chaura incident (1922)', 'Jallianwala Bagh massacre', 'Dandi March', 'Simon Commission'], "In February 1922 a mob set fire to a police station at Chauri Chaura, killing policemen. Gandhi was against violence, so he withdrew the Non-Cooperation Movement.", 1],
     ['The Dandi March began on:', ['12 March 1930', '26 January 1930', '8 August 1942', '6 April 1919'], 'It reached Dandi on 6 April 1930, starting the Civil Disobedience Movement.', 2],
-    ['The Quit India Movement was launched in:', ['August 1942', 'March 1930', 'January 1920', 'August 1947'], 'The resolution was passed in Bombay on 8 August 1942.', 1],
+    ['The Quit India Movement was launched in:', ['August 1942', 'March 1930', 'January 1920', 'August 1947'], "The Quit India Movement was launched after the All India Congress Committee passed the Quit India resolution in Bombay on 8 August 1942. Shortcut: Quit India = August 1942; Dandi March = March 1930.", 1],
     ['The partition of Bengal (1905) was carried out by:', ['Lord Curzon', 'Lord Minto', 'Lord Ripon', 'Lord Dalhousie'], 'It was annulled in 1911.', 1],
     ['The Arya Samaj was founded by:', ['Swami Dayananda Saraswati', 'Swami Vivekananda', 'Raja Ram Mohan Roy', 'Keshab Chandra Sen'], 'Founded in 1875; slogan "Go back to the Vedas".', 1],
     ['The Brahmo Samaj was founded by:', ['Raja Ram Mohan Roy', 'Dayananda Saraswati', 'Ishwar Chandra Vidyasagar', 'Jyotiba Phule'], 'Founded in 1828 as the Brahmo Sabha.', 1],
@@ -193,11 +193,11 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'mech', topic: 'Fluid Mechanics & Machinery', sub: 'Turbines & pumps', items: [
     ['A Pelton wheel is a:', ['Impulse turbine for high heads', 'Reaction turbine for low heads', 'Reaction turbine for medium heads', 'Centrifugal pump'], 'Francis = medium-head reaction; Kaplan = low-head axial reaction turbine.', 1],
-    ['A Francis turbine is a:', ['Reaction turbine for medium heads', 'Impulse turbine', 'Low-head propeller turbine', 'Positive displacement pump'], 'Water enters radially and leaves axially (mixed flow).', 2],
+    ['A Francis turbine is a:', ['Reaction turbine for medium heads', 'Impulse turbine', 'Low-head propeller turbine', 'Positive displacement pump'], "A Francis turbine is a reaction turbine used for medium heads, in which water enters radially and leaves axially, so it is also called a mixed-flow turbine. Shortcut: Pelton = impulse, high head; Francis = reaction, medium head; Kaplan = low head.", 2],
   ] },
   { subject: 'mech', topic: 'Manufacturing', sub: 'Welding & testing', items: [
     ['The welding process that uses a non-consumable tungsten electrode is:', ['TIG (GTAW)', 'MIG (GMAW)', 'Submerged arc welding', 'Gas welding'], 'MIG uses a consumable wire electrode.', 1],
-    ['The hardness test that uses a square-based diamond pyramid indenter is:', ['Vickers', 'Brinell', 'Rockwell B', 'Shore'], 'Brinell uses a hardened steel or carbide ball.', 2],
+    ['The hardness test that uses a square-based diamond pyramid indenter is:', ['Vickers', 'Brinell', 'Rockwell B', 'Shore'], "The Vickers hardness test presses a square-based diamond pyramid with an angle of 136° between opposite faces into the material. Shortcut: Vickers = diamond pyramid; Brinell = steel or carbide ball.", 2],
   ] },
   { subject: 'mech', topic: 'Theory of Machines', sub: 'Couplings & mechanisms', items: [
     ['A Hooke\'s joint (universal coupling) connects two shafts whose axes:', ['Intersect at a small angle', 'Are parallel and offset', 'Are collinear only', 'Are perpendicular and non-intersecting'], "A Hooke's joint, or universal coupling, connects two shafts whose axes intersect at a small angle, and it is commonly used in automobile propeller shafts.", 2],

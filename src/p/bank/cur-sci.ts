@@ -20,9 +20,9 @@ export const CUR_SCI: CSet[] = [
   { subject: 'biology', topic: 'Biomolecules & Digestion', sub: 'Biomolecules', items: [
     ['Enzymes are mostly:', ['Proteins', 'Lipids', 'Carbohydrates', 'Vitamins'], 'Almost all enzymes are proteins (ribozymes are RNA exceptions).', 1],
     ['The monomer of proteins is:', ['Amino acid', 'Glucose', 'Fatty acid', 'Nucleotide'], 'Proteins are polymers of amino acids joined by peptide bonds.', 1],
-    ['The bond between two monosaccharides is a:', ['Glycosidic bond', 'Peptide bond', 'Phosphodiester bond', 'Ester bond'], 'Sugars are joined by glycosidic bonds.', 2],
+    ['The bond between two monosaccharides is a:', ['Glycosidic bond', 'Peptide bond', 'Phosphodiester bond', 'Ester bond'], "Two monosaccharides are joined by a glycosidic bond, as in sucrose, which is made of glucose and fructose. Shortcut: sugars = glycosidic bond; amino acids = peptide bond.", 2],
     ['Which nitrogenous base is found in RNA but not in DNA?', ['Uracil', 'Thymine', 'Adenine', 'Guanine'], 'RNA has uracil in place of thymine.', 1],
-    ['In DNA, adenine pairs with thymine through how many hydrogen bonds?', ['Two', 'Three', 'One', 'Four'], 'A=T has two H-bonds; G≡C has three.', 2],
+    ['In DNA, adenine pairs with thymine through how many hydrogen bonds?', ['Two', 'Three', 'One', 'Four'], "In DNA, adenine pairs with thymine through two hydrogen bonds, while guanine pairs with cytosine through three hydrogen bonds. Shortcut: A=T (2 bonds); G≡C (3 bonds).", 2],
     ['The most abundant protein in the animal world is:', ['Collagen', 'Haemoglobin', 'Insulin', 'Keratin'], 'Collagen is the most abundant animal protein; RuBisCO is the most abundant protein in the biosphere.', 2],
     ['Competitive inhibitors of enzymes:', ['Resemble the substrate and bind the active site', 'Bind only to allosteric sites', 'Destroy the enzyme permanently', 'Increase Vmax'], 'They compete for the active site; Km rises, Vmax is unchanged.', 3],
     ['Bile is produced by the:', ['Liver', 'Gall bladder', 'Pancreas', 'Stomach'], 'The liver makes bile; the gall bladder only stores it.', 1],
@@ -44,11 +44,11 @@ export const CUR_SCI: CSet[] = [
     ['Tidal volume in a healthy adult is about:', ['500 mL', '1500 mL', '3000 mL', '100 mL'], 'Tidal volume is the air breathed in or out in a normal breath, ~500 mL.', 2],
   ] },
   { subject: 'biology', topic: 'Human Physiology', sub: 'Excretion, nerves & muscles', items: [
-    ['The functional unit of the kidney is the:', ['Nephron', 'Neuron', 'Alveolus', 'Glomerulus only'], 'Each kidney has about a million nephrons.', 1],
+    ['The functional unit of the kidney is the:', ['Nephron', 'Neuron', 'Alveolus', 'Glomerulus only'], "The nephron is the functional unit of the kidney, where blood is filtered and urine is formed. Each kidney contains about a million nephrons.", 1],
     ['Ultrafiltration in the kidney takes place in the:', ['Glomerulus / Bowman\'s capsule', 'Loop of Henle', 'Collecting duct', 'Ureter'], 'High pressure in glomerular capillaries pushes plasma into Bowman\'s capsule.', 2],
     ['ADH (vasopressin) acts mainly on the:', ['Distal tubule and collecting duct', 'Glomerulus', 'Bowman\'s capsule', 'Urinary bladder'], 'ADH increases water reabsorption there, concentrating urine.', 2],
     ['The gap between two neurons is called a:', ['Synapse', 'Axon', 'Dendrite', 'Node of Ranvier'], 'Neurotransmitters cross the synaptic cleft.', 1],
-    ['Which part of the brain controls balance and coordination?', ['Cerebellum', 'Cerebrum', 'Medulla oblongata', 'Hypothalamus'], 'The cerebellum fine-tunes posture and movement.', 1],
+    ['Which part of the brain controls balance and coordination?', ['Cerebellum', 'Cerebrum', 'Medulla oblongata', 'Hypothalamus'], "The cerebellum, at the back of the brain, controls balance, posture and the coordination of voluntary movements.", 1],
     ['Breathing and heart rate are controlled by the:', ['Medulla oblongata', 'Cerebellum', 'Cerebrum', 'Thalamus'], 'Cardiac and respiratory centres sit in the medulla (with the pons).', 2],
     ['Resting membrane potential of a neuron is about:', ['−70 mV', '+70 mV', '0 mV', '−10 mV'], "A resting neuron has a potential of about −70 mV across its membrane, meaning the inside is negative compared with the outside, mainly because of K⁺ leakage and the Na⁺/K⁺ pump. Shortcut: resting = −70 mV.", 2],
     ['The sliding filament theory explains:', ['Muscle contraction', 'Nerve impulse conduction', 'Urine formation', 'Blood clotting'], 'Actin filaments slide over myosin, shortening the sarcomere.', 2],
@@ -127,7 +127,7 @@ export const CUR_SCI: CSet[] = [
   // ---------------- Physics concepts ----------------
   { subject: 'physics', topic: 'Laws of Motion', sub: 'Concepts', items: [
     ['Inertia of a body depends on its:', ['Mass', 'Velocity', 'Shape', 'Colour'], "Inertia is the tendency of a body to resist any change in its state of rest or motion, and it depends only on the mass of the body: more mass means more inertia.", 1],
-    ['A passenger falls forward when a moving bus stops suddenly due to:', ['Inertia of motion', 'Inertia of rest', 'Friction', 'Gravity'], 'The body tends to keep moving.', 1],
+    ['A passenger falls forward when a moving bus stops suddenly due to:', ['Inertia of motion', 'Inertia of rest', 'Friction', 'Gravity'], "When a moving bus stops suddenly, the passenger's feet stop with the bus, but the upper body keeps moving forward because of inertia of motion.", 1],
     ['Rocket propulsion is based on:', ['Newton\'s third law', 'Newton\'s first law', 'Law of gravitation', 'Pascal\'s law'], 'Exhaust gases pushed back → equal and opposite push forward.', 1],
     ['Impulse is equal to change in:', ['Momentum', 'Kinetic energy', 'Velocity only', 'Acceleration'], "Impulse is force multiplied by the time it acts, and by Newton's second law this equals the change in momentum: J = FΔt = Δp. Shortcut: impulse = change in momentum.", 2],
     ['The coefficient of static friction is generally ___ the coefficient of kinetic friction.', ['Greater than', 'Less than', 'Equal to', 'Unrelated to'], "Static friction acts before sliding starts and is generally greater than kinetic friction, which acts once sliding has begun. Shortcut: it is harder to start moving an object than to keep it moving.", 2],
@@ -137,7 +137,7 @@ export const CUR_SCI: CSet[] = [
   { subject: 'physics', topic: 'Optics', sub: 'Concepts', items: [
     ['The sky appears blue due to:', ['Scattering of light', 'Reflection', 'Refraction', 'Dispersion'], 'Shorter (blue) wavelengths scatter more (Rayleigh scattering).', 1],
     ['A rainbow is formed due to:', ['Dispersion, refraction and total internal reflection in raindrops', 'Scattering only', 'Diffraction only', 'Polarisation'], 'Sunlight is refracted, dispersed and internally reflected by drops.', 2],
-    ['Twinkling of stars is due to:', ['Atmospheric refraction', 'Reflection', 'Scattering', 'Diffraction'], 'Changing air density bends starlight randomly.', 1],
+    ['Twinkling of stars is due to:', ['Atmospheric refraction', 'Reflection', 'Scattering', 'Diffraction'], "Starlight passes through layers of air with changing temperature and density, so it is refracted by different amounts from moment to moment, making stars appear to twinkle. Shortcut: twinkling of stars = atmospheric refraction.", 1],
     ['Optical fibres work on the principle of:', ['Total internal reflection', 'Refraction only', 'Diffraction', 'Interference'], "Optical fibres work on total internal reflection: light entering the core strikes the boundary at an angle greater than the critical angle and keeps reflecting inside. Shortcut: optical fibre = TIR.", 1],
     ['A person with myopia (short-sightedness) needs:', ['Concave lens', 'Convex lens', 'Cylindrical lens', 'Bifocal lens only'], 'Concave lens diverges rays so the image forms on the retina.', 1],
     ['The image formed by a plane mirror is:', ['Virtual, erect and same size', 'Real and inverted', 'Virtual and magnified', 'Real and diminished'], 'Plane mirror: virtual, erect, laterally inverted, same size.', 1],
@@ -169,7 +169,7 @@ export const CUR_SCI: CSet[] = [
     ['Water has maximum density at:', ['4 °C', '0 °C', '100 °C', '−4 °C'], "Water shows anomalous expansion: it contracts on heating from 0 °C to 4 °C, so its density is highest at 4 °C.", 1],
   ] },
   { subject: 'physics', topic: 'Waves & Sound', sub: 'Concepts', items: [
-    ['Sound cannot travel through:', ['Vacuum', 'Water', 'Steel', 'Air'], 'Sound needs a medium.', 1],
+    ['Sound cannot travel through:', ['Vacuum', 'Water', 'Steel', 'Air'], "Sound is a mechanical wave that needs a material medium to travel, so it cannot travel through a vacuum, where there are no particles to carry it.", 1],
     ['Sound travels fastest in:', ['Solids', 'Liquids', 'Gases', 'Vacuum'], "Sound travels as a mechanical wave and moves fastest through solids, because solids are more elastic and their particles are closely packed. It cannot travel through a vacuum. Shortcut: speed of sound: solids > liquids > gases.", 1],
     ['The audible range of human hearing is about:', ['20 Hz to 20 kHz', '2 Hz to 2 kHz', '20 kHz to 200 kHz', '200 Hz to 2 MHz'], 'Below = infrasound; above = ultrasound.', 1],
     ['The change in observed frequency due to relative motion is called the:', ['Doppler effect', 'Raman effect', 'Echo', 'Resonance'], 'An approaching source sounds higher-pitched.', 1],
@@ -183,7 +183,7 @@ export const CUR_SCI: CSet[] = [
     ['Energy of the Sun is produced by:', ['Nuclear fusion', 'Nuclear fission', 'Combustion', 'Radioactive decay'], 'Hydrogen nuclei fuse into helium.', 1],
     ['The de Broglie wavelength of a particle is:', ['λ = h/p', 'λ = p/h', 'λ = hp', 'λ = h/E'], 'Every moving particle has a wavelength inversely proportional to its momentum.', 2],
     ['In a p-n junction diode under forward bias, the depletion layer:', ['Becomes thinner', 'Becomes wider', 'Stays the same', 'Disappears permanently'], 'Forward bias pushes carriers into the junction, narrowing it.', 2],
-    ['Which logic gate is called a universal gate?', ['NAND', 'AND', 'OR', 'XOR'], 'NAND (and NOR) alone can build any logic circuit.', 1],
+    ['Which logic gate is called a universal gate?', ['NAND', 'AND', 'OR', 'XOR'], "NAND and NOR are called universal gates because any logic circuit can be built using only NAND gates or only NOR gates. Shortcut: universal gates = NAND and NOR.", 1],
   ] },
   // ---------------- Chemistry concepts ----------------
   { subject: 'chemistry', topic: 'Atomic Structure', sub: 'Concepts', items: [
@@ -201,12 +201,12 @@ export const CUR_SCI: CSet[] = [
     ['Halogens belong to:', ['Group 17', 'Group 16', 'Group 1', 'Group 18'], "Halogens (F, Cl, Br, I and At) belong to Group 17 of the periodic table. Shortcut: Group 1 = alkali metals; Group 17 = halogens; Group 18 = noble gases.", 1],
     ['Ionisation energy down a group generally:', ['Decreases', 'Increases', 'Remains constant', 'Doubles'], 'Outer electrons are farther from the nucleus and better shielded.', 1],
     ['The element with the highest electron gain enthalpy (most negative) is:', ['Chlorine', 'Fluorine', 'Oxygen', 'Bromine'], 'F is small and its electron-electron repulsion makes its value less negative than Cl.', 3],
-    ['The modern periodic table is based on:', ['Atomic number', 'Atomic mass', 'Number of neutrons', 'Density'], 'Moseley\'s modern periodic law.', 1],
+    ['The modern periodic table is based on:', ['Atomic number', 'Atomic mass', 'Number of neutrons', 'Density'], "The modern periodic law, based on Moseley's work, says that the properties of elements are a periodic function of their atomic number, so the modern periodic table is arranged by atomic number. Shortcut: Mendeleev = atomic mass; modern table = atomic number.", 1],
   ] },
   { subject: 'chemistry', topic: 'Chemical Reactions & Acids', sub: 'Concepts', items: [
     ['Rusting of iron is an example of:', ['Oxidation (corrosion)', 'Reduction', 'Neutralisation', 'Decomposition'], 'Iron reacts with O₂ and moisture to form hydrated iron(III) oxide.', 1],
     ['The reaction between an acid and a base gives:', ['Salt and water', 'Only salt', 'Hydrogen gas', 'Oxygen gas'], "When an acid reacts with a base, they neutralise each other and form a salt and water. This reaction is called neutralisation. Shortcut: acid + base → salt + water.", 1],
-    ['Which gas is evolved when zinc reacts with dilute HCl?', ['Hydrogen', 'Oxygen', 'Chlorine', 'Carbon dioxide'], 'Zn + 2HCl → ZnCl₂ + H₂.', 1],
+    ['Which gas is evolved when zinc reacts with dilute HCl?', ['Hydrogen', 'Oxygen', 'Chlorine', 'Carbon dioxide'], "Zinc reacts with dilute hydrochloric acid to form zinc chloride and hydrogen gas: Zn + 2HCl → ZnCl₂ + H₂. The hydrogen can be tested by a burning splinter, which goes out with a 'pop' sound.", 1],
     ['Lime water turns milky when this gas is passed through it:', ['CO₂', 'O₂', 'H₂', 'N₂'], "When CO₂ is passed through lime water, it forms calcium carbonate, a white insoluble substance, so the lime water turns milky: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Shortcut: lime water + CO₂ = milky.", 1],
     ['The pH of pure water at 25 °C is:', ['7', '0', '14', '1'], "Pure water at 25 °C is neutral, with equal concentrations of H⁺ and OH⁻ ions, so its pH is 7. Shortcut: pH below 7 = acidic; above 7 = basic.", 1],
     ['Oxidation is:', ['Loss of electrons', 'Gain of electrons', 'Gain of hydrogen', 'Loss of oxygen'], "Oxidation is the loss of electrons, while reduction is the gain of electrons. Shortcut: OIL RIG — Oxidation Is Loss, Reduction Is Gain (of electrons).", 1],
@@ -216,7 +216,7 @@ export const CUR_SCI: CSet[] = [
     ['A catalyst increases reaction rate by:', ['Lowering activation energy', 'Increasing ΔH', 'Shifting equilibrium', 'Increasing temperature'], 'It provides an alternate path; equilibrium position is unchanged.', 2],
   ] },
   { subject: 'chemistry', topic: 'Organic Chemistry', sub: 'Concepts', items: [
-    ['The general formula of alkanes is:', ['CₙH₂ₙ₊₂', 'CₙH₂ₙ', 'CₙH₂ₙ₋₂', 'CₙHₙ'], 'Alkenes CₙH₂ₙ; alkynes CₙH₂ₙ₋₂.', 1],
+    ['The general formula of alkanes is:', ['CₙH₂ₙ₊₂', 'CₙH₂ₙ', 'CₙH₂ₙ₋₂', 'CₙHₙ'], "Alkanes are saturated hydrocarbons with only single bonds, and their general formula is CₙH₂ₙ₊₂. Shortcut: alkanes = CₙH₂ₙ₊₂; alkenes = CₙH₂ₙ; alkynes = CₙH₂ₙ₋₂.", 1],
     ['Markovnikov\'s rule applies to addition of HX to:', ['Unsymmetrical alkenes', 'Alkanes', 'Benzene', 'Symmetrical alkynes only'], 'H adds to the carbon with more hydrogens; X goes to the more substituted carbon.', 2],
     ['Which reaction converts an alkyl halide to an alcohol with aqueous KOH?', ['Nucleophilic substitution', 'Electrophilic addition', 'Elimination', 'Free-radical substitution'], "With aqueous KOH, the OH⁻ ion acts as a nucleophile and replaces the halide in an alkyl halide, which is a nucleophilic substitution. Shortcut: aqueous KOH → substitution (alcohol); alcoholic KOH → elimination (alkene).", 2],
     ['Benzene undergoes mainly:', ['Electrophilic substitution', 'Electrophilic addition', 'Nucleophilic addition', 'Free-radical addition'], "Benzene mainly undergoes electrophilic substitution, because replacing a hydrogen keeps its stable aromatic ring, whereas addition would break it. Shortcut: benzene = substitution, alkenes = addition.", 2],

@@ -176,10 +176,10 @@ export const CUR_DEEP2: CSet[] = [
     ['Six Sigma quality corresponds to about:', ['3.4 defects per million opportunities', '34 defects per thousand', '1 defect per hundred', 'Zero defects exactly'], "Six Sigma quality means a process produces only about 3.4 defects per million opportunities, allowing for a 1.5 sigma shift in the process mean.", 2],
     ['A p-chart is used to control the:', ['Fraction defective', 'Number of defects per unit', 'Process mean', 'Process range'], 'A c-chart controls defects per unit; X̄ and R charts control variables.', 2],
     ['The critical path in CPM is the:', ['Longest path through the network', 'Shortest path through the network', 'Path with most activities', 'Path with the most float'], 'Activities on it have zero total float.', 1],
-    ['Johnson\'s rule is used for sequencing:', ['n jobs on two machines', 'One job on n machines', 'Assignment of workers', 'Inventory orders'], 'It minimises the makespan.', 2],
+    ['Johnson\'s rule is used for sequencing:', ['n jobs on two machines', 'One job on n machines', 'Assignment of workers', 'Inventory orders'], "Johnson's rule gives the order in which n jobs should be processed on two machines so that the total time to finish all jobs (the makespan) is minimum.", 2],
     ['ABC analysis classifies inventory items by:', ['Annual consumption value', 'Weight', 'Size', 'Supplier location'], 'A items: few items, high value.', 1],
     ['Kanban is associated with:', ['Just-in-time (pull) production', 'Batch push production', 'Linear programming', 'Quality inspection only'], 'Cards signal when to produce or move parts.', 1],
-    ['Electric discharge machining (EDM) is suited to:', ['Hard, electrically conductive materials', 'Glass and ceramics only', 'Wood', 'Soft plastics only'], 'Material is removed by sparks; the workpiece must conduct.', 2],
+    ['Electric discharge machining (EDM) is suited to:', ['Hard, electrically conductive materials', 'Glass and ceramics only', 'Wood', 'Soft plastics only'], "In electric discharge machining (EDM), material is removed by repeated electric sparks between the tool and the workpiece, so the workpiece must be electrically conductive, even if it is very hard.", 2],
     ['Cold working is done:', ['Below the recrystallisation temperature', 'Above the melting point', 'Above the recrystallisation temperature', 'Only at room temperature with lubricant'], "Cold working is plastic deformation of a metal below its recrystallisation temperature, which strain-hardens the metal and increases its strength and hardness. Shortcut: cold working = below recrystallisation temperature; hot working = above it.", 2],
   ] },
   // ================= AEROSPACE (GATE AE) =================
@@ -190,7 +190,7 @@ export const CUR_DEEP2: CSet[] = [
     ['A wing stalls when:', ['The angle of attack exceeds the critical value', 'Speed exceeds Mach 1', 'Flaps are retracted', 'Engine power is reduced'], 'Flow separates from the upper surface.', 1],
     ['Aircraft pitch is controlled by the:', ['Elevator', 'Ailerons', 'Rudder', 'Spoilers only'], 'Ailerons control roll; rudder controls yaw.', 1],
     ['A ramjet cannot produce thrust:', ['When stationary', 'At supersonic speed', 'At high altitude', 'With liquid fuel'], "A ramjet has no compressor; it compresses the incoming air by the forward speed of the aircraft. So when it is stationary there is no ram compression and it cannot produce thrust.", 2],
-    ['Specific impulse of a rocket is a measure of:', ['Thrust per unit propellant weight flow rate', 'Total mass of the rocket', 'Burn time only', 'Nozzle area'], 'Measured in seconds; higher is more efficient.', 2],
+    ['Specific impulse of a rocket is a measure of:', ['Thrust per unit propellant weight flow rate', 'Total mass of the rocket', 'Burn time only', 'Nozzle area'], "Specific impulse measures the thrust produced for each unit of propellant weight used per second, and it is measured in seconds. A higher specific impulse means a more efficient rocket engine.", 2],
   ] },
   // ================= METALLURGY (GATE MT) =================
   { subject: 'mech', topic: 'Physical Metallurgy', sub: 'Phases & heat treatment', items: [
@@ -201,7 +201,7 @@ export const CUR_DEEP2: CSet[] = [
     ['Tempering after hardening is done to:', ['Reduce brittleness and relieve stresses', 'Increase hardness further', 'Melt the surface', 'Add carbon'], 'Some hardness is traded for toughness.', 1],
     ['Stainless steel contains at least about:', ['10.5% chromium', '2% carbon', '18% tungsten', '50% nickel'], 'Chromium forms a protective oxide film.', 2],
     ['Brass is an alloy of:', ['Copper and zinc', 'Copper and tin', 'Iron and carbon', 'Aluminium and magnesium'], 'Bronze is copper and tin.', 1],
-    ['The atomic packing factor of an FCC crystal is:', ['0.74', '0.68', '0.52', '0.34'], 'BCC is 0.68; simple cubic 0.52.', 2],
+    ['The atomic packing factor of an FCC crystal is:', ['0.74', '0.68', '0.52', '0.34'], "The atomic packing factor is the fraction of the unit cell volume occupied by atoms. For an FCC crystal it is 0.74, the highest possible for equal spheres. Shortcut: APF: FCC and HCP = 0.74; BCC = 0.68; simple cubic = 0.52.", 2],
     ['The coordination number of a BCC lattice is:', ['8', '12', '6', '4'], "In a body-centred cubic (BCC) lattice, the atom at the centre touches 8 corner atoms, so its coordination number is 8. Shortcut: BCC = 8; FCC and HCP = 12; simple cubic = 6.", 2],
   ] },
   // ================= BIOTECHNOLOGY (GATE BT) =================
@@ -261,7 +261,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The Ten Degree Channel separates:', ['Andaman Islands from Nicobar Islands', 'India from Sri Lanka', 'Lakshadweep from Maldives', 'Little Andaman from South Andaman'], "The Ten Degree Channel, which lies along the 10°N latitude, separates the Andaman Islands from the Nicobar Islands. Shortcut: Duncan Passage separates South Andaman from Little Andaman.", 2],
     ['Lakshadweep islands are mainly of:', ['Coral origin', 'Volcanic origin', 'Continental origin', 'Glacial origin'], 'They are atolls in the Arabian Sea.', 1],
     ['Kaziranga National Park is famous for the:', ['One-horned rhinoceros', 'Asiatic lion', 'Snow leopard', 'Nilgiri tahr'], "Kaziranga National Park in Assam is famous for the one-horned rhinoceros and holds the largest population of them in the world. Shortcut: Kaziranga = one-horned rhino; Gir = Asiatic lion.", 1],
-    ['Winter rainfall in north-west India is mainly brought by:', ['Western disturbances', 'The south-west monsoon', 'The retreating monsoon', 'Tropical cyclones'], 'Important for the rabi wheat crop.', 1],
+    ['Winter rainfall in north-west India is mainly brought by:', ['Western disturbances', 'The south-west monsoon', 'The retreating monsoon', 'Tropical cyclones'], "Western disturbances are storms coming from the Mediterranean region that bring winter rain and snow to north-west India, which is important for the rabi wheat crop.", 1],
     ['The Tungabhadra and the Bhima are tributaries of the:', ['Krishna', 'Godavari', 'Kaveri', 'Mahanadi'], "The Tungabhadra and the Bhima are both tributaries of the Krishna river. Shortcut: Indravati, Manjira and Pranahita join the Godavari.", 2],
   ] },
   { subject: 'gk', topic: 'Indian Economy', sub: 'Reforms, institutions & measures', items: [
@@ -328,7 +328,7 @@ export const CUR_DEEP2: CSet[] = [
   { subject: 'teaching', topic: 'Teaching Aptitude & Higher Education', sub: 'Teaching, evaluation & institutions', items: [
     ['In the revised Bloom\'s taxonomy, the highest cognitive level is:', ['Creating', 'Evaluating', 'Applying', 'Remembering'], 'Order: remember, understand, apply, analyse, evaluate, create.', 2],
     ['Formative evaluation is carried out:', ['During the teaching–learning process', 'Only at the end of the course', 'Only before admission', 'Once a year by the government'], 'Summative evaluation is at the end.', 1],
-    ['CBCS in higher education stands for:', ['Choice Based Credit System', 'Central Board Course Structure', 'Common Basic Curriculum Scheme', 'Credit Based College System'], 'Students choose from core, elective and skill courses.', 1],
+    ['CBCS in higher education stands for:', ['Choice Based Credit System', 'Central Board Course Structure', 'Common Basic Curriculum Scheme', 'Credit Based College System'], "CBCS stands for Choice Based Credit System, in which students earn credits and can choose from core, elective and skill-based courses.", 1],
     ['The National Education Policy 2020 replaced the:', ['National Policy on Education, 1986', 'Kothari Commission, 1966', 'Right to Education Act, 2009', 'UGC Act, 1956'], "The National Education Policy 2020 replaced the National Policy on Education of 1986, which had been modified in 1992. Shortcut: education policies: 1968 → 1986 → 2020.", 2],
     ['The UGC became a statutory body by an Act of Parliament in:', ['1956', '1947', '1953', '1966'], "The UGC was set up in 1953 but became a statutory body only when Parliament passed the UGC Act in 1956. Shortcut: UGC statutory = 1956.", 2],
     ['NAAC is responsible for:', ['Assessment and accreditation of higher education institutions', 'Conducting entrance exams', 'Funding school education', 'Recruiting teachers'], 'Headquartered in Bengaluru.', 1],
