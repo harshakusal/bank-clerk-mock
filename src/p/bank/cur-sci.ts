@@ -32,11 +32,11 @@ export const CUR_SCI: CSet[] = [
   ] },
   { subject: 'biology', topic: 'Human Physiology', sub: 'Circulation & respiration', items: [
     ['Which blood vessel carries oxygenated blood from the lungs to the heart?', ['Pulmonary vein', 'Pulmonary artery', 'Aorta', 'Vena cava'], 'The pulmonary vein is the only vein carrying oxygenated blood (in adults).', 1],
-    ['The pacemaker of the heart is the:', ['SA node', 'AV node', 'Bundle of His', 'Purkinje fibres'], 'The sino-atrial node starts each heartbeat.', 1],
+    ['The pacemaker of the heart is the:', ['SA node', 'AV node', 'Bundle of His', 'Purkinje fibres'], "The sino-atrial (SA) node in the right atrium starts each heartbeat by sending out electrical impulses, so it is called the pacemaker of the heart. Shortcut: pacemaker = SA node.", 1],
     ['Universal donor blood group is:', ['O negative', 'AB positive', 'A positive', 'B negative'], 'O has no A/B antigens; Rh-negative avoids Rh reactions.', 1],
     ['Universal recipient blood group is:', ['AB positive', 'O negative', 'A negative', 'B positive'], 'AB+ has no anti-A, anti-B or anti-Rh antibodies.', 1],
     ['Which cells are responsible for blood clotting?', ['Platelets (thrombocytes)', 'Red blood cells', 'Lymphocytes', 'Neutrophils'], "Platelets (thrombocytes) gather at the site of an injury and release clotting factors that help form a clot to stop bleeding.", 1],
-    ['The exchange of gases in the lungs occurs in the:', ['Alveoli', 'Bronchi', 'Trachea', 'Pharynx'], 'Alveoli have thin walls surrounded by capillaries.', 1],
+    ['The exchange of gases in the lungs occurs in the:', ['Alveoli', 'Bronchi', 'Trachea', 'Pharynx'], "Alveoli are tiny air sacs with very thin walls surrounded by blood capillaries, so oxygen and carbon dioxide can pass easily between the air and the blood.", 1],
     ['Most CO₂ is transported in blood as:', ['Bicarbonate ions', 'Carbaminohaemoglobin', 'Dissolved CO₂', 'Carbonic acid gas'], 'About 70% travels as HCO₃⁻; ~20–25% as carbamino compounds; ~7% dissolved.', 3],
     ['Normal cardiac output in an adult at rest is about:', ['5 litres per minute', '1 litre per minute', '15 litres per minute', '500 mL per minute'], 'Cardiac output = stroke volume (~70 mL) × heart rate (~72) ≈ 5 L/min.', 2],
     ['The "lub" heart sound is produced by closure of the:', ['Atrioventricular (tricuspid and bicuspid) valves', 'Semilunar valves', 'SA node', 'Septum'], 'Lub = AV valves closing at the start of ventricular systole; dub = semilunar valves closing.', 2],
@@ -57,7 +57,7 @@ export const CUR_SCI: CSet[] = [
   ] },
   { subject: 'biology', topic: 'Plant Physiology', sub: 'Photosynthesis & transport', items: [
     ['The light reaction of photosynthesis takes place in the:', ['Thylakoid membranes', 'Stroma', 'Cytoplasm', 'Mitochondria'], 'Light reactions (photolysis, ATP/NADPH) occur in thylakoids; the Calvin cycle in the stroma.', 2],
-    ['Oxygen released in photosynthesis comes from:', ['Water', 'Carbon dioxide', 'Glucose', 'Chlorophyll'], 'Isotope studies showed O₂ comes from photolysis of water.', 1],
+    ['Oxygen released in photosynthesis comes from:', ['Water', 'Carbon dioxide', 'Glucose', 'Chlorophyll'], "In photosynthesis, light splits water molecules (photolysis), and this releases the oxygen. Isotope studies confirmed that the oxygen comes from water, not from carbon dioxide.", 1],
     ['The first stable product of the C3 (Calvin) cycle is:', ['3-phosphoglyceric acid (PGA)', 'Oxaloacetic acid', 'Glucose', 'Malic acid'], "In the C3 (Calvin) cycle, RuBisCO fixes CO₂ onto RuBP and the first stable product is the 3-carbon compound 3-phosphoglyceric acid (3-PGA). Shortcut: C3 plants make a 3-carbon first product; C4 plants make the 4-carbon oxaloacetic acid.", 2],
     ['The first stable product in C4 plants is:', ['Oxaloacetic acid (OAA)', '3-PGA', 'RuBP', 'Pyruvate'], 'PEP carboxylase fixes CO₂ into the 4-carbon OAA in mesophyll cells.', 3],
     ['Water is transported in plants mainly through the:', ['Xylem', 'Phloem', 'Cortex', 'Epidermis'], 'Xylem carries water and minerals; phloem carries food.', 1],
@@ -197,7 +197,7 @@ export const CUR_SCI: CSet[] = [
   { subject: 'chemistry', topic: 'Periodic Table', sub: 'Trends', items: [
     ['Across a period (left to right), atomic radius generally:', ['Decreases', 'Increases', 'Stays the same', 'First increases then decreases'], 'Nuclear charge increases while electrons enter the same shell.', 1],
     ['The most electronegative element is:', ['Fluorine', 'Oxygen', 'Chlorine', 'Nitrogen'], "Fluorine is the most electronegative element, with a value of 4.0 on the Pauling scale, because its small atom strongly attracts shared electrons.", 1],
-    ['Which group contains the noble gases?', ['Group 18', 'Group 1', 'Group 17', 'Group 2'], 'He, Ne, Ar, Kr, Xe, Rn.', 1],
+    ['Which group contains the noble gases?', ['Group 18', 'Group 1', 'Group 17', 'Group 2'], "The noble gases (helium, neon, argon, krypton, xenon and radon) are in Group 18, the last group of the periodic table. Shortcut: Group 1 = alkali metals; Group 17 = halogens; Group 18 = noble gases.", 1],
     ['Halogens belong to:', ['Group 17', 'Group 16', 'Group 1', 'Group 18'], "Halogens (F, Cl, Br, I and At) belong to Group 17 of the periodic table. Shortcut: Group 1 = alkali metals; Group 17 = halogens; Group 18 = noble gases.", 1],
     ['Ionisation energy down a group generally:', ['Decreases', 'Increases', 'Remains constant', 'Doubles'], 'Outer electrons are farther from the nucleus and better shielded.', 1],
     ['The element with the highest electron gain enthalpy (most negative) is:', ['Chlorine', 'Fluorine', 'Oxygen', 'Bromine'], 'F is small and its electron-electron repulsion makes its value less negative than Cl.', 3],
@@ -222,7 +222,7 @@ export const CUR_SCI: CSet[] = [
     ['Benzene undergoes mainly:', ['Electrophilic substitution', 'Electrophilic addition', 'Nucleophilic addition', 'Free-radical addition'], "Benzene mainly undergoes electrophilic substitution, because replacing a hydrogen keeps its stable aromatic ring, whereas addition would break it. Shortcut: benzene = substitution, alkenes = addition.", 2],
     ['Isomers have the same:', ['Molecular formula', 'Structural formula', 'Physical properties', 'Boiling point'], 'Different arrangements of the same atoms.', 1],
     ['Ethanol on oxidation with acidified K₂Cr₂O₇ gives:', ['Ethanoic acid', 'Ethane', 'Methanol', 'Ethene'], "Ethanol is a primary alcohol, and strong oxidation with acidified K₂Cr₂O₇ turns it first into ethanal and then into ethanoic acid. Shortcut: primary alcohol → aldehyde → carboxylic acid.", 2],
-    ['The functional group in ketones is:', ['>C=O (carbonyl, within the chain)', '–CHO', '–COOH', '–OH'], 'Aldehydes have –CHO at the chain end.', 1],
+    ['The functional group in ketones is:', ['>C=O (carbonyl, within the chain)', '–CHO', '–COOH', '–OH'], "Ketones have a carbonyl group (>C=O) placed within the carbon chain, between two carbon atoms, while aldehydes have the –CHO group at the end of the chain. Shortcut: ketone = carbonyl inside the chain; aldehyde = –CHO at the end.", 1],
     ['Aspirin is chemically:', ['Acetylsalicylic acid', 'Paracetamol', 'Salicylaldehyde', 'Benzoic acid'], "Aspirin is acetylsalicylic acid, made by adding an acetyl group to salicylic acid. Shortcut: 'acetyl' + 'salicylic' = acetylsalicylic acid.", 2],
   ] },
   { subject: 'chemistry', topic: 'Electrochemistry', sub: 'Concepts', items: [

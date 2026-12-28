@@ -2,7 +2,7 @@ import type { CSet } from './cur-sci';
 
 export const CUR_PRO: CSet[] = [
   { subject: 'english', topic: 'Grammar', sub: 'Error spotting', items: [
-    ['Find the part with an error: "One of my friend (A) / has gone (B) / to Delhi (C) / for an interview. (D)"', ['A', 'B', 'C', 'D'], '"One of" takes a plural noun: one of my friends.', 1],
+    ['Find the part with an error: "One of my friend (A) / has gone (B) / to Delhi (C) / for an interview. (D)"', ['A', 'B', 'C', 'D'], "'One of' is followed by a plural noun, so part A should be 'One of my friends'. The verb 'has' is correct because the subject is 'One'. Shortcut: one of + plural noun + singular verb.", 1],
     ['Find the error: "Neither the manager nor his assistants (A) / was present (B) / at the meeting (C) / yesterday. (D)"', ['B', 'A', 'C', 'D'], 'With neither…nor, the verb agrees with the nearer subject (assistants) → were present.', 2],
     ['Find the error: "He is senior (A) / than me (B) / by three years (C) / in the office. (D)"', ['B', 'A', 'C', 'D'], 'Senior, junior, superior, inferior take "to", not "than": senior to me.', 1],
     ['Find the error: "The news (A) / are very (B) / good for (C) / all of us. (D)"', ['B', 'A', 'C', 'D'], '"News" is uncountable and singular → is very good.', 1],
@@ -27,13 +27,13 @@ export const CUR_PRO: CSet[] = [
     ['Neither of the two answers ___ correct.', ['is', 'are', 'were', 'have been'], "'Neither of' refers to one at a time, so it takes a singular verb: 'Neither of the two answers is correct.' Shortcut: neither, either, each and everyone take singular verbs.", 2],
     ['The teacher, along with her students, ___ going on a trip.', ['is', 'are', 'were', 'have been'], "Phrases like 'along with', 'as well as' and 'together with' do not change the subject, so the verb agrees with 'the teacher' (singular): 'is going'. Shortcut: ignore the words between the commas.", 2],
     ['He insisted ___ paying the bill.', ['on', 'for', 'at', 'to'], "The verb 'insist' is followed by the preposition 'on' and then a gerund: 'He insisted on paying the bill.' Shortcut: insist on + verb-ing.", 1],
-    ['This is the boy ___ father is a doctor.', ['whose', 'who', 'whom', 'which'], 'Possessive relative pronoun.', 1],
+    ['This is the boy ___ father is a doctor.', ['whose', 'who', 'whom', 'which'], "'Whose' is the possessive relative pronoun used to show belonging, so the sentence is 'This is the boy whose father is a doctor.'", 1],
     ['I look forward to ___ you.', ['meeting', 'meet', 'met', 'have met'], "In 'look forward to', the word 'to' is a preposition, so it is followed by the -ing form: 'I look forward to meeting you.' Shortcut: look forward to + verb-ing.", 2],
     ['She is the ___ of the two sisters.', ['taller', 'tallest', 'more tall', 'most tall'], 'Comparing two → comparative.', 1],
     ['The work must be finished ___ Friday.', ['by', 'until', 'since', 'at'], "'By' means not later than a deadline, so 'The work must be finished by Friday' means on or before Friday. Shortcut: by = deadline; until = continuing up to a time.", 1],
   ] },
   { subject: 'english', topic: 'Grammar', sub: 'Voice & narration', items: [
-    ['Change to passive: "The cat killed the rat."', ['The rat was killed by the cat.', 'The rat is killed by the cat.', 'The rat had been killed by the cat.', 'The cat was killed by the rat.'], 'Simple past active → was/were + past participle.', 1],
+    ['Change to passive: "The cat killed the rat."', ['The rat was killed by the cat.', 'The rat is killed by the cat.', 'The rat had been killed by the cat.', 'The cat was killed by the rat.'], "'The cat killed the rat' is in the simple past, so the passive is 'was/were + past participle' with the object as the subject: 'The rat was killed by the cat.' Shortcut: simple past active → was/were + past participle.", 1],
     ['Change to passive: "They are building a bridge."', ['A bridge is being built by them.', 'A bridge was being built by them.', 'A bridge has been built by them.', 'A bridge is built by them.'], "The present continuous passive uses is/are + being + past participle, so 'They are building a bridge' becomes 'A bridge is being built by them.' Shortcut: continuous tense → add 'being'.", 2],
     ['Change to passive: "Who wrote this letter?"', ['By whom was this letter written?', 'Who was this letter written?', 'By whom this letter was written?', 'Who has written this letter?'], "A 'who' question in the past tense becomes 'By whom was + object + past participle', so it is 'By whom was this letter written?' Shortcut: who → by whom, and use 'was/were'.", 2],
     ['Indirect speech: He said, "I am tired."', ['He said that he was tired.', 'He said that I am tired.', 'He said that he is tired.', 'He told that he was tired.'], 'Reporting verb in past → present becomes past; pronoun changes.', 1],
@@ -187,7 +187,7 @@ export const CUR_PRO: CSet[] = [
   ] },
   { subject: 'engineering', topic: 'Electronics & Communication', sub: 'Devices & signals', items: [
     ['In a BJT, the emitter is:', ['Heavily doped', 'Lightly doped', 'Undoped', 'Moderately doped and widest'], 'Base is thin and lightly doped; collector is widest.', 2],
-    ['A Zener diode is mainly used as a:', ['Voltage regulator', 'Rectifier', 'Amplifier', 'Oscillator'], 'Operated in reverse breakdown.', 1],
+    ['A Zener diode is mainly used as a:', ['Voltage regulator', 'Rectifier', 'Amplifier', 'Oscillator'], "A Zener diode is designed to work in reverse breakdown, where the voltage across it stays nearly constant over a range of currents, so it is used as a voltage regulator.", 1],
     ['The Nyquist sampling rate for a signal of maximum frequency fm is:', ['2fm', 'fm', 'fm/2', '4fm'], 'Sampling below 2fm causes aliasing.', 1],
     ['An op-amp ideally has:', ['Infinite input impedance and zero output impedance', 'Zero input impedance', 'Unity gain', 'Infinite output impedance'], 'Also infinite open-loop gain and bandwidth.', 2],
     ['Frequency modulation is less affected by noise than AM because:', ['Information is carried in frequency, not amplitude', 'It uses less bandwidth', 'It needs no carrier', 'It uses digital signals'], 'Most noise affects amplitude; FM receivers use limiters.', 2],

@@ -173,14 +173,14 @@ export const CUR_DEEP2: CSet[] = [
   ] },
   // ================= PRODUCTION & INDUSTRIAL (GATE PI) =================
   { subject: 'mech', topic: 'Industrial Engineering', sub: 'Quality, planning & inventory', items: [
-    ['Six Sigma quality corresponds to about:', ['3.4 defects per million opportunities', '34 defects per thousand', '1 defect per hundred', 'Zero defects exactly'], 'Allowing for a 1.5σ process shift.', 2],
+    ['Six Sigma quality corresponds to about:', ['3.4 defects per million opportunities', '34 defects per thousand', '1 defect per hundred', 'Zero defects exactly'], "Six Sigma quality means a process produces only about 3.4 defects per million opportunities, allowing for a 1.5 sigma shift in the process mean.", 2],
     ['A p-chart is used to control the:', ['Fraction defective', 'Number of defects per unit', 'Process mean', 'Process range'], 'A c-chart controls defects per unit; X̄ and R charts control variables.', 2],
     ['The critical path in CPM is the:', ['Longest path through the network', 'Shortest path through the network', 'Path with most activities', 'Path with the most float'], 'Activities on it have zero total float.', 1],
     ['Johnson\'s rule is used for sequencing:', ['n jobs on two machines', 'One job on n machines', 'Assignment of workers', 'Inventory orders'], 'It minimises the makespan.', 2],
     ['ABC analysis classifies inventory items by:', ['Annual consumption value', 'Weight', 'Size', 'Supplier location'], 'A items: few items, high value.', 1],
     ['Kanban is associated with:', ['Just-in-time (pull) production', 'Batch push production', 'Linear programming', 'Quality inspection only'], 'Cards signal when to produce or move parts.', 1],
     ['Electric discharge machining (EDM) is suited to:', ['Hard, electrically conductive materials', 'Glass and ceramics only', 'Wood', 'Soft plastics only'], 'Material is removed by sparks; the workpiece must conduct.', 2],
-    ['Cold working is done:', ['Below the recrystallisation temperature', 'Above the melting point', 'Above the recrystallisation temperature', 'Only at room temperature with lubricant'], 'It strain-hardens the metal.', 2],
+    ['Cold working is done:', ['Below the recrystallisation temperature', 'Above the melting point', 'Above the recrystallisation temperature', 'Only at room temperature with lubricant'], "Cold working is plastic deformation of a metal below its recrystallisation temperature, which strain-hardens the metal and increases its strength and hardness. Shortcut: cold working = below recrystallisation temperature; hot working = above it.", 2],
   ] },
   // ================= AEROSPACE (GATE AE) =================
   { subject: 'mech', topic: 'Aerodynamics & Flight Mechanics', sub: 'Concepts', items: [
@@ -189,20 +189,20 @@ export const CUR_DEEP2: CSet[] = [
     ['The Kutta–Joukowski theorem gives lift per unit span as:', ['ρV∞Γ', '½ρV²', 'ρgh', 'mV²/r'], "The Kutta–Joukowski theorem states that the lift per unit span of an aerofoil is ρV∞Γ, where ρ is air density, V∞ is the free-stream speed and Γ is the circulation around the aerofoil.", 3],
     ['A wing stalls when:', ['The angle of attack exceeds the critical value', 'Speed exceeds Mach 1', 'Flaps are retracted', 'Engine power is reduced'], 'Flow separates from the upper surface.', 1],
     ['Aircraft pitch is controlled by the:', ['Elevator', 'Ailerons', 'Rudder', 'Spoilers only'], 'Ailerons control roll; rudder controls yaw.', 1],
-    ['A ramjet cannot produce thrust:', ['When stationary', 'At supersonic speed', 'At high altitude', 'With liquid fuel'], 'It needs ram compression from forward speed.', 2],
+    ['A ramjet cannot produce thrust:', ['When stationary', 'At supersonic speed', 'At high altitude', 'With liquid fuel'], "A ramjet has no compressor; it compresses the incoming air by the forward speed of the aircraft. So when it is stationary there is no ram compression and it cannot produce thrust.", 2],
     ['Specific impulse of a rocket is a measure of:', ['Thrust per unit propellant weight flow rate', 'Total mass of the rocket', 'Burn time only', 'Nozzle area'], 'Measured in seconds; higher is more efficient.', 2],
   ] },
   // ================= METALLURGY (GATE MT) =================
   { subject: 'mech', topic: 'Physical Metallurgy', sub: 'Phases & heat treatment', items: [
-    ['The eutectoid reaction in steel (about 0.76–0.8% C, 727 °C) produces:', ['Pearlite', 'Martensite', 'Ledeburite', 'Bainite only'], 'Austenite → ferrite + cementite lamellae.', 2],
-    ['Austenite has which crystal structure?', ['FCC', 'BCC', 'HCP', 'Simple cubic'], 'Ferrite (α-iron) is BCC.', 2],
+    ['The eutectoid reaction in steel (about 0.76–0.8% C, 727 °C) produces:', ['Pearlite', 'Martensite', 'Ledeburite', 'Bainite only'], "In the eutectoid reaction, austenite with about 0.76–0.8% carbon cools at 727 °C and turns into pearlite, which is made of alternate layers of ferrite and cementite. Shortcut: eutectoid steel → pearlite.", 2],
+    ['Austenite has which crystal structure?', ['FCC', 'BCC', 'HCP', 'Simple cubic'], "Austenite is the high-temperature form of iron (γ-iron) with carbon dissolved in it, and it has a face-centred cubic (FCC) structure. Shortcut: austenite = FCC; ferrite (α-iron) = BCC.", 2],
     ['Martensite in steel is formed by:', ['Rapid quenching of austenite', 'Slow furnace cooling', 'Annealing', 'Normalising'], 'A hard, brittle, body-centred tetragonal phase.', 1],
     ['Cementite is:', ['Iron carbide, Fe₃C (6.67% C)', 'Pure iron', 'A solid solution of carbon in FCC iron', 'An iron–nickel alloy'], 'Hard and brittle.', 2],
     ['Tempering after hardening is done to:', ['Reduce brittleness and relieve stresses', 'Increase hardness further', 'Melt the surface', 'Add carbon'], 'Some hardness is traded for toughness.', 1],
     ['Stainless steel contains at least about:', ['10.5% chromium', '2% carbon', '18% tungsten', '50% nickel'], 'Chromium forms a protective oxide film.', 2],
     ['Brass is an alloy of:', ['Copper and zinc', 'Copper and tin', 'Iron and carbon', 'Aluminium and magnesium'], 'Bronze is copper and tin.', 1],
     ['The atomic packing factor of an FCC crystal is:', ['0.74', '0.68', '0.52', '0.34'], 'BCC is 0.68; simple cubic 0.52.', 2],
-    ['The coordination number of a BCC lattice is:', ['8', '12', '6', '4'], 'FCC and HCP have 12.', 2],
+    ['The coordination number of a BCC lattice is:', ['8', '12', '6', '4'], "In a body-centred cubic (BCC) lattice, the atom at the centre touches 8 corner atoms, so its coordination number is 8. Shortcut: BCC = 8; FCC and HCP = 12; simple cubic = 6.", 2],
   ] },
   // ================= BIOTECHNOLOGY (GATE BT) =================
   { subject: 'biology', topic: 'Biotechnology', sub: 'Tools & bioprocess', items: [
@@ -229,7 +229,7 @@ export const CUR_DEEP2: CSet[] = [
   { subject: 'gk', topic: 'Indian Polity', sub: 'More articles & landmark cases', items: [
     ['Equality before law is guaranteed by:', ['Article 14', 'Article 15', 'Article 16', 'Article 17'], 'Article 15 prohibits discrimination; 16 covers public employment.', 1],
     ['The Uniform Civil Code is mentioned in:', ['Article 44 (Directive Principles)', 'Article 14', 'Article 32', 'Article 51A'], "The Uniform Civil Code is mentioned in Article 44, which is one of the Directive Principles of State Policy, so it is a goal for the State and not a Fundamental Right. Shortcut: Article 44 = UCC.", 2],
-    ['Fundamental Duties are listed in:', ['Article 51A', 'Article 21', 'Article 39', 'Article 368'], 'Added by the 42nd Amendment, 1976.', 1],
+    ['Fundamental Duties are listed in:', ['Article 51A', 'Article 21', 'Article 39', 'Article 368'], "Fundamental Duties are listed in Article 51A in Part IV-A of the Constitution, which was added by the 42nd Amendment in 1976. Shortcut: Fundamental Rights = Part III; Directive Principles = Part IV; Fundamental Duties = Article 51A.", 1],
     ['The President\'s power to grant pardons is under:', ['Article 72', 'Article 161', 'Article 123', 'Article 143'], "Article 72 gives the President the power to grant pardons, reprieves and remissions of sentences. Shortcut: Article 161 gives the Governor a similar but narrower power.", 2],
     ['The President can promulgate ordinances under:', ['Article 123', 'Article 213', 'Article 356', 'Article 110'], "Article 123 gives the President the power to promulgate ordinances when Parliament is not in session. Shortcut: Article 213 gives the same power to Governors.", 2],
     ['The procedure for amending the Constitution is in:', ['Article 368', 'Article 356', 'Article 370', 'Article 352'], "Article 368 in Part XX of the Constitution lays down the power of Parliament and the procedure for amending the Constitution. Shortcut: Article 368 = amendment; Article 356 = President's rule; Article 352 = national emergency.", 1],
@@ -240,12 +240,12 @@ export const CUR_DEEP2: CSet[] = [
     ['Disputes about the election of the President are decided by the:', ['Supreme Court', 'Election Commission', 'Parliament', 'High Court of Delhi'], "Under Article 71, all doubts and disputes about the election of the President or Vice-President are decided by the Supreme Court. Shortcut: President/Vice-President election disputes = Supreme Court.", 2],
   ] },
   { subject: 'gk', topic: 'Indian History', sub: 'More events & dynasties', items: [
-    ['The Revolt of 1857 began at:', ['Meerut', 'Delhi', 'Kanpur', 'Lucknow'], 'On 10 May 1857.', 1],
+    ['The Revolt of 1857 began at:', ['Meerut', 'Delhi', 'Kanpur', 'Lucknow'], "The Revolt of 1857 began on 10 May 1857 when the sepoys at Meerut rose against the British and then marched to Delhi.", 1],
     ['The Lucknow Pact (1916) was between the Congress and the:', ['Muslim League', 'British government', 'Hindu Mahasabha', 'Swaraj Party'], "The Lucknow Pact (1916) was an agreement between the Congress and the Muslim League, in which both made joint demands for self-government. Shortcut: Lucknow 1916 = Congress–League unity.", 2],
     ['The Poona Pact (1932) was signed between Gandhi and:', ['Dr B. R. Ambedkar', 'Muhammad Ali Jinnah', 'Lord Irwin', 'Subhas Chandra Bose'], 'It replaced separate electorates for depressed classes with reserved seats.', 1],
     ['Provincial autonomy was introduced by the:', ['Government of India Act, 1935', 'Indian Councils Act, 1909', 'Government of India Act, 1919', 'Indian Independence Act, 1947'], "The Government of India Act, 1935 introduced provincial autonomy, giving elected ministries real power in the provinces. Shortcut: 1919 Act = dyarchy in provinces; 1935 Act = provincial autonomy.", 2],
     ['The Battle of Talikota (1565) led to the decline of the:', ['Vijayanagara Empire', 'Mughal Empire', 'Maratha Empire', 'Chola Empire'], "The Battle of Talikota (1565), in which the combined Deccan Sultanates defeated Vijayanagara, led to the decline of the Vijayanagara Empire. Shortcut: Talikota 1565 = fall of Vijayanagara's power.", 2],
-    ['In the Third Battle of Panipat (1761), the Marathas were defeated by:', ['Ahmad Shah Abdali', 'Nadir Shah', 'Babur', 'Robert Clive'], 'Abdali was the ruler of Afghanistan.', 1],
+    ['In the Third Battle of Panipat (1761), the Marathas were defeated by:', ['Ahmad Shah Abdali', 'Nadir Shah', 'Babur', 'Robert Clive'], "In the Third Battle of Panipat in 1761, Ahmad Shah Abdali, the ruler of Afghanistan, defeated the Marathas. Shortcut: First Panipat 1526 = Babur; Second 1556 = Akbar; Third 1761 = Ahmad Shah Abdali.", 1],
     ['The Chinese pilgrim Fa-Hien visited India during the reign of:', ['Chandragupta II', 'Harsha', 'Ashoka', 'Kanishka'], "The Chinese pilgrim Fa-Hien visited India during the reign of the Gupta emperor Chandragupta II (Vikramaditya). Shortcut: Fa-Hien = Chandragupta II; Hiuen Tsang = Harsha.", 2],
     ['The Kailasa temple at Ellora was built by the:', ['Rashtrakuta king Krishna I', 'Chola king Rajaraja I', 'Pallava king Narasimhavarman', 'Chalukya king Pulakeshin II'], "The Kailasa temple at Ellora, carved out of a single rock, was built by the Rashtrakuta king Krishna I in the 8th century. Shortcut: Ellora Kailasa = Krishna I, Rashtrakuta.", 2],
     ['The Sun Temple at Konark was built by:', ['Narasimhadeva I of the Eastern Ganga dynasty', 'Rajendra Chola', 'Krishnadevaraya', 'Harsha'], "The Sun Temple at Konark in Odisha was built in the 13th century by Narasimhadeva I of the Eastern Ganga dynasty. Shortcut: Konark = Eastern Ganga.", 2],
@@ -260,7 +260,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The Sardar Sarovar Dam is on the river:', ['Narmada', 'Tapi', 'Mahi', 'Sabarmati'], 'In Gujarat.', 1],
     ['The Ten Degree Channel separates:', ['Andaman Islands from Nicobar Islands', 'India from Sri Lanka', 'Lakshadweep from Maldives', 'Little Andaman from South Andaman'], "The Ten Degree Channel, which lies along the 10°N latitude, separates the Andaman Islands from the Nicobar Islands. Shortcut: Duncan Passage separates South Andaman from Little Andaman.", 2],
     ['Lakshadweep islands are mainly of:', ['Coral origin', 'Volcanic origin', 'Continental origin', 'Glacial origin'], 'They are atolls in the Arabian Sea.', 1],
-    ['Kaziranga National Park is famous for the:', ['One-horned rhinoceros', 'Asiatic lion', 'Snow leopard', 'Nilgiri tahr'], 'In Assam. Gir is home to the Asiatic lion.', 1],
+    ['Kaziranga National Park is famous for the:', ['One-horned rhinoceros', 'Asiatic lion', 'Snow leopard', 'Nilgiri tahr'], "Kaziranga National Park in Assam is famous for the one-horned rhinoceros and holds the largest population of them in the world. Shortcut: Kaziranga = one-horned rhino; Gir = Asiatic lion.", 1],
     ['Winter rainfall in north-west India is mainly brought by:', ['Western disturbances', 'The south-west monsoon', 'The retreating monsoon', 'Tropical cyclones'], 'Important for the rabi wheat crop.', 1],
     ['The Tungabhadra and the Bhima are tributaries of the:', ['Krishna', 'Godavari', 'Kaveri', 'Mahanadi'], "The Tungabhadra and the Bhima are both tributaries of the Krishna river. Shortcut: Indravati, Manjira and Pranahita join the Godavari.", 2],
   ] },
@@ -284,7 +284,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The state animal of Telangana is the:', ['Spotted deer', 'Blackbuck', 'Tiger', 'Elephant'], "The spotted deer (chital), called 'Jinka' in Telugu, is the state animal of Telangana. Shortcut: Telangana = spotted deer (Jinka); Andhra Pradesh = blackbuck.", 2],
     ['The integration of Hyderabad State into India in September 1948 is known as:', ['Operation Polo', 'Operation Vijay', 'Operation Blue Star', 'Operation Flood'], 'Also called the "police action".', 1],
     ['The Nagarjuna Sagar and Srisailam dams are on the river:', ['Krishna', 'Godavari', 'Tungabhadra', 'Penna'], "Both the Nagarjuna Sagar dam and the Srisailam dam are large multipurpose projects built across the Krishna river. Shortcut: Nagarjuna Sagar and Srisailam = Krishna.", 1],
-    ['The Salar Jung Museum is in:', ['Hyderabad', 'Visakhapatnam', 'Vijayawada', 'Warangal'], 'One of India\'s national museums.', 1],
+    ['The Salar Jung Museum is in:', ['Hyderabad', 'Visakhapatnam', 'Vijayawada', 'Warangal'], "The Salar Jung Museum, one of India's three national museums, is in Hyderabad on the southern bank of the Musi river.", 1],
   ] },
   // ================= COMMERCE (CA Foundation) =================
   { subject: 'commerce', topic: 'Accounting', sub: 'Concepts & statements', items: [
@@ -332,7 +332,7 @@ export const CUR_DEEP2: CSet[] = [
     ['The National Education Policy 2020 replaced the:', ['National Policy on Education, 1986', 'Kothari Commission, 1966', 'Right to Education Act, 2009', 'UGC Act, 1956'], "The National Education Policy 2020 replaced the National Policy on Education of 1986, which had been modified in 1992. Shortcut: education policies: 1968 → 1986 → 2020.", 2],
     ['The UGC became a statutory body by an Act of Parliament in:', ['1956', '1947', '1953', '1966'], "The UGC was set up in 1953 but became a statutory body only when Parliament passed the UGC Act in 1956. Shortcut: UGC statutory = 1956.", 2],
     ['NAAC is responsible for:', ['Assessment and accreditation of higher education institutions', 'Conducting entrance exams', 'Funding school education', 'Recruiting teachers'], 'Headquartered in Bengaluru.', 1],
-    ['SWAYAM is India\'s platform for:', ['Online courses (MOOCs)', 'Scholarships only', 'Teacher recruitment', 'University rankings'], 'Courses from school to postgraduate level.', 1],
+    ['SWAYAM is India\'s platform for:', ['Online courses (MOOCs)', 'Scholarships only', 'Teacher recruitment', 'University rankings'], "SWAYAM is the Government of India's online platform for MOOCs (Massive Open Online Courses), offering courses from school level to postgraduate level.", 1],
     ['In communication, "noise" refers to:', ['Anything that distorts or blocks the message', 'Only loud sounds', 'The feedback given', 'The channel used'], 'It can be physical, semantic or psychological.', 1],
   ] },
 ];
