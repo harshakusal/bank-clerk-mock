@@ -210,7 +210,7 @@ const FAQ: [string, string][] = [
 ];
 
 
-const BANNERS: { img: string; alt: string; kicker: string; title: string; cta: string; tone: string; act: 'guest' | 'state' | 'daily' }[] = [
+const BANNERS: { img: string; alt: string; kicker: string; title: string; cta: string; tone: string; act: 'guest' | 'state' | 'daily' | 'lang' }[] = [
   {
     img: 'free-mock',
     alt: 'Student answering a free mock test on a tablet',
@@ -236,7 +236,7 @@ const BANNERS: { img: string; alt: string; kicker: string; title: string; cta: s
     title: 'Practise in Telugu and Hindi',
     cta: 'Try in your language',
     tone: 'teal',
-    act: 'guest',
+    act: 'lang',
   },
   {
     img: 'ssc',
@@ -282,6 +282,7 @@ function BannerCarousel({ loggedIn, open }: { loggedIn: boolean; open: (hash: st
 
   const act = (a: (typeof BANNERS)[number]['act']) => {
     if (a === 'daily') return scrollToId('daily');
+    if (a === 'lang') return open('#/exam/ssc-cgl-t1'); // SSC CGL Tier 1 offers Telugu and Hindi medium practice
     if (a === 'state') {
       scrollToId('exams');
       setTimeout(() => document.getElementById('state-pick-landing')?.focus({ preventScroll: true }), 600);
@@ -354,12 +355,12 @@ function BannerCarousel({ loggedIn, open }: { loggedIn: boolean; open: (hash: st
 }
 
 
-const CATEGORY_CARDS: { img: string; alt: string; title: string; sub: string; cat?: string; scroll?: string }[] = [
+const CATEGORY_CARDS: { img: string; alt: string; title: string; sub: string; cat?: string; scroll?: string; href?: string }[] = [
   { img: 'banking', alt: 'Student preparing for banking exams with a laptop and calculator', title: 'Banking', sub: 'IBPS · SBI · RBI · Insurance', cat: 'Banking' },
   { img: 'ssc', alt: 'Two students revising together for SSC exams', title: 'SSC', sub: 'CGL · CHSL · MTS · GD', cat: 'SSC' },
   { img: 'railways', alt: 'Student revising on a railway platform beside a train', title: 'Railways', sub: 'RRB NTPC · Group D · ALP', cat: 'Railways' },
   { img: 'police-state', alt: 'Aspirant training for police and state government exams', title: 'Police & State exams', sub: 'Constable · SI · State PSC', cat: 'Police' },
-  { img: 'languages', alt: 'Student practising with headphones in Telugu and Hindi', title: 'Telugu & Hindi', sub: 'Practise in your language', scroll: 'exams' },
+  { img: 'languages', alt: 'Student practising with headphones in Telugu and Hindi', title: 'Telugu & Hindi', sub: 'Practise in your language', href: '#/exam/ssc-cgl-t1' },
 ];
 
 function CategoryCards({ open }: { open: (hash: string) => void }) {
@@ -379,6 +380,10 @@ function CategoryCards({ open }: { open: (hash: string) => void }) {
               style={{ transitionDelay: k * 60 + 'ms' }}
               onClick={() => {
                 if (c.scroll) return scrollToId(c.scroll);
+                if (c.href) {
+                  recordVisit(c.title, c.href, 'Practice in your language');
+                  return open(c.href);
+                }
                 recordVisit(c.title + ' exams', '#/exams?cat=' + encodeURIComponent(c.cat!), 'Exam category');
                 open('#/exams?cat=' + encodeURIComponent(c.cat!));
               }}
