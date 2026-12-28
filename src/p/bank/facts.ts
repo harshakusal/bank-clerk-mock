@@ -841,15 +841,15 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'Gir National Park': 'Gir is the last home of the Asiatic lion.',
     'Sundarbans National Park': 'The Sundarbans is famous for the Royal Bengal tiger and its mangrove forests.',
     'Keibul Lamjao National Park': 'Keibul Lamjao is the only floating national park in the world; it lies on Loktak Lake.',
-    'Kasu Brahmananda Reddy National Park': 'It is located in the middle of Hyderabad, Telangana.',
-    'Papikonda National Park': 'Papikonda National Park lies along the Godavari river in Andhra Pradesh.',
+    'Kasu Brahmananda Reddy National Park': 'It lies in the middle of Hyderabad.',
+    'Papikonda National Park': 'It lies along the Godavari river.',
     'Hemis National Park': 'Hemis is the largest national park in India and is known for the snow leopard.',
     'Manas National Park': 'Manas is a UNESCO World Heritage Site and a tiger reserve.',
     'Periyar National Park': 'Periyar is famous for its elephants and a lake inside the park.',
   } },
   'Dams & rivers': { s: '{k} is built on the {v} river.', rows: {
     'Nagarjuna Sagar Dam': 'Nagarjuna Sagar, on the border of Telangana and Andhra Pradesh, is one of the largest masonry dams in the world.',
-    'Srisailam Dam': 'The Srisailam dam is built across the Krishna river in the Nallamala hills.',
+    'Srisailam Dam': 'It lies in the Nallamala hills.',
     'Hirakud Dam': 'Hirakud is one of the longest earthen dams in the world.',
     'Tehri Dam': 'Tehri is the highest dam in India.',
     'Sardar Sarovar Dam': 'Sardar Sarovar is a major dam of Gujarat on the Narmada.',
@@ -899,7 +899,7 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'discovering the electron': 'J. J. Thomson discovered the electron using cathode ray experiments.',
   } },
   // ---------------- Polity, history, economy & banking ----------------
-  'Constitution articles': { s: 'Article {k} of the Indian Constitution deals with: {v}.', rows: {
+  'Constitution articles': { s: 'Article {k} of the Indian Constitution covers "{v}".', rows: {
     '32': 'Dr B. R. Ambedkar called Article 32 the "heart and soul" of the Constitution.',
     '21': 'The Supreme Court has read Article 21 widely, and it now includes the right to privacy.',
     '21A': 'Article 21A was added by the 86th Amendment in 2002.',
@@ -913,7 +913,7 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     '280': 'The Finance Commission is set up by the President every five years.',
     '17': 'The practice of untouchability is an offence punishable by law.',
   } },
-  'Schedules': { s: 'The {k} Schedule of the Constitution deals with: {v}.', more: 'The Constitution originally had 8 Schedules; it now has 12.', rows: {
+  'Schedules': { s: 'The {k} Schedule of the Constitution covers "{v}".', more: 'The Constitution originally had 8 Schedules; it now has 12.', rows: {
     'Eighth': 'The Eighth Schedule originally had 14 languages; it now lists 22.',
     'Tenth': 'The anti-defection law was added by the 52nd Amendment in 1985.',
     'Seventh': 'The Seventh Schedule divides subjects among the Union, State and Concurrent Lists.',
@@ -986,7 +986,7 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'Bank of Baroda': 'Bank of Baroda was founded in 1908 by Maharaja Sayajirao Gaekwad III.',
     'Indian Bank': 'Indian Bank and Indian Overseas Bank are both headquartered in Chennai.',
   } },
-  'Banking terms': { s: 'In banking, {k} refers to: {v}.', rows: {
+  'Banking terms': { s: 'In banking, {k} means "{v}".', rows: {
     'CRR': 'CRR is kept as cash with the RBI, and banks earn no interest on it.',
     'SLR': 'SLR is kept by the bank itself in liquid assets such as gold and government securities.',
     'Repo rate': 'When the repo rate rises, borrowing from the RBI becomes costlier for banks.',
@@ -1012,7 +1012,7 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'the second bank nationalisation (6 banks)': '6 more commercial banks were nationalised in 1980.',
     'the State Bank of India (from Imperial Bank)': 'The Imperial Bank of India was renamed the State Bank of India in 1955.',
     'NABARD': 'NABARD was set up on the recommendation of the B. Sivaraman Committee.',
-    'SEBI as a statutory body': 'SEBI was first set up in 1988 and became a statutory body in 1992.',
+    'SEBI as a statutory body': 'SEBI was first set up in 1988, before it got statutory powers.',
   } },
   'Insurance companies & regulators': { s: 'The headquarters of {k} is in {v}.', rows: {
     'IRDAI': 'IRDAI is the Insurance Regulatory and Development Authority of India, the regulator of the insurance sector.',
@@ -1033,7 +1033,7 @@ const EXPLAIN: Record<string, ExplainSpec> = {
   } },
   'Diseases & pathogens': { s: '{k} is caused by a {lv}.', rows: {
     'Malaria': 'Malaria is spread by the bite of an infected female Anopheles mosquito.',
-    'Dengue': 'Dengue is spread by the Aedes mosquito.',
+    'Dengue': 'The Aedes mosquito usually bites during the day.',
     'Tuberculosis': 'Tuberculosis mainly affects the lungs.',
     'AIDS': 'HIV attacks the immune system, which makes the body weak against infections.',
     'Cholera': 'Cholera spreads through contaminated water and food.',
@@ -1147,7 +1147,7 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'Zinc blende': 'Zinc blende is zinc sulphide (ZnS).',
     'Calamine': 'Calamine is zinc carbonate (ZnCO₃).',
     'Chalcopyrite': 'Chalcopyrite is a copper iron sulphide and the main ore of copper.',
-    'Pitchblende': 'Pitchblende is an ore of uranium.',
+    'Pitchblende': 'Pitchblende is also a source of radium.',
     'Cassiterite': 'Cassiterite is tin oxide (SnO₂).',
   } },
   'Functional groups': { s: 'In IUPAC naming, {k} is shown by the suffix {v}.', rows: {
@@ -1216,7 +1216,6 @@ const EXPLAIN: Record<string, ExplainSpec> = {
     'Ctrl + X': 'Cut removes the selected item and places it on the clipboard.',
     'Ctrl + C': 'Copy places a copy of the selected item on the clipboard.',
     'Ctrl + V': 'Paste inserts the contents of the clipboard.',
-    'Alt + F4': 'Alt + F4 closes the active window.',
     'F5': 'F5 reloads the current page or window.',
   } },
   'Generations of computers': { s: 'The {k} generation of computers used {lv}.', rows: {
@@ -1301,7 +1300,7 @@ export const FACTS: GenDef[] = [
   { ...E('Vocabulary', 'Idioms & phrases'), gen: (r, d) => { const [i, m] = pick(r, IDIOMS); const others = shuffle(r, IDIOMS.filter((x) => x[0] !== i)).slice(0, 3).map((x) => x[1]);
     return mcq(r, { ...E('Vocabulary', 'Idioms & phrases'), d: d >= 2 ? 2 : 1, q: `What is the meaning of the idiom "${i}"?`, exp: [`"${i}" means: ${m.toLowerCase()}.`] }, m, others, 4, 'fact'); } },
   { ...E('Vocabulary', 'One-word substitution'), gen: (r, d) => { const [p, w] = pick(r, ONEWORD); const others = shuffle(r, ONEWORD.filter((x) => x[1] !== w)).map((x) => x[1]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
-    return mcq(r, { ...E('Vocabulary', 'One-word substitution'), d: d >= 2 ? 2 : 1, q: `Choose the one word for: "${p}"`, exp: [`${p} → ${w}.`] }, w, others, 4, 'fact'); } },
+    return mcq(r, { ...E('Vocabulary', 'One-word substitution'), d: d >= 2 ? 2 : 1, q: `Choose the one word for: "${p}"`, exp: [`"${w}" means ${p.charAt(0).toLowerCase() + p.slice(1)}.`] }, w, others, 4, 'fact'); } },
   { ...E('Vocabulary', 'Spelling'), gen: (r, d) => { const [c, w] = pick(r, SPELL);
     return mcq(r, { ...E('Vocabulary', 'Spelling'), d: d >= 2 ? 2 : 1, q: 'Choose the correctly spelt word.', exp: [`Correct spelling: ${c}.`] }, c, w, 4, 'fact'); } },
 ];
