@@ -3858,3 +3858,95 @@
   .lp-hero-in { align-items: start; }
   .lp-hero-copy { padding-top: 6px; }
 }
+
+/* ===== V2: DESKTOP HERO — ILLUSTRATION AS MAIN VISUAL, COMPACT PREVIEW ON ITS CORNER ===== */
+@media (min-width: 981px) {
+  .lp-hero-side {
+    display: block;
+    position: relative;
+    align-self: center;
+    padding: 0 0 64px;
+  }
+  .lp-hero-art-d {
+    width: 100%;
+  }
+  .lp-hero-art-d img {
+    aspect-ratio: 5 / 4;
+    object-position: 50% 30%;
+  }
+  .lp-hero-preview {
+    position: absolute;
+    right: -14px;
+    bottom: 0;
+    width: 60%;
+    z-index: 2;
+    filter: drop-shadow(0 26px 34px rgba(30, 27, 75, 0.28));
+  }
+  .lp-hero-preview .lp-preview {
+    border-radius: 14px;
+    border-color: #e0e7ff;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.85);
+  }
+  .lp-hero-preview .lp-preview-top {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .lp-hero-preview .lp-preview-dots {
+    display: none;
+  }
+  .lp-hero-preview .lp-preview-tabs {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .lp-hero-preview .lp-preview-tabs button {
+    padding: 4px 5px;
+    min-height: 26px;
+    font-size: 10.5px;
+  }
+  .lp-hero-preview .lp-preview-stage {
+    padding: 8px;
+    height: 196px;
+    overflow: hidden;
+    position: relative;
+  }
+  .lp-hero-preview .lp-preview-stage::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34px;
+    background: linear-gradient(180deg, rgba(241, 245, 249, 0), #f1f5f9);
+    pointer-events: none;
+  }
+  .lp-hero-preview .lp-preview-stage > * {
+    zoom: 0.74;
+  }
+  .lp-hero-preview .lp-preview-foot {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .lp-hero-preview .lp-preview-meta b {
+    font-size: 12px;
+  }
+  .lp-hero-preview .lp-preview-meta span {
+    font-size: 10.5px;
+  }
+  .lp-hero-preview .lp-preview-meta b {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lp-hero-preview .lp-preview-meta {
+    display: none;
+  }
+  .lp-hero-preview .lp-preview-try {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 9px;
+    min-height: 30px;
+    font-size: 11.5px;
+  }
+}

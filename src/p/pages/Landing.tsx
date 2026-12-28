@@ -544,7 +544,6 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                   height={720}
                   loading="eager"
                   decoding="async"
-                  fetchPriority="high"
                 />
               </figure>
 
@@ -636,7 +635,9 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
                   decoding="async"
                 />
               </figure>
-              <HeroSwitcher open={open} />
+              <div className="lp-hero-preview">
+                <HeroSwitcher open={open} />
+              </div>
             </div>
           </div>
         </section>
