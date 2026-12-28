@@ -645,6 +645,9 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
         {/* HIGHLIGHT BANNERS */}
         <BannerCarousel loggedIn={loggedIn} open={open} />
 
+        {/* EXAM CATEGORY IMAGE CARDS */}
+        <CategoryCards open={open} />
+
         {/* CONTINUE WHERE YOU LEFT OFF (RETURNING VISITORS) */}
         <div className="lp-wrap">
           <ContinueCard variant="landing" tick={dailyTick} onOpen={open} />
@@ -795,9 +798,6 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
             </div>
           </div>
         </section>
-
-        {/* EXAM CATEGORY IMAGE CARDS */}
-        <CategoryCards open={open} />
 
         {/* COMPLETE EXAM CATALOG */}
         <CatalogExplorer open={open} />
