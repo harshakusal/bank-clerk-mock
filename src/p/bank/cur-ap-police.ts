@@ -85,7 +85,7 @@ export const CUR_AP_POLICE: CSet[] = [
     ['The national women\'s helpline number in India is:', ['181', '100', '1098', '1930'], '1098 is Childline and 1930 is the cyber-crime helpline.', 1],
     ['Article 22 of the Constitution gives protection to a person who is:', ['Arrested or detained', 'Unemployed', 'A government employee', 'A taxpayer'], 'It includes the right to be informed of the grounds of arrest and to consult a lawyer.', 2],
     ['Which Article of the Constitution abolishes untouchability?', ['Article 17', 'Article 14', 'Article 21', 'Article 32'], 'Article 17 abolishes untouchability and forbids its practice in any form.', 1],
-    ['Which Article directs the State to separate the judiciary from the executive in public services?', ['Article 50', 'Article 44', 'Article 40', 'Article 48'], 'Article 50 is a Directive Principle of State Policy.', 2],
+    ['Which Article directs the State to separate the judiciary from the executive in public services?', ['Article 50', 'Article 44', 'Article 40', 'Article 48'], "Article 50, one of the Directive Principles of State Policy, directs the State to separate the judiciary from the executive in the public services. Shortcut: Article 50 = separation of judiciary from executive; Article 44 = uniform civil code.", 2],
     ['The Constitution (73rd Amendment) Act, 1992 gave constitutional status to:', ['Panchayati Raj institutions', 'Municipalities only', 'The Election Commission', 'The Finance Commission'], 'The 74th Amendment dealt with municipalities.', 1],
   ] },
   { subject: 'gk', topic: 'Science & Technology', sub: 'General science (APSLPRB)', items: [

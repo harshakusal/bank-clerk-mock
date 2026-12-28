@@ -126,7 +126,7 @@ export const CUR_SCI: CSet[] = [
   ] },
   // ---------------- Physics concepts ----------------
   { subject: 'physics', topic: 'Laws of Motion', sub: 'Concepts', items: [
-    ['Inertia of a body depends on its:', ['Mass', 'Velocity', 'Shape', 'Colour'], 'More mass = more inertia (Newton\'s first law).', 1],
+    ['Inertia of a body depends on its:', ['Mass', 'Velocity', 'Shape', 'Colour'], "Inertia is the tendency of a body to resist any change in its state of rest or motion, and it depends only on the mass of the body: more mass means more inertia.", 1],
     ['A passenger falls forward when a moving bus stops suddenly due to:', ['Inertia of motion', 'Inertia of rest', 'Friction', 'Gravity'], 'The body tends to keep moving.', 1],
     ['Rocket propulsion is based on:', ['Newton\'s third law', 'Newton\'s first law', 'Law of gravitation', 'Pascal\'s law'], 'Exhaust gases pushed back → equal and opposite push forward.', 1],
     ['Impulse is equal to change in:', ['Momentum', 'Kinetic energy', 'Velocity only', 'Acceleration'], "Impulse is force multiplied by the time it acts, and by Newton's second law this equals the change in momentum: J = FΔt = Δp. Shortcut: impulse = change in momentum.", 2],
@@ -174,7 +174,7 @@ export const CUR_SCI: CSet[] = [
     ['The audible range of human hearing is about:', ['20 Hz to 20 kHz', '2 Hz to 2 kHz', '20 kHz to 200 kHz', '200 Hz to 2 MHz'], 'Below = infrasound; above = ultrasound.', 1],
     ['The change in observed frequency due to relative motion is called the:', ['Doppler effect', 'Raman effect', 'Echo', 'Resonance'], 'An approaching source sounds higher-pitched.', 1],
     ['Pitch of a sound depends on its:', ['Frequency', 'Amplitude', 'Speed', 'Wavelength only in vacuum'], 'Loudness depends on amplitude.', 1],
-    ['SONAR uses:', ['Ultrasonic waves', 'Infrasonic waves', 'Radio waves', 'X-rays'], 'Echoes of ultrasound locate underwater objects.', 1],
+    ['SONAR uses:', ['Ultrasonic waves', 'Infrasonic waves', 'Radio waves', 'X-rays'], "SONAR (Sound Navigation and Ranging) sends ultrasonic waves into water and uses their echoes to find the distance and position of underwater objects. Shortcut: SONAR = ultrasound echoes underwater.", 1],
   ] },
   { subject: 'physics', topic: 'Modern Physics', sub: 'Concepts', items: [
     ['Photoelectric effect demonstrates the ___ nature of light.', ['Particle', 'Wave', 'Transverse', 'Longitudinal'], 'Light arrives as photons; Einstein won the 1921 Nobel for explaining it.', 1],
@@ -205,7 +205,7 @@ export const CUR_SCI: CSet[] = [
   ] },
   { subject: 'chemistry', topic: 'Chemical Reactions & Acids', sub: 'Concepts', items: [
     ['Rusting of iron is an example of:', ['Oxidation (corrosion)', 'Reduction', 'Neutralisation', 'Decomposition'], 'Iron reacts with O₂ and moisture to form hydrated iron(III) oxide.', 1],
-    ['The reaction between an acid and a base gives:', ['Salt and water', 'Only salt', 'Hydrogen gas', 'Oxygen gas'], 'Neutralisation.', 1],
+    ['The reaction between an acid and a base gives:', ['Salt and water', 'Only salt', 'Hydrogen gas', 'Oxygen gas'], "When an acid reacts with a base, they neutralise each other and form a salt and water. This reaction is called neutralisation. Shortcut: acid + base → salt + water.", 1],
     ['Which gas is evolved when zinc reacts with dilute HCl?', ['Hydrogen', 'Oxygen', 'Chlorine', 'Carbon dioxide'], 'Zn + 2HCl → ZnCl₂ + H₂.', 1],
     ['Lime water turns milky when this gas is passed through it:', ['CO₂', 'O₂', 'H₂', 'N₂'], "When CO₂ is passed through lime water, it forms calcium carbonate, a white insoluble substance, so the lime water turns milky: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Shortcut: lime water + CO₂ = milky.", 1],
     ['The pH of pure water at 25 °C is:', ['7', '0', '14', '1'], "Pure water at 25 °C is neutral, with equal concentrations of H⁺ and OH⁻ ions, so its pH is 7. Shortcut: pH below 7 = acidic; above 7 = basic.", 1],

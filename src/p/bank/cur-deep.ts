@@ -97,7 +97,7 @@ export const CUR_DEEP: CSet[] = [
     ['The IUPAC name of HCHO is:', ['Methanal', 'Methanol', 'Ethanal', 'Formic acid'], 'Formaldehyde is the simplest aldehyde.', 1],
     ['Markovnikov\'s rule applies to:', ['Addition of HX to unsymmetrical alkenes', 'Substitution in benzene', 'Elimination in alcohols', 'Esterification'], "Markovnikov's rule tells where H and X go when HX is added to an unsymmetrical alkene: the hydrogen attaches to the carbon that already has more hydrogen atoms. Shortcut: 'the rich get richer' — H goes to the carbon with more H.", 2],
     ['Nylon-6,6 is made from:', ['Hexamethylenediamine and adipic acid', 'Caprolactam only', 'Ethylene glycol and terephthalic acid', 'Isoprene'], 'A condensation polymer; PET is from ethylene glycol + terephthalic acid.', 2],
-    ['Natural rubber is a polymer of:', ['Isoprene (cis-1,4-polyisoprene)', 'Chloroprene', 'Styrene', 'Ethylene'], 'Neoprene is polychloroprene.', 1],
+    ['Natural rubber is a polymer of:', ['Isoprene (cis-1,4-polyisoprene)', 'Chloroprene', 'Styrene', 'Ethylene'], "Natural rubber is a polymer made of repeating isoprene units, and its chains have the cis-1,4 arrangement. Shortcut: natural rubber = isoprene; neoprene = chloroprene.", 1],
     ['Glucose and fructose are respectively:', ['An aldohexose and a ketohexose', 'Both aldoses', 'Both ketoses', 'A pentose and a hexose'], "Glucose and fructose have the same formula, C₆H₁₂O₆, but glucose has an aldehyde group (aldohexose) while fructose has a ketone group (ketohexose). Shortcut: glucose = aldose, fructose = ketose.", 2],
   ] },
   { subject: 'chemistry', topic: 'Coordination & Industrial Chemistry', sub: 'Complexes, catalysts & kinetics', items: [
@@ -158,7 +158,7 @@ export const CUR_DEEP: CSet[] = [
     ['The Cash Reserve Ratio (CRR) is the share of deposits that banks must:', ['Keep with the RBI as cash', 'Invest in government securities themselves', 'Lend to agriculture', 'Hold as gold'], 'SLR is kept by banks themselves in cash, gold and approved securities.', 2],
     ['The Planning Commission was replaced by NITI Aayog in:', ['2015', '2014', '2017', '2012'], 'NITI Aayog came into being on 1 January 2015.', 1],
     ['India\'s official GDP estimates are released by the:', ['National Statistics Office (MoSPI)', 'RBI', 'NITI Aayog', 'Finance Commission'], 'The NSO is under the Ministry of Statistics and Programme Implementation.', 2],
-    ['Stagflation means:', ['High inflation together with stagnant growth and high unemployment', 'Falling prices with high growth', 'Rapid growth with low inflation', 'Deflation only'], 'A combination of stagnation and inflation.', 2],
+    ['Stagflation means:', ['High inflation together with stagnant growth and high unemployment', 'Falling prices with high growth', 'Rapid growth with low inflation', 'Deflation only'], "Stagflation is a situation in which the economy is stagnant, with slow growth and high unemployment, while prices keep rising. Shortcut: stagflation = stagnation + inflation.", 2],
     ['NABARD was established in:', ['1982', '1969', '1991', '1975'], 'It is the apex development bank for agriculture and rural development.', 2],
     ['Priority-sector lending target for domestic scheduled commercial banks is:', ['40% of adjusted net bank credit', '18% of deposits', '25% of profits', '10% of total assets'], "RBI requires domestic scheduled commercial banks to give 40% of their adjusted net bank credit (ANBC) to priority sectors such as agriculture, MSMEs, education and housing. Shortcut: 40% overall, and inside it 18% for agriculture.", 3],
   ] },
@@ -216,7 +216,7 @@ export const CUR_DEEP: CSet[] = [
     ['A Buchholz relay protects:', ['Oil-immersed transformers', 'Transmission lines', 'Generators only', 'Induction motors'], 'It senses gas formed by internal faults.', 2],
   ] },
   { subject: 'elec', topic: 'Electrical Circuits', sub: 'Laws & instruments', items: [
-    ['Kirchhoff\'s current law is based on conservation of:', ['Charge', 'Energy', 'Momentum', 'Mass'], 'KVL is based on conservation of energy.', 1],
+    ['Kirchhoff\'s current law is based on conservation of:', ['Charge', 'Energy', 'Momentum', 'Mass'], "Kirchhoff's current law says that the total current entering a junction equals the total current leaving it, because electric charge cannot pile up at a point. Shortcut: KCL = conservation of charge; KVL = conservation of energy.", 1],
     ['The power factor of a purely inductive circuit is:', ['Zero (lagging)', 'Unity', '0.5 lagging', 'Zero (leading)'], 'Current lags voltage by 90°, so cos 90° = 0.', 1],
     ['Insulation resistance is measured with a:', ['Megger', 'Ammeter', 'Wattmeter', 'Energy meter'], 'A megger applies a high DC voltage and reads megohms.', 1],
   ] },
