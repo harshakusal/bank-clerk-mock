@@ -16,6 +16,8 @@ import {
   Check,
   X,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Download,
   Mail,
   UserRound,
@@ -206,6 +208,150 @@ const FAQ: [string, string][] = [
   ['Which exams are included?', '191+ Indian exams across AP Police Constable, Banking (IBPS, SBI, RBI), SSC, Railways, UPSC, Defence, State PSC, GATE, JEE, NEET, and MBA.'],
   ['Are you affiliated with IBPS, SSC, NTA, or APSLPRB?', 'No. PrepNova is an independent practice platform that simulates real exam interfaces to help aspirants prepare.'],
 ];
+
+
+const BANNERS: { img: string; alt: string; kicker: string; title: string; cta: string; tone: string; act: 'guest' | 'state' | 'daily' }[] = [
+  {
+    img: 'hero',
+    alt: 'Student practising a mock test on a laptop and phone',
+    kicker: 'No sign-up needed',
+    title: 'Your first full mock test is free',
+    cta: 'Start free mock',
+    tone: 'indigo',
+    act: 'guest',
+  },
+  {
+    img: 'police-state',
+    alt: 'Aspirant training outdoors for police and state exams',
+    kicker: 'AP, Telangana & every state',
+    title: 'Pick your state, see its exams first',
+    cta: 'Choose your state',
+    tone: 'violet',
+    act: 'state',
+  },
+  {
+    img: 'languages',
+    alt: 'Student learning with headphones and a tablet',
+    kicker: 'తెలుగు · हिन्दी · English',
+    title: 'Practise in Telugu and Hindi',
+    cta: 'Try in your language',
+    tone: 'teal',
+    act: 'guest',
+  },
+  {
+    img: 'ssc',
+    alt: 'Two students revising together for a government exam',
+    kicker: 'A few minutes a day',
+    title: 'Daily practice: question of the day',
+    cta: "Solve today's question",
+    tone: 'amber',
+    act: 'daily',
+  },
+];
+
+function BannerCarousel({ loggedIn, open }: { loggedIn: boolean; open: (hash: string) => void }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = BANNERS.length;
+
+  const goTo = (i: number, smooth = true) => {
+    const el = track.current;
+    if (!el) return;
+    const k = (i + n) % n;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: k * el.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+
+  useEffect(() => {
+    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => {
+      const el = track.current;
+      if (!el || document.hidden) return;
+      const cur = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+      goTo(cur + 1);
+    }, 5500);
+    return () => clearInterval(t);
+  }, [paused]);
+
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    setIdx(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+  };
+
+  const act = (a: (typeof BANNERS)[number]['act']) => {
+    if (a === 'daily') return scrollToId('daily');
+    if (a === 'state') {
+      scrollToId('exams');
+      setTimeout(() => document.getElementById('state-pick-landing')?.focus({ preventScroll: true }), 600);
+      return;
+    }
+    if (loggedIn) location.hash = '#/exams';
+    else go('#/exams');
+    void open;
+  };
+
+  return (
+    <section
+      className="lp-banners"
+      aria-roledescription="carousel"
+      aria-label="PrepNova highlights"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+    >
+      <div className="lp-wrap">
+        <div className="lp-bn-shell">
+          <div className="lp-bn-track" ref={track} onScroll={onScroll}>
+            {BANNERS.map((b, i) => (
+              <article
+                key={b.title}
+                className={'lp-bn lp-bn-' + b.tone}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${n}`}
+                aria-hidden={idx !== i}
+              >
+                <div className="lp-bn-copy">
+                  <span className="lp-bn-kicker">{b.kicker}</span>
+                  <h2>{b.title}</h2>
+                  <button type="button" className="lp-btn lp-bn-btn" onClick={() => act(b.act)} tabIndex={idx === i ? 0 : -1}>
+                    {b.cta} <ArrowRight size={16} />
+                  </button>
+                </div>
+                <div className="lp-bn-media">
+                  <img src={`./img/landing/${b.img}.webp`} alt={b.alt} width={800} height={600} loading="lazy" decoding="async" />
+                </div>
+              </article>
+            ))}
+          </div>
+          <button type="button" className="lp-bn-nav prev" aria-label="Previous banner" onClick={() => goTo(idx - 1)}>
+            <ChevronLeft size={20} />
+          </button>
+          <button type="button" className="lp-bn-nav next" aria-label="Next banner" onClick={() => goTo(idx + 1)}>
+            <ChevronRight size={20} />
+          </button>
+          <div className="lp-bn-dots" role="tablist" aria-label="Choose banner">
+            {BANNERS.map((b, i) => (
+              <button
+                key={b.title}
+                type="button"
+                role="tab"
+                aria-selected={idx === i}
+                aria-label={`Banner ${i + 1}: ${b.title}`}
+                className={idx === i ? 'on' : ''}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: boolean; onGuest: () => void }) {
   useReveal();
@@ -446,6 +592,9 @@ export default function Landing({ loggedIn = false, onGuest }: { loggedIn?: bool
             </div>
           </div>
         </section>
+
+        {/* HIGHLIGHT BANNERS */}
+        <BannerCarousel loggedIn={loggedIn} open={open} />
 
         {/* CONTINUE WHERE YOU LEFT OFF (RETURNING VISITORS) */}
         <div className="lp-wrap">
