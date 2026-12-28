@@ -55,7 +55,7 @@ export const CUR_GK: CSet[] = [
   ] },
   { subject: 'gk', topic: 'Geography', sub: 'Indian & world geography', items: [
     ['The Tropic of Cancer does NOT pass through which state?', ['Odisha', 'Jharkhand', 'Gujarat', 'Mizoram'], 'It passes through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.', 2],
-    ['The longest river flowing entirely within India is:', ['Ganga', 'Godavari', 'Krishna', 'Narmada'], 'Godavari is the longest peninsular river ("Dakshin Ganga").', 1],
+    ['The longest river flowing entirely within India is:', ['Ganga', 'Godavari', 'Krishna', 'Narmada'], "The Ganga, about 2,525 km long, is the longest river that flows entirely within India. The Godavari is the longest river of peninsular India and is called the 'Dakshin Ganga'.", 1],
     ['Which river flows westward into the Arabian Sea?', ['Narmada', 'Godavari', 'Krishna', 'Mahanadi'], "The Narmada flows westward through a rift valley between the Vindhya and Satpura ranges and drains into the Arabian Sea. Shortcut: west-flowing rivers = Narmada and Tapi.", 1],
     ['The southernmost point of India is:', ['Indira Point', 'Kanyakumari', 'Rameswaram', 'Port Blair'], 'Indira Point is on Great Nicobar Island; Kanyakumari is the mainland tip.', 2],
     ['Black (regur) soil is best suited for:', ['Cotton', 'Tea', 'Rice', 'Coffee'], 'It retains moisture; formed from Deccan lava rocks.', 1],
@@ -94,7 +94,7 @@ export const CUR_GK: CSet[] = [
     ['Which metal is liquid at room temperature?', ['Mercury', 'Sodium', 'Gallium', 'Aluminium'], "Mercury is the only metal that is liquid at ordinary room temperature (about 25 °C). Gallium is also sometimes mentioned, but it melts at about 30 °C, which is above normal room temperature.", 1],
     ['ISRO\'s headquarters is in:', ['Bengaluru', 'Sriharikota', 'Thiruvananthapuram', 'Hyderabad'], 'Launches happen at Satish Dhawan Space Centre, Sriharikota.', 1],
     ['India\'s first satellite was:', ['Aryabhata', 'Bhaskara', 'Rohini', 'INSAT-1A'], "Aryabhata, named after the ancient Indian astronomer, was India's first satellite and was launched on 19 April 1975 by a Soviet rocket.", 1],
-    ['Chandrayaan-3 landed near the Moon\'s:', ['South pole region', 'North pole', 'Equator', 'Far side centre'], 'On 23 August 2023, now celebrated as National Space Day.', 1],
+    ['Chandrayaan-3 landed near the Moon\'s:', ['South pole region', 'North pole', 'Equator', 'Far side centre'], "Chandrayaan-3 landed near the south pole region of the Moon on 23 August 2023, and this date is now celebrated as National Space Day.", 1],
     ['The SI unit of work and energy is the joule, named after:', ['James Prescott Joule', 'James Watt', 'Isaac Newton', 'Michael Faraday'], '1 J = 1 N·m.', 1],
     ['Which blood cells fight infections?', ['White blood cells', 'Red blood cells', 'Platelets', 'Plasma proteins'], 'WBCs (leucocytes) are part of the immune system.', 1],
     ['The largest gland in the human body is the:', ['Liver', 'Pancreas', 'Thyroid', 'Pituitary'], "The liver is the largest gland in the human body and produces bile, which helps digest fats. Shortcut: largest gland = liver; master gland = pituitary.", 1],

@@ -37,9 +37,9 @@ export const CUR_DEEP: CSet[] = [
     ['The human genome has approximately:', ['3 billion base pairs', '3 million base pairs', '30 billion base pairs', '300 thousand base pairs'], "The human genome has about 3 billion (3 × 10⁹) base pairs in a haploid set. Shortcut: 3 billion bp.", 2],
   ] },
   { subject: 'biology', topic: 'Human Physiology', sub: 'Hormones & chemical coordination', items: [
-    ['Insulin is secreted by the:', ['Beta cells of the islets of Langerhans', 'Alpha cells of the islets', 'Adrenal cortex', 'Thyroid gland'], 'Alpha cells secrete glucagon; beta cells secrete insulin.', 1],
+    ['Insulin is secreted by the:', ['Beta cells of the islets of Langerhans', 'Alpha cells of the islets', 'Adrenal cortex', 'Thyroid gland'], "Insulin is secreted by the beta cells of the islets of Langerhans in the pancreas and lowers blood sugar. Shortcut: beta cells = insulin; alpha cells = glucagon.", 1],
     ['Which hormone is called the "emergency hormone"?', ['Adrenaline', 'Insulin', 'Thyroxine', 'Oxytocin'], "Adrenaline, released by the adrenal medulla, prepares the body for 'fight or flight' in emergencies by raising heart rate, blood pressure and blood sugar. Shortcut: adrenaline = emergency hormone.", 1],
-    ['Simple goitre is mainly caused by deficiency of:', ['Iodine', 'Iron', 'Calcium', 'Vitamin D'], 'Iodine is needed to make thyroid hormones.', 1],
+    ['Simple goitre is mainly caused by deficiency of:', ['Iodine', 'Iron', 'Calcium', 'Vitamin D'], "Iodine is needed by the thyroid gland to make thyroid hormones. When the diet lacks iodine, the thyroid gland swells, causing simple goitre.", 1],
     ['Diabetes insipidus is caused by deficiency of:', ['ADH (vasopressin)', 'Insulin', 'Glucagon', 'Aldosterone'], 'Without ADH, kidneys cannot concentrate urine, causing large volumes of dilute urine.', 2],
     ['Melatonin is secreted by the:', ['Pineal gland', 'Pituitary gland', 'Thymus', 'Adrenal medulla'], "Melatonin is secreted by the pineal gland and controls the body's sleep–wake (day–night) rhythm. Shortcut: pineal = melatonin = sleep.", 2],
   ] },
@@ -52,7 +52,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'biology', topic: 'Biotechnology', sub: 'Microbes & genetic engineering', items: [
     ['Penicillin was discovered by:', ['Alexander Fleming', 'Louis Pasteur', 'Robert Koch', 'Edward Jenner'], 'Fleming noticed Penicillium mould killing Staphylococcus in 1928.', 1],
-    ['Biogas is mainly:', ['Methane', 'Carbon monoxide', 'Hydrogen sulphide', 'Nitrogen'], 'Methanogens produce methane from organic waste.', 1],
+    ['Biogas is mainly:', ['Methane', 'Carbon monoxide', 'Hydrogen sulphide', 'Nitrogen'], "Biogas is produced when methanogenic bacteria break down organic waste without oxygen, and it is mainly methane (about 55–65%), with carbon dioxide making up most of the rest.", 1],
     ['Restriction enzymes cut DNA at:', ['Specific recognition (often palindromic) sequences', 'Random positions', 'Only the ends of chromosomes', 'RNA sites'], 'Each restriction endonuclease recognises a particular base sequence.', 2],
     ['Taq polymerase used in PCR is obtained from:', ['Thermus aquaticus', 'Escherichia coli', 'Bacillus thuringiensis', 'Agrobacterium tumefaciens'], "Taq polymerase, used in PCR, is obtained from the heat-loving bacterium Thermus aquaticus, so it survives the high temperature of the denaturation step. Shortcut: Taq = Thermus aquaticus.", 2],
     ['Bt cotton gives protection against:', ['Bollworms (insect pests)', 'Fungal diseases', 'Drought', 'Weeds'], 'Cry genes from Bacillus thuringiensis produce insecticidal proteins.', 1],
@@ -134,7 +134,7 @@ export const CUR_DEEP: CSet[] = [
     ['The Dandi March began on:', ['12 March 1930', '26 January 1930', '8 August 1942', '6 April 1919'], 'It reached Dandi on 6 April 1930, starting the Civil Disobedience Movement.', 2],
     ['The Quit India Movement was launched in:', ['August 1942', 'March 1930', 'January 1920', 'August 1947'], "The Quit India Movement was launched after the All India Congress Committee passed the Quit India resolution in Bombay on 8 August 1942. Shortcut: Quit India = August 1942; Dandi March = March 1930.", 1],
     ['The partition of Bengal (1905) was carried out by:', ['Lord Curzon', 'Lord Minto', 'Lord Ripon', 'Lord Dalhousie'], 'It was annulled in 1911.', 1],
-    ['The Arya Samaj was founded by:', ['Swami Dayananda Saraswati', 'Swami Vivekananda', 'Raja Ram Mohan Roy', 'Keshab Chandra Sen'], 'Founded in 1875; slogan "Go back to the Vedas".', 1],
+    ['The Arya Samaj was founded by:', ['Swami Dayananda Saraswati', 'Swami Vivekananda', 'Raja Ram Mohan Roy', 'Keshab Chandra Sen'], "Swami Dayananda Saraswati founded the Arya Samaj in 1875 in Bombay and gave the call 'Go back to the Vedas'. Shortcut: Arya Samaj = Dayananda Saraswati (1875); Brahmo Samaj = Raja Ram Mohan Roy (1828).", 1],
     ['The Brahmo Samaj was founded by:', ['Raja Ram Mohan Roy', 'Dayananda Saraswati', 'Ishwar Chandra Vidyasagar', 'Jyotiba Phule'], "Raja Ram Mohan Roy founded the Brahmo Samaj in 1828 in Calcutta, first as the Brahmo Sabha, to reform Hindu society and oppose practices such as sati.", 1],
     ['The Battle of Haldighati (1576) was fought between Akbar\'s army and:', ['Maharana Pratap', 'Rana Sanga', 'Hemu', 'Shivaji'], 'Akbar\'s army was led by Man Singh.', 1],
     ['In the First Battle of Panipat (1526), Babur defeated:', ['Ibrahim Lodi', 'Rana Sanga', 'Hemu', 'Sher Shah Suri'], 'This founded the Mughal Empire in India.', 1],
@@ -222,7 +222,7 @@ export const CUR_DEEP: CSet[] = [
   ] },
   { subject: 'ece', topic: 'Digital Electronics', sub: 'Gates & flip-flops', items: [
     ['Which gates are called universal gates?', ['NAND and NOR', 'AND and OR', 'XOR and XNOR', 'NOT and AND'], 'Any logic function can be built using only NAND or only NOR gates.', 1],
-    ['The flip-flop that changes state on every clock pulse when its input is 1 is the:', ['T flip-flop', 'D flip-flop', 'SR latch', 'Master-slave SR'], 'T = toggle; JK with J = K = 1 behaves the same.', 1],
+    ['The flip-flop that changes state on every clock pulse when its input is 1 is the:', ['T flip-flop', 'D flip-flop', 'SR latch', 'Master-slave SR'], "The T (toggle) flip-flop changes (toggles) its state on every clock pulse when its input T is 1, and keeps its state when T is 0. A JK flip-flop with J = K = 1 behaves in the same way. Shortcut: T = toggle.", 1],
   ] },
   { subject: 'ece', topic: 'Communication Systems', sub: 'Modulation & networks', items: [
     ['In amplitude modulation, the parameter of the carrier varied by the message is its:', ['Amplitude', 'Frequency', 'Phase', 'Pulse width'], "In amplitude modulation (AM), the amplitude of the carrier wave is changed according to the message signal. Shortcut: AM = amplitude; FM = frequency; PM = phase.", 1],
