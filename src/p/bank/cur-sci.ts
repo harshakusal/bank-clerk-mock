@@ -33,7 +33,7 @@ export const CUR_SCI: CSet[] = [
   { subject: 'biology', topic: 'Human Physiology', sub: 'Circulation & respiration', items: [
     ['Which blood vessel carries oxygenated blood from the lungs to the heart?', ['Pulmonary vein', 'Pulmonary artery', 'Aorta', 'Vena cava'], 'The pulmonary vein is the only vein carrying oxygenated blood (in adults).', 1],
     ['The pacemaker of the heart is the:', ['SA node', 'AV node', 'Bundle of His', 'Purkinje fibres'], "The sino-atrial (SA) node in the right atrium starts each heartbeat by sending out electrical impulses, so it is called the pacemaker of the heart. Shortcut: pacemaker = SA node.", 1],
-    ['Universal donor blood group is:', ['O negative', 'AB positive', 'A positive', 'B negative'], 'O has no A/B antigens; Rh-negative avoids Rh reactions.', 1],
+    ['Universal donor blood group is:', ['O negative', 'AB positive', 'A positive', 'B negative'], "The universal donor blood group is O negative, because O red cells have no A or B antigens and Rh-negative blood has no Rh antigen, so it is least likely to cause a reaction.", 1],
     ['Universal recipient blood group is:', ['AB positive', 'O negative', 'A negative', 'B positive'], 'AB+ has no anti-A, anti-B or anti-Rh antibodies.', 1],
     ['Which cells are responsible for blood clotting?', ['Platelets (thrombocytes)', 'Red blood cells', 'Lymphocytes', 'Neutrophils'], "Platelets (thrombocytes) gather at the site of an injury and release clotting factors that help form a clot to stop bleeding.", 1],
     ['The exchange of gases in the lungs occurs in the:', ['Alveoli', 'Bronchi', 'Trachea', 'Pharynx'], "Alveoli are tiny air sacs with very thin walls surrounded by blood capillaries, so oxygen and carbon dioxide can pass easily between the air and the blood.", 1],
@@ -70,7 +70,7 @@ export const CUR_SCI: CSet[] = [
   { subject: 'biology', topic: 'Genetics & Evolution', sub: 'Inheritance & molecular basis', items: [
     ['Mendel worked on which plant?', ['Garden pea (Pisum sativum)', 'Maize', 'Snapdragon', 'Mustard'], 'He crossed garden peas with seven contrasting traits.', 1],
     ['The phenotypic ratio of a monohybrid F2 cross (complete dominance) is:', ['3 : 1', '1 : 2 : 1', '9 : 3 : 3 : 1', '1 : 1'], "In a monohybrid cross with complete dominance, the F2 generation has a phenotypic ratio of 3 dominant : 1 recessive, while the genotypic ratio is 1 : 2 : 1. Shortcut: monohybrid F2: phenotype 3:1, genotype 1:2:1; dihybrid F2 phenotype 9:3:3:1.", 1],
-    ['The phenotypic ratio of a dihybrid F2 cross is:', ['9 : 3 : 3 : 1', '3 : 1', '1 : 2 : 1', '1 : 1 : 1 : 1'], 'Independent assortment of two genes.', 1],
+    ['The phenotypic ratio of a dihybrid F2 cross is:', ['9 : 3 : 3 : 1', '3 : 1', '1 : 2 : 1', '1 : 1 : 1 : 1'], "The phenotypic ratio of a dihybrid F2 cross is 9 : 3 : 3 : 1, which results from the independent assortment of two genes.", 1],
     ['A test cross is a cross between an F1 individual and a:', ['Homozygous recessive parent', 'Homozygous dominant parent', 'Another F1', 'Wild type'], 'It reveals whether the individual is homozygous or heterozygous.', 2],
     ['Incomplete dominance is seen in flower colour of:', ['Snapdragon (Antirrhinum)', 'Pea', 'Rose', 'Sunflower'], "In the snapdragon (Antirrhinum), red × white gives pink flowers in the F1 generation, and the F2 ratio is 1 red : 2 pink : 1 white, which shows incomplete dominance. Shortcut: snapdragon = pink blend.", 2],
     ['ABO blood groups are an example of:', ['Multiple alleles and co-dominance', 'Incomplete dominance only', 'Polygenic inheritance', 'Sex-linked inheritance'], 'Gene I has three alleles (Iᴬ, Iᴮ, i); Iᴬ and Iᴮ are co-dominant.', 2],
@@ -229,6 +229,6 @@ export const CUR_SCI: CSet[] = [
     ['In an electrochemical (galvanic) cell, oxidation occurs at the:', ['Anode', 'Cathode', 'Salt bridge', 'Both electrodes'], 'An Ox, Red Cat.', 1],
     ['The salt bridge in a galvanic cell:', ['Maintains electrical neutrality', 'Provides electrons', 'Acts as a catalyst', 'Stores charge'], "The salt bridge lets ions move between the two half-cells to balance the charge, so it keeps each half-cell electrically neutral and the cell keeps working. Shortcut: salt bridge = ion flow, not electron flow.", 2],
     ['Faraday\'s constant is approximately:', ['96500 C/mol', '6.022 × 10²³', '8.314 J/mol·K', '1.6 × 10⁻¹⁹ C'], "Faraday's constant is the charge carried by one mole of electrons: 6.022 × 10²³ × 1.6 × 10⁻¹⁹ C ≈ 96500 C/mol. Shortcut: 1 F ≈ 96500 C/mol.", 2],
-    ['Galvanisation is coating iron with:', ['Zinc', 'Tin', 'Copper', 'Chromium'], 'Zinc is more reactive and protects iron sacrificially.', 1],
+    ['Galvanisation is coating iron with:', ['Zinc', 'Tin', 'Copper', 'Chromium'], "Galvanisation is coating iron or steel with zinc. Zinc is more reactive than iron, so it corrodes first and protects the iron (sacrificial protection).", 1],
   ] },
 ];

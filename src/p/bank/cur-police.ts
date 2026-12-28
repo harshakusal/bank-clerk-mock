@@ -116,7 +116,7 @@ export const CUR_POLICE: CSet[] = [
     ['The NDPS Act, 1985 deals with:', ['Narcotic drugs and psychotropic substances', 'Arms and ammunition', 'Wildlife', 'Black money'], "The NDPS Act, 1985 (Narcotic Drugs and Psychotropic Substances Act) controls the production, sale and use of narcotic drugs and psychotropic substances and punishes drug trafficking.", 1],
     ['The Information Technology Act was passed in:', ['2000', '1995', '2008', '2012'], 'IT Act, 2000 (amended 2008).', 1],
     ['The Right to Information Act was enacted in:', ['2005', '2000', '2010', '1996'], 'RTI Act, 2005.', 1],
-    ['The National Human Rights Commission (NHRC) was established under the Protection of Human Rights Act of:', ['1993', '1986', '2005', '1976'], 'NHRC was set up in October 1993.', 2],
+    ['The National Human Rights Commission (NHRC) was established under the Protection of Human Rights Act of:', ['1993', '1986', '2005', '1976'], "The National Human Rights Commission (NHRC) was established under the Protection of Human Rights Act, 1993, and it was set up in October 1993.", 2],
     ['Under the Juvenile Justice Act, 2015 a "juvenile" is a person below:', ['18 years', '16 years', '21 years', '14 years'], 'A "child" means a person who has not completed 18 years.', 1],
     ['The Protection of Women from Domestic Violence Act was passed in:', ['2005', '1961', '2013', '2012'], "The Protection of Women from Domestic Violence Act (PWDVA) was passed in 2005. Shortcut: domestic violence law = 2005.", 2],
     ['The first fingerprint bureau in India was set up at:', ['Kolkata (Calcutta)', 'Mumbai', 'Delhi', 'Chennai'], 'It was set up in Kolkata in 1897; Henry\'s classification system was developed there.', 3],
